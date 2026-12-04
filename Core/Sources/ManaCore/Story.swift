@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The story of ManaMon 3: Aotearoa, its places, people and chapters. All characters and dialogue are original.
-// Tokens in text: {p} player name, {they} {them} {their} {kid} player pronouns, {rival} the rival's name.
+// Tokens in text: {p} player name, {they} {them} {their} {kid} {sib} player pronouns and family words, {rival} the rival's name.
 import Foundation
 
 public struct Chapter {
@@ -192,7 +192,7 @@ public enum World {
         home.npcs["2"] = NPC("Nikau", "your little brother, Nikau", [
             Talk(not: ["got_starter"], [.say("Are you getting a kiwi? Get a kiwi! No, a tuatara! No, a penguin!")]),
             Talk(not: ["badge4"], [.say("When I'm older I'm going to catch a kākāpō. Did you know they smell like honey?")]),
-            Talk([.say("Everyone at school knows my big {kid} is a ManaMon champion. Choice!")]),
+            Talk([.say("Everyone at school knows my big {sib} is a ManaMon champion. Choice!")]),
         ])
         m[home.id] = home
 
