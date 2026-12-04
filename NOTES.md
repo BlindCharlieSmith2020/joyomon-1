@@ -24,3 +24,5 @@
 - Saves: SaveData is unchanged; original map ids and door indexes are kept (a Whangārei door was appended, not inserted).
 - 28 tests pass, including a walk from Otaika Road to the Trading Centre.
 - Android: copy data/towns/*.json, the new sounds (282 total) and the new haptic names (speed_bump, metal_step, ramp, corner, driveway, street, trade).
+- Release: CI run 47281440008 from commit bdfa0ed; IPA 18,304,758 bytes, SHA-256 2cf20f80a8db904ccd13e97c2bdb07232be0a79311eb1eec69777feb06301b80. Uploaded to the Drive "ManaMon 3 Aotearoa" folder; the player's guide Doc was updated in place.
+- Untested on hardware: the new haptics (speed bump, metal step, ramp, corner), ramp trigger resistance, and the audio for the 27 new sounds.
