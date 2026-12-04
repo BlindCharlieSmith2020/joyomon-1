@@ -7,3 +7,10 @@
 - Battle.leveledUp lists creatures to check after a battle: EvolutionScene.candidates(party, leveled:, map:, night:).
 - Game.swift TODO: run scenes after battles, on Bag item use (itemEvolution), play shimmer + jin_evolve + DualSense "evolve" haptic; Cancel key = stop.
 - Shops.stock(kind, badges:, town:, cleared:) in Items.swift.
+
+## Release 1.0.0 (build 1), 4 Dec 2026
+- Built by CI run 47265416521 from commit e46d3d0. The IPA is 14,814,785 bytes,
+  SHA-256 399b08863daf5edb210ebabda8eff58de7273bbc9e7b9031b1f6dbdc4f3a1e47.
+- The IPA, its checksum and the Google Doc player's guide are in Google Drive, in the "ManaMon 3 Aotearoa" folder.
+- Not yet tried on a real device: DualSense haptics and adaptive triggers, iPhone haptics, the VoiceOver nickname
+  text field, audio performance, and touch gestures alongside VoiceOver. There is no app icon yet.
