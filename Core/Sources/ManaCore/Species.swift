@@ -30,7 +30,7 @@ public enum EvoPlaces {
         "sea": ["kaikoura", "r4", "r5", "wellington", "auckland", "rakiura", "r7"],
         "alpine": ["tongariro", "r5", "r6", "fiordland"],
     ]
-    public static let words: [String: String] = ["tongariro": "near Tongariro", "sea": "beside the sea", "alpine": "up in the mountains"]
+    public static let words: [String: String] = ["tongariro": "near Tongariro", "sea": "beside the sea", "alpine": "high in the mountains"]
 }
 
 public struct Form {
