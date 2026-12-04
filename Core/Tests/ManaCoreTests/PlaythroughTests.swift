@@ -230,6 +230,12 @@ final class PlaythroughTests: XCTestCase {
                 XCTAssertTrue(dr.host.sounds.contains("ferry_horn") || dr.host.sounds.contains("bus_ride") || dr.host.sounds.contains("plane_ride"))
                 continue
             }
+            if flag == "stamps_done" {
+                for t in NewRoads.tourTowns { XCTAssertTrue(dr.talkTo(t, "1"), "guide in \(t)") }
+                XCTAssertTrue(app.d.flags.contains(flag))
+                dr.log.append(flag)
+                continue
+            }
             // Find who or what sets this flag.
             var done = false
             for (id, m) in World.maps.sorted(by: { $0.key < $1.key }) where !done {
@@ -263,8 +269,9 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(app.d.flags.contains("game_clear"))
         XCTAssertEqual(app.d.badges, 8)
         XCTAssertTrue(app.d.unlocked.isSuperset(of: ["bus", "ferry", "flight"]))
-        XCTAssertEqual(Story.chapter(for: app.d.flags), 9)
-        for n in 1...9 { XCTAssertTrue(app.d.flags.contains("chapter\(n)") || n == 9, "chapter \(n) announced") }
+        XCTAssertEqual(Story.chapter(for: app.d.flags), 10, "the Tour Card chapter follows the epilogue")
+        XCTAssertTrue(["stamps_done", "thistle_done", "cup_tauranga", "cup_christchurch"].allSatisfy { app.d.flags.contains($0) })
+        for n in 1...10 { XCTAssertTrue(app.d.flags.contains("chapter\(n)") || n == 9, "chapter \(n) announced") }
         XCTAssertTrue(dr.host.musicKeys.contains("mus_battle_gym"))
         XCTAssertTrue(dr.host.musicKeys.contains("mus_battle_villain"))
         XCTAssertTrue(dr.host.sounds.contains("jin_badge"))
@@ -406,7 +413,9 @@ final class PlaythroughTests: XCTestCase {
             var q = [start]; viaFerry.insert(start)
             while !q.isEmpty { let id = q.removeFirst(); for w in World.map(id).warps where !viaFerry.contains(w.to) { viaFerry.insert(w.to); q.append(w.to) } }
         }
-        XCTAssertTrue(unreachable.isSubset(of: viaFerry), "unreachable: \(unreachable.subtracting(viaFerry))")
+        // The nine new towns are reached by coach from their hub towns, and their places from there.
+        let viaCoach = Set(World.maps.keys.filter { id in NewRoads.tourTowns.contains { id == $0 || id.hasPrefix($0 + "_") } })
+        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
     }
 
     func testEverySoundUsedExists() {

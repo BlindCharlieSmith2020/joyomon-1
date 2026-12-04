@@ -14,3 +14,13 @@
 - The IPA, its checksum and the Google Doc player's guide are in Google Drive, in the "ManaMon 3 Aotearoa" folder.
 - Not yet tried on a real device: DualSense haptics and adaptive triggers, iPhone haptics, the VoiceOver nickname
   text field, audio performance, and touch gestures alongside VoiceOver. There is no app icon yet.
+
+## Version 1.1.0 (build 2), 4 Dec 2026
+- New: data/osm (raw OpenStreetMap), data/towns (portable JSON, shared with Android), tools/osm_fetch.py, osm_towns.py,
+  town_extras.py, handmade_towns.py. maps.py writes MapData.swift and StreetData.swift. StreetTowns.swift holds the new
+  towns' people, trainers, the Tour Card, the Trading Centre trades and the travel hubs (NewRoads).
+- Raumanga Valley Road has 7 invented speed-bump squares (OSM has none), notes in the JSON drive the speech, sound and haptic.
+- Street grids have at most 89 named streets (one character each); Nelson and Christchurch hit that limit.
+- Saves: SaveData is unchanged; original map ids and door indexes are kept (a Whangārei door was appended, not inserted).
+- 28 tests pass, including a walk from Otaika Road to the Trading Centre.
+- Android: copy data/towns/*.json, the new sounds (282 total) and the new haptic names (speed_bump, metal_step, ramp, corner, driveway, street, trade).

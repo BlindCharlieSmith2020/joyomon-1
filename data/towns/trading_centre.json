@@ -1,0 +1,40 @@
+{
+ "id": "trading_centre",
+ "name": "Whangārei Trading Centre, 7 Totara Place",
+ "width": 13,
+ "height": 7,
+ "metresPerSquare": 1.5,
+ "indoor": true,
+ "rows": [
+  "#############",
+  "#P...1...2..#",
+  "#...........#",
+  "#.A...3...A.#",
+  "#.......t...#",
+  "#D#####LK####",
+  "#############"
+ ],
+ "streets": [],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "corners": [],
+ "places": [],
+ "doors": [
+  {
+   "x": 1,
+   "y": 5,
+   "to": "totara7_garage",
+   "name": "the back door, out to the ramp and the garage"
+  }
+ ],
+ "notes": [],
+ "attribution": ""
+}

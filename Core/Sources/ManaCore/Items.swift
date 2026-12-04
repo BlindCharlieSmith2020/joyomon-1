@@ -66,6 +66,7 @@ public enum Items {
         Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your ManaMon."),
         Item(id: "bus_pass", name: "Coach pass", price: 0, kind: .key, desc: "Lets you take the coach between towns you have visited."),
         Item(id: "ferry_ticket", name: "Ferry pass", price: 0, kind: .key, desc: "Lets you sail across Cook Strait and Foveaux Strait."),
+        Item(id: "tour_card", name: "Tour Card", price: 0, kind: .key, desc: "Professor Kingi's Tour Card. Get it stamped by the local guide in Taupō, Waitahanui, Te Puke, Tauranga, Taihape, Mangaweka, Ōpunake, Nelson and Christchurch."),
         Item(id: "flight_pass", name: "Flight pass", price: 0, kind: .key, desc: "Lets you fly to any town you have visited."),
     ]
     public static let byId: [String: Item] = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
@@ -83,6 +84,13 @@ public enum Shops {
         switch kind {
         case "dairy":
             return ["pie", "fish_chips", "lp", "water_bottle", "milk", "kumara_chips", "sausage_sizzle", "feijoas", "lolly_cake", "hokey_pokey"]
+        case "trading":
+            var s = ["nest_pod", "great_pod", "manuka_salve", "spring_water", "berry_mix", "insect_mix", "seed_mix", "fresh_fish", "earthworms"]
+            if badges >= 2 { s.append("geyser_pebble") }
+            if badges >= 3 { s.append("storm_feather") }
+            if badges >= 4 { s.append("paua_shell") }
+            if badges >= 5 { s.append("frost_crystal") }
+            return s
         case "cafe":
             return ["flat_white", "pavlova", "afghan", "lolly_cake", "water_bottle", "hokey_pokey"]
         default:

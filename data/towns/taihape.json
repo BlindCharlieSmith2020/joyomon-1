@@ -1,0 +1,589 @@
+{
+ "id": "taihape",
+ "name": "Taihape",
+ "width": 41,
+ "height": 39,
+ "metresPerSquare": 38,
+ "center": [
+  -39.6775,
+  175.797
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhrhhhhhhhhhhhhhhhrhrrhhhrrhhhhhhhh",
+  "hhhhhhhhrrhhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
+  "hhhhhhhhhrhhhhhhhhhhhhhrhhrhhhrrrhrrhhhhh",
+  "hhhhhhhhhrrhhhhhhhhhhhhrhhrrhhrrhhrrhhhhh",
+  "hhhhhhhhhhrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
+  "hhhhhhhhhhhrhhhhhhhhhhhrrhhhrrhhhrrhhhhhh",
+  "hhhhhhhhhhhrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
+  "hhhhhhhhhhhhrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
+  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhhrhhhhhhhhhh",
+  "hhhhhhhhhhhhhrrhhhrrrrrhhrrrhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhrrrhrhhrrhhrrhhhhrhhhhhhhhh",
+  "hrrrrrrrrrrhhhhhrrrhhrhhrrhhhhhrhhhhhhhhh",
+  "hrhhhhhhhhrhrrhhhrrrrrhhrhhhhrrrhhhhhhhhh",
+  "hrrhhhhhhhrrrrrhhh2rrrhhrhhrrrhhhhhhhhhhh",
+  "hhrrhhhhhhhrrrrrrrrrrrrrrhrrrrhhhhhhhhhhh",
+  "hhhrrrrrhhhrhhhhhhhrrr1rrrrhhrhhhhhhhhhhh",
+  "hhhrrhhrrrrrhhrhhhrrhrrrrhYhhrrhhhhhhhhhh",
+  "hhhrhhhhhhhrhhrhhhrrhrDrrYhhrrrhhhhhhhhhh",
+  "hhrrhhhhhhhrhhrhhhrrhrrDrhrrrhrrhhhhhhhhh",
+  "hrrhhhhhrrrrrrrrrhrrhrrhrrrhhhYrhhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhhrrhrrrrrhYhrrrrhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhrrrYrrhYrrrrrhhrhhhhhhhh",
+  "hrrrrrrrrrhhhhrrrrhrhYrDhrrrYhhhrrhhhhhhh",
+  "hrrhhhhhrrrrhhrhhhhrYhrrrrrrhhrrrhhhhhhhh",
+  "hrhhhrrrrhhrrrrhhhhrh3rrhhhrrrrhhhhhhhhhh",
+  "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
+  "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
+  "hrhhhhhhrrhhrrhhYrhrrhrhhrhhrhhhhhhhhhhhh",
+  "hrhhrrrhhrhhhhhhhrhhrrrhrrhhrhhhhhhhhhhhh",
+  "hrrrrhrhhrhhhhhhhrhrrhhhrrrhrrhhhhhhhhhhh",
+  "hhrhhhrhhrhhhhhhhrrrhhhhhhhhhrhhhhrrh\"hhh",
+  "hhrrhrrrrrrrrrrrrrrhhhhhhhhhhrhhhrr\"\",\"hh",
+  "hhhrrrhhhhhrhhhhhhhhhhhhhhhhhrhhrr\"\",\"\",h",
+  "hhrrrhhhhhhrhhhhhhhhhhhhhhhhhrhrr\"\",\"\",\"h",
+  "hhrrhhhhhhhrrrrrrrhhhhhhhhhhhrrr\"\",\"\",\"\"h",
+  "hhrrhhhhhrrrhhhhhhhhhhhhhhhhhr,\"\",\"\",\"\",h",
+  "hhhhhhhhrrhhhhhhhhhhhhhhhhhhhr\"\",\"\",\"\",\"h",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Hautapu Street",
+  "Mataroa Road",
+  "State Highway 1",
+  "Ruru Road",
+  "Kiwi Road",
+  "Huia Street",
+  "Swan Street",
+  "Kaka Road",
+  "Papakai Road",
+  "Linnet Street",
+  "Eagle Road",
+  "Kokako Street",
+  "Kuku Street",
+  "Pukeko Street",
+  "Tui Street",
+  "Titi Street",
+  "Manu Street",
+  "Thrush Street",
+  "Toroa Street",
+  "Moa Street",
+  "Wren Street",
+  "Achilles Drive",
+  "Outback Road",
+  "Robin Street",
+  "Weka Street",
+  "Paradise Terrace",
+  "Gibbs Road",
+  "Hospital Road",
+  "Lark Street",
+  "Korimako Place",
+  "Kotare Street",
+  "Missel Street",
+  "Whio Street",
+  "Fantail Place",
+  "Kakapo Place"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  ".........................................",
+  "........1...............9.jj...00........",
+  "........11.............99.j....0888......",
+  ".........1.............9..j...008.88.....",
+  ".........11............9..jj..08..88.....",
+  "..........11...........99..jj00..88......",
+  "...........1...........99...j0...88......",
+  "...........11..........9...000....88.....",
+  "............1.........99..00555....88888.",
+  "............11.....ii.9uuu05..5..........",
+  ".............11...iiii9..005..55.........",
+  "..............111.i..99..05....5.........",
+  ".6666666666.....11i..9..00.....5.........",
+  ".3........6.66...11199..0....555.........",
+  ".33.......66666....111..0..555...........",
+  "..33.......6dd66666641100.55bb...........",
+  "...3dddd...s.......444.0555..b...........",
+  "...3d..ddddd..w...64.4505....bb..........",
+  "...3.......s..w...44.m.00...eeb..........",
+  "..33.......s..w...4a.mm.0.eee.bb.........",
+  ".33.....fffffffff.4a.mm.00e....b.........",
+  "........f....x....4a.meee0...ccbb........",
+  "........f....x...44a.me..00ccc..b........",
+  ".344444444....4444.a..n..c0c....bb.......",
+  ".34.....h444..4....a..nccc00..ooo........",
+  ".3...vvvh..4444....a..cc...00oo..........",
+  ".3......h....t.....a..n..lll0............",
+  ".3......h....t.....a..n..l..2............",
+  ".3......hh..tt...r.aa.n..l..2............",
+  ".3..ppp..h.......r..77n.yl..2............",
+  ".33pp.p..h.......r.77...yll.22...........",
+  "..3...p..h.......r77.........2....gg.....",
+  "..33.77777777777777..........2...gg......",
+  "...377.....k.................2..gg.......",
+  "..337......k.................2.gg........",
+  "..37.......kkkkkkk...........2gg.........",
+  "..77.....qqq.................2...........",
+  "........qq...................2...........",
+  "........................................."
+ ],
+ "corners": [
+  [
+   31,
+   3,
+   0,
+   8
+  ],
+  [
+   30,
+   4,
+   0,
+   8
+  ],
+  [
+   29,
+   5,
+   0,
+   8
+  ],
+  [
+   30,
+   5,
+   0,
+   8
+  ],
+  [
+   29,
+   6,
+   0,
+   8
+  ],
+  [
+   27,
+   8,
+   0,
+   5
+  ],
+  [
+   22,
+   9,
+   9,
+   30
+  ],
+  [
+   22,
+   10,
+   9,
+   18
+  ],
+  [
+   25,
+   10,
+   0,
+   30
+  ],
+  [
+   26,
+   10,
+   0,
+   5
+  ],
+  [
+   25,
+   11,
+   0,
+   5
+  ],
+  [
+   17,
+   12,
+   1,
+   18
+  ],
+  [
+   17,
+   13,
+   1,
+   18
+  ],
+  [
+   20,
+   14,
+   1,
+   9
+  ],
+  [
+   28,
+   14,
+   5,
+   11
+  ],
+  [
+   11,
+   15,
+   6,
+   13
+  ],
+  [
+   21,
+   15,
+   1,
+   4
+  ],
+  [
+   23,
+   15,
+   0,
+   1
+  ],
+  [
+   19,
+   16,
+   4,
+   6
+  ],
+  [
+   3,
+   17,
+   3,
+   13
+  ],
+  [
+   11,
+   17,
+   13,
+   28
+  ],
+  [
+   19,
+   17,
+   4,
+   6
+  ],
+  [
+   21,
+   17,
+   4,
+   5
+  ],
+  [
+   23,
+   17,
+   0,
+   5
+  ],
+  [
+   30,
+   17,
+   11,
+   14
+  ],
+  [
+   18,
+   18,
+   4,
+   6
+  ],
+  [
+   19,
+   18,
+   4,
+   10
+  ],
+  [
+   30,
+   18,
+   11,
+   14
+  ],
+  [
+   11,
+   20,
+   15,
+   28
+  ],
+  [
+   13,
+   20,
+   15,
+   33
+  ],
+  [
+   14,
+   20,
+   15,
+   32
+  ],
+  [
+   24,
+   20,
+   0,
+   14
+  ],
+  [
+   25,
+   20,
+   0,
+   14
+  ],
+  [
+   31,
+   20,
+   11,
+   12
+  ],
+  [
+   31,
+   21,
+   11,
+   12
+  ],
+  [
+   22,
+   22,
+   14,
+   22
+  ],
+  [
+   8,
+   23,
+   4,
+   15
+  ],
+  [
+   9,
+   23,
+   4,
+   15
+  ],
+  [
+   26,
+   23,
+   0,
+   12
+  ],
+  [
+   32,
+   23,
+   11,
+   24
+  ],
+  [
+   33,
+   23,
+   11,
+   24
+  ],
+  [
+   1,
+   24,
+   3,
+   4
+  ],
+  [
+   1,
+   25,
+   3,
+   4
+  ],
+  [
+   8,
+   25,
+   17,
+   31
+  ],
+  [
+   13,
+   25,
+   4,
+   29
+  ],
+  [
+   22,
+   25,
+   12,
+   23
+  ],
+  [
+   28,
+   25,
+   0,
+   24
+  ],
+  [
+   28,
+   26,
+   0,
+   2
+  ],
+  [
+   20,
+   29,
+   7,
+   10
+  ],
+  [
+   21,
+   29,
+   7,
+   10
+  ],
+  [
+   25,
+   29,
+   21,
+   34
+  ],
+  [
+   18,
+   31,
+   7,
+   27
+  ],
+  [
+   6,
+   32,
+   7,
+   25
+  ],
+  [
+   9,
+   32,
+   7,
+   17
+  ],
+  [
+   11,
+   32,
+   7,
+   20
+  ],
+  [
+   18,
+   32,
+   7,
+   27
+  ],
+  [
+   3,
+   34,
+   3,
+   7
+  ],
+  [
+   2,
+   35,
+   3,
+   7
+  ],
+  [
+   11,
+   35,
+   20,
+   26
+  ],
+  [
+   29,
+   35,
+   2,
+   16
+  ]
+ ],
+ "places": [
+  {
+   "x": 24,
+   "y": 22,
+   "name": "the giant gumboot",
+   "what": "the giant corrugated-iron gumboot. Taihape is the Gumboot Capital of the World, on Hautapu Street"
+  },
+  {
+   "x": 21,
+   "y": 23,
+   "name": "The Majestic",
+   "what": "The Majestic, the old picture theatre, on Robin Street"
+  },
+  {
+   "x": 25,
+   "y": 18,
+   "name": "New World",
+   "what": "New World, a supermarket, on Hautapu Street"
+  },
+  {
+   "x": 26,
+   "y": 17,
+   "name": "Museum",
+   "what": "Museum, a museum, on Huia Street"
+  },
+  {
+   "x": 16,
+   "y": 28,
+   "name": "Taihape Health Centre",
+   "what": "Taihape Health Centre, a hospital, on Hospital Road"
+  },
+  {
+   "x": 27,
+   "y": 21,
+   "name": "Town hall",
+   "what": "Town hall, a library, on Kuku Street"
+  },
+  {
+   "x": 28,
+   "y": 23,
+   "name": "Visitor Information Centre",
+   "what": "Visitor Information Centre, a visitor centre, on Kuku Street"
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "name": "Taihape Police Station",
+   "what": "Taihape Police Station, a police station, on Outback Road"
+  },
+  {
+   "x": 20,
+   "y": 24,
+   "name": "Taihape",
+   "what": "Taihape, a railway station, on Eagle Road"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "name": "Tamatea Pokai Whenua",
+   "what": "Tamatea Pokai Whenua, a historic place, on Mataroa Road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "name": "Mount Stewart",
+   "what": "Mount Stewart, a hill, on Linnet Street"
+  },
+  {
+   "x": 30,
+   "y": 20,
+   "name": "Taihape Fire Station",
+   "what": "Taihape Fire Station, a fire station, on Kuku Street"
+  }
+ ],
+ "doors": [
+  {
+   "x": 22,
+   "y": 18,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Hautapu Street"
+  },
+  {
+   "x": 23,
+   "y": 19,
+   "to": "cafe",
+   "name": "the café, Hautapu Street"
+  },
+  {
+   "x": 23,
+   "y": 23,
+   "to": "dairy",
+   "name": "the dairy, Kuku Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

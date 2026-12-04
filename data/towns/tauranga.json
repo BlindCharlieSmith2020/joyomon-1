@@ -1,0 +1,926 @@
+{
+ "id": "tauranga",
+ "name": "Tauranga",
+ "width": 42,
+ "height": 37,
+ "metresPerSquare": 52,
+ "center": [
+  -37.688,
+  176.166
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrrrrYhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\",\"rrhhrrr=rhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr,\"\"rrrrrrrrrYhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhhr\",\"rrrYrYr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrrrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrrrhhrhrYrrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrhrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrhhrhrhrhYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrrhrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrrhrhrrhrYrDrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrhrrrrhYrhrhrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrhrrrhhrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrhrYrhrrrhrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrrrrrhrYrYrhr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrhhrrrrrrrrDr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrrrrrrrrDh3hhrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrhrhhhrrrrrr1rh2hhhhhhhhhhhhh",
+  "hhhhhhhhhhhrrhrrrrrrrhhhrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrrrrrhhhrrrrrDrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrrhhhrrrrrhhhrrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrrrrrhhhhrrrrhhhrhrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhrrrrrrrhrrrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhrr,hrrrhrhrrrrhhhrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhr,\"hhrrrrhrrhrrrrrhhhhhhhhhhhhhhhhh",
+  "hhhhhhrrrhrrrhrrrrrrrhhrhhhhhhhhhhhhhhhhhh",
+  "hhhhhhr\"rrrrrrhrrrhhrrrrhhhhhhhhhhhhhhhhhh",
+  "hhhhhrrrrhrrrrrrrrrrhhrhhhhhhhhhhhhhhhhhhh",
+  "hhhhhr\"hrrrhrrhrrrhrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhrrrrrrrrhrrrhrrrhrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhr,rhrrhrrrrrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hhhrr\"hhrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhrr\"\",hrhrrrrhrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hrrr\",\"rrhrhrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
+  "hrr\",\"rrrrrrrYhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Takitimu Drive",
+  "Elizabeth Street",
+  "Cameron Road",
+  "Devonport Road",
+  "Dive Crescent",
+  "The Strand",
+  "Durham Street",
+  "Willow Street",
+  "Harington Street",
+  "Fifth Avenue",
+  "Edgecumbe Road",
+  "Seventh Avenue",
+  "Sixth Avenue",
+  "Fourth Avenue",
+  "Eighth Avenue",
+  "Ninth Avenue",
+  "Third Avenue",
+  "Hamilton Street",
+  "Second Avenue",
+  "First Avenue",
+  "Spring Street",
+  "Arundel Street",
+  "Selwyn Street",
+  "Wharf Street",
+  "Glasgow Street",
+  "Grey Street",
+  "McLean Street",
+  "Monmouth Street",
+  "St John Street",
+  "Fifth Avenue East",
+  "First Avenue West",
+  "Second Avenue West",
+  "Sheath Street",
+  "Tenth Avenue",
+  "Williams Street",
+  "Anson Street",
+  "Jordan Street"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "..........................................",
+  ".................0...22rr7r554............",
+  ".................0...22..7z5.4............",
+  ".................0...22qq7q544............",
+  ".................0...2268785..............",
+  ".................0...286.7.5..............",
+  "................00hhh2h6h7h55.............",
+  "................00h..2.6.77.5.............",
+  "................0.hhn2n6nn7n5.............",
+  "................0..m.2.6..7.5.............",
+  "...............00.kk22k6kk733.............",
+  "...............00.m.22.6.p.35.............",
+  "...............0.ymy2..6.p.35.............",
+  "..............001.my2..6pp335.............",
+  "..............001.m.2.66p.3.5.............",
+  ".............00011111.6.p.3.5.............",
+  ".............00oo..11111111.5.............",
+  "............000ouuj22.....115.............",
+  "............00.o...22jjjj.3...............",
+  "...........00.oovvi22...j33j..............",
+  "..........000ggg...2iiii.3................",
+  ".........000...gggg2...ii3ii..............",
+  "........000ddd....22gg...3.i..............",
+  "........00...aaddd22.ggg33................",
+  ".......00..99a.w.22dd...3.................",
+  ".......0....999w.22.ddd33.................",
+  "......00b.caa.9922lll..3..................",
+  "......0.bbbacc.922..ll33..................",
+  ".....00ee.aabcc22999..3...................",
+  ".....0..eea.bb.22c.9933...................",
+  "....00Affaae.b22.ccc.3t...................",
+  "....0.A.fa.eee22bb.c33....................",
+  "...00...aaff.22e.bb33cc...................",
+  "..00....a.sff2.eee.3bb....................",
+  ".000...aa.s.22ff.e33.b....................",
+  ".00...aaxss22..fff3.......................",
+  ".........................................."
+ ],
+ "corners": [
+  [
+   21,
+   1,
+   2,
+   27
+  ],
+  [
+   22,
+   1,
+   2,
+   27
+  ],
+  [
+   25,
+   1,
+   7,
+   27
+  ],
+  [
+   26,
+   1,
+   27,
+   35
+  ],
+  [
+   21,
+   3,
+   2,
+   26
+  ],
+  [
+   22,
+   3,
+   2,
+   26
+  ],
+  [
+   25,
+   3,
+   7,
+   26
+  ],
+  [
+   26,
+   3,
+   26,
+   35
+  ],
+  [
+   27,
+   3,
+   5,
+   26
+  ],
+  [
+   28,
+   3,
+   4,
+   5
+  ],
+  [
+   21,
+   4,
+   2,
+   8
+  ],
+  [
+   22,
+   4,
+   2,
+   8
+  ],
+  [
+   23,
+   4,
+   6,
+   8
+  ],
+  [
+   25,
+   4,
+   7,
+   8
+  ],
+  [
+   27,
+   4,
+   5,
+   8
+  ],
+  [
+   21,
+   5,
+   2,
+   8
+  ],
+  [
+   21,
+   6,
+   2,
+   17
+  ],
+  [
+   23,
+   6,
+   6,
+   17
+  ],
+  [
+   25,
+   6,
+   7,
+   17
+  ],
+  [
+   27,
+   6,
+   5,
+   17
+  ],
+  [
+   19,
+   8,
+   17,
+   22
+  ],
+  [
+   21,
+   8,
+   2,
+   23
+  ],
+  [
+   23,
+   8,
+   6,
+   23
+  ],
+  [
+   26,
+   8,
+   7,
+   23
+  ],
+  [
+   18,
+   10,
+   20,
+   22
+  ],
+  [
+   19,
+   10,
+   20,
+   22
+  ],
+  [
+   20,
+   10,
+   2,
+   20
+  ],
+  [
+   21,
+   10,
+   2,
+   20
+  ],
+  [
+   23,
+   10,
+   6,
+   20
+  ],
+  [
+   25,
+   10,
+   20,
+   25
+  ],
+  [
+   26,
+   10,
+   7,
+   20
+  ],
+  [
+   27,
+   10,
+   3,
+   20
+  ],
+  [
+   28,
+   10,
+   3,
+   5
+  ],
+  [
+   18,
+   12,
+   22,
+   34
+  ],
+  [
+   15,
+   14,
+   0,
+   1
+  ],
+  [
+   15,
+   15,
+   0,
+   1
+  ],
+  [
+   16,
+   15,
+   1,
+   24
+  ],
+  [
+   18,
+   15,
+   1,
+   22
+  ],
+  [
+   20,
+   15,
+   1,
+   2
+  ],
+  [
+   15,
+   16,
+   24,
+   30
+  ],
+  [
+   19,
+   16,
+   1,
+   2
+  ],
+  [
+   20,
+   16,
+   1,
+   2
+  ],
+  [
+   22,
+   16,
+   1,
+   6
+  ],
+  [
+   24,
+   16,
+   1,
+   25
+  ],
+  [
+   26,
+   16,
+   1,
+   3
+  ],
+  [
+   15,
+   17,
+   24,
+   30
+  ],
+  [
+   19,
+   17,
+   2,
+   19
+  ],
+  [
+   20,
+   17,
+   2,
+   19
+  ],
+  [
+   26,
+   17,
+   1,
+   3
+  ],
+  [
+   15,
+   18,
+   24,
+   31
+  ],
+  [
+   20,
+   18,
+   2,
+   19
+  ],
+  [
+   15,
+   19,
+   24,
+   31
+  ],
+  [
+   19,
+   19,
+   2,
+   18
+  ],
+  [
+   25,
+   19,
+   3,
+   19
+  ],
+  [
+   26,
+   19,
+   3,
+   19
+  ],
+  [
+   14,
+   20,
+   16,
+   24
+  ],
+  [
+   19,
+   20,
+   2,
+   18
+  ],
+  [
+   25,
+   21,
+   3,
+   18
+  ],
+  [
+   10,
+   22,
+   0,
+   13
+  ],
+  [
+   18,
+   22,
+   2,
+   16
+  ],
+  [
+   19,
+   22,
+   2,
+   16
+  ],
+  [
+   13,
+   23,
+   10,
+   13
+  ],
+  [
+   14,
+   23,
+   10,
+   13
+  ],
+  [
+   24,
+   23,
+   3,
+   16
+  ],
+  [
+   12,
+   24,
+   9,
+   10
+  ],
+  [
+   17,
+   24,
+   2,
+   13
+  ],
+  [
+   18,
+   24,
+   2,
+   13
+  ],
+  [
+   12,
+   25,
+   9,
+   10
+  ],
+  [
+   14,
+   25,
+   9,
+   32
+  ],
+  [
+   17,
+   25,
+   2,
+   21
+  ],
+  [
+   18,
+   25,
+   2,
+   21
+  ],
+  [
+   23,
+   25,
+   3,
+   9
+  ],
+  [
+   24,
+   25,
+   3,
+   13
+  ],
+  [
+   11,
+   26,
+   10,
+   12
+  ],
+  [
+   12,
+   26,
+   10,
+   12
+  ],
+  [
+   14,
+   26,
+   9,
+   32
+  ],
+  [
+   23,
+   26,
+   3,
+   9
+  ],
+  [
+   16,
+   27,
+   2,
+   9
+  ],
+  [
+   17,
+   27,
+   2,
+   9
+  ],
+  [
+   22,
+   27,
+   3,
+   9
+  ],
+  [
+   23,
+   27,
+   3,
+   9
+  ],
+  [
+   10,
+   28,
+   10,
+   11
+  ],
+  [
+   11,
+   28,
+   10,
+   11
+  ],
+  [
+   15,
+   28,
+   2,
+   12
+  ],
+  [
+   22,
+   28,
+   3,
+   9
+  ],
+  [
+   15,
+   29,
+   2,
+   12
+  ],
+  [
+   16,
+   29,
+   2,
+   12
+  ],
+  [
+   21,
+   29,
+   3,
+   9
+  ],
+  [
+   22,
+   29,
+   3,
+   9
+  ],
+  [
+   7,
+   30,
+   15,
+   36
+  ],
+  [
+   9,
+   30,
+   10,
+   14
+  ],
+  [
+   10,
+   30,
+   10,
+   14
+  ],
+  [
+   14,
+   30,
+   2,
+   11
+  ],
+  [
+   21,
+   30,
+   3,
+   29
+  ],
+  [
+   9,
+   31,
+   10,
+   15
+  ],
+  [
+   20,
+   31,
+   3,
+   12
+  ],
+  [
+   21,
+   31,
+   3,
+   12
+  ],
+  [
+   9,
+   32,
+   10,
+   15
+  ],
+  [
+   11,
+   32,
+   15,
+   28
+  ],
+  [
+   13,
+   32,
+   2,
+   14
+  ],
+  [
+   14,
+   32,
+   2,
+   14
+  ],
+  [
+   19,
+   32,
+   3,
+   11
+  ],
+  [
+   11,
+   33,
+   15,
+   28
+  ],
+  [
+   13,
+   33,
+   2,
+   15
+  ],
+  [
+   19,
+   33,
+   3,
+   11
+  ],
+  [
+   7,
+   34,
+   10,
+   33
+  ],
+  [
+   13,
+   34,
+   2,
+   15
+  ],
+  [
+   7,
+   35,
+   10,
+   33
+  ],
+  [
+   9,
+   35,
+   28,
+   33
+  ]
+ ],
+ "places": [
+  {
+   "x": 27,
+   "y": 7,
+   "name": "the harbour view to Mauao",
+   "what": "a view across Tauranga Harbour to Mauao, the mountain at the harbour entrance, on The Strand"
+  },
+  {
+   "x": 30,
+   "y": 1,
+   "name": "Monmouth Redoubt",
+   "what": "Monmouth Redoubt, a historic hilltop site, on Dive Crescent"
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "name": "Baycourt",
+   "what": "Baycourt Community and Arts Centre, on Willow Street"
+  },
+  {
+   "x": 26,
+   "y": 5,
+   "name": "the Hairy Maclary sculptures",
+   "what": "bronze sculptures of Hairy Maclary and friends, from the much-loved picture books, on The Strand"
+  },
+  {
+   "x": 19,
+   "y": 14,
+   "name": "a giant street mural",
+   "what": "a giant street mural by Owen Dippie, on Cameron Road"
+  },
+  {
+   "x": 13,
+   "y": 35,
+   "name": "PAK'nSAVE",
+   "what": "PAK'nSAVE, a supermarket, on Cameron Road"
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "name": "Farmers",
+   "what": "Farmers, a department store, on Elizabeth Street"
+  },
+  {
+   "x": 27,
+   "y": 14,
+   "name": "Tauranga City Council",
+   "what": "Tauranga City Council, a council building, on The Strand"
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "name": "University of Waikato Tauranga Campus",
+   "what": "University of Waikato Tauranga Campus, an university, on Durham Street"
+  },
+  {
+   "x": 25,
+   "y": 9,
+   "name": "i-Site Tauranga",
+   "what": "i-Site Tauranga, a visitor centre, on Willow Street"
+  },
+  {
+   "x": 27,
+   "y": 9,
+   "name": "Bay Explorer",
+   "what": "Bay Explorer, an attraction, on The Strand"
+  },
+  {
+   "x": 23,
+   "y": 15,
+   "name": "Event Cinemas Tauranga Central",
+   "what": "Event Cinemas Tauranga Central, a cinema, on Elizabeth Street"
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "name": "Rialto Cinemas",
+   "what": "Rialto Cinemas, a cinema, on Grey Street"
+  },
+  {
+   "x": 24,
+   "y": 5,
+   "name": "Tauranga Art Gallery",
+   "what": "Tauranga Art Gallery, a gallery, on Willow Street"
+  },
+  {
+   "x": 30,
+   "y": 3,
+   "name": "Te Awanui",
+   "what": "Te Awanui, an attraction, on Dive Crescent"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "name": "Tauranga Domain",
+   "what": "Tauranga Domain, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 31,
+   "name": "Jordan Street Reserve",
+   "what": "Jordan Street Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "name": "Wharepai Domain",
+   "what": "Wharepai Domain, a park with long grass",
+   "walk": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 26,
+   "y": 11,
+   "to": "dairy",
+   "name": "the dairy, Willow Street"
+  },
+  {
+   "x": 27,
+   "y": 16,
+   "to": "cafe",
+   "name": "the café, The Strand"
+  },
+  {
+   "x": 21,
+   "y": 17,
+   "to": "gym",
+   "name": "the Champion Arena, Cameron Road"
+  },
+  {
+   "x": 24,
+   "y": 20,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Devonport Road"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

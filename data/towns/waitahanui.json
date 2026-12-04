@@ -1,0 +1,212 @@
+{
+ "id": "waitahanui",
+ "name": "Waitahanui",
+ "width": 43,
+ "height": 43,
+ "metresPerSquare": 32,
+ "center": [
+  -38.7905,
+  176.08
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rrrYhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhrrhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhhrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhhhrrhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrhhhhhhhrrrrhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhYhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrrrrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rDhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rDhhhhhrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrrrhhhr3hhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrDhrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=r1hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhrrrh2hhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrhhhhrrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rYhhhhhhrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhrr=rhhhrrrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhrrrhhhhhhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhh\"h\"\"rrrrhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhh,\"\",\"hhrrrrhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhh,\"\",\"\"hhhhhrrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhh\"\",\"\",hhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "State Highway 1",
+  "Blake Road",
+  "Awhi Road",
+  "Hurae Road",
+  "Mill Road",
+  "Peehi Manini Road",
+  "School Lane",
+  "Northcroft Street",
+  "Pākira Place",
+  "Pāora-Rokino Place"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "...........................................",
+  "............022............................",
+  "............0.22...........................",
+  "............0..22..........................",
+  "............0...22.........................",
+  "............0....22........................",
+  "............0.....22.......................",
+  "............0......22......................",
+  "...........00.......2222...................",
+  "...........0...........22..................",
+  "...........0............2..................",
+  "...........0............2..................",
+  "...........0............2..................",
+  "...........0...........22..................",
+  "...........066666..........................",
+  "...........0...............................",
+  "...........0...............................",
+  "...........0...............................",
+  "...........0.....33........................",
+  "...........0.....33........................",
+  "...........0......3........................",
+  "...........0333...3........................",
+  "..........00..33333........................",
+  "..........0.....33.........................",
+  "..........0................................",
+  "..........05555............................",
+  "..........0...55555........................",
+  "..........0.......55.......................",
+  "..........04...............................",
+  "..........0444.............................",
+  "..........0..444...........................",
+  ".........00....444.........................",
+  ".........0.......444.......................",
+  ".........0.........4.......................",
+  ".........01..9.............................",
+  ".........01111.............................",
+  "......77.0...1111..........................",
+  ".......770......1111.......................",
+  ".........0.........1111....................",
+  ".........0............1111.................",
+  ".........0...............111...............",
+  "........80.................11..............",
+  "..........................................."
+ ],
+ "corners": [
+  [
+   12,
+   1,
+   0,
+   2
+  ],
+  [
+   11,
+   14,
+   0,
+   6
+  ],
+  [
+   11,
+   21,
+   0,
+   3
+  ],
+  [
+   10,
+   25,
+   0,
+   5
+  ],
+  [
+   10,
+   28,
+   0,
+   4
+  ],
+  [
+   9,
+   34,
+   0,
+   1
+  ],
+  [
+   13,
+   35,
+   1,
+   9
+  ],
+  [
+   9,
+   37,
+   0,
+   7
+  ],
+  [
+   9,
+   41,
+   0,
+   8
+  ]
+ ],
+ "places": [
+  {
+   "x": 10,
+   "y": 32,
+   "name": "the Waitahanui River mouth",
+   "what": "the Waitahanui River mouth, where anglers stand in a long line called the picket fence, on State Highway 1"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "name": "Tutetawhā Marae",
+   "what": "Tutetawhā Marae. Please be respectful: a marae is visited by invitation, on Awhi Road"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "name": "Te Kura o Waitahanui",
+   "what": "Te Kura o Waitahanui, the village school, on School Lane"
+  }
+ ],
+ "doors": [
+  {
+   "x": 12,
+   "y": 18,
+   "to": "cafe",
+   "name": "the café, State Highway 1"
+  },
+  {
+   "x": 12,
+   "y": 20,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, State Highway 1"
+  },
+  {
+   "x": 12,
+   "y": 22,
+   "to": "dairy",
+   "name": "the dairy, State Highway 1"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

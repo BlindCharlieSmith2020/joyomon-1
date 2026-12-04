@@ -1,0 +1,289 @@
+{
+ "id": "raumanga",
+ "name": "Raumanga Valley Road",
+ "width": 66,
+ "height": 24,
+ "metresPerSquare": 25,
+ "center": [
+  -35.7405,
+  174.302
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhTTTTTThhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh,\"\",\"\"hhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\"\",\"\",hhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\",\"\",\"hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh,\"\",\"\"hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\"\",\"\",hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\",:\",\"hhhhhhhhhhhhhhrhYhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhrrrrrrrrrrrurrrrrurrrrrrrurrrrrurrrrrrurrrrurrrrrurrrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhYhhhYhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhDvvvvvvvrhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhrYhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Raumanga Valley Road",
+  "Otaika Road",
+  "Mahana Place",
+  "Exeter Street",
+  "Raumanga Heights Drive",
+  "Limestone Place",
+  "Totara Place",
+  "Totara Place driveway"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "..................................................................",
+  "..............................................................1...",
+  "..............................................................1...",
+  "..............................................................1...",
+  "............................................3.................1...",
+  "............................................3.................1...",
+  "............................................3.................1...",
+  "............................................3.................1...",
+  "............................................3............2....1...",
+  "............................................3............2....1...",
+  "............................................3............2....1...",
+  "............................................3............2....1...",
+  "..........00000000000000000000000000000000000000000000000000001...",
+  "............6...5..............4..............................1...",
+  "............6...5..............4..............................1...",
+  "............6...5..............4..............................1...",
+  "............6...5..............4..............................1...",
+  "............6..................4..............................1...",
+  ".....77777776..................4..............................1...",
+  "............6..................4..............................1...",
+  "...............................4..............................1...",
+  "..............................................................1...",
+  "..............................................................1...",
+  ".................................................................."
+ ],
+ "corners": [
+  [
+   57,
+   12,
+   0,
+   2
+  ],
+  [
+   44,
+   12,
+   0,
+   3
+  ],
+  [
+   31,
+   12,
+   0,
+   4
+  ],
+  [
+   16,
+   12,
+   0,
+   5
+  ],
+  [
+   12,
+   12,
+   0,
+   6
+  ],
+  [
+   62,
+   12,
+   1,
+   0
+  ]
+ ],
+ "places": [
+  {
+   "x": 63,
+   "y": 7,
+   "name": "Whangārei i-SITE",
+   "what": "Whangārei i-SITE Visitor Information Centre, 92 Otaika Road"
+  },
+  {
+   "x": 63,
+   "y": 6,
+   "name": "The Press café",
+   "what": "The Press, the café in the park beside the i-SITE, on Otaika Road"
+  },
+  {
+   "x": 63,
+   "y": 18,
+   "name": "Four Square",
+   "what": "Four Square Otaika, the local grocery, on Otaika Road"
+  },
+  {
+   "x": 63,
+   "y": 19,
+   "name": "Otaika Dairy",
+   "what": "Otaika Dairy, on Otaika Road"
+  },
+  {
+   "x": 61,
+   "y": 19,
+   "name": "Otaika Pharmacy",
+   "what": "Otaika Pharmacy Care, on Otaika Road"
+  },
+  {
+   "x": 61,
+   "y": 21,
+   "name": "Raumanga Medical Centre",
+   "what": "Raumanga Medical Centre, on Otaika Road"
+  },
+  {
+   "x": 46,
+   "y": 11,
+   "name": "Church in Whangarei",
+   "what": "Church in Whangarei, 50 Raumanga Valley Road"
+  },
+  {
+   "x": 45,
+   "y": 13,
+   "name": "NorthTec Raumanga Campus",
+   "what": "NorthTec, the polytechnic campus, on Raumanga Valley Road"
+  },
+  {
+   "x": 49,
+   "y": 13,
+   "name": "Te Puna o Te Mātauranga Marae",
+   "what": "Te Puna o Te Mātauranga Marae. Please be respectful: a marae is visited by invitation"
+  },
+  {
+   "x": 27,
+   "y": 8,
+   "name": "Raumanga Scenic Reserve",
+   "what": "Raumanga Scenic Reserve, bush and long grass",
+   "walk": true
+  },
+  {
+   "x": 13,
+   "y": 19,
+   "name": "Totara Place cul-de-sac",
+   "what": "the end of Totara Place, a quiet cul-de-sac"
+  }
+ ],
+ "doors": [
+  {
+   "x": 62,
+   "y": 0,
+   "to": "whangarei_city",
+   "name": "north along Otaika Road to the city centre"
+  },
+  {
+   "x": 4,
+   "y": 18,
+   "to": "totara7_garage",
+   "name": "the garage of 7 Totara Place"
+  }
+ ],
+ "notes": [
+  {
+   "x": 59,
+   "y": 12,
+   "text": "Speed bump 1 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 53,
+   "y": 12,
+   "text": "Speed bump 2 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 48,
+   "y": 12,
+   "text": "Speed bump 3 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 41,
+   "y": 12,
+   "text": "Speed bump 4 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 35,
+   "y": 12,
+   "text": "Speed bump 5 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "text": "Speed bump 6 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 21,
+   "y": 12,
+   "text": "Speed bump 7 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 61,
+   "y": 12,
+   "text": "Raumanga Valley Road. It climbs west up the valley, with seven speed bumps before Totara Place.",
+   "sound": "street_name",
+   "haptic": ""
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "text": "Limestone Place is on your left. Totara Place is the next one, the last street on the left.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "text": "Totara Place. Number 7 is down a long driveway on your right.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 12,
+   "y": 18,
+   "text": "The driveway to number 7 Totara Place is on your right, to the west.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 11,
+   "y": 18,
+   "text": "The long driveway of 7 Totara Place. Keep going west to the garage.",
+   "sound": "",
+   "haptic": "driveway"
+  },
+  {
+   "x": 5,
+   "y": 18,
+   "text": "The garage door is just ahead.",
+   "sound": "",
+   "haptic": ""
+  }
+ ],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

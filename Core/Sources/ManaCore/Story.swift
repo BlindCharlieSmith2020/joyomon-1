@@ -20,6 +20,7 @@ public enum Story {
         Chapter(num: 7, title: "Fiords and Feathers", blurb: "Head deep into Fiordland, where the Gorse Syndicate hunts a legend."),
         Chapter(num: 8, title: "Rakiura, Land of Glowing Skies", blurb: "Cross Foveaux Strait for the last badge and the final stand."),
         Chapter(num: 9, title: "Epilogue", blurb: "Aotearoa is safe. Explore, fill your ManaDex and seek the moa of the hidden valley."),
+        Chapter(num: 10, title: "The Long Way Round", blurb: "Professor Kingi's Tour Card takes you to nine new towns, two Champion Cups and the last of the Gorse Syndicate."),
     ]
 
     /// The current goal: the first unmet step.
@@ -46,10 +47,16 @@ public enum Story {
         ("badge8", "Challenge Kahurangi at the Rakiura gym."),
         ("victor2_done", "Follow the Rakiura Track south of Oban and stop Victor Thorne."),
         ("rival5_done", "Tama is waiting for you in Oban, on the east side of town near the beach."),
+        ("tour_card", "Go home to Whangārei and visit Professor Kingi's lab. She has something new for you."),
+        ("stamps_done", "Get your Tour Card stamped by the local guide in Taupō, Waitahanui, Te Puke, Tauranga, Taihape, Mangaweka, Ōpunake, Nelson and Christchurch. Catch the coach or fly from any clinic travel desk."),
+        ("thistle_done", "Someone in a yellow jacket is lurking on Hereford Street in Christchurch. Find out what he's up to."),
+        ("cup_tauranga", "Win the Mauao Cup at the Champion Arena on Cameron Road in Tauranga."),
+        ("cup_christchurch", "Win the Ōtautahi Cup at the Champion Arena on Armagh Street in Christchurch."),
     ]
     public static let finalObjective = "You're the hero of Aotearoa! Explore, fill your ManaDex, and look for the moa in the hidden valley at the bottom of the Rakiura Track."
 
     public static func chapter(for flags: Set<String>) -> Int {
+        if flags.contains("tour_card") { return 10 }
         if flags.contains("game_clear") { return 9 }
         var n = 1
         for b in 1...7 where flags.contains("badge\(b)") { n = b + 1 }
@@ -60,6 +67,9 @@ public enum Story {
         ("whangarei", "Whangārei", "north"), ("auckland", "Auckland", "north"), ("rotorua", "Rotorua", "north"),
         ("tongariro", "Tongariro", "north"), ("wellington", "Wellington", "north"), ("kaikoura", "Kaikōura", "south"),
         ("fiordland", "Fiordland", "south"), ("rakiura", "Rakiura", "rakiura"),
+        ("taupo", "Taupō", "north"), ("waitahanui", "Waitahanui", "north"), ("tepuke", "Te Puke", "north"), ("tauranga", "Tauranga", "north"),
+        ("taihape", "Taihape", "north"), ("mangaweka", "Mangaweka", "north"), ("opunake", "Ōpunake", "north"),
+        ("nelson", "Nelson", "south"), ("christchurch", "Christchurch", "south"),
     ]
     public static func townName(_ id: String) -> String { towns.first { $0.id == id }?.name ?? id }
 }
@@ -164,8 +174,9 @@ public enum World {
         wh.warps = [Warp("whangarei_home", 0, "your house"), Warp("whangarei_lab", 0, "Professor Kingi's lab"),
                     Warp("whangarei_clinic", 0, "the ManaMon Clinic"), Warp("whangarei_dairy", 0, "the dairy"),
                     Warp("whangarei_gym", 0, "the gym", need: "got_starter", blocked: "The gym door has a sign: Challengers need a ManaMon partner. See Professor Kingi first."),
-                    Warp("r1", 0, "the south exit to the Brynderwyn Bush Track", need: "badge1", blocked: "A Department of Conservation ranger smiles. The track south is for trainers with the Kauri Badge. Try the gym first.")]
-        wh.signs = ["Whangārei. Where the falls sing and the kauri stand tall.", "South: Brynderwyn Bush Track, to Auckland."]
+                    Warp("r1", 0, "the south exit to the Brynderwyn Bush Track", need: "badge1", blocked: "A Department of Conservation ranger smiles. The track south is for trainers with the Kauri Badge. Try the gym first."),
+                    Warp("whangarei_city", 0, "the road to the city centre: Bank Street, the Town Basin, and Raumanga beyond")]
+        wh.signs = ["Whangārei. Where the falls sing and the kauri stand tall.", "South: Brynderwyn Bush Track, to Auckland. South-east: the city centre, Bank Street and Raumanga."]
         wh.npcs["1"] = NPC("Aunty Huia", "a friendly neighbour", [
             Talk(not: ["got_starter"], [.say("Mōrena, {p}! Big day today. Professor Kingi's lab is the building at the top, on the east side.")]),
             Talk([.say("Remember to look after yourself as well as your ManaMon, love. Eat, drink, rest, and wash behind your ears!"), .say("Press N whenever you want to check how you're feeling.")]),
@@ -216,7 +227,14 @@ public enum World {
                 .line("Tama", "See you on the road, {p}! I'm going to fill my ManaDex first!"),
             ]),
             Talk(not: ["badge1"], [.say("The gym is the east building in the middle row of town. Bush types are weak to Volcanic, Sky, Frost and Critter moves."), .say("Press T in the menu, or look at the Type chart, to learn more.")]),
-            Talk(need: ["game_clear"], [.say("You did it, {p}. The country is safer, and the ManaMon are thriving. Thank you, kaitiaki.")]),
+            Talk(need: ["game_clear"], not: ["tour_card"], [
+                .say("You did it, {p}. The country is safer, and the ManaMon are thriving. Thank you, kaitiaki."),
+                .say("But Aotearoa is bigger than the main road. There are towns you haven't seen yet: Taupō and Waitahanui by the great lake, Te Puke and Tauranga in the Bay of Plenty, Taihape and Mangaweka in the hill country, Ōpunake under Taranaki, and Nelson and Christchurch in the south."),
+                .say("Here's my Tour Card. Get it stamped by the local guide in each town. I've heard the Gorse Syndicate left a few stragglers behind, too. Keep your eyes open."),
+                .give("tour_card", 1), .set("tour_card"),
+                .say("The coach from any clinic travel desk will take you there, or fly to the bigger towns. Haere rā, {p}!")]),
+            Talk(need: ["thistle_done"], [.say("Aroha told me everything. You really are the kaitiaki of all Aotearoa, {p}. Now go and win those Champion Cups, if you haven't already!")]),
+            Talk(need: ["game_clear"], [.say("How's the Tour Card going, {p}? Every town has its own story. Listen to the locals.")]),
             Talk([.say("Keep going, {p}! I'm keeping an eye on the Gorse Syndicate. Call in whenever you're in town.")]),
         ])
         lab.npcs["2"] = NPC("Tama", "Tama, the professor's nephew", [Talk([.say("Aunty says I'm always late. I'm not late, everyone else is early!")])], hideIf: "rival1_done")
@@ -450,6 +468,7 @@ public enum World {
                           leader: leader(8, "g8", "Kahurangi, the Rakiura gym leader", ["Kia ora, {p}. The last badge. Let's make it a good one."],
                                          ["The Aurora Badge. All eight! Victor Thorne is on the Rakiura Track, south of town. Go carefully.", "The night is yours."]),
                           gymA: "g8a", gymB: "g8b", guide: ["Kahurangi uses Night types. Song and Critter moves are super effective."], warmth: 0.25))
+        buildNewRoads(&m)
         return m
     }
 }

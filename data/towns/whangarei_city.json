@@ -1,0 +1,1126 @@
+{
+ "id": "whangarei_city",
+ "name": "Whangārei city centre",
+ "width": 60,
+ "height": 44,
+ "metresPerSquare": 40,
+ "center": [
+  -35.7268,
+  174.3255
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhr\",hhhhhh\"hhhhrhrrhhhhrrhhhhhrhhrrrhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhr,\"h,\"hhh\"hhhrrhrhhhhhrhhhhhrrhrrrhhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhr\"\"hhhhhh,rrhrhhrhhhhrrhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhh",
+  "hhhhhhr\",hhhhh,\"hrrrhrrhhhrrhhhhhrrhhrrhhrrhhhhhhhhhhhhhhhhh",
+  "hrrhhhr,\"hhhhh\"\"hhhrrrrhhhrhhhhhrrhhrrrhhrhhhhhhhhhhhhhhhhhh",
+  "hrhhhrrhhhhh,\"\"hhhrrhrrrrrrhhhhrrhhrrrrhhrhhhhhhhhhhhhhhhhhh",
+  "hrhhhrrhhhhhhhhhhhrhrrhhhrhhhhhrhhrrrrhhrrhhhhhhhhhhhhhhhhhh",
+  "hrrrhrhhhhhhhhhhrrrhrrrrrrhhhhhrhhhrrhhhrhhhhhhhhhhhhhhhhhhh",
+  "hrrrrrrhhhhhhhhrrrrrrrhhrhhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhhhhh",
+  "hrhhrrrrrrrhrhhrhr\"\",rrrrrrrrrrrrrrhhhrrhrhhhhhhhhhhhhhhhhhh",
+  "hhhrrh\",hhrrrhhrrr\",\"\"rrrrrhhhrrrhhhhrrhrrhhhhhhhhhhhhhhhhhh",
+  "hhrrh\",hhhhrrhhhrrrhhhrrrr\",hhhhrrhhrrhhrrhhhhhhhhhhhhhhhhhh",
+  "hrrrh,\"\"h\"hYrrhhrrrrhrrrrrr\"\"hhhhrrrrhhhrrrrrrhhhhhhhhhhhhhh",
+  "hrrhhr\",\"\"hhYrrhrhYrrrrrYrrr,hhhhrrrhrrrrrrrrrrrhhhhhhhhhhhh",
+  "hrhhrr,h\",\"hhhrrrhhrrrrhrrhrrhhhhhrrhhhhhhhhrrhhhhhhhhhhhhhh",
+  "hrhrrhhrh\"\"hhhhrrhrrhrrrrYrrrhhhhhhrrrrrrrrrrrhhhhhhhhhhhhhh",
+  "hrrrhhrrh\",hhhhhrrrYrrrrrrrhrrhYh\"hhhhhhhrrhhrhhhhhhhhhhhhhh",
+  "hrrhhrrh\",\"hhhhrrYrrrrrhrrhhhrrrr,hhhhhhhhrrhhhhhhhhhhhhhhhh",
+  "hrrrhrhhrr\",hrrrrhDrrrYrrrrhhrrrrrr,hhhhhhhrrhhhhhhhhhhhhhhh",
+  "hrhrrrhhrhhrrrhrrrrrrrrrrhrrrr2rrrrrr,hhhhhhrrhhhhhhhhhhhhhh",
+  "hrhrrrrrrhhrhhhrhrrDhrrhrrhrrhhrhhrrrr\"Yhhhh\"rrhhhhhhhhhhhrh",
+  "hrrrhhrrrhrrhhhrr1rrrrrrhrrrrrhrYhrrrrrr\"hhhh\"rrhhhhhhhhhhrh",
+  "hrrhhrrhrrrhhhrrrrrrrrhrrhrrhrrrhrrhhrrrrY\"hhhhrrrhhhhhhhrrh",
+  "hrrhhrhhrrrrrrrrrhrrhrrhrrrrrhhrhrhhhhrrrrr\"hhhhhrrrhrrhhrhh",
+  "hrhhrrhhrhhhhhrrrrhrrhrrhrrDrrhrrrrhhhhhrrrr,hhhhhhrrrrrhrrh",
+  "hrhrrhhrrhhhhhrhhrhhrrrrrrrrrrrr3hrrrrrrhrrr\"hhhhhhhhrrrrrrh",
+  "hrrrh\"rrhhhrhhrhhrrhhrhhhhhhrrrrhhhhhhhrrrrh\",hhhhhhh\",rrrhh",
+  "hrhh\"rrrrhrrhrrhhhrrhrrrhhhhhrhrrhhhhhhhhhh\",\"\"hhhhh\",\"\",rrh",
+  "hr\"hrrhhrrrhrrhhhhhrrrhrrhhhhhhhrhhhhhhhhhhh\"\",hhhh\",\"\",\"\",h",
+  "hrhrrrrhhrrrrhhhhhhhrrhhrrhhhhhhrrrrrrYhhhhhh,\"\"hhh,\"\",\"\",\"h",
+  "hrrrhhrhhYrrrhhhhhhhhrrhhrrhhhhhrhhhhrrrrrhhhhh,hhh\"\",\"\",\"\"h",
+  "hrrhhhhhhrrrrrrhhhhhhhrrhhrrrhhhrhhhhhhhhrrrhhhh\"hh\",\"\",\"\",h",
+  "hrrrhhhhrrrrrhrrrhhhhhhrrrhhrrhhrhhhhhhhhhhrrhhh,hh,\"\",\"\",\"h",
+  "hrhrhhhhrhhrrrhhrrhhhhhhrrrhhrrrrhhhhhhhhhhhrhhhhhhh\",\"\",\"\"h",
+  "hrhhhhhhrhhrhrhhhrrrhhhhhhrrhhhrrYhhhhhhhhhhrrhhhhhh,\"\",\"\",h",
+  "hrhhhhhhrhhrhrrhhhhrrrhhhhhrhhhrrhh\",\"\",hhhhhrhhhhhh\"\",\"\",\"h",
+  "hrhhhhhrrhhrhhrhhhhrhrrhhhhhhhhhrhh,\"\",\"\"hhhhrhhhhhh\",\"\",\"\"h",
+  "hr\"\",hhrhhhrhhrrhhhrhhrrrhhhhhhhrr,\"\",\"\",\"hhhrhhhhhh,\"\",\"\",h",
+  "hr\",\"\"rrhhhrhhhrhhhrhhhhrrhhhhhhhrr\",\"\",\"\"hhhrhhhhhhh\",\"\",\"h",
+  "hr,\"\"rrhhhhrhhhrhhhrhhhhhrrrhhhhrrr,hhhhh,hhhrhhhhhhh,\"\",\"\"h",
+  "hr\"rrrhhhhrrhhhrrhhrhhhh\"hhrrrrrrrrhhhhhhh\"hhrhhhhhhh\"\",\"\",h",
+  "hrrrhhhhhhrrhhhhrhhrhhhh,\"\"hhrrhhhrrYhhhhhhhhrrhhhhhh\",\"\",\"h",
+  "hEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Western Hills Drive",
+  "Riverside Drive",
+  "Dent Street",
+  "Porowini Avenue",
+  "Port Road",
+  "Walton Street",
+  "Bank Street",
+  "Commerce Street",
+  "Okara Drive",
+  "Tarewa Road",
+  "Maunu Road",
+  "Central Avenue",
+  "Hatea Drive",
+  "Reyburn Street",
+  "Rust Avenue",
+  "Lower Tarewa Road",
+  "Water Street",
+  "Selwyn Avenue",
+  "Robert Street",
+  "Cameron Street",
+  "Railway Road",
+  "Morningside Road",
+  "Anzac Road",
+  "Rathbone Street",
+  "Albert Street",
+  "James Street",
+  "Woods Road",
+  "Dundas Road",
+  "Punga Grove Avenue",
+  "Reyburn House Lane",
+  "First Avenue",
+  "Vale Road",
+  "Ewing Road",
+  "Herekino Street",
+  "Second Avenue",
+  "Hannah Street",
+  "John Street",
+  "Memorial Drive",
+  "Norfolk Street",
+  "Carruth Street",
+  "Dundonald Street",
+  "Third Avenue",
+  "Clyde Street",
+  "Finlayson Street",
+  "Hunt Street",
+  "Kaka Street",
+  "Vine Street",
+  "Grey Street",
+  "Jessie Street",
+  "Mansfield Terrace",
+  "The Bluff",
+  "The Grove",
+  "Cooke Street",
+  "High Oaks Way",
+  "Patiki Street",
+  "Poto Street",
+  "Seaview Road",
+  "Fifth Avenue",
+  "Keays Road",
+  "Alexander Street",
+  "Vinery Lane",
+  "Quality Street"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............................................................",
+  "......0.............6.CC....cc.....w..vSS..r................",
+  "......0............66.C.....c.....ww.EvS...r................",
+  "......0.........NN.6..C....cc.....w..Ev...rr................",
+  "......0..........NN6.CC...cc.....ww..Ev..rr.................",
+  ".RR...0............6LCL...c.....ww..EEv..r..................",
+  ".R...00...........66.CLLLcc....ww..EEvv..r..................",
+  ".R...00...........6.CC...c.....w..EEvv..rr..................",
+  ".hhh.0..........IY6.CUUUcc.....w...vv...r...................",
+  ".VVh00h........II62222..c......w..vv...rr...................",
+  ".V..00hhhee.X..I.6...222c111111wvvv...rr.P..................",
+  "...00.....eeX..II6....22111...111....rr.PP..................",
+  "..00.......ee...I6i...nn22......11..rr..PP..................",
+  ".000........ee..66ii.nnpp22......11rr...Osssss..............",
+  ".00..F.......ee.6..iinpp.A22.....11r.OOOOsssssss............",
+  ".0..FF........ee6..niip.AA.22.....11........ss..............",
+  ".0.FF..y.......e6.nn.iiiA.522......1111111ssss..............",
+  ".0FF..yy........6jj.ppiii55.22...........11..s..............",
+  ".0b..yy........66.jjpAA.55...222t.........11................",
+  ".0bb.y..uu...gg6K..jjA.55ii..D222tt........11...............",
+  ".0.bbb..u..ggg.6KKZZjj55z.iiDD.d222tt.......11..............",
+  ".0.yybbuu..g...6.KK..55.zz.ii..d..22tt.......11...........M.",
+  ".0yy..bbb.gg...66.K555jj.zzDii.d..H222tt......11..........M.",
+  ".0y..uu.bbg...555555GG.jj.zz.iid.HH..22tt......111.......MM.",
+  ".0y..u..a55555555.oo.GG.jjDzz..d.H....222tt......111.BB..M..",
+  ".0..uu..a.....ffkk.oo.GG.jj.zz.dxxx.....22tt.......111BB.MM.",
+  ".0.uu..aa.....f..k..oooooojjjzd4..xxxxxx.22t.........111BBB.",
+  ".0uu..33...T..f..kk..q......jdd4.......xxxx............111..",
+  ".0...aa33.TT.ff...kk.777.....d.44........................11.",
+  ".0..aa..33T.ff.....kkq.77.......4...........................",
+  ".0.aaWW..33ff.......kk..77......444444......................",
+  ".0aa..W...333........kk..77.....8....44444..................",
+  ".0Q......99l333.......kk..777...8........444................",
+  ".0QQ....99mll.333......kkk..77..8..........44...............",
+  ".0.Q....9..mll..33......kkk..7777...........4...............",
+  ".0......9..m.l...333......kk...78...........44..............",
+  ".0......9..m.ll....333.....k...77............4..............",
+  ".0.....99..m..l....J.33.........8............4..............",
+  ".0.....9...m..ll...J..333.......88...........4..............",
+  ".0....99...m...l...J....33.......88..........4..............",
+  ".0...99....m...l...J.....333....338..........4..............",
+  ".0.999....mm...ll..J.......33333338..........4..............",
+  ".099......mm....l..J.........33...88.........44.............",
+  "............................................................"
+ ],
+ "corners": [
+  [
+   38,
+   1,
+   31,
+   40
+  ],
+  [
+   38,
+   2,
+   31,
+   40
+  ],
+  [
+   38,
+   3,
+   31,
+   54
+  ],
+  [
+   19,
+   4,
+   6,
+   49
+  ],
+  [
+   19,
+   5,
+   6,
+   47
+  ],
+  [
+   21,
+   5,
+   38,
+   47
+  ],
+  [
+   20,
+   7,
+   38,
+   56
+  ],
+  [
+   21,
+   7,
+   38,
+   56
+  ],
+  [
+   1,
+   8,
+   17,
+   53
+  ],
+  [
+   2,
+   8,
+   17,
+   57
+  ],
+  [
+   16,
+   8,
+   44,
+   60
+  ],
+  [
+   18,
+   8,
+   6,
+   60
+  ],
+  [
+   4,
+   9,
+   0,
+   17
+  ],
+  [
+   5,
+   9,
+   0,
+   17
+  ],
+  [
+   18,
+   9,
+   2,
+   6
+  ],
+  [
+   20,
+   9,
+   2,
+   38
+  ],
+  [
+   9,
+   10,
+   14,
+   17
+  ],
+  [
+   26,
+   10,
+   1,
+   2
+  ],
+  [
+   30,
+   10,
+   1,
+   32
+  ],
+  [
+   22,
+   11,
+   2,
+   23
+  ],
+  [
+   23,
+   11,
+   2,
+   23
+  ],
+  [
+   24,
+   11,
+   1,
+   2
+  ],
+  [
+   25,
+   11,
+   1,
+   2
+  ],
+  [
+   26,
+   11,
+   1,
+   2
+  ],
+  [
+   30,
+   11,
+   1,
+   32
+  ],
+  [
+   31,
+   11,
+   1,
+   31
+  ],
+  [
+   32,
+   11,
+   1,
+   31
+  ],
+  [
+   12,
+   12,
+   14,
+   59
+  ],
+  [
+   17,
+   12,
+   6,
+   44
+  ],
+  [
+   24,
+   12,
+   2,
+   25
+  ],
+  [
+   41,
+   13,
+   28,
+   51
+  ],
+  [
+   20,
+   14,
+   18,
+   23
+  ],
+  [
+   26,
+   14,
+   2,
+   36
+  ],
+  [
+   34,
+   14,
+   1,
+   27
+  ],
+  [
+   41,
+   14,
+   28,
+   50
+  ],
+  [
+   20,
+   15,
+   18,
+   23
+  ],
+  [
+   27,
+   15,
+   2,
+   5
+  ],
+  [
+   16,
+   16,
+   6,
+   14
+  ],
+  [
+   21,
+   16,
+   18,
+   25
+  ],
+  [
+   23,
+   16,
+   18,
+   36
+  ],
+  [
+   27,
+   16,
+   2,
+   5
+  ],
+  [
+   40,
+   16,
+   1,
+   28
+  ],
+  [
+   41,
+   16,
+   1,
+   28
+  ],
+  [
+   16,
+   17,
+   6,
+   19
+  ],
+  [
+   17,
+   17,
+   19,
+   23
+  ],
+  [
+   18,
+   17,
+   19,
+   23
+  ],
+  [
+   22,
+   17,
+   18,
+   36
+  ],
+  [
+   23,
+   17,
+   18,
+   36
+  ],
+  [
+   2,
+   18,
+   11,
+   41
+  ],
+  [
+   19,
+   18,
+   19,
+   25
+  ],
+  [
+   24,
+   18,
+   5,
+   18
+  ],
+  [
+   25,
+   18,
+   5,
+   18
+  ],
+  [
+   2,
+   19,
+   11,
+   41
+  ],
+  [
+   15,
+   19,
+   6,
+   16
+  ],
+  [
+   19,
+   19,
+   19,
+   25
+  ],
+  [
+   20,
+   19,
+   19,
+   36
+  ],
+  [
+   30,
+   19,
+   2,
+   13
+  ],
+  [
+   31,
+   19,
+   2,
+   13
+  ],
+  [
+   32,
+   19,
+   2,
+   29
+  ],
+  [
+   4,
+   20,
+   11,
+   34
+  ],
+  [
+   5,
+   20,
+   11,
+   34
+  ],
+  [
+   20,
+   20,
+   19,
+   36
+  ],
+  [
+   23,
+   20,
+   5,
+   35
+  ],
+  [
+   34,
+   20,
+   2,
+   29
+  ],
+  [
+   35,
+   20,
+   29,
+   43
+  ],
+  [
+   18,
+   21,
+   46,
+   61
+  ],
+  [
+   21,
+   21,
+   5,
+   19
+  ],
+  [
+   22,
+   21,
+   5,
+   19
+  ],
+  [
+   27,
+   21,
+   18,
+   39
+  ],
+  [
+   28,
+   21,
+   18,
+   39
+  ],
+  [
+   35,
+   21,
+   2,
+   43
+  ],
+  [
+   6,
+   22,
+   11,
+   30
+  ],
+  [
+   7,
+   22,
+   11,
+   30
+  ],
+  [
+   19,
+   22,
+   5,
+   46
+  ],
+  [
+   20,
+   22,
+   5,
+   42
+  ],
+  [
+   26,
+   22,
+   35,
+   39
+  ],
+  [
+   35,
+   22,
+   2,
+   43
+  ],
+  [
+   37,
+   22,
+   2,
+   29
+  ],
+  [
+   9,
+   23,
+   11,
+   16
+  ],
+  [
+   16,
+   23,
+   5,
+   6
+  ],
+  [
+   18,
+   23,
+   5,
+   24
+  ],
+  [
+   26,
+   23,
+   35,
+   39
+  ],
+  [
+   31,
+   23,
+   13,
+   18
+  ],
+  [
+   9,
+   24,
+   5,
+   10
+  ],
+  [
+   15,
+   24,
+   5,
+   15
+  ],
+  [
+   16,
+   24,
+   5,
+   20
+  ],
+  [
+   25,
+   24,
+   19,
+   39
+  ],
+  [
+   40,
+   24,
+   2,
+   29
+  ],
+  [
+   51,
+   24,
+   1,
+   37
+  ],
+  [
+   25,
+   25,
+   19,
+   24
+  ],
+  [
+   26,
+   25,
+   19,
+   24
+  ],
+  [
+   31,
+   25,
+   13,
+   33
+  ],
+  [
+   32,
+   25,
+   33,
+   43
+  ],
+  [
+   33,
+   25,
+   33,
+   43
+  ],
+  [
+   51,
+   25,
+   1,
+   37
+  ],
+  [
+   52,
+   25,
+   1,
+   37
+  ],
+  [
+   53,
+   25,
+   1,
+   37
+  ],
+  [
+   21,
+   26,
+   24,
+   26
+  ],
+  [
+   23,
+   26,
+   24,
+   42
+  ],
+  [
+   24,
+   26,
+   24,
+   42
+  ],
+  [
+   30,
+   26,
+   13,
+   35
+  ],
+  [
+   31,
+   26,
+   4,
+   13
+  ],
+  [
+   42,
+   26,
+   2,
+   29
+  ],
+  [
+   53,
+   26,
+   1,
+   37
+  ],
+  [
+   55,
+   26,
+   1,
+   37
+  ],
+  [
+   6,
+   27,
+   3,
+   10
+  ],
+  [
+   7,
+   27,
+   3,
+   10
+  ],
+  [
+   29,
+   27,
+   13,
+   19
+  ],
+  [
+   31,
+   27,
+   4,
+   13
+  ],
+  [
+   21,
+   28,
+   7,
+   26
+  ],
+  [
+   5,
+   29,
+   10,
+   58
+  ],
+  [
+   9,
+   29,
+   3,
+   55
+  ],
+  [
+   21,
+   30,
+   20,
+   26
+  ],
+  [
+   32,
+   30,
+   4,
+   8
+  ],
+  [
+   33,
+   30,
+   4,
+   8
+  ],
+  [
+   2,
+   31,
+   10,
+   52
+  ],
+  [
+   10,
+   31,
+   3,
+   9
+  ],
+  [
+   11,
+   31,
+   3,
+   9
+  ],
+  [
+   10,
+   32,
+   9,
+   21
+  ],
+  [
+   11,
+   33,
+   21,
+   22
+  ],
+  [
+   31,
+   34,
+   7,
+   8
+  ],
+  [
+   32,
+   34,
+   7,
+   8
+  ],
+  [
+   19,
+   35,
+   3,
+   45
+  ],
+  [
+   31,
+   35,
+   7,
+   8
+  ],
+  [
+   19,
+   36,
+   3,
+   45
+  ],
+  [
+   32,
+   36,
+   7,
+   8
+  ],
+  [
+   33,
+   40,
+   3,
+   8
+  ],
+  [
+   33,
+   41,
+   3,
+   8
+  ]
+ ],
+ "places": [
+  {
+   "x": 17,
+   "y": 18,
+   "name": "PAK'nSAVE",
+   "what": "PAK'nSAVE, the big yellow supermarket, on Bank Street"
+  },
+  {
+   "x": 24,
+   "y": 14,
+   "name": "NorthAble",
+   "what": "NorthAble, the disability support service, on John Street"
+  },
+  {
+   "x": 38,
+   "y": 30,
+   "name": "Okara Shopping Centre",
+   "what": "Okara Shopping Centre, on Port Road"
+  },
+  {
+   "x": 31,
+   "y": 17,
+   "name": "Claphams Clocks",
+   "what": "Claphams Clocks, the clock museum in the Town Basin, on Dent Street"
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "name": "Whangārei Central Library",
+   "what": "Whangārei Central Library, on Rust Avenue"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "name": "Bin Inn",
+   "what": "Bin Inn, a supermarket, on Walton Street"
+  },
+  {
+   "x": 22,
+   "y": 19,
+   "name": "Coco Asian Variety",
+   "what": "Coco Asian Variety, a supermarket, on Walton Street"
+  },
+  {
+   "x": 32,
+   "y": 22,
+   "name": "White Cross Whangarei",
+   "what": "White Cross Whangarei, a hospital, on Reyburn Street"
+  },
+  {
+   "x": 41,
+   "y": 23,
+   "name": "Deep Water",
+   "what": "Deep Water, a visitor centre, on Reyburn House Lane"
+  },
+  {
+   "x": 18,
+   "y": 14,
+   "name": "Farmers",
+   "what": "Farmers, a department store, on Robert Street"
+  },
+  {
+   "x": 39,
+   "y": 21,
+   "name": "Hīhīaua",
+   "what": "Hīhīaua, a visitor centre, on Reyburn House Lane"
+  },
+  {
+   "x": 33,
+   "y": 35,
+   "name": "Kmart",
+   "what": "Kmart, a department store, on Okara Drive"
+  },
+  {
+   "x": 36,
+   "y": 42,
+   "name": "Semenoff Stadium / Okara Park",
+   "what": "Semenoff Stadium / Okara Park, a stadium, on Okara Drive"
+  },
+  {
+   "x": 9,
+   "y": 31,
+   "name": "Terenga Paraoa Marae",
+   "what": "Terenga Paraoa Marae, a marae, on Porowini Avenue"
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "name": "Whangarei District Council",
+   "what": "Whangarei District Council, a council building, on Rust Avenue"
+  },
+  {
+   "x": 19,
+   "y": 17,
+   "name": "Event",
+   "what": "Event, a cinema, on James Street"
+  },
+  {
+   "x": 25,
+   "y": 42,
+   "name": "Morningside Sports Park",
+   "what": "Morningside Sports Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 55,
+   "y": 35,
+   "name": "William Fraser Memorial Park",
+   "what": "William Fraser Memorial Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 19,
+   "y": 11,
+   "name": "Laurie Hall Park",
+   "what": "Laurie Hall Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 8,
+   "y": 15,
+   "name": "Cafler Park",
+   "what": "Cafler Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 3,
+   "y": 39,
+   "name": "Jubilee Park",
+   "what": "Jubilee Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 4,
+   "y": 28,
+   "name": "Carruth Park",
+   "what": "Carruth Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 44,
+   "y": 21,
+   "name": "Riverside Park",
+   "what": "Riverside Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "name": "Pūtahi Park",
+   "what": "Pūtahi Park, a park with long grass",
+   "walk": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 20,
+   "y": 0,
+   "to": "whangarei",
+   "name": "north up Bank Street, home to your neighbourhood"
+  },
+  {
+   "x": 18,
+   "y": 19,
+   "to": "cafe",
+   "name": "the café, Quality Street"
+  },
+  {
+   "x": 19,
+   "y": 21,
+   "to": "dairy",
+   "name": "the dairy, Vine Street"
+  },
+  {
+   "x": 27,
+   "y": 25,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Cameron Street"
+  },
+  {
+   "x": 1,
+   "y": 43,
+   "to": "raumanga",
+   "name": "south on State Highway 1 to Otaika Road and Raumanga"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

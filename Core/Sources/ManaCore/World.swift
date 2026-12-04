@@ -51,6 +51,8 @@ public indirect enum Act {
     case travel
     case ifFlag(String, [Act], [Act])
     case choice(String, [(String, [Act])])
+    case stamp(String)                    // stamp the Tour Card for a town
+    case trade                            // open the Trading Centre's trade list
 }
 
 public struct Talk {
@@ -97,6 +99,10 @@ public final class GameMap {
     public var warmth: Double = 0.5
     public var triggers: [Trigger] = []
     public var region: String
+    /// Real streets, landmarks and spoken notes for maps built from data/towns/*.json.
+    public var streetTown: StreetTown?
+    public lazy var placeAt: [P: StreetPlace] = Dictionary((streetTown?.places ?? []).map { ($0.p, $0) }, uniquingKeysWith: { a, _ in a })
+    public lazy var noteAt: [P: StreetNote] = Dictionary((streetTown?.notes ?? []).map { ($0.p, $0) }, uniquingKeysWith: { a, _ in a })
 
     public init(id: String, name: String, rows: [String], ground: String, indoor: Bool, music: String, ambience: String, town: String?, region: String) {
         self.id = id; self.name = name; self.rows = rows.map { Array($0) }; self.ground = ground; self.indoor = indoor
@@ -127,7 +133,7 @@ public final class GameMap {
     public func warpIndex(_ p: P) -> Int? { warpPositions.firstIndex(of: p) }
     public func signIndex(_ p: P) -> Int? { signPositions.firstIndex(of: p) }
 
-    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A"]
+    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A", "h", "Y"]
 
     public func surface(_ c: Character) -> String {
         switch c {
@@ -143,6 +149,11 @@ public final class GameMap {
         case "w": return "water"
         case "r": return "concrete"
         case "^": return "rock"
+        case "u": return "concrete"
+        case "v": return "driveway"
+        case "x": return "metal"
+        case "z": return "ramp"
+        case "c": return "concrete"
         default: return ground
         }
     }
@@ -180,8 +191,91 @@ public final class GameMap {
         case "o": return "mud"
         case "w": return "shallow water"
         case "r": return "road"
+        case "h": return "houses and buildings"
+        case "Y": return "a building"
+        case "u": return "a speed bump"
+        case "v": return "a driveway"
+        case "x": return "a metal step"
+        case "z": return "a ramp"
+        case "c": return "the garage floor"
         default: return indoor ? "floor" : "open ground"
         }
     }
 }
 
+
+// MARK: - street towns
+
+public struct StreetPlace {
+    public let p: P
+    public let name: String
+    public let what: String
+    public let walk: Bool
+    public init(_ x: Int, _ y: Int, _ name: String, _ what: String, walk: Bool = false) { p = P(x, y); self.name = name; self.what = what; self.walk = walk }
+}
+
+public struct StreetDoor {
+    public let p: P
+    public let to: String
+    public let name: String
+    public init(_ x: Int, _ y: Int, _ to: String, _ name: String) { p = P(x, y); self.to = to; self.name = name }
+}
+
+public struct StreetNote {
+    public let p: P
+    public let text: String
+    public let sound: String
+    public let haptic: String
+    public init(_ x: Int, _ y: Int, _ text: String, _ sound: String, _ haptic: String) { p = P(x, y); self.text = text; self.sound = sound; self.haptic = haptic }
+}
+
+/// A map built from real street data (tools/osm_towns.py and tools/handmade_towns.py write data/towns/*.json).
+public struct StreetTown {
+    public let id: String
+    public let name: String
+    public let metres: Double
+    public let streets: [String]
+    let streetRows: [[Character]]
+    let corners: [P: (Int, Int)]
+    public let places: [StreetPlace]
+    public let doors: [StreetDoor]
+    public let notes: [StreetNote]
+    static let chars = Array("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~")
+    static let index: [Character: Int] = Dictionary(uniqueKeysWithValues: chars.enumerated().map { ($1, $0) })
+
+    init(id: String, name: String, metres: Double, streets: [String], streetRows: [String], corners: [[Int]], places: [StreetPlace], doors: [StreetDoor], notes: [StreetNote]) {
+        self.id = id; self.name = name; self.metres = metres; self.streets = streets
+        self.streetRows = streetRows.map { Array($0) }
+        var c = [P: (Int, Int)]()
+        for k in corners where k.count == 4 { c[P(k[0], k[1])] = (k[2], k[3]) }
+        self.corners = c
+        self.places = places; self.doors = doors; self.notes = notes
+    }
+
+    public func street(at p: P) -> String? {
+        guard p.y >= 0, p.y < streetRows.count, p.x >= 0, p.x < streetRows[p.y].count, let i = StreetTown.index[streetRows[p.y][p.x]], i < streets.count else { return nil }
+        return streets[i]
+    }
+    public func corner(at p: P) -> (String, String)? {
+        guard let (a, b) = corners[p], a < streets.count, b < streets.count else { return nil }
+        return (streets[a], streets[b])
+    }
+    /// How a square is announced when you step onto it: "Bank Street", or "the corner of Bank Street and Rathbone Street".
+    public func label(at p: P) -> String? {
+        if let (a, b) = corner(at: p) { return "Corner of \(a) and \(b)" }
+        return street(at: p)
+    }
+    /// The square of a street nearest to p.
+    public func nearest(_ street: String, to p: P) -> P? {
+        guard let i = streets.firstIndex(of: street) else { return nil }
+        let ch = StreetTown.chars[i]
+        var best: P?, bd = Int.max
+        for (y, row) in streetRows.enumerated() {
+            for (x, c) in row.enumerated() where c == ch {
+                let d = abs(x - p.x) + abs(y - p.y)
+                if d < bd { bd = d; best = P(x, y) }
+            }
+        }
+        return best
+    }
+}

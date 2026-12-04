@@ -130,6 +130,8 @@ public struct Poi {
     public let name: String
     public let at: P
     public let walkInto: Bool
+    public var street = false
+    public init(name: String, at: P, walkInto: Bool, street: Bool = false) { self.name = name; self.at = at; self.walkInto = walkInto; self.street = street }
 }
 
 // MARK: - the world
@@ -163,7 +165,9 @@ extension GameApp {
         return GameMap.solid.contains(t)
     }
 
-    func fixtureName(_ t: Character) -> String {
+    func fixtureName(_ t: Character, at p: P? = nil) -> String {
+        if t == "Y", let p = p, let pl = currentMap.placeAt[p] { return pl.what }
+        if t == "h" { return currentMap.indoor ? "a wall" : "houses and buildings" }
         if t == "Q" && d.map.hasSuffix("_clinic") { return "the clinic shop counter" }
         if t == "F" && d.map.hasSuffix("_dairy") { return "the drinks fridge" }
         return GameMap.tileName(t, indoor: currentMap.indoor)
@@ -190,6 +194,7 @@ extension GameApp {
         var s = "\(m.name)."
         if !short {
             s += " Column \(d.x + 1) of \(m.width), row \(d.y + 1) of \(m.height), facing \(d.facing.rawValue)."
+            if let st = m.streetTown?.label(at: pos) { s += " On \(st)." }
             if let town = m.town, !m.indoor || true { s += " " + regionText(town) }
         }
         s += " " + aheadText()
@@ -207,7 +212,8 @@ extension GameApp {
         let t = currentMap.tile(p)
         if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { return "Ahead: \(currentMap.warps[wi].name)." }
         if t.isNumber { return "Ahead: \(GameMap.tileName(currentMap.indoor ? "." : ",", indoor: currentMap.indoor))." }
-        return "Ahead: \(fixtureName(t))."
+        if t == "r" || t == "u", let st = currentMap.streetTown?.label(at: p) { return "Ahead: \(st)\(t == "u" ? ", a speed bump" : "")." }
+        return "Ahead: \(fixtureName(t, at: p))."
     }
 
     public func lookAround() -> String {
@@ -219,13 +225,15 @@ extension GameApp {
                 if let (_, n) = npcAt(p) { desc = "\(n.what), \(plural(k, "step"))"; break }
                 let t = currentMap.tile(p)
                 if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { desc = "\(currentMap.warps[wi].name), \(plural(k, "step"))"; break }
-                if GameMap.solid.contains(t) && !t.isNumber { desc = k == 1 ? "\(fixtureName(t)) right beside you" : "\(fixtureName(t)) after \(plural(k - 1, "step"))"; break }
+                if GameMap.solid.contains(t) && !t.isNumber { desc = k == 1 ? "\(fixtureName(t, at: p)) right beside you" : "\(fixtureName(t, at: p)) after \(plural(k - 1, "step"))"; break }
                 if t == "\"" && k <= 2 { desc = "tall grass, \(plural(k, "step"))"; break }
             }
             if desc.isEmpty { desc = "open for at least 6 steps" }
+            if let st = currentMap.streetTown?.street(at: pos + dir.delta), currentMap.tile(pos + dir.delta) != "h" { desc = "\(st), " + desc }
             parts.append("\(dir.rawValue.capitalized): \(desc)")
         }
-        return parts.joined(separator: ". ") + ". Under your feet: \(GameMap.tileName(currentMap.tile(pos), indoor: currentMap.indoor))."
+        let here = currentMap.streetTown?.label(at: pos) ?? GameMap.tileName(currentMap.tile(pos), indoor: currentMap.indoor)
+        return parts.joined(separator: ". ") + ". Under your feet: \(here)."
     }
 
     public func pointsOfInterest() -> [Poi] {
@@ -242,6 +250,13 @@ extension GameApp {
                 out.append(Poi(name: fixtureName(t), at: P(x, y), walkInto: false))
             }
         }
+        for pl in m.streetTown?.places ?? [] { out.append(Poi(name: pl.what, at: pl.p, walkInto: pl.walk)) }
+        if let st = m.streetTown {
+            let here = st.street(at: pos)
+            for name in st.streets where name != here {
+                if let p = st.nearest(name, to: pos) { out.append(Poi(name: name, at: p, walkInto: true, street: true)) }
+            }
+        }
         if let g = nearest(Set(["\""]), radius: 30) { out.append(Poi(name: "tall grass", at: g, walkInto: true)) }
         if let w = nearest(Set(["w"]), radius: 30) { out.append(Poi(name: "shallow water", at: w, walkInto: true)) }
         func dist(_ p: P) -> Int { abs(p.x - pos.x) + abs(p.y - pos.y) }
@@ -249,7 +264,7 @@ extension GameApp {
     }
 
     public func scanText() -> String {
-        let list = pointsOfInterest().prefix(8)
+        let list = pointsOfInterest().filter { !$0.street }.prefix(8)
         if list.isEmpty { return "Nothing nearby." }
         return "Nearby: " + list.map { "\($0.name), \(describeOffset($0.at - pos))" }.joined(separator: ". ") + "."
     }
@@ -316,7 +331,7 @@ extension GameApp {
             return false
         }
         if GameMap.solid.contains(t) && !t.isNumber {
-            bump(fixtureName(t).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
+            bump(fixtureName(t, at: np).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
             return false
         }
         if t == "D" || t == "E", let wi = m.warpIndex(np), wi < m.warps.count {
@@ -331,9 +346,31 @@ extension GameApp {
         lastBumpText = ""
         pos = np
         footstep(m.surface(t))
+        streetStep(t)
         afterStep(t)
         if let f = pendingFace, explore?.path.isEmpty ?? true { pendingFace = nil; face(f) }
         return true
+    }
+
+    /// Spoken notes (speed bumps, the ramp, corners) and street names as you walk.
+    func streetStep(_ t: Character) {
+        let m = currentMap
+        if let note = m.noteAt[pos] {
+            if !note.sound.isEmpty { sfx(note.sound) }
+            if !note.haptic.isEmpty { haptic(note.haptic) }
+            say(note.text, true)
+            lastStreet = m.streetTown?.label(at: pos) ?? lastStreet
+            return
+        }
+        guard let st = m.streetTown, let label = st.label(at: pos) else { return }
+        let street = st.street(at: pos)
+        if label != lastStreet && (st.corner(at: pos) != nil || street != lastStreetName) {
+            sfx("street_name", vol: 0.5)
+            haptic("street")
+            say(label + ".", true)
+        }
+        lastStreet = label
+        lastStreetName = street
     }
 
     func bump(_ text: String, _ sound: String) {
@@ -351,7 +388,7 @@ extension GameApp {
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
-        let prof: String? = ["mud", "snow", "tallgrass"].contains(s) ? s : nil
+        let prof: String? = ["mud", "snow", "tallgrass", "ramp"].contains(s) ? s : nil
         if set.haptic_triggers && prof != lastTriggerProfile { host?.triggerProfile(prof); lastTriggerProfile = prof }
     }
 
@@ -438,7 +475,9 @@ extension GameApp {
     public func warp(to mapId: String, index: Int, via: String? = nil, silent: Bool = false) {
         guard let dest = World.maps[mapId] else { return }
         let from = currentMap
-        if !silent { sfx(from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
+        let garage = (from.id == "raumanga" && mapId == "totara7_garage") || (from.id == "totara7_garage" && mapId == "raumanga")
+        if !silent { sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
+        lastStreet = nil; lastStreetName = nil
         let spots = dest.warpPositions
         let p = index < spots.count ? spots[index] : P(1, 1)
         d.map = mapId
@@ -487,6 +526,8 @@ extension GameApp {
         case "F": d.map.hasSuffix("_dairy") ? openShop("dairy") : kitchenMenu()
         case "W": wardrobeMenu()
         case "A": say("A table. You sit for a moment and catch your breath.", true); d.needs.add("energy", 2)
+        case "Y": say(fixtureName(t, at: ahead).capitalizedFirst + ".", true)
+        case "h": say(m.indoor ? "A wall." : "Houses and buildings. Keep to the street: doors and landmarks are along the way. Press V to hear what's nearby.", true)
         case "D", "E":
             if let wi = m.warpIndex(ahead), wi < m.warps.count { say("\(m.warps[wi].name.capitalizedFirst). Walk into it to go through.", true) }
         case "~": say("Deep water. You'd need a boat to cross it.", true)
@@ -675,6 +716,12 @@ extension GameApp {
                     }
                     return
                 case .chapter: break
+                case .stamp(let town):
+                    flush { [unowned self] in self.giveStamp(town, next) }
+                    return
+                case .trade:
+                    flush { [unowned self] in self.openTrades(then: next) }
+                    return
                 case .credits:
                     flush { [unowned self] in self.showCredits(next) }
                     return
@@ -838,15 +885,18 @@ extension GameApp {
         let hereIsland = Story.towns.first { $0.id == here }?.island ?? "north"
         var out = [TravelOption]()
         for t in Story.towns where t.id != here {
-            if d.unlocked.contains("flight") && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "flight", minutes: 90)); continue }
+            let reachable = d.visited.contains(t.id) || NewRoads.hubs[t.id].map { d.visited.contains($0) } ?? false
+            if d.unlocked.contains("flight") && d.visited.contains(t.id) && !NewRoads.noAirport.contains(t.id) && !NewRoads.noAirport.contains(here) {
+                out.append(TravelOption(town: t.id, mode: "flight", minutes: 90)); continue
+            }
             if d.unlocked.contains("ferry") {
                 if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
                 if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
                 if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
                 if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
             }
-            if d.unlocked.contains("bus") && d.visited.contains(t.id) && t.island == hereIsland && hereIsland != "rakiura" {
-                out.append(TravelOption(town: t.id, mode: "bus", minutes: 180))
+            if d.unlocked.contains("bus") && reachable && t.island == hereIsland && hereIsland != "rakiura" {
+                out.append(TravelOption(town: t.id, mode: "bus", minutes: 60 * (NewRoads.coachHours[t.id] ?? 3)))
             }
         }
         return out

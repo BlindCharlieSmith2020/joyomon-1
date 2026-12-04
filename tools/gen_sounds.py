@@ -82,20 +82,57 @@ def step_sound(surface, v):
     elif surface == 'concrete':
         t = T(0.16)
         x = bandpass(noise(0.16, s), 1800, 1) * np.exp(-t * 45) + lowpass(noise(0.16, s + 1), 300) * np.exp(-t * 35)
+    elif surface == 'metal':
+        # a hollow chequer-plate step: a bright clang with a short ring
+        t = T(0.45)
+        f = 420 + 35 * v
+        x = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 2.76 * t) + 0.35 * np.sin(2 * np.pi * f * 5.4 * t)) * np.exp(-t * 9) * 0.5
+        x += bandpass(noise(0.45, s), 3000, 1.5) * np.exp(-t * 60) * 0.8
+    elif surface == 'ramp':
+        # an aluminium ramp: a dull boom under the foot, with a little rattle
+        t = T(0.3)
+        x = np.sin(2 * np.pi * (110 + 10 * v) * t) * np.exp(-t * 14) + 0.4 * bandpass(noise(0.3, s), 1200, 1.2) * np.exp(-t * 40)
+        x += 0.15 * np.sin(2 * np.pi * 760 * t) * np.exp(-t * 25)
+    elif surface == 'driveway':
+        t = T(0.2)
+        x = bandpass(noise(0.2, s), 1500, 1) * np.exp(-t * 40) + lowpass(noise(0.2, s + 1), 350) * np.exp(-t * 30)
+        for k in range(4):
+            place(x, click(s + k, 3000 + r.integers(0, 2000), 0.008) * r.uniform(0.2, 0.5), r.uniform(0.01, 0.1))
     else:  # rock
         t = T(0.25)
         x = lowpass(noise(0.25, s), 350) * np.exp(-t * 20) + 0.3 * highpass(noise(0.25, s + 2), 3000) * np.exp(-t * 40)
     return norm(x, 0.55 + 0.1 * (v - 1) * 0.5)
 
 
-SURFACES = ['grass', 'tallgrass', 'gravel', 'sand', 'wood', 'tile', 'carpet', 'snow', 'mud', 'water', 'concrete', 'rock']
+SURFACES = ['grass', 'tallgrass', 'gravel', 'sand', 'wood', 'tile', 'carpet', 'snow', 'mud', 'water', 'concrete', 'rock', 'metal', 'ramp', 'driveway']
 SURF_DESC = {'grass': 'grass', 'tallgrass': 'tall grass', 'gravel': 'a gravel path', 'sand': 'sand', 'wood': 'wooden floors and boardwalks',
-             'tile': 'tiled floors', 'carpet': 'carpet', 'snow': 'snow', 'mud': 'mud', 'water': 'shallow water', 'concrete': 'city footpaths and roads', 'rock': 'rock'}
+             'tile': 'tiled floors', 'carpet': 'carpet', 'snow': 'snow', 'mud': 'mud', 'water': 'shallow water', 'concrete': 'city footpaths and roads', 'rock': 'rock', 'metal': 'a metal step', 'ramp': 'a ramp', 'driveway': 'a driveway'}
 for s_ in SURFACES:
     for v_ in range(3):
         reg(f'step_{s_}_{v_}', f'Footstep on {SURF_DESC[s_]}, version {v_ + 1}', (lambda s_=s_, v_=v_: step_sound(s_, v_)))
 
 # ---------------------------------------------------------------- world
+def speed_bump():
+    # stepping up onto a raised hump of asphalt and down the other side: two firm thuds and a gritty scuff
+    t = T(0.18)
+    up = lowpass(noise(0.18, 701), 250) * np.exp(-t * 25) + 0.6 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 30)
+    scuff = bandpass(noise(0.25, 702), 2200, 0.8) * np.sin(np.pi * T(0.25) / 0.25) ** 2 * 0.35
+    down = lowpass(noise(0.18, 703), 220) * np.exp(-t * 22) + 0.7 * np.sin(2 * np.pi * 60 * t) * np.exp(-t * 26)
+    return norm(np.concatenate([up, scuff, down, silence(0.05)]), 0.75)
+reg('speed_bump', 'Walking over a speed bump on Raumanga Valley Road', speed_bump)
+def garage_door():
+    # a roller door rattling up
+    d = 1.6; t = T(d)
+    x = silence(d)
+    for k in range(40):
+        place(x, bandpass(noise(0.03, 720 + k), 1400 + 200 * (k % 4), 2) * perc(int(RATE * 0.03), 90) * 0.6, k * 0.035)
+    x += lowpass(noise(d, 760), 200) * env(len(x), 0.1, 0.4) * 0.4
+    return norm(x, 0.65)
+reg('garage_door', 'A garage roller door', garage_door)
+reg('corner_turn', 'Turning a corner indoors', lambda: norm(fm_bell(700, 0.12, 1.5, 0.4, 35), 0.35))
+reg('street_name', 'Stepping onto a new street', lambda: norm(np.concatenate([fm_bell(1300, 0.06, 2, 0.3, 50), fm_bell(1750, 0.09, 2, 0.3, 40)]), 0.3))
+reg('trade_done', 'A ManaMon trade is complete', lambda: norm(np.concatenate([sweep(500, 1500, 0.4) * env(int(RATE * 0.4), 0.05, 0.2), fm_bell(1500, 0.6, 2, 0.5, 6)]), 0.6))
+
 reg('bump', 'Walking into a wall or something solid', lambda: norm(lowpass(noise(0.15, 3), 300) * perc(int(RATE * 0.15), 30) + 0.5 * np.sin(2 * np.pi * 90 * T(0.15)) * perc(int(RATE * 0.15), 25), 0.7))
 reg('bump_tree', 'Walking into trees or bushes', lambda: norm(bandpass(noise(0.3, 4), 2500, 0.8) * np.sin(np.pi * T(0.3) / 0.3) ** 2 + 0.5 * lowpass(noise(0.3, 5), 200) * perc(int(RATE * 0.3), 20), 0.6))
 reg('bump_water', 'Stopping at the edge of deep water', lambda: norm(bandpass(noise(0.4, 6), 900, 0.7) * perc(int(RATE * 0.4), 8), 0.5))
@@ -528,6 +565,21 @@ def amb(key):
             place(x, fm_bell(1800 + 200 * (k % 3), 0.15, 1, 0.1, 20) * 0.1, 1 + 2.3 * k)
     elif key == 'amb_gym':
         x = bandpass(noise(d, 620), 600, 0.4) * 0.3 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.2 * t))
+    elif key == 'amb_suburb':
+        x = lowpass(noise(d, 530), 250) * 0.18 + birds(d, 10, 531, gain=0.18)
+        for k in range(2):
+            place(x, sweep(260, 220, 3.0) * env(int(RATE * 3.0), 1.2, 1.2) * 0.06, 2 + 5 * k)   # a car on the main road
+        place(x, call('tui') * 0.1, 6.5)
+    elif key == 'amb_town':
+        x = lowpass(noise(d, 540), 300) * 0.25 + birds(d, 8, 541, gain=0.15)
+        place(x, sweep(240, 200, 4.0) * env(int(RATE * 4.0), 1.5, 1.5) * 0.12, 3)   # a truck on the state highway
+        place(x, fm_bell(900, 0.4, 1.0, 0.2, 5) * 0.05, 9)
+    elif key == 'amb_lake':
+        x = lowpass(noise(d, 550), 500) * 0.15 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.25 * t)) + birds(d, 6, 551, gain=0.12)
+        for k in range(10):
+            place(x, bandpass(noise(0.5, 552 + k), 900, 0.8) * np.sin(np.pi * T(0.5) / 0.5) ** 2 * 0.12, 0.6 + 1.1 * k)   # small waves lapping
+    elif key == 'amb_garage':
+        x = lowpass(noise(d, 560), 150) * 0.12 + 0.02 * np.sin(2 * np.pi * 100 * t)   # a fridge hums in the corner
     elif key == 'amb_cafe':
         x = bandpass(noise(d, 630), 700, 0.5) * 0.25
         r = np.random.default_rng(631)
@@ -583,7 +635,8 @@ for k_, nm in (('moa', 'Moa'), ('pouakai', 'Pouākai')):
 AMBS = {'amb_bush': 'Northland bush: birds and leaves', 'amb_city': 'Auckland city streets', 'amb_geothermal': 'Rotorua geothermal steam and mud',
         'amb_alpine': 'Mountain wind', 'amb_harbour': 'Windy Wellington harbour', 'amb_coast': 'Surf on the coast', 'amb_fiord': 'Fiordland rain and waterfalls',
         'amb_rakiura': 'Rakiura beach at night', 'amb_river': 'The Waikato River', 'amb_indoor': 'Inside a clinic or shop', 'amb_home': 'Inside your home',
-        'amb_lab': "Professor Kingi's lab", 'amb_gym': 'Inside a gym', 'amb_cafe': 'A busy café'}
+        'amb_lab': "Professor Kingi's lab", 'amb_gym': 'Inside a gym', 'amb_cafe': 'A busy café',
+        'amb_suburb': 'A quiet suburb with the main road nearby', 'amb_town': 'A small country town on the state highway', 'amb_lake': 'Waves lapping on Lake Taupō', 'amb_garage': 'Inside a garage'}
 for k_, dsc in AMBS.items():
     reg(k_, 'Background: ' + dsc, (lambda k_=k_: amb(k_)), loops=True, kind='m4a')
 
@@ -591,7 +644,10 @@ MUS = {'mus_title': 'Title screen theme', 'mus_whangarei': 'Whangārei town them
        'mus_tongariro': 'Tongariro village theme', 'mus_wellington': 'Wellington city theme', 'mus_kaikoura': 'Kaikōura town theme', 'mus_fiordland': 'Fiordland town theme',
        'mus_rakiura': 'Rakiura town theme', 'mus_route_north': 'North Island routes', 'mus_route_south': 'South Island routes', 'mus_home': 'Home and the lab',
        'mus_clinic': 'ManaMon Clinic', 'mus_gym': 'Inside a gym', 'mus_gorse': 'The Gorse Syndicate', 'mus_battle_wild': 'Wild ManaMon battle',
-       'mus_battle_trainer': 'Trainer battle', 'mus_battle_gym': 'Gym leader battle', 'mus_battle_legend': 'Legendary ManaMon battle', 'mus_battle_villain': 'Gorse Syndicate battle'}
+       'mus_battle_trainer': 'Trainer battle', 'mus_battle_gym': 'Gym leader battle', 'mus_battle_legend': 'Legendary ManaMon battle', 'mus_battle_villain': 'Gorse Syndicate battle',
+       'mus_whangarei_city': 'Whangārei city centre and Raumanga', 'mus_trading': 'The Whangārei Trading Centre', 'mus_plateau': 'Taupō and Waitahanui',
+       'mus_rangitikei': 'Taihape and Mangaweka', 'mus_taranaki': 'Ōpunake', 'mus_bayofplenty': 'Tauranga and Te Puke', 'mus_nelson': 'Nelson',
+       'mus_christchurch': 'Christchurch', 'mus_cup': 'Champion Cup battle'}
 for k_, dsc in MUS.items():
     reg(k_, 'Music: ' + dsc, (lambda k_=k_: MU.render_track(MU.TRACKS[k_])), loops=True, kind='m4a')
 JIN = {'jin_victory': 'Winning a battle', 'jin_heal': 'Your ManaMon are healed', 'jin_catch': 'Catching a ManaMon', 'jin_levelup': 'Level up',

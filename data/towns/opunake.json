@@ -1,0 +1,700 @@
+{
+ "id": "opunake",
+ "name": "Ōpunake",
+ "width": 41,
+ "height": 35,
+ "metresPerSquare": 38,
+ "center": [
+  -39.456,
+  173.8585
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hrrrrhhhhrrhrrrhhhhhrhhrrrhhhhhhrrhrrhhhh",
+  "hhrrrhhhrrrhhhrrhhhrrhhhhrrrhhhhrhhrhhhhh",
+  "hhr,rrrhrhrrhrrrrrrrhhhhhhhrrrhrrhrrhhhhh",
+  "hrr\"\",rrrhhrrrhhhrrrhhhhhhhhrrrrhhrhhhrhh",
+  "hr\"\",\"\"rrrhhrrrrhrrrrrhhhhhhrhrrrrrhhhrhh",
+  "hr\",\"\"rrhrrrrhhrrrhhhrrrhhhhhhrhrrrhhrrhh",
+  "h\",\"\",rrhhhrrrhhrrrrhhrrrrhhhhhhrrrrrrhhh",
+  "h,\"\"Yrrrrrrrhrrrrhhrrrrhhrrrhhhhrhhhhhhhh",
+  "h\"\",\"rhhhrrrhhhrrrYhYrrrYhrrrhhrrhhhhhhhh",
+  "h\",\"rrrrhrrrrrhrhrrrrrhrrrrhrrrrhhhhhhhhh",
+  "h,\"\"rhhrrrhhhrrrhhhrrhYhrrrhhhrrrhrrrhhhh",
+  "hr\"rrrhhrrrrhrrrrhhrrrr1rrrrrrrhrrrhhhhhh",
+  "hrrrhrrrrhhrrrhhrrrrDhrrrh3hrrrhhhhhhhhhh",
+  "hhrrhhhrrrhhrrrhhhrrrhDrrrrYrrrrrhhhhhhhh",
+  "hrrrrrhrhrrrrhrrrrrYrrrrDhrrrhhhrhhhhhhhh",
+  "hrhhhrrrhhhrrhhhrrrhhhrrrYhrrrrhrrhhhhhhh",
+  "hrrrhhrrrrhrrrrrrrrrrrrhrrrrhhrrrhhhhhhhh",
+  "hhhrrrrhhrrrhrrrrr,2rrrhhhrrrhhrrrrrrrrrh",
+  "hhhhhrrhhhrrrrhhYrrr,rrrrhrhrrrrhhhhhhhrh",
+  "hhhhhhrrhhhY\"hhhhhhrrrrhrrrhhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrhhrrrhrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhYrrh,rrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhYrrYr,rrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhrrr\"rhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh\"rrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh\"rrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh,hhrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Tasman Street",
+  "South Road",
+  "King Street",
+  "Domett Street",
+  "Gisborne Terrace",
+  "Fox Street",
+  "Allison Street",
+  "Tennyson Street",
+  "Longfellow Road",
+  "Ihaia Road",
+  "Beach Road",
+  "Whitcombe Road",
+  "Dorset Street",
+  "Havelock Street",
+  "Layard Street",
+  "Napier Street",
+  "Dieffenbach Street",
+  "Bowen Crescent",
+  "Hector Place",
+  "Heaphy Road",
+  "Park Place",
+  "Ponderosa Place",
+  "Brennan Place",
+  "Waiaua Crescent",
+  "Aytoun Street",
+  "Halse Place",
+  "Clouston Place",
+  "Hughson Place"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  ".........................................",
+  ".00jj....88.444.....6..bbb......ll.99....",
+  "..000...822...44...66....bbb....l..9.....",
+  "..j.000.8.22.7744466.......bbb.ll.99.....",
+  ".jj...000..222...444........rbbb..9...m..",
+  ".j.....800..7222.66444......r.qbb99...m..",
+  ".j....88.0007..222...444......q.b9b..mm..",
+  "......33...000..6222..d444......99bbbm...",
+  ".....8833377.0006..222d..444....9........",
+  ".....5...333...000...222..f44..99........",
+  "....8555.77333.6.000dd.22ff.4449.........",
+  "....8..555...333...00...222...444.nnn....",
+  ".p.88c..7555.6633..d000.ff22299.44n......",
+  ".p88.ccc7..555..333d..000...222..........",
+  "..8g...77c..655...333..f000.99222........",
+  ".88ggg.7.ccc6.555dd.333f..000...2........",
+  ".8...g77...66...555...333..e000.22.......",
+  ".iii..7ggg.6ccchad555ff.333e..000........",
+  "...ii77..g66.hccaa..555...333..o00001111.",
+  ".....7i...gggh...aaa.f555.e.333o.......1.",
+  "......ii...........aahh.55e...33.........",
+  ".................a..aah.ee...............",
+  ".................aa..ahhe................",
+  "..................aa.a.ee................",
+  "...................aaa.e.................",
+  "......................ee.................",
+  "......................ekk................",
+  "........................kk...............",
+  ".........................kk..............",
+  ".........................................",
+  ".........................................",
+  ".........................................",
+  ".........................................",
+  ".........................................",
+  "........................................."
+ ],
+ "corners": [
+  [
+   2,
+   2,
+   0,
+   19
+  ],
+  [
+   3,
+   2,
+   0,
+   19
+  ],
+  [
+   9,
+   2,
+   2,
+   8
+  ],
+  [
+   14,
+   2,
+   4,
+   7
+  ],
+  [
+   7,
+   4,
+   0,
+   8
+  ],
+  [
+   8,
+   4,
+   0,
+   8
+  ],
+  [
+   13,
+   4,
+   2,
+   7
+  ],
+  [
+   18,
+   4,
+   4,
+   6
+  ],
+  [
+   29,
+   4,
+   11,
+   27
+  ],
+  [
+   30,
+   4,
+   11,
+   21
+  ],
+  [
+   31,
+   4,
+   11,
+   21
+  ],
+  [
+   13,
+   5,
+   2,
+   7
+  ],
+  [
+   31,
+   5,
+   11,
+   26
+  ],
+  [
+   17,
+   6,
+   2,
+   6
+  ],
+  [
+   22,
+   6,
+   4,
+   13
+  ],
+  [
+   33,
+   6,
+   9,
+   11
+  ],
+  [
+   6,
+   7,
+   3,
+   8
+  ],
+  [
+   11,
+   7,
+   0,
+   7
+  ],
+  [
+   12,
+   7,
+   0,
+   7
+  ],
+  [
+   17,
+   7,
+   2,
+   6
+  ],
+  [
+   36,
+   7,
+   11,
+   22
+  ],
+  [
+   21,
+   8,
+   2,
+   13
+  ],
+  [
+   26,
+   8,
+   4,
+   15
+  ],
+  [
+   5,
+   9,
+   5,
+   8
+  ],
+  [
+   10,
+   9,
+   3,
+   7
+  ],
+  [
+   15,
+   9,
+   0,
+   6
+  ],
+  [
+   16,
+   9,
+   0,
+   6
+  ],
+  [
+   21,
+   9,
+   2,
+   13
+  ],
+  [
+   5,
+   10,
+   5,
+   8
+  ],
+  [
+   9,
+   11,
+   5,
+   7
+  ],
+  [
+   14,
+   11,
+   3,
+   6
+  ],
+  [
+   15,
+   11,
+   3,
+   6
+  ],
+  [
+   19,
+   11,
+   0,
+   13
+  ],
+  [
+   20,
+   11,
+   0,
+   13
+  ],
+  [
+   25,
+   11,
+   2,
+   15
+  ],
+  [
+   30,
+   11,
+   4,
+   9
+  ],
+  [
+   31,
+   11,
+   4,
+   9
+  ],
+  [
+   3,
+   12,
+   8,
+   12
+  ],
+  [
+   4,
+   12,
+   8,
+   12
+  ],
+  [
+   9,
+   12,
+   5,
+   7
+  ],
+  [
+   33,
+   12,
+   4,
+   23
+  ],
+  [
+   2,
+   13,
+   8,
+   25
+  ],
+  [
+   13,
+   13,
+   5,
+   6
+  ],
+  [
+   18,
+   13,
+   3,
+   13
+  ],
+  [
+   24,
+   13,
+   0,
+   15
+  ],
+  [
+   29,
+   13,
+   2,
+   9
+  ],
+  [
+   2,
+   14,
+   8,
+   16
+  ],
+  [
+   7,
+   14,
+   7,
+   12
+  ],
+  [
+   8,
+   14,
+   7,
+   12
+  ],
+  [
+   13,
+   14,
+   5,
+   6
+  ],
+  [
+   18,
+   14,
+   3,
+   13
+  ],
+  [
+   24,
+   14,
+   0,
+   15
+  ],
+  [
+   28,
+   15,
+   0,
+   9
+  ],
+  [
+   1,
+   16,
+   8,
+   18
+  ],
+  [
+   6,
+   16,
+   7,
+   16
+  ],
+  [
+   7,
+   16,
+   7,
+   16
+  ],
+  [
+   11,
+   16,
+   6,
+   12
+  ],
+  [
+   12,
+   16,
+   6,
+   12
+  ],
+  [
+   17,
+   16,
+   5,
+   13
+  ],
+  [
+   22,
+   16,
+   3,
+   15
+  ],
+  [
+   23,
+   16,
+   3,
+   15
+  ],
+  [
+   28,
+   16,
+   0,
+   14
+  ],
+  [
+   16,
+   17,
+   10,
+   13
+  ],
+  [
+   32,
+   17,
+   0,
+   2
+  ],
+  [
+   5,
+   18,
+   7,
+   18
+  ],
+  [
+   10,
+   18,
+   6,
+   16
+  ],
+  [
+   14,
+   18,
+   12,
+   17
+  ],
+  [
+   15,
+   18,
+   12,
+   17
+  ],
+  [
+   21,
+   18,
+   5,
+   15
+  ],
+  [
+   26,
+   18,
+   3,
+   14
+  ],
+  [
+   27,
+   18,
+   3,
+   14
+  ],
+  [
+   32,
+   18,
+   0,
+   2
+  ],
+  [
+   35,
+   18,
+   0,
+   1
+  ],
+  [
+   5,
+   19,
+   7,
+   18
+  ],
+  [
+   12,
+   19,
+   16,
+   17
+  ],
+  [
+   21,
+   19,
+   15,
+   17
+  ],
+  [
+   25,
+   20,
+   5,
+   14
+  ],
+  [
+   31,
+   20,
+   3,
+   24
+  ],
+  [
+   23,
+   23,
+   14,
+   17
+  ],
+  [
+   23,
+   25,
+   14,
+   20
+  ]
+ ],
+ "places": [
+  {
+   "x": 20,
+   "y": 23,
+   "name": "Ōpunake Beach",
+   "what": "Ōpunake Beach, a sheltered surf beach. On a clear day Taranaki Maunga stands tall behind the town, on Beach Road"
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "name": "Everybody's Theatre",
+   "what": "Everybody's Theatre, the town's cinema, on Tasman Street"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "name": "the Peter Snell statue",
+   "what": "a statue of the Olympic runner Peter Snell, who was born in Ōpunake, on Domett Street"
+  },
+  {
+   "x": 27,
+   "y": 14,
+   "name": "Ōpunake LibraryPlus",
+   "what": "Ōpunake LibraryPlus, on Ihaia Road"
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "name": "Four Square",
+   "what": "Four Square, a supermarket, on King Street"
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "name": "Town Hall",
+   "what": "Town Hall, a council building, on Domett Street"
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "name": "Opunake police station",
+   "what": "Opunake police station, a police station, on Tasman Street"
+  },
+  {
+   "x": 17,
+   "y": 23,
+   "name": "Opunake Beach",
+   "what": "Opunake Beach, a beach, on Beach Road"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "name": "Opunake Recreation Ground",
+   "what": "Opunake Recreation Ground, a park, on Longfellow Road"
+  },
+  {
+   "x": 11,
+   "y": 20,
+   "name": "Secret Garden on the Clifftop",
+   "what": "Secret Garden on the Clifftop, a garden, on Dieffenbach Street"
+  },
+  {
+   "x": 16,
+   "y": 19,
+   "name": "World War II Memorial",
+   "what": "World War II Memorial, a historic place, on Beach Road"
+  },
+  {
+   "x": 24,
+   "y": 9,
+   "name": "Opunake Fire Station",
+   "what": "Opunake Fire Station, a fire station, on King Street"
+  },
+  {
+   "x": 16,
+   "y": 22,
+   "name": "Opunake Surf Life Saving Club",
+   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road"
+  }
+ ],
+ "doors": [
+  {
+   "x": 20,
+   "y": 13,
+   "to": "dairy",
+   "name": "the dairy, Tasman Street"
+  },
+  {
+   "x": 22,
+   "y": 14,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Tasman Street"
+  },
+  {
+   "x": 24,
+   "y": 15,
+   "to": "cafe",
+   "name": "the café, Tasman Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

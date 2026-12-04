@@ -24,7 +24,7 @@ func ramp(_ t: Double, _ d: Double, _ lo0: Double, _ lo1: Double, _ hi0: Double,
 
 public enum HapticPatterns {
     public static let strengths: [String: Double] = ["low": 0.45, "medium": 0.75, "high": 1.0]
-    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock"]
+    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock", "metal", "ramp", "driveway"]
 
     static func surface(_ s: String, _ n: Int) -> [HStep] {
         switch s {
@@ -39,6 +39,9 @@ public enum HapticPatterns {
         case "mud": return [HS(0, 60, 0.55, 0.02)] + ramp(60, 120, 0.45, 0.15, 0, 0, 40) + [HS(195, 45, 0.12, 0.32)]
         case "water": return [HS(0, 35, 0.25, 0.70), HS(45, 30, 0.12, 0.45), HS(95, 40, 0.28, 0.18), HS(150, 30, 0.10, 0.25)]
         case "rock": return [HS(0, 55, 0.75, 0.15), HS(70, 25, 0.10, 0.35)]
+        case "metal": return [HS(0, 30, 0.35, 0.95), HS(40, 120, 0.05, 0.45), HS(170, 80, 0.0, 0.2)]
+        case "ramp": return [HS(0, 70, 0.6, 0.1), HS(80, 40, 0.15, 0.3)]
+        case "driveway": return [HS(0, 30, 0.3, 0.45), HS(35, 25, 0.1, 0.25)]
         default: return [HS(0, 38, 0.55, 0.40), HS(38, 28, 0.12, 0.10)]
         }
     }
@@ -86,13 +89,21 @@ public enum HapticPatterns {
         case "travel": return ramp(0, 1500, 0.1, 0.4, 0.05, 0.1, 50) + ramp(1500, 1500, 0.4, 0.05, 0.1, 0.0, 50)
         case "near": return [HS(0, 30, 0.0, 0.3)]
         case "grass_rustle": return ramp(0, 160, 0.05, 0.02, 0.35, 0.05, 20)
+        // Up and over a speed bump: a lift, the hump under your feet, and a firm step down.
+        case "speed_bump": return ramp(0, 160, 0.2, 0.7, 0.05, 0.2, 20) + [HS(170, 60, 0.9, 0.3)] + ramp(240, 140, 0.6, 0.15, 0.2, 0.05, 20) + [HS(400, 70, 1.0, 0.5)]
+        case "metal_step": return [HS(0, 35, 0.4, 1.0), HS(45, 160, 0.05, 0.55), HS(220, 120, 0.0, 0.25)]
+        case "ramp": return ramp(0, 300, 0.15, 0.45, 0.05, 0.15, 30)
+        case "corner": return [HS(0, 60, 0.5, 0.0), HS(90, 60, 0.0, 0.5)]
+        case "driveway": return [HS(0, 40, 0.25, 0.4), HS(120, 40, 0.25, 0.4)]
+        case "street": return [HS(0, 25, 0.0, 0.35), HS(60, 25, 0.0, 0.25)]
+        case "trade": return [HS(0, 200, 0.3, 0.6), HS(250, 200, 0.6, 0.3), HS(500, 300, 0.8, 0.8)]
         default: return [HS(0, 40, 0.3, 0.3)]
         }
     }
 
     public static let patternNames = ["bump", "door", "encounter", "legend", "hit_foe", "hit_foe_big", "hit_me", "hit_me_big", "faint_foe", "faint_me",
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
-                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle"]
+                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "trade"]
 }
 
 public enum TriggerProfile {
@@ -104,6 +115,7 @@ public enum TriggerProfile {
         case "pod": return (.off, .resistance(0.5 + 0.5 * strength))
         case "struggle": return (.vibration(0.4), .vibration(0.6))
         case "mud", "snow", "tallgrass": return (.resistance(0.25 * strength + 0.1), .resistance(0.25 * strength + 0.1))
+        case "ramp": return (.resistance(0.35 * strength + 0.15), .resistance(0.35 * strength + 0.15))   // climbing the ramp
         default: return (.off, .off)
         }
     }

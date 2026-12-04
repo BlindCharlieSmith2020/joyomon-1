@@ -1,0 +1,98 @@
+{
+ "id": "totara7_garage",
+ "name": "The garage at 7 Totara Place",
+ "width": 12,
+ "height": 8,
+ "metresPerSquare": 1.5,
+ "indoor": true,
+ "rows": [
+  "############",
+  "#D__########",
+  "###z########",
+  "###z########",
+  "###x########",
+  "#ccccccccYc#",
+  "#ccccccccccD",
+  "############"
+ ],
+ "streets": [],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "corners": [],
+ "places": [
+  {
+   "x": 9,
+   "y": 5,
+   "name": "a parked car",
+   "what": "a parked car. Mind the wing mirror"
+  }
+ ],
+ "doors": [
+  {
+   "x": 1,
+   "y": 1,
+   "to": "trading_centre",
+   "name": "the back door, into the Whangārei Trading Centre"
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "to": "raumanga",
+   "name": "the garage door, out to the driveway"
+  }
+ ],
+ "notes": [
+  {
+   "x": 10,
+   "y": 6,
+   "text": "You're inside the garage. The ramp up to the back door is at the far end, on the right as you face it.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "text": "A metal step at the bottom of the ramp. Step up.",
+   "sound": "",
+   "haptic": "metal_step"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "text": "Up the ramp.",
+   "sound": "",
+   "haptic": "ramp"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "text": "Nearly at the top of the ramp.",
+   "sound": "",
+   "haptic": "ramp"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "text": "The top of the ramp. The path turns left around the corner to the back door.",
+   "sound": "corner_turn",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "text": "Around the corner. The back door is right in front of you.",
+   "sound": "",
+   "haptic": ""
+  }
+ ],
+ "attribution": ""
+}

@@ -1,0 +1,708 @@
+{
+ "id": "tepuke",
+ "name": "Te Puke",
+ "width": 42,
+ "height": 35,
+ "metresPerSquare": 42,
+ "center": [
+  -37.7845,
+  176.3255
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrhrrrrrhrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhrrhrhhYrrrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhrhhhhhhh",
+  "hrrhhhhrhrhhhhhhhhhhhhhhhhrhhhhhhrrhhhhhhh",
+  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
+  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
+  "hhrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
+  "hhhrrrhrhrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
+  "hrrrhrrrrrhhhhhhhhhhhhhhrhhhhhhhhhrrhhhhhh",
+  "hY\"rrrrrrrrrrhhhhhhhhhhhrhhhhhhhhhhhhhhhhh",
+  "h\"\",rrhhrhhrrrrrrhhrhhhhrY\",\"hhrrrrhhhhhhh",
+  "h\",hrhhhrhhrhrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
+  "h,\"rrhhhrhhrhrhhhhrrrYhYrD\"\",\"\"hhrhhhhhhhh",
+  "h\"hrhhhhrhhrhrrrhhhrrrrrrrY,\"\",hhrhhhhhhhh",
+  "hrrrhhhhrhhrhrrhrrrrDrrrrrrrhhhhhrhhhhhhhh",
+  "hhhrhhhYrhhrhrrhhh3rhDrrrrhrrrhhrrhhhrhhhh",
+  "hhhrrrrrrrrrrrrrrrrrrrr1hrrrhrrrrhhhrrhhhh",
+  "hrrr\",\"Yrhhhhhhhhhhr2rrrhhrrrrrhrhhhr\",hhh",
+  "hhhr,\"\",rhhhrhhhhhhrhrrrrrhrYrrrrrrhr,\"hhh",
+  "hhhr\"\",\"rhhrrhhhhhhrrrhhrrrrhhhhhhrrr\"\"hhh",
+  "hhhr\",\"\"rrrrhhhhhhYrrrrhhrrhhhhhhhhhrrrrhh",
+  "hhhrhhhhrrrhhhrrrrrrrhrrrrhhhhhhhhhhhrrrrh",
+  "hhhrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
+  "hhhrhhhhrhhhhhhhhhhrrrrhrhhhhhhhhhhhhhhrYh",
+  "hhYrhhhhrhhhhrrrrrrrhhrrrhhhhhhhhhhhhhhrrh",
+  "hrrrhhYhrhhhhhhrhhhrhhhrrhhhhhhhhhhhhhhhrh",
+  "hhhrrrrrrrrrrrrrhhhrrrhrrhhhhhhhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrhrrrrrrhhhhhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrhhrhhhrrrrhhhhhhhhhhhh",
+  "hrrrhhhhhhhhhhhrhhhrhrrhhhhhrrrhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrrrhhhhhrrhrrhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrrhhhhhhrhrrrhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Jellicoe Street",
+  "Te Puke Highway",
+  "Boucher Avenue",
+  "Station Road",
+  "Queen Street",
+  "Cameron Road",
+  "Oxford Street",
+  "Jocelyn Street",
+  "Beatty Avenue",
+  "Harris Street",
+  "Cannell Farm Drive",
+  "Commerce Lane",
+  "King Street",
+  "Tui Street",
+  "Lee Street",
+  "Seddon Street",
+  "Ben Keys Street",
+  "Stewart Street",
+  "Belvedere Street",
+  "Chaytor Street",
+  "Moehau Street",
+  "Brown Terrace",
+  "Glen Terrace",
+  "Jamieson Street",
+  "Oroua Street",
+  "Washer Road",
+  "George Street",
+  "Gilmore Street",
+  "Malyon Street",
+  "Otawa Street",
+  "Bainbridge Avenue",
+  "Norm Freeman Drive",
+  "Stock Road",
+  "Conifer Place",
+  "Fleur Place",
+  "Gordon Street",
+  "Landscape Road",
+  "Magnolia Place",
+  "Slater Street",
+  "Kowhai Avenue",
+  "Mountbatten Place",
+  "Muir Place",
+  "Princess Street",
+  "Raymond Avenue",
+  "Queen Palms Rd"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "..........................................",
+  "..p........................ffgg....9......",
+  "..p........................f.Bgggg.9......",
+  "..p.......................ff.B...g99......",
+  "..p.......................f.......9.......",
+  ".up....s.q................f......99.......",
+  ".up.x..s.q................f.....99..e.....",
+  ".u3.x..s.q................f....99..ee.....",
+  "..33x..s.q................f..999..ee......",
+  "...333.s.333333333333333333339eeeee.......",
+  ".000.33333..............7.........zz......",
+  "...0000000000...........7.................",
+  "....55..8..i00000..2....7......wwww.......",
+  "....5...8..i.o..0002....7........ccccc....",
+  "...55...8..i.o....000...7........c........",
+  "...5....8..i.oII...000077b.......c........",
+  ".HH5....8..i.oI.CCC2.0000bbb.....c........",
+  "...5....8..i.oI....2..7000.bbb..cc...n....",
+  "...44444444444444442447..000.bbbb...nn....",
+  ".FF5....8..........2.444..00000.c...n.....",
+  "...5....8...l......2.74444.6.000000.n.....",
+  "...5....8..ll......277..4446......000.....",
+  "...5....8lll.......22hh..66.........00AA..",
+  "...5....8EE...rrrrr27.hhh6...........00AA.",
+  "...5....8..........2j...66............00..",
+  "...5....8..........2jjj.6..............0..",
+  "...5....8....mmkmmm2..jj6..............11.",
+  ".DD5....8......k...2...66...............1.",
+  "...5dddd8ddddddd...2tt.6a.................",
+  "...5...........k...2.t66aaa...............",
+  "...5...........k...2..6...aaaa............",
+  ".GG5...........k...2.66.....vaa...........",
+  "...5...........k...266.....vv.aa..........",
+  "...5...........k...26......v.yya..........",
+  ".........................................."
+ ],
+ "corners": [
+  [
+   28,
+   1,
+   15,
+   16
+  ],
+  [
+   30,
+   1,
+   16,
+   37
+  ],
+  [
+   30,
+   2,
+   16,
+   37
+  ],
+  [
+   34,
+   3,
+   9,
+   16
+  ],
+  [
+   2,
+   7,
+   3,
+   25
+  ],
+  [
+   2,
+   8,
+   3,
+   30
+  ],
+  [
+   4,
+   9,
+   3,
+   33
+  ],
+  [
+   9,
+   9,
+   3,
+   26
+  ],
+  [
+   24,
+   9,
+   3,
+   7
+  ],
+  [
+   25,
+   9,
+   3,
+   7
+  ],
+  [
+   26,
+   9,
+   3,
+   15
+  ],
+  [
+   28,
+   9,
+   3,
+   9
+  ],
+  [
+   29,
+   9,
+   9,
+   14
+  ],
+  [
+   33,
+   9,
+   14,
+   35
+  ],
+  [
+   34,
+   9,
+   14,
+   35
+  ],
+  [
+   6,
+   10,
+   3,
+   5
+  ],
+  [
+   7,
+   10,
+   3,
+   28
+  ],
+  [
+   9,
+   10,
+   3,
+   26
+  ],
+  [
+   5,
+   11,
+   0,
+   5
+  ],
+  [
+   6,
+   11,
+   0,
+   5
+  ],
+  [
+   8,
+   11,
+   0,
+   8
+  ],
+  [
+   11,
+   11,
+   0,
+   18
+  ],
+  [
+   13,
+   12,
+   0,
+   24
+  ],
+  [
+   34,
+   13,
+   12,
+   32
+  ],
+  [
+   19,
+   14,
+   0,
+   2
+  ],
+  [
+   19,
+   15,
+   0,
+   2
+  ],
+  [
+   24,
+   15,
+   7,
+   11
+  ],
+  [
+   3,
+   16,
+   5,
+   43
+  ],
+  [
+   19,
+   16,
+   2,
+   38
+  ],
+  [
+   23,
+   16,
+   0,
+   7
+  ],
+  [
+   24,
+   16,
+   0,
+   7
+  ],
+  [
+   23,
+   17,
+   0,
+   7
+  ],
+  [
+   3,
+   18,
+   4,
+   5
+  ],
+  [
+   8,
+   18,
+   4,
+   8
+  ],
+  [
+   11,
+   18,
+   4,
+   18
+  ],
+  [
+   13,
+   18,
+   4,
+   24
+  ],
+  [
+   14,
+   18,
+   4,
+   44
+  ],
+  [
+   15,
+   18,
+   4,
+   44
+  ],
+  [
+   19,
+   18,
+   2,
+   4
+  ],
+  [
+   32,
+   18,
+   11,
+   12
+  ],
+  [
+   3,
+   19,
+   5,
+   41
+  ],
+  [
+   21,
+   19,
+   4,
+   7
+  ],
+  [
+   22,
+   19,
+   4,
+   7
+  ],
+  [
+   27,
+   19,
+   0,
+   6
+  ],
+  [
+   28,
+   19,
+   0,
+   11
+  ],
+  [
+   29,
+   19,
+   0,
+   11
+  ],
+  [
+   32,
+   20,
+   0,
+   12
+  ],
+  [
+   20,
+   21,
+   7,
+   17
+  ],
+  [
+   26,
+   21,
+   4,
+   6
+  ],
+  [
+   35,
+   21,
+   0,
+   23
+  ],
+  [
+   36,
+   21,
+   0,
+   23
+  ],
+  [
+   8,
+   22,
+   8,
+   21
+  ],
+  [
+   20,
+   22,
+   2,
+   7
+  ],
+  [
+   8,
+   23,
+   8,
+   40
+  ],
+  [
+   19,
+   23,
+   2,
+   7
+  ],
+  [
+   19,
+   24,
+   2,
+   19
+  ],
+  [
+   24,
+   24,
+   6,
+   17
+  ],
+  [
+   25,
+   24,
+   6,
+   17
+  ],
+  [
+   39,
+   25,
+   0,
+   1
+  ],
+  [
+   15,
+   26,
+   20,
+   22
+  ],
+  [
+   19,
+   26,
+   2,
+   22
+  ],
+  [
+   3,
+   27,
+   5,
+   39
+  ],
+  [
+   19,
+   27,
+   2,
+   29
+  ],
+  [
+   23,
+   27,
+   6,
+   19
+  ],
+  [
+   3,
+   28,
+   5,
+   13
+  ],
+  [
+   8,
+   28,
+   8,
+   13
+  ],
+  [
+   15,
+   28,
+   13,
+   20
+  ],
+  [
+   19,
+   28,
+   2,
+   29
+  ],
+  [
+   23,
+   28,
+   6,
+   10
+  ],
+  [
+   22,
+   29,
+   6,
+   29
+  ],
+  [
+   28,
+   30,
+   10,
+   31
+  ],
+  [
+   3,
+   31,
+   5,
+   42
+  ],
+  [
+   30,
+   32,
+   10,
+   34
+  ],
+  [
+   31,
+   32,
+   10,
+   34
+  ],
+  [
+   19,
+   33,
+   2,
+   6
+  ]
+ ],
+ "places": [
+  {
+   "x": 21,
+   "y": 14,
+   "name": "the Kiwifruit Capital sign",
+   "what": "a sign: Te Puke, Kiwifruit Capital of the World, on Jellicoe Street"
+  },
+  {
+   "x": 23,
+   "y": 14,
+   "name": "Capitol Cinema",
+   "what": "the Capitol Cinema, on Jocelyn Street"
+  },
+  {
+   "x": 40,
+   "y": 25,
+   "name": "the road to the orchards",
+   "what": "the road east to the kiwifruit orchards and Kiwi360, on Te Puke Highway"
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "name": "New World",
+   "what": "New World, a supermarket, on Jocelyn Street"
+  },
+  {
+   "x": 28,
+   "y": 20,
+   "name": "Super Clearance",
+   "what": "Super Clearance, a supermarket, on Jellicoe Street"
+  },
+  {
+   "x": 32,
+   "y": 3,
+   "name": "Ben Keys Reserve",
+   "what": "Ben Keys Reserve, a park, on Ben Keys Street"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "name": "Donovan Park",
+   "what": "Donovan Park, a park, on Jellicoe Street"
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "name": "Saint Patricks Hall",
+   "what": "Saint Patricks Hall, a community centre, on Beatty Avenue"
+  },
+  {
+   "x": 2,
+   "y": 26,
+   "name": "Te Puke war memorial",
+   "what": "Te Puke war memorial, a historic place, on Cameron Road"
+  },
+  {
+   "x": 18,
+   "y": 22,
+   "name": "Te Puke Fire Station",
+   "what": "Te Puke Fire Station, a fire station, on Boucher Avenue"
+  },
+  {
+   "x": 26,
+   "y": 15,
+   "name": "Harvest Church",
+   "what": "Harvest Church, a church, on Commerce Lane"
+  },
+  {
+   "x": 7,
+   "y": 19,
+   "name": "Saint Patricks Catholic Church",
+   "what": "Saint Patricks Catholic Church, a church, on Queen Street"
+  },
+  {
+   "x": 6,
+   "y": 27,
+   "name": "Te Puke High School",
+   "what": "Te Puke High School, a school, on Tui Street"
+  },
+  {
+   "x": 28,
+   "y": 14,
+   "name": "Jamieson Oval",
+   "what": "Jamieson Oval, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 20,
+   "name": "Te Puke Domain",
+   "what": "Te Puke Domain, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 37,
+   "y": 20,
+   "name": "Lawrence Oliver Park",
+   "what": "Lawrence Oliver Park, a park with long grass",
+   "walk": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 25,
+   "y": 14,
+   "to": "dairy",
+   "name": "the dairy, Commerce Lane"
+  },
+  {
+   "x": 20,
+   "y": 16,
+   "to": "cafe",
+   "name": "the café, Jellicoe Street"
+  },
+  {
+   "x": 21,
+   "y": 17,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Jellicoe Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

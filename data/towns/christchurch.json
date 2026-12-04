@@ -1,0 +1,1938 @@
+{
+ "id": "christchurch",
+ "name": "Christchurch",
+ "width": 44,
+ "height": 34,
+ "metresPerSquare": 60,
+ "center": [
+  -43.531,
+  172.637
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhh\"\",\"rrrrrhrrrrrhhhrhhhrhhhrh\"rrrrrrrrrrrh",
+  "hh\"\",\"\",rhhrrrrrrrrrhrhhhrrrrrrrrrrhh,rrrhhh",
+  "h\"\",\"\",\"rrhhrrhrrrhrhrhhhrhhhrhhrrrr,\"\"rrrrh",
+  "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrrrrrrrrrhr,\"rrhh",
+  "h,\"\",\"\",\"rrhhrrhhrhhhrhhhrhhhrhhrrrrrr\"\"rrrh",
+  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrhhr\",rrhh",
+  "h\",\"\",\"\",rrhhrhrrrhhhrhh\"rhhhrrrrrrrhrrrrhhh",
+  "h,\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\"\",\"\",\"\"rhhr\"rhhr,hhrrhhrhrrrrhhrhhrhhrrhhh",
+  "h\",\"\",\"\",rrrr\"rrrrr\",rrrrrrr\"rrrrrrrrrrrrrrh",
+  "h,\"\",\"\",\"rhhr,rhhrh,Yrrrrr\"\"hrhhhrhhhhhrrrhh",
+  "h\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\",\"\",\"\",rhhhrhYhrrrhrDhrr,hhrhhhrhhhhhrrhhh",
+  "h,\"\",\"\",\"rrrrrrrrrrh1rrrrrrrrrrrrrrrrrrrrrrh",
+  "h\"\",\"\",\"\"rhhhrYhrrrYrrDhrrrhr\"rhhrhhhhhrrhhh",
+  "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrr,rrrrrrrrrrrrrh",
+  "h,\"\",\"\",\"rhhhrh2rr3rrrrhDrrhr\"rhhrhhhhhrrhhh",
+  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\",\"\",\"\",rhhhrh\"rrhrrrrDhrrhhrYhhrhhhhhrrhhh",
+  "hY\"\"hhh,\"rrrrrrrrrrrrrrrrrrrrrhhhrrrrrrrrrrh",
+  "hrhhhhhhhrrhhrYrrrrrrrYrrrrhhrhhhrhhhrhrrrrh",
+  "hrrrrhYhhYrrrrrrrrrrrrrrrrrrrrhhhrrrrrrrrhhh",
+  "h,\"\"rrrrrrrrrrrrhrhYhrYhhrrrrrhhhrhhhhrrrrhh",
+  "h\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\",\"\"rrhYrhrrrrrrrrrrrrrrrrrrrhhhrhYhhrrrrrh",
+  "h,\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\"rrhr,\"hrhhhrhhhrhhrrrrrrhhhrhrrrhhhrrrrhhh",
+  "hrrhhr\"hhrhrrrrrrrhhhrhhhrrrrrhhrrrrrhhrrrrh",
+  "hrrhhr\"hhrhhhrhhhrhhhrhhhrrrrrYhrrhhrrrrrrrh",
+  "hrrrhr,hhrrrhrrrrrhhYrrrrrhhhrhhhrhhhhhrrrrh",
+  "hrhrrrhhhrhrrrhhhrrrrrhhhrrrhrhhhrhhhhhrrhrh",
+  "hrhhrrhhhrhrhrhhhrhhhrhhhrhhhrhhhrhhhhhrrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Fitzgerald Avenue",
+  "Cambridge Terrace",
+  "Saint Asaph Street",
+  "Tuam Street",
+  "Hereford Street",
+  "Barbadoes Street",
+  "Gloucester Street",
+  "Manchester Street",
+  "Kilmore Street",
+  "Montreal Street",
+  "Madras Street",
+  "Durham Street North",
+  "Durham Street South",
+  "Cranmer Square",
+  "Hagley Avenue",
+  "Latimer Square",
+  "Riccarton Avenue",
+  "Avonside Drive",
+  "Armagh Street",
+  "Cashel Street",
+  "Colombo Street",
+  "Salisbury Street",
+  "Lichfield Street",
+  "Park Terrace",
+  "Ferry Road",
+  "Victoria Street",
+  "Antigua Street",
+  "Rolleston Avenue",
+  "Selwyn Street",
+  "Oxford Terrace",
+  "Peterborough Street",
+  "Worcester Street",
+  "High Street",
+  "Cathedral Square",
+  "Chester Street East",
+  "Chester Street West",
+  "Ely Street",
+  "Stewart Street",
+  "Waller Terrace",
+  "Worcester Boulevard",
+  "Aberdeen Street",
+  "Allen Street",
+  "Bangor Street",
+  "Bath Street",
+  "Beveridge Street",
+  "Conference Street",
+  "Duke Street",
+  "Dundas Street",
+  "Gracefield Avenue",
+  "Leeds Street",
+  "Livingstone Street",
+  "Southwark Street",
+  "Walker Street",
+  "Welles Street",
+  "Wilmer Street",
+  "Dorset Street",
+  "Elm Grove",
+  "Hurley Street",
+  "St David Street",
+  "Acton Street",
+  "Airedale Place",
+  "Alexandra Street",
+  "Alfred Street",
+  "Clarkson Avenue",
+  "Eaton Place",
+  "Essex Street",
+  "Halkett Street",
+  "Harvey Terrace",
+  "Heywood Terrace",
+  "Mortimer Place",
+  "Nova Place",
+  "Williams Street",
+  "The Greenway",
+  "Huanui Lane",
+  "Little High Lane",
+  "Mollett Street",
+  "Bridge of Remembrance",
+  "Cashel Square",
+  "Guthrey Centre",
+  "Plymouth Lane",
+  "Ash Street",
+  "Cathedral Junction",
+  "Dawson Street",
+  "Lava Lane",
+  "Mata Lane",
+  "Mauri Ora Lane",
+  "Memory Lane",
+  "New Regent Street",
+  "Nurseryman Lane"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............................................",
+  ".......nnTTp.9IIIb...k...7...a..A51111100ZZ.",
+  "........n..pp9JJJbMM.k...7EEEaAAA51...100...",
+  "........nl..p9.YYb.M.k...7...a..A51t...00**.",
+  ".........llll9lllblllklll7lllalll11t.G..00..",
+  ".........ln..9p..b...k...7...a..11tVVG..00).",
+  ".........nnuu9ppubuuukuuu7uuuau115t..G..00..",
+  ".........nn..9.ppb...k...7...a11t5,,.Gt00...",
+  ".........88888888888811887888888858888800hh.",
+  ".........n..d.d..b...k1..7.11at..5..^..00...",
+  ".........nzzd.dzzbz..k111111.ayyy5yyyyy00UU.",
+  ".........n..d.d..b...kttt7...a...5.....00U..",
+  "........iiii99diibiiiiiii7iiiaiii5iiiii00ii.",
+  ".........r...9...btt.k..}7...a...5.....00...",
+  ".........6666666116..6666666666665666660066.",
+  ".........r...9..1tt.xk..]7:.f.f..5.....00...",
+  ".........rDDD9D11tvvxxxvv7vvf.fvv5vvvvv00vv.",
+  ".........r...9..1t.xxkx..7:.f.f..5.....00...",
+  ".........4444444144444444444444444444440044.",
+  ".........r...9..1t.>>kw..7:..a...5.....00...",
+  ".........1jjj9j11jjjjjjjj7jjja...5jjjjj00jj.",
+  ".g.......11..9.1ct???k.jw7:..a...5...$.00&&.",
+  ".gggg.....111111ccmmmkmmm7mmma...5mmmmm00...",
+  "....ggggtqttt9tt.c...k...7w[[a...5....K00O..",
+  "......e3333333333333333333333333333333300OO.",
+  ".....ee..q.//9///c<<<k///7;wwa...5....K0033.",
+  "...e222222222222222222222222222222222220022.",
+  "..ee.B...q...9...c../kRRR7...a.oo5...!!00...",
+  ".ee..B...q.XX9QQQc...k...7PPPa..-5ooo..00NN.",
+  ".eC..B...q...9...c...k...7FFFa..-5..ooo00NN.",
+  ".sCC.B...q((.9SSSc...kLLL7...a...5.....00oo.",
+  ".s.CCB...q.WW9...cHHHk...7%%.a...5.....00.o.",
+  ".s..CB...q.W.9...c...k...7...a...5.....00...",
+  "............................................"
+ ],
+ "corners": [
+  [
+   8,
+   1,
+   23,
+   55
+  ],
+  [
+   13,
+   1,
+   9,
+   44
+  ],
+  [
+   17,
+   1,
+   11,
+   44
+  ],
+  [
+   40,
+   1,
+   0,
+   61
+  ],
+  [
+   8,
+   2,
+   23,
+   55
+  ],
+  [
+   13,
+   2,
+   9,
+   45
+  ],
+  [
+   17,
+   2,
+   11,
+   45
+  ],
+  [
+   25,
+   2,
+   7,
+   40
+  ],
+  [
+   29,
+   2,
+   10,
+   36
+  ],
+  [
+   39,
+   2,
+   0,
+   1
+  ],
+  [
+   9,
+   3,
+   21,
+   23
+  ],
+  [
+   13,
+   3,
+   9,
+   25
+  ],
+  [
+   40,
+   3,
+   0,
+   68
+  ],
+  [
+   9,
+   4,
+   21,
+   23
+  ],
+  [
+   12,
+   4,
+   21,
+   25
+  ],
+  [
+   13,
+   4,
+   9,
+   21
+  ],
+  [
+   16,
+   4,
+   21,
+   60
+  ],
+  [
+   17,
+   4,
+   11,
+   21
+  ],
+  [
+   19,
+   4,
+   21,
+   48
+  ],
+  [
+   21,
+   4,
+   20,
+   21
+  ],
+  [
+   25,
+   4,
+   7,
+   21
+  ],
+  [
+   29,
+   4,
+   10,
+   21
+  ],
+  [
+   32,
+   4,
+   21,
+   36
+  ],
+  [
+   33,
+   4,
+   1,
+   5
+  ],
+  [
+   34,
+   4,
+   1,
+   29
+  ],
+  [
+   9,
+   5,
+   21,
+   23
+  ],
+  [
+   13,
+   5,
+   9,
+   25
+  ],
+  [
+   33,
+   5,
+   1,
+   5
+  ],
+  [
+   34,
+   5,
+   29,
+   57
+  ],
+  [
+   37,
+   5,
+   42,
+   57
+  ],
+  [
+   40,
+   5,
+   0,
+   67
+  ],
+  [
+   41,
+   5,
+   0,
+   67
+  ],
+  [
+   9,
+   6,
+   23,
+   30
+  ],
+  [
+   10,
+   6,
+   23,
+   30
+  ],
+  [
+   13,
+   6,
+   9,
+   30
+  ],
+  [
+   14,
+   6,
+   25,
+   30
+  ],
+  [
+   15,
+   6,
+   25,
+   30
+  ],
+  [
+   17,
+   6,
+   11,
+   30
+  ],
+  [
+   21,
+   6,
+   20,
+   30
+  ],
+  [
+   25,
+   6,
+   7,
+   30
+  ],
+  [
+   29,
+   6,
+   10,
+   30
+  ],
+  [
+   31,
+   6,
+   1,
+   30
+  ],
+  [
+   32,
+   6,
+   1,
+   29
+  ],
+  [
+   33,
+   6,
+   5,
+   29
+  ],
+  [
+   31,
+   7,
+   1,
+   29
+  ],
+  [
+   33,
+   7,
+   5,
+   70
+  ],
+  [
+   9,
+   8,
+   8,
+   23
+  ],
+  [
+   10,
+   8,
+   8,
+   23
+  ],
+  [
+   12,
+   8,
+   8,
+   13
+  ],
+  [
+   13,
+   8,
+   8,
+   9
+  ],
+  [
+   14,
+   8,
+   8,
+   13
+  ],
+  [
+   16,
+   8,
+   8,
+   25
+  ],
+  [
+   17,
+   8,
+   8,
+   11
+  ],
+  [
+   21,
+   8,
+   1,
+   8
+  ],
+  [
+   22,
+   8,
+   1,
+   8
+  ],
+  [
+   25,
+   8,
+   7,
+   8
+  ],
+  [
+   29,
+   8,
+   8,
+   10
+  ],
+  [
+   31,
+   8,
+   8,
+   29
+  ],
+  [
+   33,
+   8,
+   5,
+   8
+  ],
+  [
+   36,
+   8,
+   8,
+   82
+  ],
+  [
+   37,
+   8,
+   8,
+   42
+  ],
+  [
+   38,
+   8,
+   8,
+   29
+  ],
+  [
+   39,
+   8,
+   0,
+   8
+  ],
+  [
+   40,
+   8,
+   0,
+   17
+  ],
+  [
+   29,
+   9,
+   10,
+   29
+  ],
+  [
+   9,
+   10,
+   23,
+   35
+  ],
+  [
+   12,
+   10,
+   13,
+   35
+  ],
+  [
+   14,
+   10,
+   13,
+   35
+  ],
+  [
+   17,
+   10,
+   11,
+   35
+  ],
+  [
+   21,
+   10,
+   20,
+   29
+  ],
+  [
+   22,
+   10,
+   1,
+   29
+  ],
+  [
+   25,
+   10,
+   1,
+   7
+  ],
+  [
+   29,
+   10,
+   10,
+   34
+  ],
+  [
+   33,
+   10,
+   5,
+   34
+  ],
+  [
+   36,
+   10,
+   34,
+   82
+  ],
+  [
+   39,
+   10,
+   0,
+   34
+  ],
+  [
+   40,
+   11,
+   0,
+   56
+  ],
+  [
+   9,
+   12,
+   18,
+   23
+  ],
+  [
+   12,
+   12,
+   9,
+   13
+  ],
+  [
+   13,
+   12,
+   9,
+   13
+  ],
+  [
+   14,
+   12,
+   13,
+   18
+  ],
+  [
+   17,
+   12,
+   11,
+   18
+  ],
+  [
+   19,
+   12,
+   18,
+   29
+  ],
+  [
+   21,
+   12,
+   18,
+   20
+  ],
+  [
+   24,
+   12,
+   18,
+   29
+  ],
+  [
+   25,
+   12,
+   7,
+   18
+  ],
+  [
+   29,
+   12,
+   10,
+   18
+  ],
+  [
+   33,
+   12,
+   5,
+   18
+  ],
+  [
+   39,
+   12,
+   0,
+   18
+  ],
+  [
+   40,
+   12,
+   0,
+   18
+  ],
+  [
+   9,
+   14,
+   6,
+   27
+  ],
+  [
+   13,
+   14,
+   6,
+   9
+  ],
+  [
+   16,
+   14,
+   1,
+   6
+  ],
+  [
+   17,
+   14,
+   1,
+   6
+  ],
+  [
+   18,
+   14,
+   6,
+   29
+  ],
+  [
+   21,
+   14,
+   6,
+   20
+  ],
+  [
+   24,
+   14,
+   6,
+   81
+  ],
+  [
+   25,
+   14,
+   6,
+   7
+  ],
+  [
+   26,
+   14,
+   6,
+   73
+  ],
+  [
+   28,
+   14,
+   6,
+   15
+  ],
+  [
+   29,
+   14,
+   6,
+   10
+  ],
+  [
+   30,
+   14,
+   6,
+   15
+  ],
+  [
+   33,
+   14,
+   5,
+   6
+  ],
+  [
+   39,
+   14,
+   0,
+   6
+  ],
+  [
+   40,
+   14,
+   0,
+   6
+  ],
+  [
+   21,
+   15,
+   20,
+   33
+  ],
+  [
+   9,
+   16,
+   27,
+   39
+  ],
+  [
+   13,
+   16,
+   9,
+   39
+  ],
+  [
+   15,
+   16,
+   1,
+   39
+  ],
+  [
+   16,
+   16,
+   1,
+   31
+  ],
+  [
+   17,
+   16,
+   29,
+   31
+  ],
+  [
+   19,
+   16,
+   31,
+   33
+  ],
+  [
+   23,
+   16,
+   31,
+   33
+  ],
+  [
+   24,
+   16,
+   31,
+   81
+  ],
+  [
+   25,
+   16,
+   7,
+   31
+  ],
+  [
+   26,
+   16,
+   31,
+   73
+  ],
+  [
+   28,
+   16,
+   15,
+   31
+  ],
+  [
+   30,
+   16,
+   15,
+   31
+  ],
+  [
+   33,
+   16,
+   5,
+   31
+  ],
+  [
+   39,
+   16,
+   0,
+   31
+  ],
+  [
+   40,
+   16,
+   0,
+   31
+  ],
+  [
+   21,
+   17,
+   20,
+   33
+  ],
+  [
+   9,
+   18,
+   4,
+   27
+  ],
+  [
+   13,
+   18,
+   4,
+   9
+  ],
+  [
+   16,
+   18,
+   1,
+   4
+  ],
+  [
+   17,
+   18,
+   4,
+   29
+  ],
+  [
+   20,
+   18,
+   4,
+   33
+  ],
+  [
+   21,
+   18,
+   4,
+   20
+  ],
+  [
+   22,
+   18,
+   4,
+   33
+  ],
+  [
+   25,
+   18,
+   4,
+   7
+  ],
+  [
+   26,
+   18,
+   4,
+   73
+  ],
+  [
+   28,
+   18,
+   4,
+   15
+  ],
+  [
+   29,
+   18,
+   4,
+   10
+  ],
+  [
+   30,
+   18,
+   4,
+   15
+  ],
+  [
+   33,
+   18,
+   4,
+   5
+  ],
+  [
+   39,
+   18,
+   0,
+   4
+  ],
+  [
+   40,
+   18,
+   0,
+   4
+  ],
+  [
+   21,
+   19,
+   20,
+   32
+  ],
+  [
+   9,
+   20,
+   1,
+   19
+  ],
+  [
+   13,
+   20,
+   9,
+   19
+  ],
+  [
+   15,
+   20,
+   1,
+   19
+  ],
+  [
+   16,
+   20,
+   1,
+   12
+  ],
+  [
+   17,
+   20,
+   19,
+   29
+  ],
+  [
+   19,
+   20,
+   19,
+   77
+  ],
+  [
+   20,
+   20,
+   19,
+   77
+  ],
+  [
+   21,
+   20,
+   19,
+   20
+  ],
+  [
+   22,
+   20,
+   19,
+   32
+  ],
+  [
+   23,
+   20,
+   19,
+   32
+  ],
+  [
+   25,
+   20,
+   7,
+   19
+  ],
+  [
+   26,
+   20,
+   19,
+   73
+  ],
+  [
+   29,
+   20,
+   10,
+   19
+  ],
+  [
+   33,
+   20,
+   5,
+   19
+  ],
+  [
+   37,
+   20,
+   19,
+   63
+  ],
+  [
+   39,
+   20,
+   0,
+   19
+  ],
+  [
+   40,
+   20,
+   0,
+   19
+  ],
+  [
+   16,
+   21,
+   12,
+   76
+  ],
+  [
+   17,
+   21,
+   29,
+   76
+  ],
+  [
+   18,
+   21,
+   78,
+   79
+  ],
+  [
+   19,
+   21,
+   78,
+   79
+  ],
+  [
+   23,
+   21,
+   19,
+   32
+  ],
+  [
+   40,
+   21,
+   0,
+   65
+  ],
+  [
+   13,
+   22,
+   1,
+   9
+  ],
+  [
+   15,
+   22,
+   1,
+   29
+  ],
+  [
+   16,
+   22,
+   12,
+   29
+  ],
+  [
+   17,
+   22,
+   12,
+   22
+  ],
+  [
+   18,
+   22,
+   22,
+   79
+  ],
+  [
+   21,
+   22,
+   20,
+   22
+  ],
+  [
+   24,
+   22,
+   22,
+   32
+  ],
+  [
+   25,
+   22,
+   7,
+   22
+  ],
+  [
+   26,
+   22,
+   22,
+   73
+  ],
+  [
+   28,
+   22,
+   22,
+   88
+  ],
+  [
+   29,
+   22,
+   10,
+   22
+  ],
+  [
+   33,
+   22,
+   5,
+   22
+  ],
+  [
+   37,
+   22,
+   22,
+   63
+  ],
+  [
+   38,
+   22,
+   22,
+   46
+  ],
+  [
+   39,
+   22,
+   0,
+   22
+  ],
+  [
+   40,
+   22,
+   0,
+   22
+  ],
+  [
+   7,
+   23,
+   16,
+   29
+  ],
+  [
+   9,
+   23,
+   26,
+   29
+  ],
+  [
+   25,
+   23,
+   7,
+   32
+  ],
+  [
+   28,
+   23,
+   80,
+   88
+  ],
+  [
+   29,
+   23,
+   10,
+   80
+  ],
+  [
+   40,
+   23,
+   0,
+   50
+  ],
+  [
+   6,
+   24,
+   14,
+   16
+  ],
+  [
+   7,
+   24,
+   3,
+   14
+  ],
+  [
+   9,
+   24,
+   3,
+   26
+  ],
+  [
+   11,
+   24,
+   3,
+   85
+  ],
+  [
+   12,
+   24,
+   3,
+   29
+  ],
+  [
+   13,
+   24,
+   3,
+   9
+  ],
+  [
+   14,
+   24,
+   3,
+   29
+  ],
+  [
+   17,
+   24,
+   3,
+   12
+  ],
+  [
+   21,
+   24,
+   3,
+   20
+  ],
+  [
+   23,
+   24,
+   3,
+   84
+  ],
+  [
+   25,
+   24,
+   3,
+   7
+  ],
+  [
+   26,
+   24,
+   3,
+   32
+  ],
+  [
+   27,
+   24,
+   3,
+   32
+  ],
+  [
+   28,
+   24,
+   3,
+   88
+  ],
+  [
+   29,
+   24,
+   3,
+   10
+  ],
+  [
+   33,
+   24,
+   3,
+   5
+  ],
+  [
+   38,
+   24,
+   3,
+   46
+  ],
+  [
+   39,
+   24,
+   0,
+   3
+  ],
+  [
+   40,
+   24,
+   0,
+   3
+  ],
+  [
+   11,
+   25,
+   72,
+   85
+  ],
+  [
+   13,
+   25,
+   9,
+   72
+  ],
+  [
+   14,
+   25,
+   72,
+   83
+  ],
+  [
+   17,
+   25,
+   12,
+   72
+  ],
+  [
+   21,
+   25,
+   20,
+   72
+  ],
+  [
+   23,
+   25,
+   72,
+   84
+  ],
+  [
+   25,
+   25,
+   7,
+   72
+  ],
+  [
+   26,
+   25,
+   74,
+   86
+  ],
+  [
+   27,
+   25,
+   32,
+   74
+  ],
+  [
+   28,
+   25,
+   32,
+   74
+  ],
+  [
+   40,
+   25,
+   0,
+   3
+  ],
+  [
+   42,
+   25,
+   3,
+   50
+  ],
+  [
+   4,
+   26,
+   2,
+   14
+  ],
+  [
+   5,
+   26,
+   2,
+   14
+  ],
+  [
+   9,
+   26,
+   2,
+   26
+  ],
+  [
+   11,
+   26,
+   2,
+   85
+  ],
+  [
+   13,
+   26,
+   2,
+   9
+  ],
+  [
+   14,
+   26,
+   2,
+   83
+  ],
+  [
+   17,
+   26,
+   2,
+   12
+  ],
+  [
+   20,
+   26,
+   2,
+   72
+  ],
+  [
+   21,
+   26,
+   2,
+   20
+  ],
+  [
+   23,
+   26,
+   2,
+   84
+  ],
+  [
+   25,
+   26,
+   2,
+   7
+  ],
+  [
+   26,
+   26,
+   2,
+   86
+  ],
+  [
+   27,
+   26,
+   2,
+   74
+  ],
+  [
+   28,
+   26,
+   2,
+   32
+  ],
+  [
+   29,
+   26,
+   2,
+   10
+  ],
+  [
+   31,
+   26,
+   2,
+   24
+  ],
+  [
+   33,
+   26,
+   2,
+   5
+  ],
+  [
+   38,
+   26,
+   2,
+   46
+  ],
+  [
+   39,
+   26,
+   0,
+   2
+  ],
+  [
+   40,
+   26,
+   0,
+   2
+  ],
+  [
+   21,
+   27,
+   20,
+   53
+  ],
+  [
+   25,
+   27,
+   7,
+   53
+  ],
+  [
+   32,
+   27,
+   24,
+   71
+  ],
+  [
+   33,
+   27,
+   5,
+   24
+  ],
+  [
+   39,
+   27,
+   0,
+   62
+  ],
+  [
+   13,
+   28,
+   9,
+   52
+  ],
+  [
+   17,
+   28,
+   12,
+   52
+  ],
+  [
+   25,
+   28,
+   7,
+   51
+  ],
+  [
+   29,
+   28,
+   10,
+   51
+  ],
+  [
+   33,
+   28,
+   5,
+   24
+  ],
+  [
+   1,
+   29,
+   14,
+   28
+  ],
+  [
+   25,
+   29,
+   7,
+   41
+  ],
+  [
+   29,
+   29,
+   10,
+   41
+  ],
+  [
+   39,
+   29,
+   0,
+   24
+  ],
+  [
+   40,
+   29,
+   0,
+   49
+  ],
+  [
+   9,
+   30,
+   26,
+   66
+  ],
+  [
+   13,
+   30,
+   9,
+   54
+  ],
+  [
+   17,
+   30,
+   12,
+   54
+  ],
+  [
+   21,
+   30,
+   20,
+   47
+  ],
+  [
+   25,
+   30,
+   7,
+   47
+  ],
+  [
+   39,
+   30,
+   0,
+   24
+  ],
+  [
+   40,
+   30,
+   0,
+   24
+  ],
+  [
+   13,
+   31,
+   9,
+   58
+  ],
+  [
+   17,
+   31,
+   12,
+   43
+  ],
+  [
+   21,
+   31,
+   20,
+   43
+  ],
+  [
+   25,
+   31,
+   7,
+   64
+  ],
+  [
+   26,
+   31,
+   64,
+   69
+  ],
+  [
+   27,
+   31,
+   64,
+   69
+  ]
+ ],
+ "places": [
+  {
+   "x": 22,
+   "y": 21,
+   "name": "Cathedral Square",
+   "what": "Cathedral Square and Christ Church Cathedral, in the heart of the city, on Colombo Street"
+  },
+  {
+   "x": 20,
+   "y": 11,
+   "name": "Tūranga",
+   "what": "Tūranga, the central library on Cathedral Square, on Colombo Street"
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "name": "Christchurch Art Gallery",
+   "what": "Christchurch Art Gallery Te Puna o Waiwhetū, on Worcester Boulevard"
+  },
+  {
+   "x": 1,
+   "y": 20,
+   "name": "Christchurch Botanic Gardens",
+   "what": "the Christchurch Botanic Gardens, beside Hagley Park, on Riccarton Avenue"
+  },
+  {
+   "x": 14,
+   "y": 21,
+   "name": "Canterbury Earthquake National Memorial",
+   "what": "the Canterbury Earthquake National Memorial, Oi Manawa, beside the river. A quiet place to remember, on Cambridge Terrace"
+  },
+  {
+   "x": 9,
+   "y": 22,
+   "name": "Antigua Boat Sheds",
+   "what": "the Antigua Boat Sheds, where you can hire a punt or canoe on the Avon River, Ōtākaro, on Cambridge Terrace"
+  },
+  {
+   "x": 30,
+   "y": 19,
+   "name": "the Cardboard Cathedral",
+   "what": "the Cardboard Cathedral, by Latimer Square, on Hereford Street"
+  },
+  {
+   "x": 35,
+   "y": 25,
+   "name": "Bombay Bazaar",
+   "what": "Bombay Bazaar, a supermarket, on Tuam Street"
+  },
+  {
+   "x": 22,
+   "y": 23,
+   "name": "FreshChoice",
+   "what": "FreshChoice, a supermarket, on Lichfield Street"
+  },
+  {
+   "x": 19,
+   "y": 23,
+   "name": "Guthrey Centre",
+   "what": "Guthrey Centre, a shopping centre, on Tuam Street"
+  },
+  {
+   "x": 20,
+   "y": 30,
+   "name": "South City Shopping Centre",
+   "what": "South City Shopping Centre, a shopping centre, on Colombo Street"
+  },
+  {
+   "x": 30,
+   "y": 29,
+   "name": "ARA Library",
+   "what": "ARA Library, a library, on Madras Street"
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "name": "Canterbury Museum Pop-Up",
+   "what": "Canterbury Museum Pop-Up, a museum, on Gloucester Street"
+  },
+  {
+   "x": 6,
+   "y": 22,
+   "name": "Christchurch Hospital",
+   "what": "Christchurch Hospital, a hospital, on Riccarton Avenue"
+  },
+  {
+   "x": 8,
+   "y": 25,
+   "name": "Christchurch Outpatients",
+   "what": "Christchurch Outpatients, a hospital, on Antigua Street"
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "name": "Our City O-Tautahi",
+   "what": "Our City O-Tautahi, a museum, on Cathedral Square"
+  },
+  {
+   "x": 29,
+   "y": 16,
+   "name": "Latimer Square",
+   "what": "Latimer Square, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 4,
+   "y": 11,
+   "name": "Hagley Park North",
+   "what": "Hagley Park North, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 2,
+   "y": 25,
+   "name": "Hagley Park South",
+   "what": "Hagley Park South, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "name": "Moa Reserve",
+   "what": "Moa Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 13,
+   "y": 10,
+   "name": "Cranmer Square",
+   "what": "Cranmer Square, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 38,
+   "y": 4,
+   "name": "Avon Corridor 1",
+   "what": "Avon Corridor 1, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 19,
+   "y": 10,
+   "name": "Avon River Precinct",
+   "what": "Avon River Precinct, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 26,
+   "y": 13,
+   "name": "Rauora Park",
+   "what": "Rauora Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "name": "Cultivate Christchurch",
+   "what": "Cultivate Christchurch, a park with long grass",
+   "walk": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 22,
+   "y": 13,
+   "to": "gym",
+   "name": "the Champion Arena, Armagh Street"
+  },
+  {
+   "x": 22,
+   "y": 15,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Colombo Street"
+  },
+  {
+   "x": 24,
+   "y": 17,
+   "to": "dairy",
+   "name": "the dairy, Manchester Street"
+  },
+  {
+   "x": 23,
+   "y": 19,
+   "to": "cafe",
+   "name": "the café, Cashel Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

@@ -387,7 +387,7 @@ extension GameApp {
     public func openShop(_ kind: String, then: @escaping () -> Void = {}) {
         sfx("shop_bell")
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
-        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : "Clinic shop"
+        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : "Clinic shop"
         let m = MenuScreen(self, title, [], intro: "You have $\(d.money). Enter buys one. I describes an item.")
         m.builder = { [unowned self] in
             stock.map { id in

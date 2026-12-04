@@ -1,0 +1,950 @@
+{
+ "id": "taupo",
+ "name": "Taupō",
+ "width": 44,
+ "height": 35,
+ "metresPerSquare": 50,
+ "center": [
+  -38.6885,
+  176.0725
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hh,\"hhhhhhhhh\"hhhrhhhhhrrrrrrhhhhhhhhrhhrrrh",
+  "hh\"\"hhhhhhhh\"hh\",rrhrrrrhhhhrhhhhhhhrrrrrhhh",
+  "hhhhhhhhhhhhh\"\",\"rrrrrhrrhhhrhhhhrrrrhhhrhhh",
+  "hhhhhhhhhhhh\"\",\"\"rhrhrrhrhhhrrrrrrrhhhrrrhhh",
+  "hhhhhhhhhhhh\",\"\",rhrrhrhrhrrrrrrhrhrrrrhrrhh",
+  "hhhhhhhhhhhh,\"\",\"rhYrhrrrrrhrhrrhrrrhhhhhrhh",
+  "hhhhhhhhhhhh\"\"rrrrrrrrrrhrrhrrrrhrhhhhhhhrhh",
+  "hhhhhhhhhhhhrrr\",\"rrrrhrhrhrrhrrrrrrhhhhhrrh",
+  "hhhhhhhhhhhhrr\",\"rr3rrrrrrhrhhrhrhhrrrrrhhrh",
+  "hhhhhhhhhhhYrr,\"\"rrhrYrhrrrrrrrhrhrhhrrrrrrh",
+  "hhhhhhhhhhhhrrr\",rrrrhrYrhhrhrrrrhrrrrrhhhhh",
+  "hhhhhhhhYhrrrhrY\"rYhrrrrrhrrhrhrrrhhhrrrrrhh",
+  "hhhhhhhhrrrhrrrhrrrrhrrhrrrrrrhrhrrrrr,hhrrh",
+  "hhhhhhhhrrh\"Yrrrrr1rrrrrhhrrrrrrhhhhrrrrrhhh",
+  "hhhhhhhhhrrhhYrrrrrhhrDrrrrhhhrrrrrrrhhhrrrh",
+  "hhhhhhhhhhrrh\",YrDrrrrrYhrrrrrrhhhhrrrrrhhhh",
+  "hhhhhhhhhhhrrr\"rrrhhrDrrrr\"\",hrhhhhrrhhrrrrh",
+  "hhhhhhhhhhhhhrrrhrrrrrhhhrrrrrrhhhhrrrrhhhhh",
+  "hhhhhhhhhhhhhhrrrYhYrrrrrrhhhrrrrrhrhhrrrrrh",
+  "hhhhhhhhhhhhhhhhrrrrrYhhrrrrrrhhrrrrrrhhrrhh",
+  "hhhhhhhhhhhhhhhhhh,rrrrrrhhhrrhrrhhhhrrrrrrh",
+  "hhhhhhhhhhhhhhhhhhhrr2hrrrrrrrhrhhhhrrhrrhrh",
+  "hhhhhhhhhhhhhhhhhhh=rrrrrhhrrrrrhhrrrrhhrhrh",
+  "hhhhhhhhhhhhhhhhhhh~==rrrrrhr\",rrrrhhrhhrrrh",
+  "hhhhhhhhhhhhhhhhhhh~~~=rrrrrr,\"rrrrrhrrrrrhh",
+  "hhhhhhhhhhhhhhhhhhh~~~~==rrrrrrrhhhrhrrrhrrh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~=rrrrhhhhhrrrrrhhrh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~=rrhhhhrrrrhhrhrrh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~~=rrrrrrhhrrhrrrhh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~~~==rrhhhhrrrrrhhh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~~~~~=rrhrrrrrhrrhh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~=rrrhhhrhhrhh",
+  "hhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~=rrhhhrrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Spa Road",
+  "Lake Terrace",
+  "Tongariro Street",
+  "Tītīraupenga Street",
+  "Tamamutu Street",
+  "Te Heuheu Street",
+  "Rifle Range Road",
+  "Ruapehu Street",
+  "Mere Road",
+  "Kaimanawa Street",
+  "Roberts Street",
+  "Scannell Street",
+  "Tui Street",
+  "Tūwharetoa Street",
+  "Ferry Road",
+  "Horomātangi Street",
+  "Kiwi Street",
+  "Redoubt Street",
+  "Heathcote Street",
+  "Kākā Street",
+  "Pāora Hapi Street",
+  "Story Place",
+  "Wheretia Street",
+  "Huia Street",
+  "Motutaiko Street",
+  "Laughton Street",
+  "Tonga Street",
+  "Waikato Street",
+  "Rawhiti Street",
+  "Taniwha Street",
+  "Williams Street",
+  "Fletcher Street",
+  "Northcroft Street",
+  "Oruanui Street",
+  "Ōpepe Street",
+  "Gascoigne Street",
+  "Nukuhau Street",
+  "Runanga Street",
+  "Gillies Avenue",
+  "Motutāhae Street"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............................................",
+  ".................2.....rrrrry........D..000.",
+  ".................22.rrrr....y.......00000...",
+  ".................22rrx.BB...y....0000...q...",
+  ".................2.A.xx.B...yy00009...ssq...",
+  ".................2.AA.x.B.00000o.9.ssss.qq..",
+  ".................2..A.x0000.3.oo.9ss.....q..",
+  "..............hhh2200000.tt.3bbb.9.......q..",
+  "............hhh...00kk.7.t.33.ob99bb.....qq.",
+  "............hl...22.zk77kk.3..o.9..bbbbb..q.",
+  "............hl...22.z.7.tkk3kko.9.p..iibbbb.",
+  "............hll..2444.7.t..3.kk99.pppip.....",
+  "..........hhh.l..2..44444.33.o.9mm...ipppp..",
+  "........eee.lll.22ff.77.4434oo.9.mmmmi...pp.",
+  "........ee...lll22.ff7ff..344444....iimmm...",
+  ".........ee...ll255..7.ff33...944444i...mmm.",
+  "..........ee....2.55555..3ffff9....44444....",
+  "...........eee.22d..7.5553....9....ii..4444.",
+  ".............ee2.ddd7d...355559....iuuu.....",
+  "..............e2a...7ddd33...55555.i..uuu66.",
+  "................aaa77...3dddd9..v55555..66..",
+  "...................7aaaa3...d9.vv....5556CC.",
+  "...................11..a3aaa99.v....66.88.C.",
+  "....................11133..a9aaa..666g..8.C.",
+  "......................11www.9..aa66..g..88c.",
+  ".......................111ww9..666jj.ggcc8..",
+  ".........................1199666...j.ccc.88.",
+  "..........................1166.....cccgg..8.",
+  "...........................11....cccj..g.n8.",
+  "............................111ccc..jj.ggn..",
+  "..............................11....njnng...",
+  "...............................11.nnnjj.gg..",
+  "................................11n...j..g..",
+  ".................................11...jj....",
+  "............................................"
+ ],
+ "corners": [
+  [
+   27,
+   1,
+   27,
+   34
+  ],
+  [
+   21,
+   2,
+   27,
+   33
+  ],
+  [
+   23,
+   2,
+   27,
+   37
+  ],
+  [
+   37,
+   2,
+   0,
+   39
+  ],
+  [
+   38,
+   2,
+   0,
+   39
+  ],
+  [
+   40,
+   2,
+   0,
+   26
+  ],
+  [
+   19,
+   3,
+   27,
+   36
+  ],
+  [
+   33,
+   3,
+   0,
+   9
+  ],
+  [
+   34,
+   3,
+   0,
+   9
+  ],
+  [
+   31,
+   4,
+   0,
+   24
+  ],
+  [
+   33,
+   4,
+   0,
+   9
+  ],
+  [
+   40,
+   4,
+   26,
+   28
+  ],
+  [
+   28,
+   5,
+   0,
+   3
+  ],
+  [
+   29,
+   5,
+   0,
+   34
+  ],
+  [
+   23,
+   6,
+   0,
+   7
+  ],
+  [
+   24,
+   6,
+   0,
+   37
+  ],
+  [
+   26,
+   6,
+   0,
+   29
+  ],
+  [
+   28,
+   6,
+   3,
+   11
+  ],
+  [
+   33,
+   6,
+   9,
+   28
+  ],
+  [
+   17,
+   7,
+   2,
+   17
+  ],
+  [
+   20,
+   7,
+   0,
+   35
+  ],
+  [
+   22,
+   7,
+   0,
+   33
+  ],
+  [
+   23,
+   7,
+   0,
+   7
+  ],
+  [
+   28,
+   7,
+   3,
+   11
+  ],
+  [
+   30,
+   7,
+   11,
+   24
+  ],
+  [
+   13,
+   8,
+   17,
+   21
+  ],
+  [
+   18,
+   8,
+   0,
+   2
+  ],
+  [
+   20,
+   8,
+   20,
+   35
+  ],
+  [
+   32,
+   8,
+   9,
+   11
+  ],
+  [
+   33,
+   8,
+   9,
+   11
+  ],
+  [
+   22,
+   9,
+   7,
+   20
+  ],
+  [
+   23,
+   9,
+   7,
+   20
+  ],
+  [
+   25,
+   9,
+   20,
+   29
+  ],
+  [
+   38,
+   9,
+   11,
+   18
+  ],
+  [
+   25,
+   10,
+   20,
+   29
+  ],
+  [
+   27,
+   10,
+   3,
+   20
+  ],
+  [
+   29,
+   10,
+   20,
+   24
+  ],
+  [
+   42,
+   10,
+   11,
+   26
+  ],
+  [
+   17,
+   11,
+   2,
+   4
+  ],
+  [
+   19,
+   11,
+   4,
+   35
+  ],
+  [
+   20,
+   11,
+   4,
+   35
+  ],
+  [
+   29,
+   11,
+   20,
+   24
+  ],
+  [
+   31,
+   11,
+   9,
+   20
+  ],
+  [
+   37,
+   11,
+   18,
+   25
+  ],
+  [
+   22,
+   12,
+   4,
+   7
+  ],
+  [
+   24,
+   12,
+   4,
+   29
+  ],
+  [
+   31,
+   12,
+   9,
+   22
+  ],
+  [
+   9,
+   13,
+   14,
+   17
+  ],
+  [
+   10,
+   13,
+   14,
+   17
+  ],
+  [
+   17,
+   13,
+   2,
+   15
+  ],
+  [
+   24,
+   13,
+   4,
+   29
+  ],
+  [
+   26,
+   13,
+   3,
+   4
+  ],
+  [
+   9,
+   14,
+   14,
+   17
+  ],
+  [
+   21,
+   14,
+   7,
+   15
+  ],
+  [
+   28,
+   14,
+   4,
+   24
+  ],
+  [
+   31,
+   14,
+   4,
+   9
+  ],
+  [
+   36,
+   14,
+   18,
+   22
+  ],
+  [
+   37,
+   14,
+   18,
+   22
+  ],
+  [
+   16,
+   15,
+   2,
+   5
+  ],
+  [
+   25,
+   15,
+   3,
+   15
+  ],
+  [
+   26,
+   15,
+   3,
+   15
+  ],
+  [
+   31,
+   15,
+   4,
+   9
+  ],
+  [
+   20,
+   16,
+   5,
+   7
+  ],
+  [
+   21,
+   16,
+   5,
+   7
+  ],
+  [
+   30,
+   16,
+   9,
+   15
+  ],
+  [
+   36,
+   16,
+   4,
+   18
+  ],
+  [
+   15,
+   17,
+   2,
+   13
+  ],
+  [
+   16,
+   17,
+   2,
+   13
+  ],
+  [
+   25,
+   17,
+   3,
+   5
+  ],
+  [
+   15,
+   18,
+   2,
+   14
+  ],
+  [
+   20,
+   18,
+   7,
+   13
+  ],
+  [
+   25,
+   18,
+   3,
+   5
+  ],
+  [
+   29,
+   18,
+   5,
+   9
+  ],
+  [
+   35,
+   18,
+   18,
+   30
+  ],
+  [
+   15,
+   19,
+   2,
+   10
+  ],
+  [
+   24,
+   19,
+   3,
+   13
+  ],
+  [
+   29,
+   19,
+   5,
+   9
+  ],
+  [
+   32,
+   19,
+   5,
+   31
+  ],
+  [
+   19,
+   20,
+   7,
+   10
+  ],
+  [
+   20,
+   20,
+   7,
+   10
+  ],
+  [
+   24,
+   20,
+   3,
+   13
+  ],
+  [
+   35,
+   20,
+   5,
+   18
+  ],
+  [
+   40,
+   20,
+   6,
+   30
+  ],
+  [
+   41,
+   20,
+   6,
+   38
+  ],
+  [
+   29,
+   21,
+   9,
+   13
+  ],
+  [
+   37,
+   21,
+   5,
+   6
+  ],
+  [
+   38,
+   21,
+   5,
+   6
+  ],
+  [
+   39,
+   21,
+   5,
+   6
+  ],
+  [
+   19,
+   22,
+   1,
+   7
+  ],
+  [
+   24,
+   22,
+   3,
+   10
+  ],
+  [
+   36,
+   22,
+   6,
+   16
+  ],
+  [
+   28,
+   23,
+   9,
+   10
+  ],
+  [
+   31,
+   23,
+   10,
+   31
+  ],
+  [
+   36,
+   23,
+   6,
+   16
+  ],
+  [
+   23,
+   24,
+   1,
+   3
+  ],
+  [
+   31,
+   24,
+   10,
+   31
+  ],
+  [
+   33,
+   24,
+   6,
+   10
+  ],
+  [
+   34,
+   24,
+   6,
+   19
+  ],
+  [
+   41,
+   24,
+   8,
+   12
+  ],
+  [
+   28,
+   25,
+   9,
+   32
+  ],
+  [
+   41,
+   25,
+   8,
+   12
+  ],
+  [
+   38,
+   26,
+   12,
+   16
+  ],
+  [
+   27,
+   27,
+   1,
+   9
+  ],
+  [
+   35,
+   27,
+   12,
+   19
+  ],
+  [
+   36,
+   27,
+   12,
+   19
+  ],
+  [
+   27,
+   28,
+   1,
+   6
+  ],
+  [
+   28,
+   28,
+   1,
+   6
+  ],
+  [
+   42,
+   28,
+   8,
+   23
+  ],
+  [
+   39,
+   29,
+   16,
+   23
+  ],
+  [
+   40,
+   29,
+   16,
+   23
+  ],
+  [
+   30,
+   30,
+   1,
+   12
+  ],
+  [
+   31,
+   30,
+   1,
+   12
+  ],
+  [
+   37,
+   30,
+   19,
+   23
+  ],
+  [
+   33,
+   32,
+   1,
+   23
+  ]
+ ],
+ "places": [
+  {
+   "x": 12,
+   "y": 14,
+   "name": "Taupō Museum",
+   "what": "Taupō Museum and Art Gallery, on Story Place"
+  },
+  {
+   "x": 21,
+   "y": 20,
+   "name": "the DC-3 at McDonald’s",
+   "what": "a real Douglas DC-3 aeroplane parked at McDonald’s, a Taupō favourite, on Ruapehu Street"
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "name": "Great Lake Centre",
+   "what": "the Great Lake Centre, the town’s theatre and events centre, on Story Place"
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "name": "Lake Taupō Marina",
+   "what": "Lake Taupō Marina, the boat harbour, on Redoubt Street"
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "name": "PAK'nSAVE",
+   "what": "PAK'nSAVE, a supermarket, on Taniwha Street"
+  },
+  {
+   "x": 19,
+   "y": 6,
+   "name": "Woolworths",
+   "what": "Woolworths, a supermarket, on Nukuhau Street"
+  },
+  {
+   "x": 15,
+   "y": 16,
+   "name": "Taupō Public Library",
+   "what": "Taupō Public Library, a library, on Story Place"
+  },
+  {
+   "x": 19,
+   "y": 19,
+   "name": "Coolest McDonald's in the world",
+   "what": "Coolest McDonald's in the world, a visitor centre, on Ruapehu Street"
+  },
+  {
+   "x": 17,
+   "y": 19,
+   "name": "Farmers",
+   "what": "Farmers, a department store, on Roberts Street"
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "name": "I Station",
+   "what": "I Station, a visitor centre, on Story Place"
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "name": "Smiths City",
+   "what": "Smiths City, a department store, on Ruapehu Street"
+  },
+  {
+   "x": 23,
+   "y": 16,
+   "name": "Taupō District Council",
+   "what": "Taupō District Council, a council building, on Horomātangi Street"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "name": "Te Rangiita Marae",
+   "what": "Te Rangiita Marae, a marae, on Ferry Road"
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "name": "Artofact Gallery",
+   "what": "Artofact Gallery, a gallery, on Tongariro Street"
+  },
+  {
+   "x": 29,
+   "y": 24,
+   "name": "Kaimanawa Reserve",
+   "what": "Kaimanawa Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "name": "Tongariro North Domain",
+   "what": "Tongariro North Domain, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "name": "Riverside Park",
+   "what": "Riverside Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 14,
+   "y": 17,
+   "name": "Tongariro South Domain",
+   "what": "Tongariro South Domain, a park with long grass",
+   "walk": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 22,
+   "y": 15,
+   "to": "dairy",
+   "name": "the dairy, Ruapehu Street"
+  },
+  {
+   "x": 17,
+   "y": 16,
+   "to": "cafe",
+   "name": "the café, Tongariro Street"
+  },
+  {
+   "x": 21,
+   "y": 17,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Te Heuheu Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

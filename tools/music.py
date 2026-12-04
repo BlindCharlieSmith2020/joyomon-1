@@ -278,6 +278,15 @@ TRACKS = {
     'mus_battle_trainer': dict(bpm=156, root=62, mode='dorian', prog=[0, 6, 5, 6, 0, 3, 4, 4], bars=16, lead='synth', bass='pulse', drums='battle', seed=171, density=1.4),
     'mus_battle_gym': dict(bpm=162, root=55, mode='harmonic', prog=[0, 5, 3, 4], bars=16, lead='brass', arp='synth', arp_step=0.25, bass='pulse', drums='battle', seed=181, density=1.3, lead_oct=12),
     'mus_battle_legend': dict(bpm=132, root=61, mode='minor', prog=[0, 5, 6, 4], bars=16, lead='strings', pad_inst='strings', arp='bell', bass='long', drums='epic', seed=191, room=0.6, lead_oct=12),
+    'mus_whangarei_city': dict(bpm=108, root=65, mode='mixolydian', prog=[0, 3, 4, 0, 6, 3, 4, 4], bars=16, lead='pluck', arp='marimba', arp_step=0.5, bass='walk', drums='pop', seed=211, density=1.0),
+    'mus_trading': dict(bpm=94, root=62, mode='major', prog=[0, 3, 1, 4], bars=8, lead='marimba', bass='root', drums='shaker', seed=221, room=0.35),
+    'mus_plateau': dict(bpm=80, root=63, mode='dorian', prog=[0, 3, 6, 0], bars=16, lead='flute', arp='celesta', arp_step=0.5, bass='long', drums='soft', seed=231, room=0.7, density=0.8),
+    'mus_rangitikei': dict(bpm=104, root=60, mode='major', prog=[0, 4, 3, 4], bars=16, lead='pluck', bass='walk', drums='shaker', seed=241, density=0.9),
+    'mus_taranaki': dict(bpm=90, root=64, mode='mixolydian', prog=[0, 6, 3, 0], bars=16, lead='strings', arp='pluck', arp_step=0.5, bass='root', drums='soft', seed=251, room=0.6),
+    'mus_bayofplenty': dict(bpm=112, root=67, mode='major', prog=[0, 5, 3, 4], bars=16, lead='marimba', arp='pluck', arp_step=0.25, bass='pulse', drums='shaker', seed=261, density=1.1),
+    'mus_nelson': dict(bpm=98, root=62, mode='lydian', prog=[0, 1, 4, 0], bars=16, lead='bell', arp='pluck', arp_step=0.5, bass='root', drums='soft', seed=271, room=0.5),
+    'mus_christchurch': dict(bpm=110, root=60, mode='dorian', prog=[0, 3, 4, 6], bars=16, lead='piano', pad_inst='strings', bass='walk', drums='pop', seed=281, density=1.0),
+    'mus_cup': dict(bpm=166, root=57, mode='harmonic', prog=[0, 6, 5, 4], bars=16, lead='synth', arp='bell', arp_step=0.25, bass='pulse', drums='epic', seed=291, density=1.4, lead_oct=12),
     'mus_battle_villain': dict(bpm=148, root=58, mode='phrygian', prog=[0, 1, 0, 6], bars=16, lead='brass', bass='pulse', drums='battle', seed=201, density=1.2, lead_oct=0),
 }
 
