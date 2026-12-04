@@ -1,0 +1,8 @@
+*.xcodeproj
+Generated/
+xcbuild/
+ipa/
+*.ipa
+.build/
+Core/.build/
+__pycache__/

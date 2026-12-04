@@ -1,0 +1,978 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Playing the game: walking the overworld, talking, story scripts, encounters, travel, the clock, needs and
+// world sounds. Battles are in GameBattle.swift and the menus in GameMenus.swift.
+import Foundation
+
+public let BADGE_NAMES = ["Kauri", "Cone", "Geyser", "Summit", "Gale", "Tide", "Fiord", "Aurora"]
+public let STARTERS = ["kiwipi", "tuataraegg", "hoihochick"]
+
+// MARK: - the overworld screen
+
+public final class ExploreScreen: Screen {
+    var held: Dir?
+    var heldShift = false
+    var stepWait = 0.0
+    var path: [P] = []
+    var pathGoal: String?
+    var lastBump = ""
+    var poiIndex = -1
+    var footN = 0
+    var lastTrigger: String?
+    var reminderBand: [String: Int] = [:]
+    var careBand: [String: Int] = [:]
+    public var busy = false
+
+    public override var context: InputContext { .explore }
+    public override func title() -> String { app.currentMap.name }
+
+    public override func onShow() {
+        app.enterMapAudio()
+        app.updateLoops()
+        app.say(app.whereText(short: true), true)
+        app.checkChapter()
+    }
+
+    public func releaseHeld() { held = nil; path = [] }
+
+    public override func key(_ ev: KeyEvent) {
+        if !path.isEmpty && ev.k != .speakCurrent { path = []; app.say("Stopped.", true) }
+        switch ev.k {
+        case .up, .down, .left, .right:
+            let dir: Dir = ev.k == .up ? .north : ev.k == .down ? .south : ev.k == .left ? .west : .east
+            if ev.shift {
+                app.d.facing = dir
+                app.say("Facing \(dir.rawValue). \(app.aheadText())", true)
+                return
+            }
+            held = dir
+            stepWait = 0
+            app.tryStep(dir)
+            stepWait = app.stepInterval
+        case .enter, .space: app.interact()
+        case .escape: app.openPauseMenu()
+        case .f1: app.showHelp()
+        case .ctrl: app.host?.stopSpeech()
+        case .speakCurrent: app.say(app.lastExploreText.isEmpty ? app.whereText(short: false) : app.lastExploreText, true)
+        case .char("l"): app.say(app.lookAround(), true)
+        case .char("c"): app.say(app.whereText(short: false), true)
+        case .char("o"): app.say(app.objectiveText(), true)
+        case .char("t"): app.say("It's \(app.d.timeText). " + (app.d.night ? "It's night." : "It's daytime.") + " Money: $\(app.d.money).", true)
+        case .char("n"): app.say(app.d.needs.statusText(), true)
+        case .char("k"): app.say(app.teamQuickText(), true)
+        case .char("v"): app.say(app.scanText(), true)
+        case .char("["), .char("]"): cyclePoi(ev.k == .char("]") ? 1 : -1)
+        case .char("g"): walkToPoi()
+        case .char("r"):
+            if ev.shift { app.push(Reader(app, "Recent messages", Array(app.history.suffix(30).reversed()))) }
+            else { app.say(app.caption, true) }
+        case .char("m"): app.openPauseMenu()
+        case .char("b"): app.openBag()
+        case .char("p"): app.openTeam()
+        case .char("s"): app.saveGame()
+        default: break
+        }
+    }
+
+    public override func keyUp(_ ev: KeyEvent) {
+        switch ev.k {
+        case .up, .down, .left, .right:
+            let dir: Dir = ev.k == .up ? .north : ev.k == .down ? .south : ev.k == .left ? .west : .east
+            if held == dir { held = nil }
+        default: break
+        }
+    }
+
+    public override func update(_ dt: Double) {
+        guard app.stack.last === self else { held = nil; return }
+        stepWait -= dt
+        if stepWait > 0 { return }
+        if !path.isEmpty {
+            let next = path.removeFirst()
+            let delta = next - app.pos
+            let dir = Dir.allCases.first { $0.delta == delta } ?? .north
+            if !app.tryStep(dir) { path = [] }
+            stepWait = app.stepInterval
+            if path.isEmpty, let g = pathGoal { pathGoal = nil; app.say("You've reached \(g). \(app.aheadText())", false) }
+            return
+        }
+        if let h = held {
+            app.tryStep(h)
+            stepWait = app.stepInterval
+        }
+    }
+
+    func cyclePoi(_ d: Int) {
+        let list = app.pointsOfInterest()
+        guard !list.isEmpty else { app.say("Nothing nearby.", true); return }
+        poiIndex = ((poiIndex + d) % list.count + list.count) % list.count
+        let p = list[poiIndex]
+        app.sfx("poi_ping", pan: app.panFor(p.at))
+        app.say("\(p.name), \(describeOffset(p.at - app.pos)). \(poiIndex + 1) of \(list.count). Press G to walk there.", true)
+    }
+
+    func walkToPoi() {
+        let list = app.pointsOfInterest()
+        guard !list.isEmpty else { app.say("Nothing nearby to walk to. Use left and right brackets to pick something first.", true); return }
+        if poiIndex < 0 || poiIndex >= list.count { poiIndex = 0 }
+        let target = list[poiIndex]
+        guard let route = app.findPath(to: target.at, enterIt: target.walkInto) else {
+            app.say("You can't find a way to \(target.name) from here.", true); return
+        }
+        if route.isEmpty { app.say("You're already at \(target.name). \(app.aheadText())", true); return }
+        path = route
+        pathGoal = target.name
+        app.say("Walking to \(target.name). Press any key to stop.", true)
+        stepWait = 0
+    }
+}
+
+public struct Poi {
+    public let name: String
+    public let at: P
+    public let walkInto: Bool
+}
+
+// MARK: - the world
+
+extension GameApp {
+    public var currentMap: GameMap { World.maps[d.map] ?? World.map("whangarei_home") }
+    public var pos: P {
+        get { P(d.x, d.y) }
+        set { d.x = newValue.x; d.y = newValue.y }
+    }
+    public var stepInterval: Double { self.set.needs != "off" && d.needs.slow ? 0.42 : 0.27 }
+
+    var lastExploreText: String { caption }
+
+    public func npcVisible(_ n: NPC) -> Bool {
+        if let s = n.showIf, !d.flags.contains(s) { return false }
+        if let h = n.hideIf, d.flags.contains(h) { return false }
+        return true
+    }
+
+    public func npcAt(_ p: P) -> (Character, NPC)? {
+        let m = currentMap
+        let t = m.tile(p)
+        guard t.isNumber, let n = m.npcs[t], npcVisible(n) else { return nil }
+        return (t, n)
+    }
+
+    public func blocked(_ p: P) -> Bool {
+        let t = currentMap.tile(p)
+        if t.isNumber { return npcAt(p) != nil }
+        return GameMap.solid.contains(t)
+    }
+
+    func fixtureName(_ t: Character) -> String {
+        if t == "Q" && d.map.hasSuffix("_clinic") { return "the clinic shop counter" }
+        if t == "F" && d.map.hasSuffix("_dairy") { return "the drinks fridge" }
+        return GameMap.tileName(t, indoor: currentMap.indoor)
+    }
+
+    public func panFor(_ p: P) -> Double { max(-1, min(1, Double(p.x - pos.x) / 5)) }
+
+    // MARK: entering maps
+
+    public func enterWorld() {
+        stack = []
+        let e = ExploreScreen(self)
+        push(e)
+    }
+
+    func enterMapAudio() {
+        let m = currentMap
+        music(m.music)
+        ambience(m.ambience)
+    }
+
+    public func whereText(short: Bool) -> String {
+        let m = currentMap
+        var s = "\(m.name)."
+        if !short {
+            s += " Column \(d.x + 1) of \(m.width), row \(d.y + 1) of \(m.height), facing \(d.facing.rawValue)."
+            if let town = m.town, !m.indoor || true { s += " " + regionText(town) }
+        }
+        s += " " + aheadText()
+        return s
+    }
+
+    func regionText(_ town: String) -> String {
+        let island = Story.towns.first { $0.id == town }?.island ?? ""
+        return island == "south" ? "Te Waipounamu, the South Island." : island == "rakiura" ? "Rakiura, Stewart Island." : "Te Ika-a-Māui, the North Island."
+    }
+
+    public func aheadText() -> String {
+        let p = pos + d.facing.delta
+        if let (_, n) = npcAt(p) { return "Ahead: \(n.what)." }
+        let t = currentMap.tile(p)
+        if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { return "Ahead: \(currentMap.warps[wi].name)." }
+        if t.isNumber { return "Ahead: \(GameMap.tileName(currentMap.indoor ? "." : ",", indoor: currentMap.indoor))." }
+        return "Ahead: \(fixtureName(t))."
+    }
+
+    public func lookAround() -> String {
+        var parts = [String]()
+        for dir in [Dir.north, .east, .south, .west] {
+            var desc = ""
+            for k in 1...6 {
+                let p = pos + P(dir.delta.x * k, dir.delta.y * k)
+                if let (_, n) = npcAt(p) { desc = "\(n.what), \(plural(k, "step"))"; break }
+                let t = currentMap.tile(p)
+                if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { desc = "\(currentMap.warps[wi].name), \(plural(k, "step"))"; break }
+                if GameMap.solid.contains(t) && !t.isNumber { desc = k == 1 ? "\(fixtureName(t)) right beside you" : "\(fixtureName(t)) after \(plural(k - 1, "step"))"; break }
+                if t == "\"" && k <= 2 { desc = "tall grass, \(plural(k, "step"))"; break }
+            }
+            if desc.isEmpty { desc = "open for at least 6 steps" }
+            parts.append("\(dir.rawValue.capitalized): \(desc)")
+        }
+        return parts.joined(separator: ". ") + ". Under your feet: \(GameMap.tileName(currentMap.tile(pos), indoor: currentMap.indoor))."
+    }
+
+    public func pointsOfInterest() -> [Poi] {
+        let m = currentMap
+        var out = [Poi]()
+        for (c, p) in m.npcPositions { if let n = m.npcs[c], npcVisible(n) { out.append(Poi(name: n.what, at: p, walkInto: false)) } }
+        for (i, p) in m.warpPositions.enumerated() where i < m.warps.count { out.append(Poi(name: m.warps[i].name, at: p, walkInto: true)) }
+        for (i, p) in m.signPositions.enumerated() { out.append(Poi(name: "sign \(i + 1)", at: p, walkInto: false)) }
+        let fixtures: [Character] = ["L", "H", "K", "B", "F", "C", "$", "Q", "P", "W"]
+        var seen = Set<Character>()
+        for (y, row) in m.rows.enumerated() {
+            for (x, t) in row.enumerated() where fixtures.contains(t) && !seen.contains(t) {
+                seen.insert(t)
+                out.append(Poi(name: fixtureName(t), at: P(x, y), walkInto: false))
+            }
+        }
+        if let g = nearest(Set(["\""]), radius: 30) { out.append(Poi(name: "tall grass", at: g, walkInto: true)) }
+        if let w = nearest(Set(["w"]), radius: 30) { out.append(Poi(name: "shallow water", at: w, walkInto: true)) }
+        func dist(_ p: P) -> Int { abs(p.x - pos.x) + abs(p.y - pos.y) }
+        return out.sorted { dist($0.at) != dist($1.at) ? dist($0.at) < dist($1.at) : $0.name < $1.name }
+    }
+
+    public func scanText() -> String {
+        let list = pointsOfInterest().prefix(8)
+        if list.isEmpty { return "Nothing nearby." }
+        return "Nearby: " + list.map { "\($0.name), \(describeOffset($0.at - pos))" }.joined(separator: ". ") + "."
+    }
+
+    func nearest(_ chars: Set<Character>, radius: Int) -> P? {
+        var best: P?, bd = Int.max
+        let m = currentMap
+        for y in max(0, pos.y - radius)...min(m.height - 1, pos.y + radius) {
+            for x in max(0, pos.x - radius)...min(m.width - 1, pos.x + radius) where chars.contains(m.rows[y][x]) {
+                let dd = abs(x - pos.x) + abs(y - pos.y)
+                if dd < bd { bd = dd; best = P(x, y) }
+            }
+        }
+        return best
+    }
+
+    /// Steps to reach a target: onto it (doors, grass) or next to it, facing it.
+    public func findPath(to target: P, enterIt: Bool) -> [P]? {
+        let m = currentMap
+        var goals = Set<P>()
+        if enterIt { goals.insert(target) } else {
+            for dir in Dir.allCases { let q = target + dir.delta; if !blocked(q) && !isDoor(q) || q == pos { goals.insert(q) } }
+        }
+        if goals.contains(pos) { if !enterIt { face(target) }; return [] }
+        var prev = [P: P]()
+        var queue = [pos]
+        var seen: Set<P> = [pos]
+        var found: P?
+        while !queue.isEmpty && found == nil {
+            let cur = queue.removeFirst()
+            for dir in Dir.allCases {
+                let n = cur + dir.delta
+                guard n.x >= 0, n.y >= 0, n.x < m.width, n.y < m.height, !seen.contains(n), !blocked(n) else { continue }
+                if isDoor(n) && !(enterIt && n == target) { continue }
+                seen.insert(n); prev[n] = cur
+                if goals.contains(n) { found = n; break }
+                queue.append(n)
+            }
+        }
+        guard var at = found else { return nil }
+        var route = [at]
+        while let p = prev[at], p != pos { route.append(p); at = p }
+        route.reverse()
+        if !enterIt { pendingFace = target }
+        return route
+    }
+
+    func isDoor(_ p: P) -> Bool { let t = currentMap.tile(p); return t == "D" || t == "E" }
+    func face(_ target: P) {
+        let dlt = target - pos
+        if let dir = Dir.allCases.first(where: { $0.delta == dlt }) { d.facing = dir }
+    }
+
+    // MARK: walking
+
+    @discardableResult
+    public func tryStep(_ dir: Dir) -> Bool {
+        d.facing = dir
+        let m = currentMap
+        let np = pos + dir.delta
+        let t = m.tile(np)
+        if let (_, n) = npcAt(np) {
+            bump("\(n.what) is in the way. Press Enter to talk.", "bump")
+            return false
+        }
+        if GameMap.solid.contains(t) && !t.isNumber {
+            bump(fixtureName(t).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
+            return false
+        }
+        if t == "D" || t == "E", let wi = m.warpIndex(np), wi < m.warps.count {
+            let w = m.warps[wi]
+            if let need = w.need, !d.flags.contains(need) {
+                bump(fill(w.blocked.isEmpty ? "You can't go that way yet." : w.blocked), "bump")
+                return false
+            }
+            warp(to: w.to, index: w.toIndex, via: w.name)
+            return true
+        }
+        lastBumpText = ""
+        pos = np
+        footstep(m.surface(t))
+        afterStep(t)
+        if let f = pendingFace, explore?.path.isEmpty ?? true { pendingFace = nil; face(f) }
+        return true
+    }
+
+    func bump(_ text: String, _ sound: String) {
+        sfx(sound)
+        haptic("bump")
+        if text != lastBumpText || now - lastBumpTime > 1.5 { say(text, true) }
+        lastBumpText = text
+        lastBumpTime = now
+    }
+
+    func footstep(_ surface: String) {
+        let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
+        let n = d.steps
+        sfx("step_\(s)_\(n % 3)", vol: 0.8)
+        if set.haptics || set.device_haptics {
+            hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
+        }
+        let prof: String? = ["mud", "snow", "tallgrass"].contains(s) ? s : nil
+        if set.haptic_triggers && prof != lastTriggerProfile { host?.triggerProfile(prof); lastTriggerProfile = prof }
+    }
+
+    func afterStep(_ t: Character) {
+        d.steps += 1
+        if d.steps % 2 == 0 { passTime(1, quiet: false) }
+        d.needs.step(rate: set.needsRate, cold: currentMap.warmth < 0.35)
+        for c in d.team { Care.step(c, rate: set.careRate) }
+        updateLoops()
+        if set.wall_sounds {
+            let ahead = pos + d.facing.delta
+            if GameMap.solid.contains(currentMap.tile(ahead)) && !currentMap.tile(ahead).isNumber { sfx("wall_near", pan: 0, vol: 0.35) }
+        }
+        // People next to you.
+        for dir in Dir.allCases {
+            if let (_, n) = npcAt(pos + dir.delta) {
+                sfx(n.sound ?? "npc_near", pan: Double(dir.delta.x) * 0.7, vol: 0.6)
+                break
+            }
+        }
+        if t == "\"" { sfx("step_tallgrass_\(d.steps % 3)", vol: 0.4) }
+        if runTriggers() { return }
+        if trainerSpots() { return }
+        if checkEncounter(t) { return }
+        needReminders()
+    }
+
+    public func passTime(_ minutes: Int, quiet: Bool = true) {
+        let wasNight = d.night
+        d.minutes += minutes
+        while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1 }
+        if !quiet && wasNight != d.night && explore != nil {
+            say(d.night ? "The sun has set. Night-time ManaMon are out now." : "The sun is up. Mōrena, it's morning.", false)
+        }
+    }
+
+    func needReminders() {
+        guard set.needs != "off" else { return }
+        for n in Needs.names where n != "mood" {
+            let v = d.needs.value(n)
+            let band = v < 10 ? 2 : v < 25 ? 1 : 0
+            let old = explore?.reminderBand[n] ?? 0
+            explore?.reminderBand[n] = band
+            if band > old {
+                let feel: [String: String] = ["hunger": "Your tummy rumbles.", "thirst": "Your mouth feels dry.", "energy": "You yawn. You're getting tired.",
+                                              "hygiene": "You feel a bit sticky and grubby.", "bladder": "You could really use a toilet."]
+                say((feel[n] ?? "") + " " + Needs.tip(n) + (d.needs.slow ? " You're walking a little slower until you take care of it." : ""), false)
+                return
+            }
+        }
+        guard set.care != "off" else { return }
+        for c in d.team {
+            let (need, v) = c.lowestNeed
+            let band = v < 15 ? 2 : v < 30 ? 1 : 0
+            let old = explore?.careBand[c.uid] ?? 0
+            explore?.careBand[c.uid] = band
+            if band > old {
+                sfx(c.sp.callKey, vol: 0.6)
+                say("\(c.name) nudges you. \(c.they.capitalized) \(c.careWord(v)) about \(need). Open your team and choose Care.", false)
+                return
+            }
+        }
+    }
+
+    // MARK: world sounds
+
+    public func updateLoops() {
+        let m = currentMap
+        var voices = [LoopVoice]()
+        let kinds: [(Set<Character>, String, Int)] = [(["~"], "loop_water", 7), (["g"], "loop_geyser", 8), (["f"], "loop_waterfall", 9), (["D", "E"], "loop_door", 3)]
+        for (chars, key, radius) in kinds {
+            if m.indoor && key != "loop_door" { continue }
+            if let p = nearest(chars, radius: radius) {
+                let dist = Double(abs(p.x - pos.x) + abs(p.y - pos.y))
+                let vol = (1 / (1 + 0.45 * dist)) * (key == "loop_door" ? 0.45 : 0.9)
+                voices.append(LoopVoice(id: key, key: key, pan: panFor(p), vol: vol))
+            }
+        }
+        host?.loops(voices)
+    }
+
+    // MARK: warps
+
+    public func warp(to mapId: String, index: Int, via: String? = nil, silent: Bool = false) {
+        guard let dest = World.maps[mapId] else { return }
+        let from = currentMap
+        if !silent { sfx(from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
+        let spots = dest.warpPositions
+        let p = index < spots.count ? spots[index] : P(1, 1)
+        d.map = mapId
+        pos = p
+        // Step off the doorway so you don't walk straight back out.
+        for dir in [d.facing, .south, .north, .east, .west] {
+            let q = p + dir.delta
+            if !blocked(q) && !isDoor(q) && q.x > 0 && q.y > 0 && q.x < dest.width - 1 && q.y < dest.height - 1 { pos = q; d.facing = dir; break }
+        }
+        var firstVisit = false
+        if let town = dest.town {
+            if !d.visited.contains(town) { firstVisit = true }
+            d.visited.insert(town)
+            d.flags.insert("visited_\(town)")
+        }
+        enterMapAudio()
+        updateLoops()
+        var text = dest.name + "."
+        if firstVisit, let town = dest.town, !dest.indoor { text += " Your first time in \(Story.townName(town)). " + regionText(town) }
+        if !silent { say(text + " " + aheadText(), true) }
+        save()
+    }
+
+    // MARK: interacting
+
+    public func interact() {
+        let ahead = pos + d.facing.delta
+        let m = currentMap
+        if let (_, n) = npcAt(ahead) { talk(n); return }
+        let t = m.tile(ahead)
+        // Talk across a counter.
+        if ["C", "$", "Q"].contains(t), let (_, n) = npcAt(ahead + d.facing.delta), t != "C" { talk(n); return }
+        switch t {
+        case "S":
+            sfx("sign_read")
+            let i = m.signIndex(ahead) ?? 0
+            say("The sign says: " + (i < m.signs.count ? m.signs[i] : "Kia ora!"), true)
+        case "C": clinicCounter()
+        case "$": openShop("dairy")
+        case "Q": openShop(d.map.hasSuffix("_clinic") ? "clinic" : "cafe")
+        case "P": openStorage()
+        case "L": startActivity(Activities.toilet)
+        case "H": startActivity(Activities.shower)
+        case "K": basinMenu()
+        case "B": bedMenu()
+        case "F": d.map.hasSuffix("_dairy") ? openShop("dairy") : kitchenMenu()
+        case "W": wardrobeMenu()
+        case "A": say("A table. You sit for a moment and catch your breath.", true); d.needs.add("energy", 2)
+        case "D", "E":
+            if let wi = m.warpIndex(ahead), wi < m.warps.count { say("\(m.warps[wi].name.capitalizedFirst). Walk into it to go through.", true) }
+        case "~": say("Deep water. You'd need a boat to cross it.", true)
+        case "w": say("Shallow water. You can wade through it, and water ManaMon live here.", true)
+        case "g": sfx("loop_geyser"); say("A geyser vent hisses and steams. Too hot to touch!", true)
+        case "f": say("A waterfall thunders down the rocks.", true)
+        case "T": say("Trees. Native bush, thick and green.", true)
+        default: say("Nothing there. " + aheadText(), true)
+        }
+    }
+
+    public func talk(_ n: NPC) {
+        if let tid = n.trainer, let t = Trainers.byId[tid] {
+            if d.beaten.contains(tid) {
+                say("\(t.title): \(fill(t.lose))", true)
+            } else {
+                challenge(t)
+            }
+            return
+        }
+        guard let talkItem = n.talks.first(where: { tk in tk.need.allSatisfy { d.flags.contains($0) } && !tk.not.contains { d.flags.contains($0) } }) else {
+            say("\(n.name) smiles and waves.", true); return
+        }
+        if let s = n.sound { sfx(s) }
+        var acts = talkItem.acts
+        // A gentle, kind comment if you really need something (only from ordinary townsfolk).
+        if set.needs != "off" && talkItem.acts.allSatisfy({ if case .say = $0 { return true }; return false }) {
+            let (need, v) = d.needs.lowest
+            if v < 20 {
+                let comments: [String: String] = [
+                    "hunger": "You look a bit hungry, love. The dairy does a good pie.",
+                    "thirst": "You look parched! Grab a drink, eh?",
+                    "energy": "You look shattered. Have a lie down at the clinic, they've got beds.",
+                    "hygiene": "Been out tramping, eh? The clinic has showers if you fancy one.",
+                    "bladder": "If you need a loo, there's one at the clinic.",
+                ]
+                if let c = comments[need] { acts.append(.say(c)) }
+            }
+        }
+        runScript(acts, speaker: n.name)
+    }
+
+    func challenge(_ t: Trainer, then: @escaping () -> Void = {}) {
+        sfx("encounter_sting")
+        haptic("encounter")
+        dialog([(t.title, fill(t.intro))]) { [unowned self] in
+            self.trainerBattle(t) { won in
+                if won { self.d.beaten.insert(t.id) }
+                then()
+            }
+        }
+    }
+
+    /// Unbeaten trainers next to you challenge you.
+    func trainerSpots() -> Bool {
+        let m = currentMap
+        for dir in Dir.allCases {
+            let p = pos + dir.delta
+            if let (_, n) = npcAt(p), let tid = n.trainer, !d.beaten.contains(tid), let t = Trainers.byId[tid], m.npcs.values.contains(where: { $0.trainer == tid }) {
+                d.facing = dir
+                say("\(t.title) spots you!", true)
+                challenge(t)
+                return true
+            }
+        }
+        return false
+    }
+
+    func runTriggers() -> Bool {
+        for tr in currentMap.triggers where tr.at.contains(pos) {
+            if tr.need.allSatisfy({ d.flags.contains($0) }) && !tr.not.contains(where: { d.flags.contains($0) }) {
+                runScript(tr.acts, speaker: "")
+                return true
+            }
+        }
+        return false
+    }
+
+    func checkEncounter(_ t: Character) -> Bool {
+        let m = currentMap
+        let list: [Enc]
+        if t == "\"" { list = m.encounters } else if t == "w" { list = m.waterEnc } else { return false }
+        let pool = list.filter { $0.time == 0 || ($0.time == 2) == d.night }
+        guard !pool.isEmpty, !d.team.isEmpty, d.team.contains(where: { !$0.fainted }) else { return false }
+        let rate = set.encounter_rate == "low" ? 0.05 : set.encounter_rate == "high" ? 0.15 : 0.09
+        guard rng.chance(rate) else { return false }
+        let e = pool[rng.weighted(pool.map { $0.weight })]
+        let c = Creature(species: e.species, level: rng.int(e.minL, e.maxL), rng: &rng, form: e.form, warmth: m.warmth)
+        c.metAt = m.name
+        wildBattle(c, music: "mus_battle_wild") { _ in }
+        return true
+    }
+
+    // MARK: scripts
+
+    public func runScript(_ acts: [Act], speaker: String, then: @escaping () -> Void = {}) {
+        var rest = acts
+        var lines = [(String?, String)]()
+        func flush(_ k: @escaping () -> Void) {
+            let l = lines
+            lines = []
+            if l.isEmpty { k() } else { dialog(l, then: k) }
+        }
+        func next() {
+            while !rest.isEmpty {
+                let a = rest.removeFirst()
+                switch a {
+                case .say(let t): lines.append((speaker.isEmpty ? nil : speaker, fill(t)))
+                case .line(let who, let t): lines.append((who, fill(t)))
+                case .narrate(let t): lines.append((nil, fill(t)))
+                case .set(let f): d.flags.insert(f)
+                case .give(let item, let n):
+                    let it = Items.get(item)
+                    d.add(item, n)
+                    flush { [unowned self] in
+                        self.sfx("item_get"); self.haptic("item")
+                        self.say("You received \(n == 1 ? "a" : String(n)) \(it.name)\(n == 1 ? "" : "s").", true)
+                        self.after(1.2, next)
+                    }
+                    return
+                case .money(let n):
+                    d.money += n
+                    flush { [unowned self] in self.sfx("money"); self.say("You received $\(n). You have $\(self.d.money).", true); self.after(1.0, next) }
+                    return
+                case .heal:
+                    flush { [unowned self] in self.healTeam(); self.after(2.0, next) }
+                    return
+                case .battle(let tid):
+                    flush { [unowned self] in
+                        guard let t = Trainers.byId[tid] else { next(); return }
+                        self.trainerBattle(t) { won in
+                            if won { self.d.beaten.insert(tid) }
+                            if won || t.canLose { next() } else { then() }
+                        }
+                    }
+                    return
+                case .starter:
+                    flush { [unowned self] in self.chooseStarter(next) }
+                    return
+                case .badge(let n):
+                    d.flags.insert("badge\(n)")
+                    flush { [unowned self] in
+                        self.music(nil)
+                        self.sfx("jin_badge"); self.haptic("badge")
+                        self.say("\(self.d.name) received the \(BADGE_NAMES[max(0, min(7, n - 1))]) Badge! That's \(plural(self.d.badges, "badge")).", true)
+                        self.save()
+                        self.after(3.5) { self.enterMapAudio(); next() }
+                    }
+                    return
+                case .unlock(let what):
+                    d.unlocked.insert(what)
+                    let text = what == "bus" ? "You can now take the intercity coach between towns you've visited. Use the travel desk in any clinic." :
+                        what == "ferry" ? "You can now take the ferries: across Cook Strait between Wellington and Kaikōura, and later to Rakiura. Use the travel desk in any clinic." :
+                        "You can now fly between any towns you've visited. Use the travel desk in any clinic."
+                    flush { [unowned self] in self.sfx("jin_item"); self.haptic("item"); self.say(text, true); self.after(2.0, next) }
+                    return
+                case .sound(let k): sfx(k)
+                case .jingle(let k): sfx(k)
+                case .warp(let mapId, let idx):
+                    flush { [unowned self] in self.warp(to: mapId, index: idx); next() }
+                    return
+                case .giveCreature(let sp, let lv):
+                    flush { [unowned self] in
+                        let c = Creature(species: sp, level: lv, rng: &self.rng)
+                        c.metAt = self.currentMap.name
+                        self.receiveCreature(c, gift: true, next)
+                    }
+                    return
+                case .legend(let sp, let lv, let flag):
+                    flush { [unowned self] in
+                        let c = Creature(species: sp, level: lv, rng: &self.rng)
+                        c.metAt = self.currentMap.name
+                        self.wildBattle(c, music: "mus_battle_legend") { r in
+                            if r == .won || r == .caught { self.d.flags.insert(flag) }
+                            next()
+                        }
+                    }
+                    return
+                case .shop(let kind):
+                    flush { [unowned self] in self.openShop(kind, then: next) }
+                    return
+                case .activity(let id):
+                    flush { [unowned self] in
+                        let a = [Activities.shower, Activities.toilet, Activities.teeth, Activities.face, Activities.hands].first { $0.id == id } ?? Activities.hands
+                        self.startActivity(a, then: next)
+                    }
+                    return
+                case .chapter: break
+                case .credits:
+                    flush { [unowned self] in self.showCredits(next) }
+                    return
+                case .travel:
+                    flush { [unowned self] in self.openTravel(then: next) }
+                    return
+                case .ifFlag(let f, let a, let b):
+                    rest = (d.flags.contains(f) ? a : b) + rest
+                case .choice(let q, let opts):
+                    flush { [unowned self] in
+                        let m = self.menu(self.fill(q), [], ctx: .menu, canGoBack: false)
+                        m.items = opts.map { o in MenuItem(self.fill(o.0), { [unowned self] in self.popQuiet(); rest = o.1 + rest; next() }) }
+                        self.push(m)
+                    }
+                    return
+                }
+            }
+            flush { [unowned self] in
+                self.save()
+                then()
+                if self.stack.last is ExploreScreen { self.resumeQuiet() }
+                self.checkChapter()
+            }
+        }
+        next()
+    }
+
+    /// Re-announce nothing; just bring back the map's sound after a script.
+    func resumeQuiet() {
+        enterMapAudio()
+        updateLoops()
+    }
+
+    /// Run something a little later (instantly in tests).
+    public func after(_ seconds: Double, _ k: @escaping () -> Void) {
+        if instant { k(); return }
+        let w = WaitScreen(self, seconds: seconds, done: k)
+        push(w)
+    }
+
+    public func healTeam() {
+        for c in d.team { c.healFully() }
+        music(nil)
+        sfx("jin_heal")
+        haptic("heal")
+        say("Your ManaMon are fully healed.", true)
+    }
+
+    func clinicCounter() {
+        sfx("clinic_counter")
+        dialog([("Nurse Ana", "Kia ora! Welcome to the ManaMon Clinic. I'll look after your team.")]) { [unowned self] in
+            self.healTeam()
+            self.d.lastClinic = self.d.map
+            self.after(2.2) {
+                self.enterMapAudio()
+                self.dialog([("Nurse Ana", "All better! Your team is fighting fit. Haere rā, come back any time.")])
+            }
+        }
+    }
+
+    public func checkChapter() {
+        guard d.started else { return }
+        let n = Story.chapter(for: d.flags)
+        let key = "chapter\(n)"
+        guard !d.flags.contains(key), stack.last is ExploreScreen else { return }
+        d.flags.insert(key)
+        let ch = Story.chapters[n - 1]
+        sfx("jin_chapter")
+        haptic("badge")
+        say("Chapter \(n): \(ch.title). \(ch.blurb)", false)
+    }
+
+    public func objectiveText() -> String {
+        let ch = Story.chapter(for: d.flags)
+        let goal = Story.objectives.first { !d.flags.contains($0.0) }?.1 ?? Story.finalObjective
+        return "Chapter \(ch): \(Story.chapters[ch - 1].title). \(goal)"
+    }
+
+    public func teamQuickText() -> String {
+        if d.team.isEmpty { return "You don't have any ManaMon yet." }
+        return d.team.map { c in "\(c.name), level \(c.level), health \(c.hp) of \(c.maxHP)\(c.fainted ? ", fainted" : ""). \(c.careSummary())" }.joined(separator: " ")
+    }
+
+    // MARK: getting ManaMon
+
+    func chooseStarter(_ k: @escaping () -> Void) {
+        let m = menu("Choose your first ManaMon", [], intro: "Up and Down to listen, Enter to choose, I for more.", canGoBack: false)
+        m.items = STARTERS.map { key in
+            let sp = Dex.get(key)
+            return MenuItem(label: { "\(sp.name), the \(sp.english). \(sp.forms[0].types.map { $0.name }.joined(separator: " and ")) type." }, { [unowned self] in
+                self.ask("Choose \(sp.name)?") { yes in
+                    guard yes else { self.resumeTop(); return }
+                    self.popQuiet()
+                    let c = Creature(species: key, level: 5, rng: &self.rng)
+                    c.metAt = "Professor Kingi's lab"
+                    c.bond = 50
+                    self.d.starter = key
+                    self.d.flags.insert("got_starter")
+                    self.receiveCreature(c, gift: true, k)
+                }
+            }, info: { [unowned self] in self.sfx(sp.callKey); return sp.note })
+        }
+        m.onKey = { [unowned self, unowned m] ev in
+            if ev.k == .up || ev.k == .down {
+                DispatchQueue.main.async { if m.items.indices.contains(m.i) { self.sfx(Dex.get(STARTERS[m.i]).callKey) } }
+            }
+            return false
+        }
+        push(m)
+        sfx(Dex.get(STARTERS[0]).callKey)
+    }
+
+    /// Add a new ManaMon (caught or given), ask about a nickname, then go on.
+    public func receiveCreature(_ c: Creature, gift: Bool, _ k: @escaping () -> Void) {
+        d.seen.insert(c.species)
+        d.caught.insert(c.species)
+        if gift {
+            sfx("jin_catch"); haptic("caught")
+            say("\(d.name) received \(c.sp.name)! \(c.genderWord.capitalizedFirst), level \(c.level).", true)
+        }
+        offerNickname(c) { [unowned self] in
+            if self.d.team.count < 6 { self.d.team.append(c); self.say("\(c.name) joined your team.", true) }
+            else { self.d.box.append(c); self.say("Your team is full, so \(c.name) was sent to ManaMon storage. Use the storage terminal in any clinic.", true) }
+            self.save()
+            self.after(1.5, k)
+        }
+    }
+
+    public func offerNickname(_ c: Creature, _ k: @escaping () -> Void) {
+        ask("Give \(c.sp.name) a nickname?") { [unowned self] yes in
+            guard yes else { k(); return }
+            self.rename(c, k)
+        }
+    }
+
+    public func rename(_ c: Creature, _ k: @escaping () -> Void) {
+        requestText(title: "Nickname for \(c.sp.name)", message: "Type up to 12 letters. Macrons like ā are fine. Leave it empty to use \(c.sp.name).", initial: c.nickname ?? "") { [unowned self] text in
+            if let t = text {
+                let clean = String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(12))
+                c.nickname = clean.isEmpty ? nil : clean
+                self.sfx("menu_select")
+                self.say(clean.isEmpty ? "\(c.sp.name) will be called \(c.sp.name)." : "\(c.sp.name) is now called \(clean)!", true)
+            } else {
+                self.say("Kept the name \(c.name).", true)
+            }
+            self.save()
+            self.after(1.0, k)
+        }
+    }
+
+    // MARK: travel
+
+    public struct TravelOption {
+        public let town: String
+        public let mode: String      // bus, ferry, flight
+        public let minutes: Int
+    }
+
+    public func travelOptions() -> [TravelOption] {
+        let here = currentMap.town ?? ""
+        let hereIsland = Story.towns.first { $0.id == here }?.island ?? "north"
+        var out = [TravelOption]()
+        for t in Story.towns where t.id != here {
+            if d.unlocked.contains("flight") && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "flight", minutes: 90)); continue }
+            if d.unlocked.contains("ferry") {
+                if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
+                if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
+                if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
+                if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
+            }
+            if d.unlocked.contains("bus") && d.visited.contains(t.id) && t.island == hereIsland && hereIsland != "rakiura" {
+                out.append(TravelOption(town: t.id, mode: "bus", minutes: 180))
+            }
+        }
+        return out
+    }
+
+    public func openTravel(then: @escaping () -> Void = {}) {
+        let opts = travelOptions()
+        if opts.isEmpty {
+            dialog([("Travel desk", "Kia ora! Once you earn your third badge, you can catch the intercity coach between towns you've visited. Ferries and flights come later. For now, it's walking boots!")], then: then)
+            return
+        }
+        let words = ["bus": "Intercity coach", "ferry": "Ferry", "flight": "Flight"]
+        let m = menu("Travel desk", opts.map { o in
+            MenuItem("\(words[o.mode]!) to \(Story.townName(o.town)), about \(o.minutes / 60) hours", { [unowned self] in
+                self.popQuiet()
+                self.travel(o, then: then)
+            })
+        }, intro: "Where would you like to go?", onBack: { [unowned self] in self.popQuiet(); then() })
+        push(m)
+    }
+
+    public func travel(_ o: TravelOption, then: @escaping () -> Void = {}) {
+        let name = Story.townName(o.town)
+        var lines: [(String, String?, Double)] = []   // text, sound, seconds
+        switch o.mode {
+        case "bus":
+            lines = [("You climb aboard the intercity coach to \(name) and find a window seat.", "bus_ride", 3.5),
+                     ("The coach winds through farmland and bush. You doze a little, and your ManaMon peer out of the window.", nil, 2.5)]
+        case "ferry":
+            let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
+            lines = [("The ferry horn sounds as you walk up the gangway.", "ferry_horn", 2.5),
+                     ("You sail across \(strait). The sea is lumpy today, and a pod of dolphins races beside the bow.", "ferry_ride", 4.0)]
+        default:
+            lines = [("You board a small plane bound for \(name). Seatbelts on!", "plane_ride", 4.0),
+                     ("Below you, mountains, rivers and coastline slide past. Aotearoa looks beautiful from up here.", nil, 2.5)]
+        }
+        music(nil)
+        ambience(nil)
+        host?.loops([])
+        haptic("travel")
+        let ts = TravelScreen(self, lines: lines) { [unowned self] in
+            self.passTime(o.minutes)
+            for _ in 0..<(o.minutes / 2) { self.d.needs.step(rate: self.set.needsRate * 0.6, cold: false) }
+            self.sfx("jin_travel")
+            self.warp(to: "\(o.town)_clinic", index: 0, silent: true)
+            self.d.lastClinic = "\(o.town)_clinic"
+            self.say("You've arrived in \(name). It's \(self.d.timeText). You're in the ManaMon Clinic. \(self.aheadText())", true)
+            then()
+            self.checkChapter()
+        }
+        push(ts)
+    }
+
+    // MARK: losing a battle
+
+    func whiteout() {
+        let dest = d.lastClinic
+        for c in d.team { c.healFully() }
+        d.needs.add("mood", -5)
+        stack = [ExploreScreen(self)]
+        d.map = dest
+        let m = currentMap
+        pos = m.warpPositions.first ?? P(2, 2)
+        warp(to: dest, index: 0, silent: true)
+        say("All your ManaMon fainted. You hurry back to \(m.name), where everyone is looked after. No harm done. Your ManaMon are healed and ready to try again.", true)
+    }
+}
+
+/// Waits a moment, then carries on (Enter skips).
+public final class WaitScreen: Screen {
+    var left: Double
+    let done: () -> Void
+    var fired = false
+    public init(_ app: GameApp, seconds: Double, done: @escaping () -> Void) { left = seconds; self.done = done; super.init(app) }
+    public override var context: InputContext { .narrate }
+    func finish() {
+        guard !fired else { return }
+        fired = true
+        if app.stack.last === self { app.popQuiet() }
+        done()
+    }
+    public override func update(_ dt: Double) { left -= dt; if left <= 0 { finish() } }
+    public override func key(_ ev: KeyEvent) {
+        switch ev.k {
+        case .enter, .space, .escape: app.host?.stopSpeech(); finish()
+        case .speakCurrent: app.say(app.caption, true)
+        default: break
+        }
+    }
+}
+
+/// A trip by coach, ferry or plane: narration with travel sounds.
+public final class TravelScreen: Screen {
+    let lines: [(String, String?, Double)]
+    var i = -1
+    var left = 0.0
+    let done: () -> Void
+    var finished = false
+    public init(_ app: GameApp, lines: [(String, String?, Double)], done: @escaping () -> Void) { self.lines = lines; self.done = done; super.init(app) }
+    public override var context: InputContext { .narrate }
+    public override func title() -> String { "Travelling" }
+    public override func onShow() { if i < 0 { nextLine() } }
+    func nextLine() {
+        i += 1
+        if i >= lines.count {
+            guard !finished else { return }
+            finished = true
+            app.popQuiet()
+            done()
+            return
+        }
+        let (t, s, secs) = lines[i]
+        if let s = s { app.sfx(s) }
+        app.say(t, true)
+        left = app.instant ? 0 : secs + Double(t.count) * 0.03
+    }
+    public override func update(_ dt: Double) { left -= dt; if left <= 0 { nextLine() } }
+    public override func key(_ ev: KeyEvent) {
+        switch ev.k {
+        case .enter, .space, .escape: nextLine()
+        case .speakCurrent: if i >= 0 && i < lines.count { app.say(lines[i].0, true) }
+        default: break
+        }
+    }
+}
+
+extension String {
+    public var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}

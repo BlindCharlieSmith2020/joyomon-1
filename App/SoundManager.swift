@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Custom sounds and music: the Sounds folder in the Files app (On My iPad > ManaMon 3 > Sounds). A file with
+// the same name as a built-in sound replaces it; subfolders are sound packs. Sound list.txt names every sound.
+import Foundation
+import ManaCore
+
+final class SoundManager {
+    let fm = FileManager.default
+    let audio: AudioEngine
+    var pack = "default"
+    private(set) var overridden = 0
+    private(set) var custom: [String: URL] = [:]
+
+    init(audio: AudioEngine) { self.audio = audio }
+
+    var documents: URL { fm.urls(for: .documentDirectory, in: .userDomainMask)[0] }
+    var root: URL { documents.appendingPathComponent("Sounds", isDirectory: true) }
+    var bundled: URL? { Bundle.main.url(forResource: "Sounds", withExtension: nil) }
+
+    func prepareFolder() {
+        try? fm.createDirectory(at: root, withIntermediateDirectories: true)
+        let list = root.appendingPathComponent(SoundCatalog.listName)
+        try? SoundCatalog.soundListText(version: APP_VERSION, build: APP_BUILD).data(using: .utf8)?.write(to: list, options: .atomic)
+    }
+
+    func bundledURL(_ key: String) -> URL? {
+        let ext = SoundCatalog.byKey[key]?.ext ?? "wav"
+        return bundled?.appendingPathComponent("\(key).\(ext)")
+    }
+
+    /// Load all sounds. Returns what to say if something went wrong (nil when all is well).
+    func load() -> String? {
+        prepareFolder()
+        let idx = SoundCatalog.index(folders: SoundCatalog.packDirs(root: root, pack: pack))
+        var urls = [String: URL]()
+        overridden = 0
+        custom = [:]
+        for key in SoundCatalog.keys {
+            if let u = idx[key.lowercased()] { urls[key] = u; custom[key] = u; overridden += 1 }
+            else if let b = bundledURL(key) { urls[key] = b }
+        }
+        let failed = audio.load(urls)
+        var fellBack = [String]()
+        var still = [String]()
+        for k in failed {
+            if let b = bundledURL(k), urls[k] != b, audio.replace(k, b) { fellBack.append(k); custom[k] = nil; overridden -= 1 } else { still.append(k) }
+        }
+        var problems = [String]()
+        if !fellBack.isEmpty {
+            problems.append("Could not play \(fellBack.count) custom sound\(fellBack.count == 1 ? "" : "s"), so the built-in one is used: \(fellBack.prefix(8).joined(separator: ", ")). Use WAV, M4A, MP3, AAC, CAF, AIFF or FLAC; OGG does not work on iOS.")
+        }
+        if !still.isEmpty { problems.append("Could not load \(still.count) sounds: \(still.prefix(8).joined(separator: ", ")).") }
+        return problems.isEmpty ? nil : problems.joined(separator: " ")
+    }
+
+    func reload() -> String {
+        let problem = load()
+        let packName = (pack.lowercased() == "default" ? "Default" : pack)
+        var text = "Sounds reloaded. Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder."
+        if let p = problem { text += " " + p }
+        return text
+    }
+
+    func describe(_ key: String) -> String {
+        if let u = custom[key] { return "Your sound: \(u.lastPathComponent)." }
+        return "Built-in sound."
+    }
+
+    func packs() -> [String] { SoundCatalog.listPacks(root: root) }
+
+    func exportDefaults() -> String {
+        prepareFolder()
+        let dest = root.appendingPathComponent("Default", isDirectory: true)
+        try? fm.createDirectory(at: dest, withIntermediateDirectories: true)
+        var n = 0, skipped = 0
+        for key in SoundCatalog.keys {
+            guard let src = bundledURL(key) else { continue }
+            let d = dest.appendingPathComponent(src.lastPathComponent)
+            if fm.fileExists(atPath: d.path) { skipped += 1; continue }
+            if (try? fm.copyItem(at: src, to: d)) != nil { n += 1 }
+        }
+        var t = "Exported \(n) default sounds and music tracks to Sounds, Default, in the Files app."
+        if skipped > 0 { t += " \(skipped) were already there and were left alone." }
+        return t + " To change one, put a file with the same name straight in the Sounds folder, or make a subfolder as a sound pack, then choose Reload sounds."
+    }
+
+    func folderText() -> String {
+        "Open the Files app, then On My iPad or On My iPhone, then ManaMon 3, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. A subfolder is a sound pack you can choose in Settings. \(overridden) are custom right now."
+    }
+}

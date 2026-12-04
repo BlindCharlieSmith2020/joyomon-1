@@ -1,0 +1,280 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""ManaMon 3: Aotearoa map grids. Run to check every map and write Core/Sources/ManaCore/MapData.swift.
+
+Tiles: # wall, T trees, ^ rock, ~ deep water, g geyser, f waterfall, S sign, D door, E exit,
+, grass, " tall grass, : gravel path, = sand, _ boardwalk, t tile, m carpet, * snow, o mud, w shallow water,
+r road, . the map's own ground. Fixtures: L toilet, H shower, K basin, B bed, F kitchen/fridge, C clinic counter,
+$ shop counter, Q cafe counter, P storage, W wardrobe, A table. Digits are people.
+"""
+import os, sys
+from collections import deque
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOLID = set('#T^~gfSLHKBFC$QPWA0123456789')
+
+def town(border, decor, ground, north, south):
+    raw = [
+        "BBBBBBBBBBNBBBBBBBBBBB",
+        "B..###....:....###.XXB",
+        "B..#D#..S.:....#D#.XXB",
+        "B...:.....:.....:..XXB",
+        "B::::::::::::::::::XXB",
+        "B.1.......:......2.XXB",
+        "B..###....:....###.XXB",
+        "B..#D#..3.:....#D#.XXB",
+        "B...:.....:.....:..XXB",
+        "B::::::::::::::::::XXB",
+        "B.S.......:......4.XXB",
+        "BBBBBBBBBBVBBBBBBBBBBB",
+    ]
+    m = {'B': border, 'X': decor, 'N': 'E' if north else border, 'V': 'E' if south else border, '.': ground}
+    return [''.join(m.get(c, c) for c in r) for r in raw]
+
+CLINIC = [
+    "#############",
+    "#LKH#..C.P.B#",
+    "#ttt#......B#",
+    "##t##...1...#",
+    "#.....Q.....#",
+    "#.A.......A.#",
+    "######E######",
+]
+DAIRY = [
+    "#########",
+    "#F.$$$.F#",
+    "#.......#",
+    "#...1...#",
+    "#.......#",
+    "####E####",
+]
+CAFE = [
+    "###########",
+    "#LK#..QQ..#",
+    "#tt#......#",
+    "##t#.A..A.#",
+    "#....1....#",
+    "#.A.....A.#",
+    "#####E#####",
+]
+GYM = [
+    "###########",
+    "#....1....#",
+    "#.........#",
+    "#..2...3..#",
+    "#.........#",
+    "#....4....#",
+    "#.........#",
+    "#####E#####",
+]
+
+MAPS = {}
+MAPS['whangarei'] = [
+    'TTTTTTTTTTTTTTTTTTTTTT',
+    'T,,###,,,,,,,,###,,ffT',
+    'T,,#D#,,,S,,,,#D#,,~~T',
+    'T,,,:,,,,,,,,,,:,,,w~T',
+    'T::::::::::::::::::w~T',
+    'T,,1:,,,,,,,,,,:,,,w~T',
+    'T,###,,###,,,,###,,,,T',
+    'T,#D#,,#D#,,2,#D#,,,,T',
+    'T,,:,,,,:,,,,,,:,,,,,T',
+    'T::::::::::::::::::::T',
+    'T,,,,,,,,,:,,,,,"""",T',
+    'T,,S,,,,,,:,,,,,"""",T',
+    'TTTTTTTTTTETTTTTTTTTTT',
+]
+MAPS['whangarei_home'] = [
+    '############',
+    '#B.W#LKH#F.#',
+    '#...#ttt#..#',
+    '##.###t##.2#',
+    '#..........#',
+    '#.1....A...#',
+    '#####E######',
+]
+MAPS['whangarei_lab'] = [
+    '#############',
+    '#P...AAA...P#',
+    '#...........#',
+    '#.....1.....#',
+    '#...........#',
+    '#..2........#',
+    '######E######',
+]
+
+TOWNS = {
+    # id: border, decor, ground, north, south
+    'auckland': ('#', '~', 'r', True, True),
+    'rotorua': ('T', 'g', ',', True, True),
+    'tongariro': ('^', '^', '*', True, True),
+    'wellington': ('#', '~', 'r', True, False),
+    'kaikoura': ('^', '~', '=', False, True),
+    'fiordland': ('T', '~', ',', True, True),
+    'rakiura': ('T', '=', ',', False, True),
+}
+for t, a in TOWNS.items():
+    MAPS[t] = town(*a)
+for t in ['whangarei'] + list(TOWNS):
+    MAPS[t + '_clinic'] = CLINIC
+    MAPS[t + '_dairy'] = DAIRY
+    MAPS[t + '_gym'] = GYM
+    if t != 'whangarei':
+        MAPS[t + '_cafe'] = CAFE
+
+# Routes. North exit first, south exit last.
+MAPS['r1'] = [
+    'TTTTTTTTTTTTETTTTTTTTTTTTT',
+    'T,,,,,,,,,,,:,,,,"""""",,T',
+    'T,""""",,,,,:,,,,"""""",,T',
+    'T,""""",,1,,:,,,,,,,,,,S,T',
+    'T,,,,,,,,,,,::::::::,,,,,T',
+    'TTTTT,,,,,,,,,,,,,,:,TTTTT',
+    'T""""",,,,,,2,,,,,,:,,,,,T',
+    'T""""",,::::::::::::,,,,,T',
+    'T,,,,,,,:,,,,,,,,,,,,""",T',
+    'T,,3,,,,:,,,,,TTT,,,,""",T',
+    'T,,,,,,,::::,,TTT,,,,,,,,T',
+    'TTTTTTTTTTTETTTTTTTTTTTTTT',
+]
+MAPS['r2'] = [
+    'TTTTTTTTTTETTTTTTTTTTTTTTT',
+    'T,,,,,,,,,:,,,,,,,,~~~~~~T',
+    'T,"""",,,,:,,,,,,,,wwww~~T',
+    'T,"""",,1,:,,,,,,,,wwww~~T',
+    'T,,,,,,,,,::::::,,,,ww~~~T',
+    'T,,,S,,,,,,,,,,:,,,,,w~~~T',
+    'T"""",,,,,2,,,,:,,,,,,~~~T',
+    'T"""",,::::::::::,,,,,,~~T',
+    'T,,,,,,:,,,,,,,,,,3,,,,,~T',
+    'T,,"""":,,,,"""""",,,,,,,T',
+    'T,,"""":,,,,"""""",,,,,,,T',
+    'TTTTTTTETTTTTTTTTTTTTTTTTT',
+]
+MAPS['r3'] = [
+    'TTTTTTTTTTTTETTTTTTTTTTTTT',
+    'T,,,gg,,,,,:,,,,,,,""""",T',
+    'T,,,gg,,,,,:,,1,,,,""""",T',
+    'T"""",,,,,,::::::,,,,,,,,T',
+    'T"""",,oooo,,,,,:,,,,S,,,T',
+    'T,,,,,,oooo,,,,,:,,,,,,,,T',
+    'T,2,,,,,,,,,,,,,::::::,,,T',
+    'T,,,,,,,,,""""""""",:,,,,T',
+    'T,,,,,,,,,"""""""""":,3,,T',
+    'T,,gg,,,,,,,,,,,,,,,:,,,,T',
+    'T,,gg,,,,,,,,,,,,,,,:,,,,T',
+    'TTTTTTTTTTTTTTTTTTTTTETTTT',
+]
+MAPS['r4'] = [
+    '^^^^^^^^^^^^E^^^^^^^^^^^^^',
+    '^*****,,,,,:,,,,,,""""",=~',
+    '^*""**,,,1,:,,,,,,""""",=~',
+    '^*""**,,,,,::::::,,,,,,,=~',
+    '^,,,,,,,,,,,,,,,:,,,S,,,=~',
+    '^,2,,,,,,,,,,,,,:,,,,,,,=~',
+    '^,,,,,"""""",,,,:::::,,,=~',
+    '^,,,,,"""""",,,,,,,,:,,3=~',
+    '^,,,,,,,,,,,,,""""",:,,,=~',
+    '^,,,,,,,,,,,,,""""",:,,,=~',
+    '^,,,,,,,,,,,,,,,,,,,:,,,=~',
+    '^^^^^^^^^^^^^^^^^^^^^E^^^^',
+]
+MAPS['r5'] = [
+    '^^^^^^^^^^^^E^^^^^^^^^^^^^',
+    '~=,,,,,,,,,,:,,,,"""""",,^',
+    '~=,"""",,,,,:,1,,"""""",,^',
+    '~=,"""",,,,,::::::,,,,,,,^',
+    '~=,,,,,,,,,,,,,,,:,,S,,,,^',
+    '~=,,2,,,,,,,,,,,,:,,,,,,,^',
+    '~=,,,,,,,""""""",::::,,,,^',
+    '~=,,,,,,,""""""",,,,:,3,,^',
+    '~=,,,,***,,,,,,,,,,,:,,,,^',
+    '~=,,,,***,,""""",,,,:,,,,^',
+    '~=,,,,,,,,,""""",,,,:,,,,^',
+    '^^^^^^^^^^^^^^^^^^^^E^^^^^',
+]
+MAPS['r6'] = [
+    'TTTTTTTTTTTTETTTTTTTTTTTTT',
+    'T,,,,,,,,,,,:,,,,""""",,fT',
+    'T,"""",,,,,,:,,1,""""",,~T',
+    'T,"""",,,,,,:::::,,,,,,,~T',
+    'T,,,,,,S,,,,,,,,:,,,,,,,~T',
+    'T^^^^^^,,,,,,2,,:,,,,^^^^T',
+    'T******,,,,,,,,,:::,,****T',
+    'T*""""*,,,,,,,,,,,:,,*""*T',
+    'T*""""*,,3,,,,,,,,:,,*""*T',
+    'T******,,,,,,,,,,,:,,****T',
+    'T^^^^^^^^^,,9,,,,,:,^^^^^T',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+]
+MAPS['r7'] = [
+    'TTTTTTTTTTTTETTTTTTTTTTTTT',
+    '=,,,,,,,,,,,:,,,,""""",,,T',
+    '=,"""",,,,,,:,,1,""""",,,T',
+    '=,"""",,,,,,:::::,,,,,,,,T',
+    '=,,,,,,S,,,,,,,,:,,,,,,,,T',
+    '=,,,,,,,,,,,,2,,:,,,,,,,,T',
+    '=,,,""""",,,,,,,:::,,,,,,T',
+    '=,,,""""",,,,,,,,,:,,3,,,T',
+    '=,,,,,,,,,,,,,,,,,:,,,,,,T',
+    '=TTTTTTT,,,,4,,,,,:,,""",T',
+    'TTTTTTTTT,,,,,,9,,:,,""",T',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTT',
+]
+
+
+def check():
+    ok = True
+    for mid, rows in MAPS.items():
+        w = len(rows[0])
+        for i, r in enumerate(rows):
+            if len(r) != w:
+                print(f'{mid}: row {i} is {len(r)} wide, expected {w}: {r}')
+                ok = False
+        if not ok:
+            continue
+        H = len(rows)
+        def t(x, y):
+            return rows[y][x] if 0 <= y < H and 0 <= x < w else '#'
+        warps = [(x, y) for y in range(H) for x in range(w) if rows[y][x] in 'DE']
+        if not warps:
+            print(mid, 'has no doors'); ok = False; continue
+        seen = {warps[0]}
+        q = deque([warps[0]])
+        while q:
+            x, y = q.popleft()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if n in seen or t(*n) in SOLID:
+                    continue
+                seen.add(n); q.append(n)
+        for wp in warps:
+            if wp not in seen:
+                print(mid, 'door not reachable', wp); ok = False
+        for y in range(H):
+            for x in range(w):
+                c = rows[y][x]
+                if c in SOLID and c not in '#T^~gf':
+                    if not any((x + dx, y + dy) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        print(mid, f'{c} at {x},{y} cannot be reached'); ok = False
+    return ok
+
+
+def write():
+    out = ['// SPDX-License-Identifier: GPL-2.0-or-later',
+           '// Generated by tools/maps.py. Do not edit by hand.',
+           'enum MapData {', '    static let rows: [String: [String]] = [']
+    for mid in sorted(MAPS):
+        out.append(f'        "{mid}": [')
+        for r in MAPS[mid]:
+            out.append('            #"' + r + '"#,')
+        out.append('        ],')
+    out += ['    ]', '}', '']
+    with open(os.path.join(ROOT, 'Core/Sources/ManaCore/MapData.swift'), 'w') as f:
+        f.write('\n'.join(out))
+
+
+if __name__ == '__main__':
+    if not check():
+        sys.exit(1)
+    write()
+    print(len(MAPS), 'maps ok')

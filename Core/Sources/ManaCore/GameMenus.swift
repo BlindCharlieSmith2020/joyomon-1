@@ -1,0 +1,646 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Menus: the title screen and a new game, the pause menu, team and care, the bag, the ManaDex, storage, shops,
+// the bathroom, kitchen, wardrobe and bed, settings, the type chart, help and credits.
+import Foundation
+
+public let HELP_LINES: [String] = [
+    "Controls and help. Up and Down read this list. Escape goes back.",
+    "Everything can be played with a Bluetooth keyboard, a DualSense or other controller, or touch gestures on the game area. VoiceOver works, and the game area takes gestures directly.",
+    "Walking. Keyboard: arrow keys walk one square; hold to keep walking. Shift and an arrow turns without moving. Controller: D-pad or left stick. Touch: swipe with one finger; keep your finger down to keep walking.",
+    "Walk into doors and exits to go through them. Footsteps change with the ground: grass, tall grass, gravel, sand, boardwalk, tiles, carpet, snow, mud, water, road and rock. A soft thud means a wall ahead.",
+    "Interact. Enter or Space, Cross on the controller, or a one-finger double tap: talk to the person in front of you, read a sign, or use what's ahead, like a shower, toilet, basin, bed, kitchen, wardrobe, clinic counter, shop counter or storage terminal.",
+    "Looking around. L, Circle, or a two-finger swipe down: what's north, east, south and west. V, Square, or a two-finger tap: list what's nearby. C, L2, or a three-finger tap: where you are. O, Triangle, or a two-finger swipe up: your current goal.",
+    "Getting places. Left and right brackets, L1 and R1, or two-finger swipes left and right: pick a nearby place, person or door. G, L3, or a two-finger double tap: walk there automatically. Any key stops.",
+    "Status. N, the touchpad button, or a three-finger swipe down: how you're feeling. K: your team's health and care. T, R2, or a three-finger swipe up: the time and your money. R, R3, or a three-finger swipe right: repeat the last message. Shift R or a three-finger swipe left: recent messages.",
+    "Menus. Escape, Options, or a two-finger touch and hold: the game menu. P: team. B: bag. S: save. In menus, Up and Down move, Enter chooses, Escape goes back, Left and Right change settings, I gives more information, and a letter jumps to items starting with it. L1 and R1 jump by ten.",
+    "Touch in menus: swipe up and down to move, left and right to change a setting, double tap to choose, single tap to hear the item again, two-finger tap for more information, two-finger touch and hold to go back.",
+    "Battles. Choose Fight, Bag, ManaMon or Run. In the moves list each move says its type, uses left and whether it's super effective. H says everyone's health. I describes the wild or trainer's ManaMon. Enter skips ahead in the battle commentary.",
+    "Catching. Weaken a wild ManaMon, then throw a Nest Pod from the Bag. Afterwards you can give it a nickname, typed in an accessible text field. Macrons are fine. Rename any time from its summary in the Team menu.",
+    "Evolution. When a ManaMon is ready it starts evolving. Press Escape, Circle, or a two-finger touch and hold during the shimmer to stop it. It will try again at its next level up. Some evolve when your bond is strong, at night, in daytime, near Tongariro, beside the sea, up in the mountains, or with an item.",
+    "Looking after yourself. Hunger, thirst, energy, hygiene, bathroom and mood change as you play. Showers, toilets and basins are in your home, clinics and cafés. Eat at home, buy kai at dairies and cafés, and sleep in beds. Low needs only make you walk a little slower. Change or turn them off in Settings.",
+    "Looking after your ManaMon. In the Team menu choose Care to feed, water, groom, bathe, play with, pat or rest them. Every species has its own favourite foods. Well-cared-for ManaMon battle better, listen to you, and grow closer, and some evolve through a close bond.",
+    "Travel. Walk the routes between towns. After the third badge, the travel desk in any clinic offers the intercity coach between towns you've visited. Later come ferries across Cook Strait and Foveaux Strait, and finally flights.",
+    "Controller summary. Cross: interact or choose. Circle: look around, or back in menus. Square: nearby list, or more info in menus. Triangle: goal, or health in battle. L1 and R1: pick a place, or page in menus. L2: where am I. R2: time and money. L3: walk to the picked place. R3: repeat. Touchpad button: how you're feeling. Options: game menu. Create: this help.",
+    "Four-finger tap or Control stops speech. Three-finger double tap or F1 opens this help.",
+    "Custom sounds and music. In the Files app open On My iPad or iPhone, ManaMon 3, Sounds. Sound list.txt names every sound and music track. Put a file with the same name in the Sounds folder to replace it, then choose Reload sounds in Settings.",
+]
+
+extension GameApp {
+    // MARK: title and new game
+
+    public func titleMenu() -> MenuScreen {
+        music("mus_title")
+        ambience(nil)
+        host?.loops([])
+        let m = MenuScreen(self, APP_TITLE, [], intro: "Version \(APP_VERSION). A fan-made audio adventure set in Aotearoa New Zealand.")
+        m.builder = { [unowned self] in
+            var items = [MenuItem]()
+            if self.store.exists {
+                items.append(MenuItem("Continue: \(self.d.name), \(plural(self.d.badges, "badge")), \(World.maps[self.d.map]?.name ?? ""), played \(Int(self.d.playSeconds / 60)) minutes", { [unowned self] in self.continueGame() }))
+            }
+            items.append(MenuItem("New game", { [unowned self] in self.newGameAsk() }))
+            items.append(MenuItem("Settings", { [unowned self] in self.openSettings() }))
+            items.append(MenuItem("Controls and help", { [unowned self] in self.showHelp() }))
+            items.append(MenuItem("About", { [unowned self] in self.push(Reader(self, "About", self.aboutLines())) }))
+            return items
+        }
+        m.canGoBack = false
+        return m
+    }
+
+    public func aboutLines() -> [String] {
+        ["\(APP_TITLE), version \(APP_VERSION), build \(APP_BUILD).",
+         "A fan-inspired audio adventure for personal use, set in Aotearoa New Zealand. Every creature, character, map, story line, sound and piece of music is original and made by this game's own code.",
+         "Inspired by the spirit of audio games like VGStorm's Manamon series, with thanks. Not affiliated with or endorsed by VGStorm.",
+         "\(Dex.all.count) ManaMon, \(Story.chapters.count) chapters, \(Story.towns.count) towns and \(World.maps.count) places.",
+         "Free software under the GNU General Public License, version 2 or later."]
+    }
+
+    func continueGame() {
+        music(nil)
+        enterWorld()
+    }
+
+    func newGameAsk() {
+        if store.exists {
+            ask("Start a new game? Your saved game will be replaced when you next save.") { [unowned self] yes in
+                if yes { self.newGame() } else { self.resumeTop() }
+            }
+        } else { newGame() }
+    }
+
+    func newGame() {
+        let keep = set
+        d = SaveData()
+        d.settings = keep
+        d.rngSeed = rng.next()
+        dialog([("Professor Kingi", "Kia ora, and welcome to Aotearoa! My name is Anahera Kingi, but everyone calls me Professor Kingi."),
+                ("Professor Kingi", "These islands are home to ManaMon, amazing creatures found nowhere else on Earth. Birds that sing like bells, ancient reptiles, penguins, dolphins and more."),
+                ("Professor Kingi", "Some people battle with them, some study them, and the best of us look after them. But first, tell me a little about yourself.")]) { [unowned self] in
+            let m = self.menu("Are you a boy, a girl, or neither?", [
+                MenuItem("A boy", { [unowned self] in self.d.gender = "boy"; self.popQuiet(); self.askName() }),
+                MenuItem("A girl", { [unowned self] in self.d.gender = "girl"; self.popQuiet(); self.askName() }),
+                MenuItem("Neither, use they and them", { [unowned self] in self.d.gender = "neither"; self.popQuiet(); self.askName() }),
+            ], canGoBack: false)
+            self.push(m)
+        }
+    }
+
+    func askName() {
+        requestText(title: "Your name", message: "What's your name? Up to 12 letters.", initial: "Charlie") { [unowned self] t in
+            let n = String((t ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(12))
+            self.d.name = n.isEmpty ? "Charlie" : n
+            self.dialog([("Professor Kingi", self.fill("\(self.d.name)! What a great name. You live in Whangārei, in Northland, with your mum Mere and your little brother Nikau.")),
+                         ("Professor Kingi", "Come and see me at my lab today. I have a ManaMon who would love to meet you."),
+                         (nil, "Your adventure begins. You wake up at home in Whangārei. Press O any time for your goal, and F1 for help.")]) { [unowned self] in
+                self.d.started = true
+                self.d.map = "whangarei_home"
+                self.d.x = 2; self.d.y = 2; self.d.facing = .south
+                self.d.lastClinic = "whangarei_home"
+                self.save()
+                self.music(nil)
+                self.enterWorld()
+            }
+        }
+    }
+
+    // MARK: pause menu
+
+    public func openPauseMenu() {
+        let items = [
+            MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "ManaMon"))" }, { [unowned self] in self.openTeam() }),
+            MenuItem("Bag", { [unowned self] in self.openBag() }),
+            MenuItem(label: { [unowned self] in "ManaDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
+            MenuItem("How you're feeling", { [unowned self] in self.say(self.d.needs.statusText(), true) }),
+            MenuItem("Goal", { [unowned self] in self.say(self.objectiveText(), true) }),
+            MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
+            MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
+            MenuItem("Type chart", { [unowned self] in self.openTypeChart() }),
+            MenuItem("Save game", { [unowned self] in self.saveGame() }),
+            MenuItem("Settings", { [unowned self] in self.openSettings() }),
+            MenuItem("Controls and help", { [unowned self] in self.showHelp() }),
+            MenuItem("Save and go to the title screen", { [unowned self] in self.save(); self.stack = []; self.push(self.titleMenu()) }),
+        ]
+        push(menu("Game menu", items, intro: "It's \(d.timeText)."))
+    }
+
+    public func saveGame() {
+        save()
+        sfx("save")
+        say("Game saved. \(d.name), \(currentMap.name), \(d.timeText).", true)
+    }
+
+    func storySoFar() {
+        let ch = Story.chapter(for: d.flags)
+        var lines = Story.chapters.prefix(ch).map { "Chapter \($0.num): \($0.title). \($0.blurb)" }
+        lines.append("Now: " + objectiveText())
+        lines.append("Chapters to come: \(Story.chapters.count - ch).")
+        push(Reader(self, "Story so far", lines))
+    }
+
+    func trainerCard() {
+        let badges = (1...8).filter { d.flags.contains("badge\($0)") }.map { BADGE_NAMES[$0 - 1] }
+        let travel = ["bus": "coach", "ferry": "ferry", "flight": "flights"].filter { d.unlocked.contains($0.key) }.map { $0.value }.sorted()
+        let lines = ["\(d.name). Money $\(d.money). Played \(Int(d.playSeconds / 60)) minutes. Day \(d.day).",
+                     badges.isEmpty ? "No badges yet." : "Badges: " + joinAnd(badges) + ".",
+                     "Towns visited: " + joinAnd(Story.towns.filter { d.visited.contains($0.id) }.map { $0.name }) + ".",
+                     travel.isEmpty ? "No fast travel yet." : "Fast travel: " + joinAnd(travel) + ".",
+                     "ManaDex: \(d.seen.count) seen, \(d.caught.count) caught, of \(Dex.all.count)."]
+        push(Reader(self, "Trainer card", lines))
+    }
+
+    func openTypeChart() {
+        var items = PType.allCases.map { t in MenuItem(label: { "\(t.name): " + TypeChart.describeAttack(t) }) }
+        items.insert(MenuItem(label: { [unowned self] in
+            self.d.team.isEmpty ? "Your team: none yet." : "Your team. " + self.d.team.map { "\($0.name), \($0.displayTypes()): " + TypeChart.describeDefence($0.types) }.joined(separator: " ")
+        }), at: 0)
+        push(menu("Type chart", items, intro: "Each type and what its moves are strong and weak against. Some ManaMon change type when they evolve."))
+    }
+
+    // MARK: team and care
+
+    public func openTeam() {
+        let m = MenuScreen(self, "Team", [], intro: "Enter for options.")
+        m.builder = { [unowned self] in
+            self.d.team.enumerated().map { (i, c) in
+                MenuItem(label: { "\(c.name), level \(c.level), \(c.hp) of \(c.maxHP) health\(c.fainted ? ", fainted" : ""). \(c.careSummary())" }, { [unowned self] in self.creatureMenu(c, index: i) }, info: { c.fullSummary() })
+            }
+        }
+        push(m)
+    }
+
+    func creatureMenu(_ c: Creature, index: Int) {
+        let m = MenuScreen(self, c.name, [])
+        m.builder = { [unowned self] in
+            var items = [
+                MenuItem("Summary", { [unowned self] in self.say(c.fullSummary(), true) }),
+                MenuItem("Care", { [unowned self] in self.careMenu(c) }),
+                MenuItem("Rename", { [unowned self] in self.rename(c) { self.resumeTop() } }),
+                MenuItem("Listen to \(c.their) call", { [unowned self] in self.sfx(c.sp.callKey); self.say(c.name, false) }),
+                MenuItem("Moves", { [unowned self] in self.push(Reader(self, "\(c.name)'s moves", c.moves.map { Moves.describe($0.move) + " \($0.pp) of \($0.move.pp) uses left." })) }),
+                MenuItem("Use an item", { [unowned self] in self.openBag(target: c) }),
+                MenuItem(label: { "Evolution: " + self.evoInfo(c) }),
+            ]
+            if index > 0 && index < self.d.team.count {
+                items.append(MenuItem("Move to the front of your team", { [unowned self] in
+                    if let i = self.d.team.firstIndex(where: { $0 === c }) { self.d.team.remove(at: i); self.d.team.insert(c, at: 0) }
+                    self.say("\(c.name) now leads your team.", true)
+                    self.pop()
+                }))
+            }
+            return items
+        }
+        push(m)
+    }
+
+    func evoInfo(_ c: Creature) -> String {
+        let evos = c.sp.evo.filter { Dex.evoTarget($0) != c.species }
+        if evos.isEmpty {
+            if c.sp.legendary { return "\(c.sp.name) doesn't evolve, but an Aurora Shard switches it to its ascended form." }
+            return "\(c.sp.name) is fully evolved."
+        }
+        return evos.map { Dex.evoText($0) }.joined(separator: " ") + " Bond now: \(c.bondWord)."
+    }
+
+    public func careMenu(_ c: Creature) {
+        let m = MenuScreen(self, "Care for \(c.name)", [], intro: c.careSummary())
+        m.builder = { [unowned self] in
+            [
+                MenuItem(label: { "Feed. Hunger: \(c.careWord(c.hunger))" }, { [unowned self] in self.feedMenu(c) }),
+                MenuItem(label: { "Give water. Thirst: \(c.careWord(c.thirst))" }, { [unowned self] in
+                    self.sfx("bowl_lap"); self.haptic("eat"); self.say(Care.water(c), true)
+                }),
+                MenuItem(label: { "Groom. Cleanliness: \(c.careWord(c.clean))" }, { [unowned self] in
+                    guard self.d.count("care_kit") > 0 else { self.say("You need a care kit to groom \(c.name).", true); return }
+                    self.sfx("groom_brush"); self.haptic("brush"); self.say(Care.groom(c), true)
+                }),
+                MenuItem("Bathe", { [unowned self] in
+                    let m = self.currentMap
+                    let ok = m.indoor && (m.id.hasSuffix("_clinic") || m.id.hasSuffix("_home")) || self.nearest(["w", "~"], radius: 1) != nil
+                    guard ok else { self.say("Find a clinic, your home, or some water to bathe \(c.name).", true); return }
+                    self.sfx("bathe_splash"); self.haptic("water"); self.say(Care.bathe(c), true)
+                }),
+                MenuItem(label: { "Play. Happiness: \(c.careWord(c.happy))" }, { [unowned self] in
+                    self.sfx("toy_toss"); self.sfx(c.sp.callKey, vol: 0.7); self.say(Care.play(c), true)
+                }),
+                MenuItem("Pat", { [unowned self] in self.sfx("pat"); self.haptic("pat"); self.sfx("happy_chirp", vol: 0.6); self.say(Care.pat(c), true) }),
+                MenuItem(label: { "Rest for half an hour. Energy: \(c.careWord(c.energy))" }, { [unowned self] in
+                    self.passTime(30); self.say(Care.rest(c), true)
+                }),
+                MenuItem(label: { "How \(c.name) is doing" }, { [unowned self] in self.say("\(c.careSummary()) Bond: \(c.bondWord). Favourite foods: \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true) }),
+            ]
+        }
+        push(m)
+    }
+
+    func feedMenu(_ c: Creature) {
+        let foods = Items.all.filter { if case .feed = $0.kind { return self.d.count($0.id) > 0 }; return false }
+        if foods.isEmpty { say("You don't have any ManaMon food. Clinic shops sell it. \(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true); return }
+        let items = foods.map { it in
+            MenuItem(label: { [unowned self] in "\(it.name), \(self.d.count(it.id)) left" }, { [unowned self] in
+                guard case .feed(let kind) = it.kind else { return }
+                let (text, ok) = Care.feed(c, food: kind)
+                if ok { self.d.add(it.id, -1); self.sfx("feed_munch"); self.haptic("eat") } else { self.sfx("menu_edge") }
+                self.say(text, true)
+                if ok { self.popQuiet(); self.resumeQuiet() }
+            }, info: { it.desc })
+        }
+        push(menu("Feed \(c.name)", items, intro: "\(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted()))."))
+    }
+
+    // MARK: bag
+
+    public func openBag(target: Creature? = nil) {
+        let m = MenuScreen(self, target.map { "Use an item on \($0.name)" } ?? "Bag", [], intro: "Enter uses an item. I describes it.")
+        m.builder = { [unowned self] in
+            Items.all.filter { self.d.count($0.id) > 0 }.map { it in
+                MenuItem(label: { [unowned self] in "\(it.name), \(self.d.count(it.id))" }, { [unowned self] in self.useItem(it, target: target) }, info: { it.desc })
+            }
+        }
+        push(m)
+    }
+
+    func pickCreature(_ title: String, _ k: @escaping (Creature) -> Void) {
+        let items = d.team.map { c in MenuItem("\(c.name), level \(c.level), \(c.hp) of \(c.maxHP) health\(c.fainted ? ", fainted" : "")", { [unowned self] in self.popQuiet(); k(c) }) }
+        push(menu(title, items))
+    }
+
+    func useItem(_ it: Item, target: Creature?) {
+        func withTarget(_ k: @escaping (Creature) -> Void) {
+            if let t = target { k(t) } else { pickCreature("Use \(it.name) on") { k($0) } }
+        }
+        switch it.kind {
+        case .pod: say("Nest Pods are for wild ManaMon. Use them in a battle.", true)
+        case .key: say(it.desc, true)
+        case .meal(let hunger, let thirst, let mood, let drink):
+            d.add(it.id, -1)
+            if drink { sfx(it.id == "lp" ? "fizz_open" : "sip"); sfx("gulp", vol: 0.8) } else { sfx("wrapper"); sfx("chew", vol: 0.8) }
+            haptic("eat")
+            d.needs.add("hunger", hunger); d.needs.add("thirst", thirst); d.needs.add("mood", mood)
+            d.needs.add("bladder", drink ? -8 : -3)
+            passTime(10)
+            say("You \(drink ? "drink" : "eat") the \(it.name.lowercased()). \(drink ? "Refreshing!" : "Delicious!") Food: \(Needs.word("hunger", d.needs.hunger)). Drink: \(Needs.word("thirst", d.needs.thirst)).", true)
+            resumeQuiet()
+        case .feed:
+            withTarget { [unowned self] c in
+                guard case .feed(let kind) = it.kind else { return }
+                let (text, ok) = Care.feed(c, food: kind)
+                if ok { self.d.add(it.id, -1); self.sfx("feed_munch"); self.haptic("eat") }
+                self.say(text, true)
+                self.resumeQuiet()
+            }
+        case .heal, .revive, .cure:
+            withTarget { [unowned self] c in
+                if case .revive = it.kind, !c.fainted { self.say("\(c.name) hasn't fainted.", true); return }
+                if case .heal = it.kind, c.fainted || c.hp >= c.maxHP { self.say(c.fainted ? "\(c.name) has fainted." : "\(c.name) is already at full health.", true); return }
+                self.d.add(it.id, -1)
+                let b = Battle(trainer: nil, mine: [c], foes: [c], rng: self.rng)
+                b.useItem(it.id, on: c)
+                self.sfx("heal_hp"); self.haptic("heal")
+                self.say(b.events.map { $0.text }.joined(separator: " "), true)
+            }
+        case .evoStone:
+            withTarget { [unowned self] c in
+                guard let to = c.itemEvolution(it.id) else { self.say("It has no effect on \(c.name).", true); return }
+                let scene = EvolutionScene(creature: c, to: to, byItem: it.id)
+                self.push(EvolutionScreen(self, scene: scene) { evolved in
+                    if evolved { self.d.add(it.id, -1) }
+                    self.resumeTop()
+                })
+            }
+        case .formStone:
+            withTarget { [unowned self] c in
+                let isPebble = it.id == "geyser_pebble"
+                let fits = isPebble ? c.species == "koura" : c.sp.legendary
+                guard fits, c.sp.forms.count > 1 else { self.say("It has no effect on \(c.name).", true); return }
+                c.form = c.form == 0 ? 1 : 0
+                self.music(nil)
+                self.sfx("type_change"); self.haptic("type_change")
+                let formName = c.formName.isEmpty ? "normal" : c.formName
+                self.sfx(c.form == 1 && c.sp.legendary ? "call_\(c.species)_ascended" : c.sp.callKey)
+                self.say("\(c.name) shimmers and changes to \(c.their) \(formName) form! \(c.displayTypes()) type.", true)
+                self.resumeQuiet()
+            }
+        }
+    }
+
+    // MARK: ManaDex
+
+    func openDex() {
+        let items = Dex.ordered.map { sp -> MenuItem in
+            let n = Dex.number(sp.key)
+            return MenuItem(label: { [unowned self] in
+                if self.d.caught.contains(sp.key) { return "\(n). \(sp.name), caught. \(sp.forms[0].types.map { $0.name }.joined(separator: " and "))." }
+                if self.d.seen.contains(sp.key) { return "\(n). \(sp.name), seen." }
+                return "\(n). Unknown."
+            }, { [unowned self] in
+                guard self.d.seen.contains(sp.key) else { self.say("You haven't met this ManaMon yet.", true); return }
+                self.sfx(sp.callKey)
+                var lines = ["\(sp.name), the \(sp.english). Number \(n). \(sp.forms[0].types.map { $0.name }.joined(separator: " and ")) type.", sp.note, Dex.genderText(sp)]
+                let evos = sp.evo.filter { Dex.evoTarget($0) != sp.key }
+                if !evos.isEmpty { lines.append(evos.map { Dex.evoText($0) }.joined(separator: " ")) }
+                if let pre = Dex.all.first(where: { $0.evo.contains { Dex.evoTarget($0) == sp.key } && $0.key != sp.key }) { lines.append("Evolves from \(self.d.seen.contains(pre.key) ? pre.name : "a ManaMon you haven't met yet").") }
+                if sp.forms.count > 1 { lines.append("Other forms: " + sp.forms.dropFirst().map { "\($0.name), \($0.types.map { $0.name }.joined(separator: " and "))" }.joined(separator: "; ") + ".") }
+                lines.append("Favourite foods: \(joinAnd(sp.diet.map { $0.rawValue }.sorted())).")
+                if !self.d.caught.contains(sp.key) { lines.append("Not caught yet.") }
+                self.push(Reader(self, sp.name, lines))
+            })
+        }
+        push(menu("ManaDex", items, intro: "\(d.seen.count) seen and \(d.caught.count) caught of \(Dex.all.count). Each young ManaMon is listed just before what it grows into."))
+    }
+
+    // MARK: storage
+
+    func openStorage() {
+        sfx("menu_select")
+        let items = [
+            MenuItem("Put a ManaMon into storage", { [unowned self] in
+                guard self.d.team.count > 1 else { self.say("You need to keep at least one ManaMon with you.", true); return }
+                let m = MenuScreen(self, "Put into storage", [])
+                m.builder = { [unowned self] in self.d.team.map { c in MenuItem("\(c.name), level \(c.level)", { [unowned self] in
+                    guard self.d.team.count > 1, let i = self.d.team.firstIndex(where: { $0 === c }) else { self.say("You need to keep at least one ManaMon with you.", true); return }
+                    self.d.team.remove(at: i); c.healFully(); self.d.box.append(c)
+                    self.say("\(c.name) is resting in storage.", true); self.pop()
+                }) } }
+                self.push(m)
+            }),
+            MenuItem("Take a ManaMon out of storage", { [unowned self] in
+                guard !self.d.box.isEmpty else { self.say("Storage is empty.", true); return }
+                guard self.d.team.count < 6 else { self.say("Your team is full. Put one into storage first.", true); return }
+                let m = MenuScreen(self, "Take out of storage", [])
+                m.builder = { [unowned self] in self.d.box.map { c in MenuItem("\(c.name), level \(c.level), \(c.displayTypes())", { [unowned self] in
+                    guard self.d.team.count < 6, let i = self.d.box.firstIndex(where: { $0 === c }) else { return }
+                    self.d.box.remove(at: i); self.d.team.append(c)
+                    self.say("\(c.name) joined your team.", true); self.pop()
+                }, info: { c.fullSummary() }) } }
+                self.push(m)
+            }),
+            MenuItem(label: { [unowned self] in "\(self.d.box.count) ManaMon in storage" }, { [unowned self] in
+                self.push(Reader(self, "Storage", self.d.box.map { $0.summary() }))
+            }),
+        ]
+        push(menu("ManaMon storage terminal", items))
+    }
+
+    // MARK: shops
+
+    public func openShop(_ kind: String, then: @escaping () -> Void = {}) {
+        sfx("shop_bell")
+        let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
+        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : "Clinic shop"
+        let m = MenuScreen(self, title, [], intro: "You have $\(d.money). Enter buys one. I describes an item.")
+        m.builder = { [unowned self] in
+            stock.map { id in
+                let it = Items.get(id)
+                return MenuItem(label: { [unowned self] in "\(it.name), $\(it.price). You have \(self.d.count(id))." }, { [unowned self] in
+                    guard self.d.money >= it.price else { self.sfx("menu_edge"); self.say("You can't afford that. You have $\(self.d.money).", true); return }
+                    self.d.money -= it.price
+                    self.d.add(id, 1)
+                    self.sfx("buy")
+                    self.say("Bought \(it.name). You have $\(self.d.money) left.", true)
+                }, info: { it.desc })
+            }
+        }
+        m.onBack = { [unowned self] in self.popQuiet(); self.say("Thanks, see you again!", true); then() }
+        push(m)
+    }
+
+    // MARK: activities
+
+    public func startActivity(_ a: Activity, then: @escaping () -> Void = {}) {
+        push(ActivityScreen(self, a, done: then))
+    }
+
+    func basinMenu() {
+        let items = [
+            MenuItem("Brush your teeth", { [unowned self] in self.popQuiet(); self.startActivity(Activities.teeth) }),
+            MenuItem("Wash your face", { [unowned self] in self.popQuiet(); self.startActivity(Activities.face) }),
+            MenuItem("Wash your hands", { [unowned self] in self.popQuiet(); self.startActivity(Activities.hands) }),
+        ]
+        push(menu("The basin", items))
+    }
+
+    func kitchenMenu() {
+        let items = Activities.kitchen.map { k in
+            MenuItem("\(k.0)", { [unowned self] in
+                self.sfx(k.3)
+                self.haptic("eat")
+                self.d.needs.add("hunger", k.1); self.d.needs.add("thirst", k.2); self.d.needs.add("mood", 3)
+                if k.2 > 20 { self.d.needs.add("bladder", -6) }
+                self.passTime(10)
+                self.say("You have \(k.0.lowercased()). Yum. Food: \(Needs.word("hunger", self.d.needs.hunger)). Drink: \(Needs.word("thirst", self.d.needs.thirst)).", true)
+            })
+        }
+        push(menu("Kitchen", items, intro: "Help yourself, it's free at home."))
+    }
+
+    func wardrobeMenu() {
+        let items = Activities.outfits.map { o in
+            MenuItem(label: { [unowned self] in o + (self.d.needs.outfit == o ? ", wearing now" : "") }, { [unowned self] in
+                self.sfx("clothes"); self.sfx("zip", vol: 0.7)
+                self.d.needs.outfit = o
+                self.d.needs.add("mood", 2)
+                self.passTime(5)
+                self.say("You get changed into \(o)." + (Needs.warmOutfits.contains(o) ? " Nice and warm for the mountains and the deep south." : ""), true)
+            })
+        }
+        push(menu("Wardrobe", items, intro: "What would you like to wear?"))
+    }
+
+    func bedMenu() {
+        let items = [
+            MenuItem("Sleep until morning", { [unowned self] in self.popQuiet(); self.sleep(full: true) }),
+            MenuItem("Have a nap for an hour", { [unowned self] in self.popQuiet(); self.sleep(full: false) }),
+        ]
+        push(menu("Bed", items, intro: "Energy: \(Needs.word("energy", d.needs.energy))."))
+    }
+
+    func sleep(full: Bool) {
+        sfx("bed_lie")
+        haptic("sleep")
+        music(nil)
+        let mins: Int
+        if full {
+            let h = d.minutes
+            mins = h < 7 * 60 ? 7 * 60 - h : 24 * 60 - h + 7 * 60
+        } else { mins = 60 }
+        passTime(mins)
+        d.needs.add("energy", full ? 100 : 30)
+        d.needs.add("mood", full ? 10 : 3)
+        d.needs.add("hunger", full ? -15 : -3)
+        d.needs.add("thirst", full ? -15 : -3)
+        d.needs.add("bladder", full ? -25 : -5)
+        d.needs.add("hygiene", full ? -10 : -2)
+        for c in d.team { c.energy = 100 }
+        let home = d.map == "whangarei_home" || d.map.hasSuffix("_clinic")
+        if home { for c in d.team { c.healFully() } }
+        sfx("jin_sleep")
+        say(full ? "You snuggle under the covers and drift off to sleep. Zzz..." : "You lie down for a quick nap.", true)
+        after(3.0) { [unowned self] in
+            if full { self.sfx("morning_birds") }
+            self.enterMapAudio()
+            self.say(full ? "Mōrena! You wake up refreshed at \(self.d.timeText)." + (home ? " Your ManaMon are rested and healed too." : "") + " " + (self.d.needs.bladder < 40 ? "You need the toilet. " : "") + "Maybe a shower and some breakfast?" : "You wake up feeling a bit better. It's \(self.d.timeText).", true)
+            self.save()
+        }
+    }
+
+    // MARK: credits
+
+    func showCredits(_ k: @escaping () -> Void) {
+        music("mus_title")
+        let lines = ["The end of the story, for now. Thank you for playing ManaMon 3: Aotearoa.",
+                     "Story, characters, ManaMon, maps, sounds and music: original, made for this game.",
+                     "With respect and thanks to the people, places and creatures of Aotearoa. Look after them.",
+                     "Your adventure continues. Fill your ManaDex, fly anywhere you've been, and look for the moa in the hidden valley at the bottom of the Rakiura Track. "]
+        dialog(lines.map { (nil, $0) }) { [unowned self] in self.enterMapAudio(); k() }
+    }
+
+    // MARK: settings
+
+    public func openSettings() {
+        func onoff(_ b: Bool) -> String { b ? "on" : "off" }
+        func cyc(_ get: @escaping () -> String, _ setv: @escaping (String) -> Void, _ opts: [String]) -> (Int) -> Void {
+            { d in
+                let i = opts.firstIndex(of: get()) ?? 0
+                setv(opts[((i + d) % opts.count + opts.count) % opts.count])
+            }
+        }
+        func apply() { host?.applySettings(set); store.save() }
+        var items: [MenuItem] = [
+            MenuItem(label: { [unowned self] in "Speech: \(self.set.speech == "auto" ? "VoiceOver when it's on, otherwise the built-in voice" : self.set.speech == "voice" ? "always the built-in voice" : "VoiceOver"). Now using \(self.host?.speechBackendName() ?? "none")." },
+                     adjust: cyc({ [unowned self] in self.set.speech }, { [unowned self] in self.set.speech = $0; apply() }, ["auto", "voice", "voiceover"])),
+            MenuItem(label: { [unowned self] in "Built-in voice speed: \(self.set.speech_rate)" }, adjust: { [unowned self] dd in self.set.speech_rate = clampInt(self.set.speech_rate + dd, -10, 10); apply() }),
+            MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
+            MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
+            MenuItem(label: { [unowned self] in "ManaMon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
+            MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),
+            MenuItem(label: { [unowned self] in "Wall sounds: \(onoff(self.set.wall_sounds))" }, adjust: { [unowned self] _ in self.set.wall_sounds.toggle(); apply() }),
+            MenuItem(label: { [unowned self] in "Say health after each hit: \(onoff(self.set.announce_health))" }, adjust: { [unowned self] _ in self.set.announce_health.toggle(); apply() }),
+            MenuItem(label: { [unowned self] in "Controller haptics: \(onoff(self.set.haptics)). \(self.host?.hapticsStateText() ?? "")" }, adjust: { [unowned self] _ in self.set.haptics.toggle(); apply() }),
+            MenuItem(label: { [unowned self] in "iPhone vibration: \(onoff(self.set.device_haptics))" }, adjust: { [unowned self] _ in self.set.device_haptics.toggle(); apply() }),
+            MenuItem(label: { [unowned self] in "Haptic strength: \(self.set.haptic_strength)" }, adjust: cyc({ [unowned self] in self.set.haptic_strength }, { [unowned self] in self.set.haptic_strength = $0; apply() }, ["low", "medium", "high"])),
+            MenuItem(label: { [unowned self] in "DualSense adaptive triggers, experimental: \(onoff(self.set.haptic_triggers))" }, adjust: { [unowned self] _ in self.set.haptic_triggers.toggle(); if !self.set.haptic_triggers { self.host?.triggerProfile(nil) }; apply() }),
+            MenuItem("Test haptics", { [unowned self] in
+                self.say("Testing: the wild encounter heartbeat. \(self.host?.hapticsStateText() ?? "")", true)
+                self.haptic("encounter")
+            }),
+            MenuItem(label: { [unowned self] in "Sound pack: \(self.set.sound_pack.lowercased() == "default" ? "Default" : self.set.sound_pack)" }, adjust: { [unowned self] dd in
+                let packs = self.host?.soundPacks() ?? ["Default"]
+                let cur = packs.firstIndex { $0.lowercased() == self.set.sound_pack.lowercased() } ?? 0
+                self.set.sound_pack = packs[((cur + dd) % packs.count + packs.count) % packs.count]
+                apply()
+            }),
+            MenuItem("Export default sounds to the Sounds folder", { [unowned self] in self.say(self.host?.exportDefaultSounds() ?? "", true) }),
+            MenuItem("Reload sounds", { [unowned self] in self.say(self.host?.reloadSounds() ?? "", true) }),
+            MenuItem("Preview sounds and music", { [unowned self] in self.push(self.previewMenu()) }),
+            MenuItem("Where is the Sounds folder?", { [unowned self] in self.say(self.host?.soundsFolderText() ?? "", true) }),
+        ]
+        for (w, name) in [("master", "Master"), ("music", "Music"), ("sfx", "Sound effects"), ("ambience", "Background and places"), ("voices", "ManaMon calls")] {
+            items.insert(MenuItem(label: { [unowned self] in "\(name) volume: \(Int((self.set.volumes[w] * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.changeVolume(w, Double(dd) * 0.1) }), at: items.count - 5)
+        }
+        push(menu("Settings", items, intro: "Left and Right, or Enter, change a setting."))
+    }
+
+    func previewMenu() -> MenuScreen {
+        let items = SoundCatalog.rows.map { row in
+            MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
+        }
+        return menu("Preview sounds", items, intro: "Enter plays a sound and says whether it's yours or built-in.")
+    }
+}
+
+// MARK: - a step-by-step activity: shower, toilet, basin
+
+public final class ActivityScreen: Screen {
+    let a: Activity
+    var doneSteps = Set<String>()
+    var temp = 2
+    let done: () -> Void
+    var menuShown = false
+    public init(_ app: GameApp, _ a: Activity, done: @escaping () -> Void) { self.a = a; self.done = done; super.init(app) }
+    public override func title() -> String { a.title }
+    public override func onShow() {
+        guard !menuShown else { return }
+        menuShown = true
+        app.sfx("door_open", vol: 0.6)
+        let m = MenuScreen(app, a.title, [], intro: a.intro + " Choose each step. You can do them in any sensible order.")
+        m.builder = { [unowned self] in
+            var items = self.a.steps.map { st in
+                MenuItem(label: { [unowned self] in
+                    if st.id == "temp" { return "Adjust the temperature: \(Activities.temps[self.temp]). Left and Right change it." }
+                    return st.label + (self.doneSteps.contains(st.id) ? ", done" : "")
+                }, { [unowned self] in self.doStep(st, 1) }, adjust: st.id == "temp" ? { [unowned self] dd in self.doStep(st, dd) } : nil)
+            }
+            items.append(MenuItem(self.a.finishLabel, { [unowned self] in self.finish() }))
+            return items
+        }
+        m.onBack = { [unowned self] in self.finish() }
+        app.push(m)
+    }
+
+    func doStep(_ st: ActivityStep, _ dd: Int) {
+        if let need = st.after, !doneSteps.contains(need) {
+            app.sfx("menu_edge"); app.say(st.hint, true); return
+        }
+        if st.id == "off" && !doneSteps.contains("on") { app.say(st.hint, true); return }
+        if st.id == "temp" {
+            temp = clampInt(temp + (dd == 0 ? 1 : dd), 0, 3)
+            app.sfx("water_temp")
+            let feel = ["Brr! Freezing cold.", "Cool and refreshing.", "Lovely and warm.", "Hot and steamy!"][temp]
+            app.say("\(Activities.temps[temp].capitalizedFirst). \(feel)", true)
+            doneSteps.insert("temp")
+            return
+        }
+        if st.id == "off" { app.host?.loops([]) }
+        if let s = st.sound { app.sfx(s) }
+        if let h = st.haptic { app.haptic(h) }
+        doneSteps.insert(st.id)
+        if st.id == "on" { doneSteps.remove("off") }
+        app.say(st.text, true)
+    }
+
+    func finish() {
+        let missing = a.required.filter { !doneSteps.contains($0) }
+        let n = app
+        n.popQuiet()   // the menu
+        n.popQuiet()   // this screen
+        var gained = [String]()
+        switch a.id {
+        case "shower":
+            if doneSteps.contains("on") && !doneSteps.contains("off") { n.sfx("shower_off"); gained.append("You turn the water off on your way out.") }
+            if doneSteps.contains("body") && doneSteps.contains("rinse") {
+                n.d.needs.hygiene = 100
+                n.d.needs.add("mood", temp >= 2 ? 8 : 3)
+                n.d.needs.add("energy", temp == 0 ? 6 : 2)
+                gained.append("You feel squeaky clean.")
+                if !doneSteps.contains("towel") { gained.append("You're dripping a bit. A towel next time!") }
+            } else { n.d.needs.add("hygiene", 10); gained.append("Not much of a wash, but a little fresher.") }
+            n.passTime(15)
+        case "toilet":
+            if doneSteps.contains("sit") {
+                n.d.needs.bladder = 100
+                gained.append(doneSteps.contains("flush") ? "Much better." : "Much better. You flush on your way out.")
+                if !doneSteps.contains("flush") { n.sfx("flush") }
+                if doneSteps.contains("wash") { n.d.needs.add("hygiene", 3) } else { gained.append("Don't forget to wash your hands next time.") }
+            } else { gained.append("You didn't need to go after all.") }
+            n.passTime(5)
+        case "teeth":
+            if missing.isEmpty { n.d.needs.add("hygiene", 10); n.d.needs.add("mood", 3); gained.append("Your teeth feel smooth and minty.") }
+            else { n.d.needs.add("hygiene", 3); gained.append("A quick brush. Try top and bottom next time.") }
+            n.passTime(3)
+        case "face":
+            n.d.needs.add("hygiene", missing.isEmpty ? 8 : 3); n.d.needs.add("energy", 5)
+            gained.append("Fresh-faced and wide awake.")
+            n.passTime(2)
+        default:
+            n.d.needs.add("hygiene", missing.isEmpty ? 4 : 1)
+            gained.append("Clean hands.")
+            n.passTime(1)
+        }
+        n.sfx("door_open", vol: 0.6)
+        n.updateLoops()
+        n.say(gained.joined(separator: " "), true)
+        n.save()
+        done()
+    }
+}
