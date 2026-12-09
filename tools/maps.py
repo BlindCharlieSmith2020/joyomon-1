@@ -345,9 +345,10 @@ def write_interiors():
            '// Building names and positions: (c) OpenStreetMap contributors, ODbL 1.0. Interiors are invented for the game.',
            'enum InteriorData {', '    static let files: [String] = [']
     for k in sorted(INTERIORS):
-        s = json.dumps(INTERIORS[k], ensure_ascii=False, separators=(',', ':'))
-        assert '"##' not in s and '\n' not in s
-        out.append('        ##"' + s + '"##,')
+        # '#' is written as the JSON escape \u0023 so the raw string literal never sees a quote next to a hash
+        s = json.dumps(INTERIORS[k], ensure_ascii=False, separators=(',', ':')).replace('#', '\\u0023')
+        assert '#' not in s and '\n' not in s
+        out.append('        #"' + s + '"#,')
     out += ['    ]', '}', '']
     with open(os.path.join(ROOT, 'Core/Sources/ManaCore/InteriorData.swift'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out))

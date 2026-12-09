@@ -162,10 +162,16 @@ extension GameApp {
     public func blocked(_ p: P) -> Bool {
         let t = currentMap.tile(p)
         if t.isNumber { return npcAt(p) != nil }
+        if t == "Y" && currentMap.entrances[p] != nil { return false }
         return GameMap.solid.contains(t)
     }
 
     func fixtureName(_ t: Character, at p: P? = nil) -> String {
+        if let f = currentMap.fixtures[t] { return f.name }
+        if t == "Y", let p = p, let e = currentMap.entrances[p] {
+            let what = currentMap.placeAt[p]?.what ?? e.name
+            return what + ". Walk in to go inside"
+        }
         if t == "Y", let p = p, let pl = currentMap.placeAt[p] { return pl.what }
         if t == "h" { return currentMap.indoor ? "a wall" : "houses and buildings" }
         if t == "Q" && d.map.hasSuffix("_clinic") { return "the clinic shop counter" }
@@ -250,7 +256,8 @@ extension GameApp {
                 out.append(Poi(name: fixtureName(t), at: P(x, y), walkInto: false))
             }
         }
-        for pl in m.streetTown?.places ?? [] { out.append(Poi(name: pl.what, at: pl.p, walkInto: pl.walk)) }
+        for pl in m.streetTown?.places ?? [] { out.append(Poi(name: pl.what, at: pl.p, walkInto: pl.walk || m.entrances[pl.p] != nil)) }
+        for (p, e) in m.entrances where m.placeAt[p] == nil { out.append(Poi(name: e.name, at: p, walkInto: true)) }
         if let st = m.streetTown {
             let here = st.street(at: pos)
             for name in st.streets where name != here {
@@ -312,7 +319,7 @@ extension GameApp {
         return route
     }
 
-    func isDoor(_ p: P) -> Bool { let t = currentMap.tile(p); return t == "D" || t == "E" }
+    func isDoor(_ p: P) -> Bool { let t = currentMap.tile(p); return t == "D" || t == "E" || (t == "Y" && currentMap.entrances[p] != nil) }
     func face(_ target: P) {
         let dlt = target - pos
         if let dir = Dir.allCases.first(where: { $0.delta == dlt }) { d.facing = dir }
@@ -330,6 +337,10 @@ extension GameApp {
             bump("\(n.what) is in the way. Press Enter to talk.", "bump")
             return false
         }
+        if t == "Y", let e = m.entrances[np] {
+            warp(to: e.to, index: e.index, via: e.name)
+            return true
+        }
         if GameMap.solid.contains(t) && !t.isNumber {
             bump(fixtureName(t, at: np).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
             return false
@@ -340,7 +351,7 @@ extension GameApp {
                 bump(fill(w.blocked.isEmpty ? "You can't go that way yet." : w.blocked), "bump")
                 return false
             }
-            warp(to: w.to, index: w.toIndex, via: w.name)
+            warp(to: w.to, index: w.toIndex, via: w.name, at: w.at)
             return true
         }
         lastBumpText = ""
@@ -385,6 +396,7 @@ extension GameApp {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
         sfx("step_\(s)_\(n % 3)", vol: 0.8)
+        if currentMap.echo { echoes.append((now + 0.14, "step_\(s)_\(n % 3)", 0.35)); echoes.append((now + 0.30, "step_\(s)_\((n + 1) % 3)", 0.15)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -473,18 +485,18 @@ extension GameApp {
 
     // MARK: warps
 
-    public func warp(to mapId: String, index: Int, via: String? = nil, silent: Bool = false) {
+    public func warp(to mapId: String, index: Int, via: String? = nil, silent: Bool = false, at: P? = nil) {
         guard let dest = World.maps[mapId] else { return }
         let from = currentMap
         let garage = (from.id == "raumanga" && mapId == "totara7_garage") || (from.id == "totara7_garage" && mapId == "raumanga")
         if !silent { sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
         lastStreet = nil; lastStreetName = nil
         let spots = dest.warpPositions
-        let p = index < spots.count ? spots[index] : P(1, 1)
+        let p = at ?? (index < spots.count ? spots[index] : P(1, 1))
         d.map = mapId
         pos = p
-        // Step off the doorway so you don't walk straight back out.
-        for dir in [d.facing, .south, .north, .east, .west] {
+        // Step off the doorway so you don't walk straight back out (coming out of a building, you're already on the street).
+        for dir in [d.facing, .south, .north, .east, .west] where at == nil {
             let q = p + dir.delta
             if !blocked(q) && !isDoor(q) && q.x > 0 && q.y > 0 && q.x < dest.width - 1 && q.y < dest.height - 1 { pos = q; d.facing = dir; break }
         }
@@ -498,6 +510,7 @@ extension GameApp {
         updateLoops()
         var text = dest.name + "."
         if firstVisit, let town = dest.town, !dest.indoor { text += " Your first time in \(Story.townName(town)). " + regionText(town) }
+        if let intro = dest.intro, from.id != dest.id { text += " " + intro }
         if !silent { say(text + " " + aheadText(), true) }
         save()
     }
@@ -510,7 +523,12 @@ extension GameApp {
         if let (_, n) = npcAt(ahead) { talk(n); return }
         let t = m.tile(ahead)
         // Talk across a counter.
-        if ["C", "$", "Q"].contains(t), let (_, n) = npcAt(ahead + d.facing.delta), t != "C" { talk(n); return }
+        if ["C", "$", "Q", "Z", "R"].contains(t), let (_, n) = npcAt(ahead + d.facing.delta), t != "C" { talk(n); return }
+        if let f = m.fixtures[t], !["Q", "F", "L", "H", "K", "B", "W", "P", "C", "$"].contains(t) {
+            say(f.text, true)
+            if t == "O" || t == "A" { d.needs.add("energy", 2) }
+            return
+        }
         switch t {
         case "S":
             sfx("sign_read")
@@ -528,6 +546,12 @@ extension GameApp {
         case "W": wardrobeMenu()
         case "A": say("A table. You sit for a moment and catch your breath.", true); d.needs.add("energy", 2)
         case "Y": say(fixtureName(t, at: ahead).capitalizedFirst + ".", true)
+        case "G": say("Shelves. You run your hand along them.", true)
+        case "O": say("A row of chairs. You sit for a moment.", true); d.needs.add("energy", 2)
+        case "R": say("A desk.", true)
+        case "J": say("A bookcase full of books.", true)
+        case "Z": say("The counter.", true)
+        case "U": say("The stage at the front of the room.", true)
         case "h": say(m.indoor ? "A wall." : "Houses and buildings. Keep to the street: doors and landmarks are along the way. Press V to hear what's nearby.", true)
         case "D", "E":
             if let wi = m.warpIndex(ahead), wi < m.warps.count { say("\(m.warps[wi].name.capitalizedFirst). Walk into it to go through.", true) }
@@ -686,6 +710,8 @@ extension GameApp {
                     flush { [unowned self] in self.sfx("jin_item"); self.haptic("item"); self.say(text, true); self.after(2.0, next) }
                     return
                 case .sound(let k): sfx(k)
+                case .haptic(let k): haptic(k)
+                case .need(let n, let v): d.needs.add(n, v)
                 case .jingle(let k): sfx(k)
                 case .warp(let mapId, let idx):
                     flush { [unowned self] in self.warp(to: mapId, index: idx); next() }

@@ -234,6 +234,8 @@ public final class GameApp {
     public private(set) var history: [String] = []
     let pad = PadMapper()
     public var now = 0.0
+    /// 1.3.0: quieter repeats of footsteps in echoey rooms (time, sound, volume).
+    var echoes: [(Double, String, Double)] = []
     public var rng: RNG
     var currentMusic: String?
     var currentAmb: String?
@@ -404,6 +406,11 @@ public final class GameApp {
 
     public func update(dt: Double, now: Double) {
         self.now = now
+        if !echoes.isEmpty {
+            let due = echoes.filter { $0.0 <= now }
+            echoes.removeAll { $0.0 <= now }
+            for e in due { sfx(e.1, vol: e.2) }
+        }
         if d.started && explore != nil { d.playSeconds += dt }
         stack.last?.update(dt)
     }

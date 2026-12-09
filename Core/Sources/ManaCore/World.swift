@@ -21,8 +21,10 @@ public struct Warp {
     public var name: String
     public var need: String?
     public var blocked: String
-    public init(_ to: String, _ idx: Int, _ name: String, need: String? = nil, blocked: String = "") {
-        self.to = to; self.toIndex = idx; self.name = name; self.need = need; self.blocked = blocked
+    /// 1.3.0: come out onto this square (the street in front of a building) instead of a door square.
+    public var at: P?
+    public init(_ to: String, _ idx: Int, _ name: String, need: String? = nil, blocked: String = "", at: P? = nil) {
+        self.to = to; self.toIndex = idx; self.name = name; self.need = need; self.blocked = blocked; self.at = at
     }
 }
 
@@ -53,6 +55,8 @@ public indirect enum Act {
     case choice(String, [(String, [Act])])
     case stamp(String)                    // stamp the Tour Card for a town
     case trade                            // open the Trading Centre's trade list
+    case need(String, Double)             // 1.3.0: change one of your needs (hunger, thirst, energy, hygiene, bladder, mood)
+    case haptic(String)                   // 1.3.0: play a named haptic pattern
     case custom(String)                   // 1.2.0: a named scene in Version12.swift (gift centre, nurses, sleep clinic...)
 }
 
@@ -103,7 +107,13 @@ public final class GameMap {
     /// Real streets, landmarks and spoken notes for maps built from data/towns/*.json.
     public var streetTown: StreetTown?
     public lazy var placeAt: [P: StreetPlace] = Dictionary((streetTown?.places ?? []).map { ($0.p, $0) }, uniquingKeysWith: { a, _ in a })
-    public lazy var noteAt: [P: StreetNote] = Dictionary((streetTown?.notes ?? []).map { ($0.p, $0) }, uniquingKeysWith: { a, _ in a })
+    public lazy var noteAt: [P: StreetNote] = Dictionary(((streetTown?.notes ?? []) + notes).map { ($0.p, $0) }, uniquingKeysWith: { a, _ in a })
+    /// 1.3.0: interiors and buildings (data/interiors/*.json).
+    public var notes: [StreetNote] = []
+    public var intro: String?
+    public var echo = false
+    public var entrances: [P: Entrance] = [:]
+    public var fixtures: [Character: (name: String, text: String)] = [:]
 
     public init(id: String, name: String, rows: [String], ground: String, indoor: Bool, music: String, ambience: String, town: String?, region: String) {
         self.id = id; self.name = name; self.rows = rows.map { Array($0) }; self.ground = ground; self.indoor = indoor
@@ -134,7 +144,7 @@ public final class GameMap {
     public func warpIndex(_ p: P) -> Int? { warpPositions.firstIndex(of: p) }
     public func signIndex(_ p: P) -> Int? { signPositions.firstIndex(of: p) }
 
-    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A", "h", "Y"]
+    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A", "h", "Y", "G", "O", "R", "J", "Z", "U"]
 
     public func surface(_ c: Character) -> String {
         switch c {
@@ -155,6 +165,7 @@ public final class GameMap {
         case "x": return "metal"
         case "z": return "ramp"
         case "c": return "concrete"
+        case "b": return "metal"
         default: return ground
         }
     }
@@ -199,6 +210,13 @@ public final class GameMap {
         case "x": return "a metal step"
         case "z": return "a ramp"
         case "c": return "the garage floor"
+        case "b": return "a bridge"
+        case "G": return "shelves"
+        case "O": return "a row of chairs"
+        case "R": return "a desk"
+        case "J": return "a bookcase"
+        case "Z": return "the counter"
+        case "U": return "the stage"
         default: return indoor ? "floor" : "open ground"
         }
     }
@@ -220,6 +238,15 @@ public struct StreetDoor {
     public let to: String
     public let name: String
     public init(_ x: Int, _ y: Int, _ to: String, _ name: String) { p = P(x, y); self.to = to; self.name = name }
+}
+
+/// 1.3.0: a building square on a map and where walking into it takes you.
+public struct Entrance {
+    public let p: P
+    public let to: String
+    public let index: Int
+    public let front: P
+    public let name: String
 }
 
 public struct StreetNote {

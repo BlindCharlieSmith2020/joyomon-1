@@ -70,6 +70,7 @@ public enum Story {
         ("taupo", "Taupō", "north"), ("waitahanui", "Waitahanui", "north"), ("tepuke", "Te Puke", "north"), ("tauranga", "Tauranga", "north"),
         ("taihape", "Taihape", "north"), ("mangaweka", "Mangaweka", "north"), ("opunake", "Ōpunake", "north"),
         ("nelson", "Nelson", "south"), ("christchurch", "Christchurch", "south"),
+        ("bulls", "Bulls", "north"), ("manurewa", "Manurewa", "north"),
     ]
     public static func townName(_ id: String) -> String { towns.first { $0.id == id }?.name ?? id }
 }
@@ -470,6 +471,8 @@ public enum World {
                           gymA: "g8a", gymB: "g8b", guide: ["Kahurangi uses Night types. Song and Critter moves are super effective."], warmth: 0.25))
         buildNewRoads(&m)
         buildV12(&m)
+        buildV13(&m)
+        Interiors.build(&m)
         return m
     }
 }

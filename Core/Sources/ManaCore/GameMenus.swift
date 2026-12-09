@@ -274,7 +274,7 @@ extension GameApp {
         switch it.kind {
         case .pod: say("Nest Pods are for wild ManaMon. Use them in a battle.", true)
         case .key:
-            if it.id == Extras.ipadID { openIPad() } else { say(it.desc, true) }
+            if it.id == Extras.ipadID { openIPad() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
         case .levelUp(let n):
             withTarget { [unowned self] c in
                 guard c.level < 100 else { self.say("\(c.name) is already level 100.", true); return }

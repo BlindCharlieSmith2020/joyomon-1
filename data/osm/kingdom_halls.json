@@ -15,5 +15,26 @@
  "waitahanui": [],
  "taihape": [],
  "mangaweka": [],
- "opunake": []
+ "opunake": [],
+ "tepuke": [
+  {
+   "lat": -37.7809288,
+   "lon": 176.3089705,
+   "name": "Kingdom Hall of Jehovah's Witnesses",
+   "number": "",
+   "street": "",
+   "suburb": ""
+  }
+ ],
+ "tauranga": [
+  {
+   "lat": -37.6962975,
+   "lon": 176.145158,
+   "name": "Kingdom Hall of Jehovas Witnesses",
+   "number": "",
+   "street": "",
+   "suburb": ""
+  }
+ ],
+ "nelson": []
 }

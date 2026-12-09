@@ -11,10 +11,11 @@ public enum NewRoads {
     /// Coach hubs: a new town appears on the coach timetable once you've visited its hub (and earned the coach pass).
     public static let hubs: [String: String] = ["taupo": "rotorua", "waitahanui": "rotorua", "tepuke": "rotorua", "tauranga": "rotorua",
                                                 "taihape": "tongariro", "mangaweka": "tongariro", "opunake": "tongariro",
-                                                "nelson": "kaikoura", "christchurch": "kaikoura"]
+                                                "nelson": "kaikoura", "christchurch": "kaikoura",
+                                                "bulls": "tongariro", "manurewa": "auckland"]
     /// Towns with an airport, for flights. The original eight towns keep their flights.
-    public static let noAirport: Set<String> = ["waitahanui", "taihape", "mangaweka", "opunake", "tepuke"]
-    public static let coachHours: [String: Int] = ["waitahanui": 3, "mangaweka": 3, "taihape": 3]
+    public static let noAirport: Set<String> = ["waitahanui", "taihape", "mangaweka", "opunake", "tepuke", "bulls", "manurewa"]
+    public static let coachHours: [String: Int] = ["waitahanui": 3, "mangaweka": 3, "taihape": 3, "bulls": 4, "manurewa": 1]
 
     public struct TradeOffer {
         public let flag: String

@@ -63,6 +63,7 @@ public enum Items {
         Item(id: "storm_feather", name: "Storm Feather", price: 2000, kind: .evoStone, desc: "A feather that crackles in the wind. Evolves a Whio Duckling."),
         Item(id: "frost_crystal", name: "Frost Crystal", price: 2000, kind: .evoStone, desc: "Never melts. Evolves a Kekeno Pup."),
         Item(id: "paua_shell", name: "Pāua Shell", price: 2000, kind: .evoStone, desc: "Shimmers blue and green. Evolves a Kōtuku Chick."),
+        Item(id: "orbit_reader_40", name: "Orbit Reader 40", price: 0, kind: .key, desc: "A slim braille display with 40 refreshable cells and a braille keyboard, a gift from Blind Low Vision NZ on Kamo Road. One like it costs about six thousand dollars new. Use it to read where you are in braille."),
         Item(id: "aurora_shard", name: "Aurora Shard", price: 5000, kind: .formStone, desc: "Glows like the southern lights. Switches a legendary ManaMon between its normal and ascended forms."),
         Item(id: "growth_tonic", name: "Kawakawa Growth Tonic", price: 3000, kind: .levelUp(1), desc: "A bitter-sweet tonic brewed from kawakawa leaves. Raises a ManaMon by one level."),
         Item(id: "big_growth_tonic", name: "Big Growth Tonic", price: 12000, kind: .levelUp(5), desc: "A big bottle of growth tonic. Raises a ManaMon by five levels."),
