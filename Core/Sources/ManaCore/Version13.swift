@@ -23,7 +23,7 @@ extension World {
                            warmth: 0.7, route: ["whau_valley": ("whau_valley", doorIndex("whau_valley", "tikipunga"))])
         tk.npcs["1"] = person("Kamo Road walker", "a woman walking a guide dog on Kamo Road", [
             "Kia ora! Blind Low Vision NZ is just along here at 277 Kamo Road. My guide dog knows the way better than I do.",
-            "Forget Me Not, the day centre, is out on Boundary Road in Tikipunga. Mind the speed bump on their driveway!"], )
+            "Forget Me Not, the day centre, is out on Boundary Road in Tikipunga. Mind the speed bump on their driveway!"])
         tk.npcs["2"] = person("Boundary Road local", "a man mowing his berm on Boundary Road", [
             "Gidday! Number 119's the day centre. You'll hear the music from the road when they're swing dancing.",
             "Whangārei Falls is just up the road. Lovely spot for a picnic."])
