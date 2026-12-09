@@ -325,57 +325,49 @@
    "x": 63,
    "y": 7,
    "name": "Whangārei i-SITE",
-   "what": "Whangārei i-SITE, a visitor centre, on Otaika Road",
-   "enter": true
+   "what": "Whangārei i-SITE Visitor Information Centre, 92 Otaika Road"
   },
   {
    "x": 63,
    "y": 6,
    "name": "The Press café",
-   "what": "The Press café, a café, on Otaika Road",
-   "enter": true
+   "what": "The Press, the café in the park beside the i-SITE, on Otaika Road"
   },
   {
    "x": 63,
    "y": 18,
    "name": "Four Square",
-   "what": "Four Square, a supermarket, on Otaika Road",
-   "enter": true
+   "what": "Four Square Otaika, the local grocery, on Otaika Road"
   },
   {
    "x": 63,
    "y": 19,
    "name": "Otaika Dairy",
-   "what": "Otaika Dairy, a dairy, on Otaika Road",
-   "enter": true
+   "what": "Otaika Dairy, on Otaika Road"
   },
   {
    "x": 61,
    "y": 19,
    "name": "Otaika Pharmacy",
-   "what": "Otaika Pharmacy, a pharmacy, on Otaika Road",
-   "enter": true
+   "what": "Otaika Pharmacy Care, on Otaika Road"
   },
   {
    "x": 61,
    "y": 21,
    "name": "Raumanga Medical Centre",
-   "what": "Raumanga Medical Centre, a medical centre, on Otaika Road",
-   "enter": true
+   "what": "Raumanga Medical Centre, on Otaika Road"
   },
   {
    "x": 46,
    "y": 11,
    "name": "Church in Whangarei",
-   "what": "Church in Whangarei, a church, on Raumanga Valley Road",
-   "enter": true
+   "what": "Church in Whangarei, 50 Raumanga Valley Road"
   },
   {
    "x": 45,
    "y": 13,
    "name": "NorthTec Raumanga Campus",
-   "what": "NorthTec Raumanga Campus, a campus, on Raumanga Valley Road",
-   "enter": true
+   "what": "NorthTec, the polytechnic campus, on Raumanga Valley Road"
   },
   {
    "x": 49,

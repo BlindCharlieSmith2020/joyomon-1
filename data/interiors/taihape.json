@@ -9,8 +9,8 @@
 "to":"taihape_b1",
 "index":0,
 "front":[
-21,
-22
+22,
+23
 ],
 "name":"The Majestic"
 },
@@ -67,12 +67,12 @@
 "x":28,
 "y":23,
 "to":"taihape_b6",
-"index":2,
+"index":0,
 "front":[
-28,
-22
+27,
+23
 ],
-"name":"Visitor Information Centre and 1 more, Kuku Street"
+"name":"Visitor Information Centre"
 },
 {
 "map":"taihape",
@@ -364,9 +364,21 @@
 },
 {
 "map":"taihape",
+"x":29,
+"y":24,
+"to":"taihape_b31",
+"index":0,
+"front":[
+29,
+25
+],
+"name":"BP"
+},
+{
+"map":"taihape",
 "x":26,
 "y":25,
-"to":"taihape_b31",
+"to":"taihape_b32",
 "index":0,
 "front":[
 26,
@@ -378,7 +390,7 @@
 "map":"taihape",
 "x":25,
 "y":14,
-"to":"taihape_b32",
+"to":"taihape_b33",
 "index":0,
 "front":[
 24,
@@ -390,7 +402,7 @@
 "map":"taihape",
 "x":17,
 "y":11,
-"to":"taihape_b33",
+"to":"taihape_b34",
 "index":0,
 "front":[
 17,
@@ -402,7 +414,7 @@
 "map":"taihape",
 "x":11,
 "y":8,
-"to":"taihape_b34",
+"to":"taihape_b35",
 "index":0,
 "front":[
 11,
@@ -414,7 +426,7 @@
 "maps":[
 {
 "id":"taihape_b1",
-"name":"The Majestic, Outback Road",
+"name":"The Majestic, Robin Street",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -435,10 +447,10 @@
 {
 "to":"taihape",
 "at":[
-21,
-22
+22,
+23
 ],
-"name":"the door out to Outback Road"
+"name":"the door out to Robin Street"
 }
 ],
 "npcs":{
@@ -454,7 +466,7 @@
 ],
 [
 "say",
-"This is a theatre, right here on Outback Road."
+"This is a theatre, right here on Robin Street."
 ]
 ]
 }
@@ -771,7 +783,7 @@
 }
 },
 {
-"id":"taihape_b6_1",
+"id":"taihape_b6",
 "name":"Visitor Information Centre, Kuku Street",
 "rows":[
 "#########",
@@ -789,9 +801,12 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"taihape_b6",
-"index":0,
-"name":"the door back to the hall on Kuku Street"
+"to":"taihape",
+"at":[
+27,
+23
+],
+"name":"the door out to Kuku Street"
 }
 ],
 "npcs":{
@@ -828,116 +843,6 @@
 "A tall filing cabinet. It clanks."
 ]
 }
-},
-{
-"id":"taihape_b6_2",
-"name":"BP, Kuku Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"taihape",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"taihape_b6",
-"index":1,
-"name":"the door back to the hall on Kuku Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Leilani",
-"what":"Leilani, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to BP! Have a look around."
-],
-[
-"say",
-"Pump number three is out of order. Pies and drinks are inside."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-},
-"2":{
-"name":"Grace",
-"what":"Grace, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"taihape_b6",
-"name":"Shops and offices on Kuku Street: Visitor Information Centre and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"taihape",
-"intro":"A shared entrance hall on Kuku Street, with 2 doors. Walking away from the way out, the doors on your left are: Visitor Information Centre, a visitor centre. On your right: BP, a petrol station. The way out is at the end you came in.",
-"warps":[
-{
-"to":"taihape_b6_1",
-"index":0,
-"name":"Visitor Information Centre, a visitor centre"
-},
-{
-"to":"taihape_b6_2",
-"index":0,
-"name":"BP, a petrol station"
-},
-{
-"to":"taihape",
-"at":[
-28,
-22
-],
-"name":"the door out to Kuku Street"
-}
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"taihape_b7",
@@ -3113,6 +3018,82 @@
 },
 {
 "id":"taihape_b31",
+"name":"BP, Weka Street",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"taihape",
+"at":[
+29,
+25
+],
+"name":"the door out to Weka Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Leilani",
+"what":"Leilani, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to BP! Have a look around."
+],
+[
+"say",
+"Pump number three is out of order. Pies and drinks are inside."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+},
+"2":{
+"name":"Grace",
+"what":"Grace, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"taihape_b32",
 "name":"Gull, Achilles Drive",
 "rows":[
 "#########",
@@ -3187,7 +3168,7 @@
 }
 },
 {
-"id":"taihape_b32",
+"id":"taihape_b33",
 "name":"High Country Clothing, Hautapu Street",
 "rows":[
 "###########",
@@ -3245,7 +3226,7 @@
 }
 },
 {
-"id":"taihape_b33",
+"id":"taihape_b34",
 "name":"Mobil, Mataroa Road",
 "rows":[
 "#########",
@@ -3320,7 +3301,7 @@
 }
 },
 {
-"id":"taihape_b34",
+"id":"taihape_b35",
 "name":"The Bottle-O, Mataroa Road",
 "rows":[
 "###########",

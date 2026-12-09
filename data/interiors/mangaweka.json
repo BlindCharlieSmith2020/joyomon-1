@@ -21,8 +21,8 @@
 "to":"mangaweka_b2",
 "index":0,
 "front":[
-23,
-12
+22,
+13
 ],
 "name":"Mangaweka Fire Station"
 },
@@ -33,8 +33,8 @@
 "to":"mangaweka_b3",
 "index":0,
 "front":[
-28,
-13
+27,
+12
 ],
 "name":"Mangaweka School"
 },
@@ -45,8 +45,8 @@
 "to":"mangaweka_b4",
 "index":0,
 "front":[
-30,
-15
+29,
+16
 ],
 "name":"St. Patricks Church"
 },
@@ -155,8 +155,8 @@
 {
 "to":"mangaweka",
 "at":[
-23,
-12
+22,
+13
 ],
 "name":"the door out to Broadway"
 }
@@ -217,8 +217,8 @@
 {
 "to":"mangaweka",
 "at":[
-28,
-13
+27,
+12
 ],
 "name":"the door out to Raumaewa Road"
 }
@@ -274,7 +274,7 @@
 },
 {
 "id":"mangaweka_b4",
-"name":"St. Patricks Church, Mangawharariki Road",
+"name":"St. Patricks Church, Raumaewa Road",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -295,10 +295,10 @@
 {
 "to":"mangaweka",
 "at":[
-30,
-15
+29,
+16
 ],
-"name":"the door out to Mangawharariki Road"
+"name":"the door out to Raumaewa Road"
 }
 ],
 "npcs":{

@@ -18,7 +18,7 @@
   "hrhhhrrhhhhh,\"\"hhYrrYrrrrrrhhhYrrhhrrrrhhrhhhhhhhhhhhhhhhhhh",
   "hrhhhrrhhhhhhhhhYYrYrrhhhrhhhhhrhhrrrrhhrrhhhhhhhhhhhhhhhhhh",
   "hrrrhrhhhhhhhhhYrrrYrrrrrrhhhhhrhhhrrhhhrhhhhhhhhhhhhhhhhhhh",
-  "hrrrrrrYYYYhYhYrrrrrrrYYrhhhhhYrhhrrhhhrrhhhhhhhhhhhhhhhhhhh",
+  "hrrrrrrYYYYhYhYrrrrrrrYYrYhhhhYrhhrrhhhrrhhhhhhhhhhhhhhhhhhh",
   "hrhhrrrrrrrYrYYrYr\"\",rrrrrrrrrrrrrrhhhrrhrhhhhhhhhhhhhhhhhhh",
   "hhYrrY\",YYrrrYYrrr\",\"\"rrrrrhhhrrrhhhhrrhrrhhhhhhhhhhhhhhhhhh",
   "hYrrY\",hhhYrrYhYrrrYhYrrrr\",hhhhrrYhrrhhrrhhhhhhhhhhhhhhhhhh",
@@ -26,10 +26,10 @@
   "hrrYhr\",\"\"hhYrrYrYYrrrrrYrrr,hhhhrrrhrrrrrrrrrrrhhhhhhhhhhhh",
   "hrYhrr,h\",\"hhYrrrYYrrrrYrrYrrYhhhYrrhhhhhhhhrrhhhhhhhhhhhhhh",
   "hrhrrhhrh\"\"hhhYrrYrrYrrrrYrrrYhhhhhrrrrrrrrrrrhhhhhhhhhhhhhh",
-  "hrrrhhrrh\",hhhhYrrrYrrrrrrrYrrYYY\"hhhhYYYrrYhrhhhhhhhhhhhhhh",
-  "hrrhhrrh\",\"hhYYrrYrrrrrYrrYhYrrrr,YhhhhhhYrrhhhhhhhhhhhhhhhh",
-  "hrrrYrhhrr\",YrrrrYDrrrYrrrrYYrrrrrr,YhhhhhYrrhhhhhhhhhhhhhhh",
-  "hrhrrrhYrYYrrrYrrrrrrrrrrYrrrr2rrrrrr,hhhhhYrrhhhhhhhhhhhhhh",
+  "hrrrhhrrh\",hhhhYrrrYrrrrrrrYrrYYY\"hYYYYYYrrYhrhhhhhhhhhhhhhh",
+  "hrrhhrrh\",\"hhYYrrYrrrrrYrrYhYrrrr,YhhhhhhYrrYhhhhhhhhhhhhhhh",
+  "hrrrYrhhrr\",YrrrrYDrrrYrrrrYYrrrrrr,YhhhhhYrrYhhhhhhhhhhhhhh",
+  "hrhrrrhYrYYrrrYrrrrrrrrrrYrrrr2rrrrrr,hhhhhYrrYhhhhhhhhhhhhh",
   "hrhrrrrrrYYrYYYrYrrDYrrYrrYrrYYrYYrrrr\"Yhhhh\"rrhhhhhhhhhhhrh",
   "hrrrhhrrrYrrYhYrr1rrrrrrYrrrrrYrYYrrrrrr\"hhhh\"rrYhhhhhhhhhrh",
   "hrrhhrrhrrrYYYrrrrrrrrYrrYrrYrrrYrrYYrrrrY\"hhhYrrrhhhhhhhrrh",
@@ -37,7 +37,7 @@
   "hrhhrrYYrYYYhhrrrrYrrYrrYrrDrrYrrrrYYYYYrrrr,hhhhYYrrrrrhrrh",
   "hrhrrYYrrYhhhhrYYrYYrrrrrrrrrrrr3YrrrrrrYrrr\"hhhhhhYhrrrrrrh",
   "hrrrY\"rrYhYrhhrYYrrYYrYDYYYYrrrrYhYYYYYrrrrY\",hhhhhhh\",rrrYh",
-  "hrhh\"rrrrYrrYrrYhYrrYrrrYhhhYrYrrYhhhhhYhYY\",\"\"hhhhh\",\"\",rrh",
+  "hrhh\"rrrrYrrYrrYhYrrYrrrYhhhYrYrrYhhhhhYYYY\",\"\"hhhhh\",\"\",rrh",
   "hr\"hrrYYrrrYrrYhhhhrrrYrrYhhhhhYrYYYYYhhhhhh\"\",hhhh\",\"\",\"\",h",
   "hrYrrrrYYrrrrYhhhhhhrrYYrrYhhhhYrrrrrrYYYYhhh,\"\"hhh,\"\",\"\",\"h",
   "hrrrYYrhhYrrrYYhhhhhhrrYYrrYYhhYrYYYYrrrrrYYhhh,hhh\"\",\"\",\"\"h",
@@ -940,7 +940,7 @@
    "x": 17,
    "y": 18,
    "name": "PAK'nSAVE",
-   "what": "a building with 10 businesses: PAK'nSAVE, Resonate, Yoga On by Jac and 7 more, on Cameron Street",
+   "what": "PAK'nSAVE, a supermarket, on Bank Street",
    "enter": true
   },
   {
@@ -971,14 +971,14 @@
    "x": 25,
    "y": 16,
    "name": "Bin Inn",
-   "what": "a building with 8 businesses: Bin Inn, Nan Hot Pot, Colthurst Flooring and 5 more, on Walton Street",
+   "what": "Bin Inn, a supermarket, on Walton Street",
    "enter": true
   },
   {
    "x": 22,
    "y": 19,
    "name": "Coco Asian Variety",
-   "what": "a building with 10 businesses: Coco Asian Variety, Save Land, NZ Post and 7 more, on Walton Street",
+   "what": "Coco Asian Variety, a supermarket, on Walton Street",
    "enter": true
   },
   {
@@ -992,28 +992,28 @@
    "x": 41,
    "y": 23,
    "name": "Deep Water",
-   "what": "a building with 4 businesses: Deep Water, Modern times, Playground and 1 more, on Reyburn House Lane",
+   "what": "Deep Water, a visitor centre, on Reyburn House Lane",
    "enter": true
   },
   {
    "x": 18,
    "y": 14,
    "name": "Farmers",
-   "what": "a building with 10 businesses: Farmers, L Aesthetics, Lada Nails + Beauty and 7 more, on Robert Street",
+   "what": "Farmers, a department store, on Robert Street",
    "enter": true
   },
   {
    "x": 39,
    "y": 21,
    "name": "Hīhīaua",
-   "what": "a building with 10 businesses: Hīhīaua, Boulder House, Parihaka and 7 more, on Reyburn House Lane",
+   "what": "Hīhīaua, a visitor centre, on Reyburn House Lane",
    "enter": true
   },
   {
    "x": 33,
    "y": 35,
    "name": "Kmart",
-   "what": "a building with 2 businesses: Kmart and Chemist Warehouse, on Okara Drive",
+   "what": "Kmart, a department store, on Okara Drive",
    "enter": true
   },
   {
@@ -1032,14 +1032,14 @@
    "x": 11,
    "y": 13,
    "name": "Whangarei District Council",
-   "what": "a building with 3 businesses: Whangarei District Council, Whangarei Central Library Community Centre and Civic Espresso, on Rust Avenue",
+   "what": "Whangarei District Council, a council building, on Rust Avenue",
    "enter": true
   },
   {
    "x": 19,
    "y": 17,
    "name": "Event",
-   "what": "a building with 10 businesses: Event, Bush Jujitsu, Bocky Boo Gelato and 7 more, on Cameron Street",
+   "what": "Event, a cinema, on James Street",
    "enter": true
   },
   {
@@ -1158,7 +1158,7 @@
    "x": 23,
    "y": 18,
    "name": "Fabers Furnishing and 9 more",
-   "what": "a building with 10 businesses: Fabers Furnishing, Number Works'nWords, The Walton Street Cafe and 7 more, on Walton Street",
+   "what": "a building with 10 businesses: Fabers Furnishing, Save Land, Number Works'nWords and 7 more, on Walton Street",
    "enter": true
   },
   {
@@ -1171,8 +1171,8 @@
   {
    "x": 25,
    "y": 20,
-   "name": "La-Z-Boy and 5 more",
-   "what": "a building with 6 businesses: La-Z-Boy, collecte, Fowler Homes and 3 more, on Hannah Street",
+   "name": "La-Z-Boy and 9 more",
+   "what": "a building with 10 businesses: La-Z-Boy, Paper Plus, Rockshop and 7 more, on Hannah Street",
    "enter": true
   },
   {
@@ -1213,8 +1213,8 @@
   {
    "x": 33,
    "y": 37,
-   "name": "Plumbing World",
-   "what": "Plumbing World, a trade supplies store, on Okara Drive",
+   "name": "Plumbing World and 1 more",
+   "what": "a building with 2 businesses: Plumbing World and Chemist Warehouse, on Okara Drive",
    "enter": true
   },
   {
@@ -1283,8 +1283,8 @@
   {
    "x": 10,
    "y": 21,
-   "name": "Fale Pasifika and 3 more",
-   "what": "a building with 4 businesses: Fale Pasifika, Advantage, Lamberts Automotive and 1 more, on Water Street",
+   "name": "Fale Pasifika and 4 more",
+   "what": "a building with 5 businesses: Fale Pasifika, The Vape Shed, Advantage and 2 more, on Water Street",
    "enter": true
   },
   {
@@ -1325,15 +1325,15 @@
   {
    "x": 39,
    "y": 25,
-   "name": "Te Kāpehu Whetū and 5 more",
-   "what": "a building with 6 businesses: Te Kāpehu Whetū, Sherwood Kitchens & Joinery, Tuesday Skin Studio and 3 more, on Herekino Street",
+   "name": "Te Kāpehu Whetū and 6 more",
+   "what": "a building with 7 businesses: Te Kāpehu Whetū, Sherwood Kitchens & Joinery, Tuesday Skin Studio and 4 more, on Herekino Street",
    "enter": true
   },
   {
    "x": 13,
    "y": 15,
-   "name": "The Old Library and 2 more",
-   "what": "a building with 3 businesses: The Old Library, Whangarei Central Library and Forum North Entertainment Centre, on Rust Avenue",
+   "name": "The Old Library and 4 more",
+   "what": "a building with 5 businesses: The Old Library, Whangarei Central Library, Forum North Entertainment Centre and 2 more, on Rust Avenue",
    "enter": true
   },
   {
@@ -1389,7 +1389,7 @@
    "x": 23,
    "y": 21,
    "name": "Whangārei Police Station and 9 more",
-   "what": "a building with 10 businesses: Whangārei Police Station, The Cell Block Backpackers, Caroline and 7 more, on Cameron Street",
+   "what": "a building with 10 businesses: Whangārei Police Station, The Cell Block Backpackers, My Favorite Sushi and 7 more, on Cameron Street",
    "enter": true
   },
   {
@@ -1403,14 +1403,14 @@
    "x": 17,
    "y": 19,
    "name": "Andrew W. Whillans & Associates Dental Surgeons and 9 more",
-   "what": "a building with 10 businesses: Andrew W. Whillans & Associates Dental Surgeons, F45 Training, 4J's Kebab and 7 more, on Vine Street",
+   "what": "a building with 10 businesses: Andrew W. Whillans & Associates Dental Surgeons, Resonate, F45 Training and 7 more, on Vine Street",
    "enter": true
   },
   {
    "x": 10,
    "y": 12,
-   "name": "Awanui Labs and 3 more",
-   "what": "a building with 4 businesses: Awanui Labs, Rubicon, Rust Ave Medical Centre and 1 more, on Rust Avenue",
+   "name": "Awanui Labs and 4 more",
+   "what": "a building with 5 businesses: Awanui Labs, Rubicon, Rust Ave Medical Centre and 2 more, on Rust Avenue",
    "enter": true
   },
   {
@@ -1438,7 +1438,7 @@
    "x": 17,
    "y": 14,
    "name": "Bethel New Zealand and 9 more",
-   "what": "a building with 10 businesses: Bethel New Zealand, 1905, Merchant and 7 more, on Bank Street",
+   "what": "a building with 10 businesses: Bethel New Zealand, 1905, Hair 8 Glow and 7 more, on Bank Street",
    "enter": true
   },
   {
@@ -1501,7 +1501,7 @@
    "x": 14,
    "y": 18,
    "name": "Community HUB and 9 more",
-   "what": "a building with 10 businesses: Community HUB, Lieto Gelato Cafe, Crystalline and 7 more, on Water Street",
+   "what": "a building with 10 businesses: Community HUB, Lieto Gelato Cafe, Art in Stone and 7 more, on Water Street",
    "enter": true
   },
   {
@@ -1514,8 +1514,8 @@
   {
    "x": 26,
    "y": 15,
-   "name": "ConTacT C.A.R.E and 4 more",
-   "what": "a building with 5 businesses: ConTacT C.A.R.E, Anytime Fitness, NorthAble EQ+ and 2 more, on Walton Street",
+   "name": "ConTacT C.A.R.E and 8 more",
+   "what": "a building with 9 businesses: ConTacT C.A.R.E, Anytime Fitness, NorthAble EQ+ and 6 more, on Walton Street",
    "enter": true
   },
   {
@@ -1626,8 +1626,8 @@
   {
    "x": 21,
    "y": 25,
-   "name": "Northland Dental Laboratory and 3 more",
-   "what": "a building with 4 businesses: Northland Dental Laboratory, Whangarei Masonic Centre, RenewCar and 1 more, on Albert Street",
+   "name": "Northland Dental Laboratory and 4 more",
+   "what": "a building with 5 businesses: Northland Dental Laboratory, Whangarei Masonic Centre, RenewCar and 2 more, on Albert Street",
    "enter": true
   },
   {
@@ -1641,7 +1641,7 @@
    "x": 17,
    "y": 16,
    "name": "OPSM and 9 more",
-   "what": "a building with 10 businesses: OPSM, Quest, Konnies Bakery Kafe and 7 more, on Cameron Street",
+   "what": "a building with 10 businesses: OPSM, Quest, Bocky Boo Gelato and 7 more, on Cameron Street",
    "enter": true
   },
   {
@@ -1654,15 +1654,15 @@
   {
    "x": 24,
    "y": 22,
-   "name": "RSA and 5 more",
-   "what": "a building with 6 businesses: RSA, Skechers, Barfoot & Thompson and 3 more, on Cameron Street",
+   "name": "RSA and 9 more",
+   "what": "a building with 10 businesses: RSA, Santreno, Skechers and 7 more, on Cameron Street",
    "enter": true
   },
   {
    "x": 23,
    "y": 15,
    "name": "Red Cross Whangarei Service Centre and 9 more",
-   "what": "a building with 10 businesses: Red Cross Whangarei Service Centre, Hospice Shop, Hospice Shop Drop-off Zone and 7 more, on Robert Street",
+   "what": "a building with 10 businesses: Red Cross Whangarei Service Centre, Cash Converters, Hospice Shop and 7 more, on Robert Street",
    "enter": true
   },
   {
@@ -1675,8 +1675,8 @@
   {
    "x": 15,
    "y": 13,
-   "name": "Te Aroha Noa Medical Centre and 6 more",
-   "what": "a building with 7 businesses: Te Aroha Noa Medical Centre, Ezumi, Craigs Investment Partners and 4 more, on Bank Street",
+   "name": "Te Aroha Noa Medical Centre and 9 more",
+   "what": "a building with 10 businesses: Te Aroha Noa Medical Centre, Ezumi, Craigs Investment Partners and 7 more, on Bank Street",
    "enter": true
   },
   {
@@ -1753,7 +1753,7 @@
    "x": 17,
    "y": 15,
    "name": "ANZ and 9 more",
-   "what": "a building with 10 businesses: ANZ, Mr Bing Vietnamese Street Food, Vendigo Store and 7 more, on Bank Street",
+   "what": "a building with 10 businesses: ANZ, Mr Bing Vietnamese Street Food, Tank and 7 more, on Bank Street",
    "enter": true
   },
   {
@@ -1780,8 +1780,8 @@
   {
    "x": 14,
    "y": 21,
-   "name": "Altitude Pole & Fitness Whangārei and 5 more",
-   "what": "a building with 6 businesses: Altitude Pole & Fitness Whangārei, Bank Street Traders, Native Ink and 3 more, on Bank Street",
+   "name": "Altitude Pole & Fitness Whangārei and 9 more",
+   "what": "a building with 10 businesses: Altitude Pole & Fitness Whangārei, Bank Street Traders, Crowned Collective Ltd and 7 more, on Bank Street",
    "enter": true
   },
   {
@@ -1799,10 +1799,17 @@
    "enter": true
   },
   {
+   "x": 36,
+   "y": 19,
+   "name": "Boulder House and 3 more",
+   "what": "a building with 4 businesses: Boulder House, Education Services, Te Ahipūpūrangi-A-Ihenga and 1 more, on Reyburn House Lane",
+   "enter": true
+  },
+  {
    "x": 37,
    "y": 24,
-   "name": "CrossFit and 3 more",
-   "what": "a building with 4 businesses: CrossFit, Sabio Coffee, Northland Pickers and 1 more, on Dent Street",
+   "name": "CrossFit and 4 more",
+   "what": "a building with 5 businesses: CrossFit, Sabio Coffee, Northland Pickers and 2 more, on Dent Street",
    "enter": true
   },
   {
@@ -1843,8 +1850,8 @@
   {
    "x": 26,
    "y": 18,
-   "name": "Just Thrive and 3 more",
-   "what": "a building with 4 businesses: Just Thrive, Big Fish, The Design School and 1 more, on Robert Street",
+   "name": "Just Thrive and 5 more",
+   "what": "a building with 6 businesses: Just Thrive, Putiputi Ra, Big Fish and 3 more, on Robert Street",
    "enter": true
   },
   {
@@ -1927,8 +1934,8 @@
   {
    "x": 14,
    "y": 22,
-   "name": "Biggie Bagels and 3 more",
-   "what": "a building with 4 businesses: Biggie Bagels, Little Foodie, Tartan & Thistle and 1 more, on Walton Street",
+   "name": "Biggie Bagels and 4 more",
+   "what": "a building with 5 businesses: Biggie Bagels, Little Foodie, Tartan & Thistle and 2 more, on Walton Street",
    "enter": true
   },
   {
@@ -1983,8 +1990,8 @@
   {
    "x": 13,
    "y": 18,
-   "name": "Domino's and 5 more",
-   "what": "a building with 6 businesses: Domino's, Signature Hair Design, The First and 3 more, on Water Street",
+   "name": "Domino's and 9 more",
+   "what": "a building with 10 businesses: Domino's, Signature Hair Design, The First and 7 more, on Water Street",
    "enter": true
   },
   {
@@ -2142,6 +2149,13 @@
    "enter": true
   },
   {
+   "x": 20,
+   "y": 24,
+   "name": "Pure Bar & Grill and 9 more",
+   "what": "a building with 10 businesses: Pure Bar & Grill, Shiraz Indian Restaurant, Arthur's Emporium and 7 more, on Albert Street",
+   "enter": true
+  },
+  {
    "x": 18,
    "y": 40,
    "name": "Pure Cafe",
@@ -2158,15 +2172,8 @@
   {
    "x": 17,
    "y": 24,
-   "name": "Sadies and 4 more",
-   "what": "a building with 5 businesses: Sadies, Mobil, SPCA Op Shop and 2 more, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 24,
-   "name": "Shiraz Indian Restaurant and 9 more",
-   "what": "a building with 10 businesses: Shiraz Indian Restaurant, Arthur's Emporium, Beavado Hair Salon and 7 more, on Albert Street",
+   "name": "Sadies and 5 more",
+   "what": "a building with 6 businesses: Sadies, Mobil, SPCA Op Shop and 3 more, on Railway Road",
    "enter": true
   },
   {
@@ -2237,6 +2244,13 @@
    "y": 26,
    "name": "100% and 1 more",
    "what": "a building with 2 businesses: 100% and The Baby Factory, on Railway Road",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 21,
+   "name": "20/20 Vapes and 6 more",
+   "what": "a building with 7 businesses: 20/20 Vapes, Little Sage, NRC Storage and 4 more, on Hannah Street",
    "enter": true
   },
   {
@@ -2317,10 +2331,24 @@
    "enter": true
   },
   {
+   "x": 12,
+   "y": 21,
+   "name": "Bethells Uniforms and 1 more",
+   "what": "a building with 2 businesses: Bethells Uniforms and Pit Stop, on Water Street",
+   "enter": true
+  },
+  {
    "x": 14,
    "y": 34,
    "name": "Blind Ideas and 1 more",
    "what": "a building with 2 businesses: Blind Ideas and Krystal Klear Panel & Paint, on Porowini Avenue",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 12,
+   "name": "Blokes Barber and 9 more",
+   "what": "a building with 10 businesses: Blokes Barber, Dollar Dealers, Mint Floral and 7 more, on Robert Street",
    "enter": true
   },
   {
@@ -2373,6 +2401,13 @@
    "enter": true
   },
   {
+   "x": 18,
+   "y": 26,
+   "name": "Clove on Cameron",
+   "what": "Clove on Cameron, a clothing shop, on Railway Road",
+   "enter": true
+  },
+  {
    "x": 35,
    "y": 23,
    "name": "Contact C.A.R.E. and 3 more",
@@ -2398,13 +2433,6 @@
    "y": 32,
    "name": "CurtainStudio",
    "what": "CurtainStudio, a curtain shop, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 12,
-   "name": "Dollar Dealers and 6 more",
-   "what": "a building with 7 businesses: Dollar Dealers, Mint Floral, House of Travel and 4 more, on Robert Street",
    "enter": true
   },
   {
@@ -2485,10 +2513,10 @@
    "enter": true
   },
   {
-   "x": 12,
+   "x": 9,
    "y": 21,
-   "name": "Grand Rising Studios and 1 more",
-   "what": "a building with 2 businesses: Grand Rising Studios and Pit Stop, on Water Street",
+   "name": "Grand Rising Studios",
+   "what": "Grand Rising Studios, a hairdresser, on First Avenue",
    "enter": true
   },
   {
@@ -2496,6 +2524,13 @@
    "y": 36,
    "name": "HCB Technologies and 1 more",
    "what": "a building with 2 businesses: HCB Technologies and Advanced Automatics, on Porowini Avenue",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 19,
+   "name": "Hair by Me and 1 more",
+   "what": "a building with 2 businesses: Hair by Me and Fire Emergency Whangarei District Office, on Robert Street",
    "enter": true
   },
   {
@@ -2576,10 +2611,10 @@
    "enter": true
   },
   {
-   "x": 26,
-   "y": 21,
-   "name": "King's Mart Asian Grocery and 5 more",
-   "what": "a building with 6 businesses: King's Mart Asian Grocery, Little Sage, NRC Storage and 3 more, on Hannah Street",
+   "x": 28,
+   "y": 18,
+   "name": "King's Mart Asian Grocery",
+   "what": "King's Mart Asian Grocery, a grocery shop, on Dent Street",
    "enter": true
   },
   {
@@ -2716,13 +2751,6 @@
    "enter": true
   },
   {
-   "x": 27,
-   "y": 19,
-   "name": "Rockshop and 1 more",
-   "what": "a building with 2 businesses: Rockshop and Fire Emergency Whangarei District Office, on Robert Street",
-   "enter": true
-  },
-  {
    "x": 43,
    "y": 31,
    "name": "SPCA Op Shop",
@@ -2783,13 +2811,6 @@
    "y": 32,
    "name": "The Tint Shop and 1 more",
    "what": "a building with 2 businesses: The Tint Shop and BCE, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 9,
-   "y": 21,
-   "name": "The Vape Shed",
-   "what": "The Vape Shed, a vape shop, on First Avenue",
    "enter": true
   },
   {
@@ -2856,13 +2877,6 @@
    "enter": true
   },
   {
-   "x": 18,
-   "y": 26,
-   "name": "Washa Laundromat",
-   "what": "Washa Laundromat, a laundromat, on Railway Road",
-   "enter": true
-  },
-  {
    "x": 4,
    "y": 27,
    "name": "Whangarei Liquor Centre",
@@ -2881,13 +2895,6 @@
    "y": 30,
    "name": "Wynn Fraser",
    "what": "Wynn Fraser, a paint shop, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 18,
-   "name": "Z Barbers",
-   "what": "Z Barbers, a hairdresser supply shop, on Dent Street",
    "enter": true
   },
   {
@@ -2982,17 +2989,17 @@
    "enter": true
   },
   {
-   "x": 36,
-   "y": 19,
-   "name": "Education Services",
-   "what": "Education Services, an accountants, on Reyburn House Lane",
-   "enter": true
-  },
-  {
    "x": 17,
    "y": 2,
    "name": "Fujifilm",
    "what": "Fujifilm, an office, on Mansfield Terrace",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "name": "GFM Branding Solutions and 2 more",
+   "what": "a building with 3 businesses: GFM Branding Solutions, Inspired Architecture Ltd and Yovich Advisory, on Dent Street",
    "enter": true
   },
   {
@@ -3007,6 +3014,13 @@
    "y": 41,
    "name": "Gas & Tyre and 1 more",
    "what": "a building with 2 businesses: Gas & Tyre and Ngātiwai Trust Board, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 9,
+   "name": "Gilmore Brown",
+   "what": "Gilmore Brown, an accountants, on Dent Street",
    "enter": true
   },
   {
@@ -3035,13 +3049,6 @@
    "y": 40,
    "name": "HouseMe",
    "what": "HouseMe, an office, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 9,
-   "name": "Inspired Architecture Ltd",
-   "what": "Inspired Architecture Ltd, an architects, on Dent Street",
    "enter": true
   },
   {
@@ -3143,6 +3150,20 @@
    "enter": true
   },
   {
+   "x": 46,
+   "y": 20,
+   "name": "Modern times",
+   "what": "Modern times, a visitor centre, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 9,
+   "name": "NZ Home Loans",
+   "what": "NZ Home Loans, an office, on Riverside Drive",
+   "enter": true
+  },
+  {
    "x": 4,
    "y": 19,
    "name": "NZHL",
@@ -3161,6 +3182,20 @@
    "y": 41,
    "name": "Pacific Motor Group Parts & Service",
    "what": "Pacific Motor Group Parts & Service, a car repair workshop, on Porowini Avenue",
+   "enter": true
+  },
+  {
+   "x": 38,
+   "y": 17,
+   "name": "Parihaka",
+   "what": "Parihaka, a visitor centre, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 19,
+   "name": "Playground",
+   "what": "Playground, a visitor centre, on Riverside Drive",
    "enter": true
   },
   {
@@ -3192,7 +3227,7 @@
    "enter": true
   },
   {
-   "x": 38,
+   "x": 40,
    "y": 17,
    "name": "RockSolid Civil Northland Ltd",
    "what": "RockSolid Civil Northland Ltd, an office, on Riverside Drive",
@@ -3210,6 +3245,34 @@
    "y": 11,
    "name": "Te Putahi Projects",
    "what": "Te Putahi Projects, a company office, on Western Hills Drive",
+   "enter": true
+  },
+  {
+   "x": 44,
+   "y": 18,
+   "name": "Te Terenga Parāoa",
+   "what": "Te Terenga Parāoa, a visitor centre, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 40,
+   "y": 28,
+   "name": "Te Tāngata Whenua",
+   "what": "Te Tāngata Whenua, a visitor centre, on Herekino Street",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 17,
+   "name": "The land and the people",
+   "what": "The land and the people, a visitor centre, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 36,
+   "y": 17,
+   "name": "The ships",
+   "what": "The ships, a visitor centre, on Riverside Drive",
    "enter": true
   },
   {
@@ -3241,7 +3304,7 @@
    "enter": true
   },
   {
-   "x": 40,
+   "x": 35,
    "y": 17,
    "name": "Whangārei",
    "what": "Whangārei, a visitor centre, on Riverside Drive",
@@ -3252,13 +3315,6 @@
    "y": 36,
    "name": "Whangārei",
    "what": "Whangārei, a building, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 9,
-   "name": "Yovich Advisory",
-   "what": "Yovich Advisory, an accountants, on Dent Street",
    "enter": true
   }
  ],
@@ -3359,8 +3415,7 @@
    "x": 17,
    "y": 18,
    "name": "PAK'nSAVE",
-   "what": "a building with 10 businesses: PAK'nSAVE, Resonate, Yoga On by Jac and 7 more, on Cameron Street",
-   "enter": true
+   "what": "PAK'nSAVE, the big yellow supermarket, on Bank Street"
   },
   {
    "x": 24,
@@ -3390,50 +3445,43 @@
    "x": 25,
    "y": 16,
    "name": "Bin Inn",
-   "what": "a building with 8 businesses: Bin Inn, Nan Hot Pot, Colthurst Flooring and 5 more, on Walton Street",
-   "enter": true
+   "what": "Bin Inn, a supermarket, on Walton Street"
   },
   {
    "x": 22,
    "y": 19,
    "name": "Coco Asian Variety",
-   "what": "a building with 10 businesses: Coco Asian Variety, Save Land, NZ Post and 7 more, on Walton Street",
-   "enter": true
+   "what": "Coco Asian Variety, a supermarket, on Walton Street"
   },
   {
    "x": 32,
    "y": 22,
    "name": "White Cross Whangarei",
-   "what": "White Cross Whangarei, a hospital, on Reyburn Street",
-   "enter": true
+   "what": "White Cross Whangarei, a hospital, on Reyburn Street"
   },
   {
    "x": 41,
    "y": 23,
    "name": "Deep Water",
-   "what": "a building with 4 businesses: Deep Water, Modern times, Playground and 1 more, on Reyburn House Lane",
-   "enter": true
+   "what": "Deep Water, a visitor centre, on Reyburn House Lane"
   },
   {
    "x": 18,
    "y": 14,
    "name": "Farmers",
-   "what": "a building with 10 businesses: Farmers, L Aesthetics, Lada Nails + Beauty and 7 more, on Robert Street",
-   "enter": true
+   "what": "Farmers, a department store, on Robert Street"
   },
   {
    "x": 39,
    "y": 21,
    "name": "Hīhīaua",
-   "what": "a building with 10 businesses: Hīhīaua, Boulder House, Parihaka and 7 more, on Reyburn House Lane",
-   "enter": true
+   "what": "Hīhīaua, a visitor centre, on Reyburn House Lane"
   },
   {
    "x": 33,
    "y": 35,
    "name": "Kmart",
-   "what": "a building with 2 businesses: Kmart and Chemist Warehouse, on Okara Drive",
-   "enter": true
+   "what": "Kmart, a department store, on Okara Drive"
   },
   {
    "x": 36,
@@ -3451,15 +3499,13 @@
    "x": 11,
    "y": 13,
    "name": "Whangarei District Council",
-   "what": "a building with 3 businesses: Whangarei District Council, Whangarei Central Library Community Centre and Civic Espresso, on Rust Avenue",
-   "enter": true
+   "what": "Whangarei District Council, a council building, on Rust Avenue"
   },
   {
    "x": 19,
    "y": 17,
    "name": "Event",
-   "what": "a building with 10 businesses: Event, Bush Jujitsu, Bocky Boo Gelato and 7 more, on Cameron Street",
-   "enter": true
+   "what": "Event, a cinema, on James Street"
   },
   {
    "x": 25,

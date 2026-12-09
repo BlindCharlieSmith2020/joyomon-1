@@ -33,7 +33,7 @@ def person(name, what, *lines, sound=None):
     return o
 
 # ---------------------------------------------------------------- Kingdom Halls
-def kh_builder(title, congs=None, address=None):
+def kh_builder(title, congs=None, address=None, far=None):
     def build(bid, tid, out_warp, street):
         att = nm(bid); eld = nm(bid, 4)
         lines = [f"Kia ora, welcome to the Kingdom Hall! I'm {att}. Everyone is welcome here, and there's never a collection."]
@@ -47,16 +47,43 @@ def kh_builder(title, congs=None, address=None):
         fx = dict(FIXTURES['kh']); fx['Z'] = ['the literature counter', 'The literature counter, with Bibles in braille and large print you can borrow.']
         nm_ = f"{title}, {address}" if address else title
         intro = "It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you."
+        if 'Assembly' in title: intro = intro.replace("a calm, carpeted hall", "a big, calm assembly hall").replace("rows of padded chairs", "long rows of padded seats")
+        if far: intro += f" In real life this hall is at {address or 'its own spot'}, about {far} kilometres away."
         return [room(bid, nm_, tid, rows, [out_warp], npcs, intro, fixtures=fx)], 0, nm_
     return build
 
 def load_halls():
+    """Every Kingdom Hall OpenStreetMap lists in New Zealand (tools/kh_fetch.py --nz writes data/osm/kingdom_halls_nz.json),
+    returned as {'nz': [...]}. Falls back to the older per-town file."""
+    p = os.path.join(ROOT, 'data/osm/kingdom_halls_nz.json')
+    if os.path.exists(p): return {'nz': json.load(open(p, encoding='utf-8'))}
     p = os.path.join(ROOT, 'data/osm/kingdom_halls.json')
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+def all_halls():
+    out = []
+    for lst in load_halls().values():
+        for hl in lst:
+            if any(abs(hl['lat'] - s['lat']) < 0.0015 and abs(hl['lon'] - s['lon']) < 0.0015 for s in out): continue
+            if abs(hl['lat'] - -35.7316) < 0.002 and abs(hl['lon'] - 174.3116) < 0.002: continue   # Armstrong Avenue, added by hand
+            out.append(hl)
+    return out
 
 def hall_address(hl):
     a = ' '.join(x for x in [hl.get('number', ''), hl.get('street', '')] if x)
     return a
+
+def hall_where(hl):
+    """'157 Park Road, Katikati' or 'Waimate' or 'Naenae, Lower Hutt'."""
+    place, city = hl.get('place', ''), hl.get('city', '')
+    loc = place if not city or city == place or city.endswith('District') or 'Board' in city else f"{place}, {city}" if place else city
+    a = hall_address(hl)
+    return ', '.join(x for x in [a, loc] if x)
+
+def hall_name(hl):
+    n = hl.get('name') or "Kingdom Hall of Jehovah's Witnesses"
+    if 'assembly' in n.lower(): return "Assembly Hall of Jehovah's Witnesses"
+    return "Kingdom Hall of Jehovah's Witnesses"
 
 # ---------------------------------------------------------------- Blind Low Vision NZ, 277 Kamo Road
 def blv_build(bid, tid, out_warp, street):
@@ -426,6 +453,8 @@ def manual_unit(tid, name):
     return None
 
 MAP_CENTRES = None
+STREET_KM = 6.5   # a hall this close to a street map's centre goes on that map
+
 def hall_town(hl, towns):
     """Which street map a hall belongs to: the nearest map centre (each hall appears once)."""
     from town_config import TOWNS as TC
@@ -445,19 +474,17 @@ def for_town(t):
     def add(fn): out['buildings'].append(dict(place_fn=fn))
     # Kingdom Halls listed near this map, each on exactly one map.
     if t.osm:
-        for town_id, hl_list in halls.items():
-            for hl in hl_list:
+        for hl in all_halls():
+            if True:
                 d, home = hall_town(hl, None)
-                if home != tid or d > 6.5: continue
-                if any(abs(hl['lat'] - s['lat']) < 0.0015 and abs(hl['lon'] - s['lon']) < 0.0015 for s in seen_halls): continue
-                if tid == 'whangarei_city' and abs(hl['lat'] - -35.7316) < 0.002 and abs(hl['lon'] - 174.3116) < 0.002: continue
+                if home != tid or d > STREET_KM: continue
                 seen_halls.append(hl)
-                addr = hall_address(hl)
+                addr = hall_where(hl)
                 x, y = t.xy(hl['lat'], hl['lon'])
                 inside = 1 <= x < t.W - 1 and 1 <= y < t.H - 1
                 what = "the Kingdom Hall of Jehovah's Witnesses" + (f", {addr}" if addr else '') + ('' if inside else " (in real life it's a little further out; here it's at the edge of the map)")
                 add((lambda hl, addr, what: lambda tt: put(tt, hl['lat'], hl['lon'], hl.get('street') or None, "Kingdom Hall" + (f", {addr}" if addr else ''), what,
-                                                         kh_builder("Kingdom Hall of Jehovah's Witnesses", address=addr or None)))(hl, addr, what))
+                                                         kh_builder(hall_name(hl), address=addr or None)))(hl, addr, what))
         out['covers'].append('Kingdom Hall')
     if tid == 'whangarei_city':
         add(lambda tt: put(tt, -35.7316, 174.3116, 'Maunu Road', "Kingdom Hall, 1 Armstrong Avenue",
@@ -486,32 +513,53 @@ def for_town(t):
     return out
 
 # ---------------------------------------------------------------- the original story towns
+TOWN_NAMES_ = {'whangarei': 'Whangārei', 'auckland': 'Auckland', 'rotorua': 'Rotorua', 'tongariro': 'Tongariro', 'wellington': 'Wellington',
+               'kaikoura': 'Kaikōura', 'fiordland': 'Fiordland', 'rakiura': 'Rakiura'}
 STORY_KH = (13, 3)       # the square in the shared town layout (tools/maps.py) that becomes the Kingdom Hall
 
 def story_halls():
-    """Kingdom Halls for the hand-made story towns: the hall nearest each town's real centre, if there is one nearby."""
+    """Every hall that isn't on a street map goes to the nearest story town: {town: [(km, hall), ...]}."""
     from kh_fetch import STORY
-    halls = load_halls()
     out = {}
-    for tid, (lat, lon) in STORY.items():
-        if tid == 'whangarei': continue      # Whangārei's hall is at 1 Armstrong Avenue, in the city centre map
-        best = None
-        for hl in halls.get(tid, []):
-            d = math.hypot((hl['lat'] - lat) * 110.54, (hl['lon'] - lon) * 111.32 * math.cos(math.radians(lat)))
-            if best is None or d < best[0]: best = (d, hl)
-        if best and best[0] < 15: out[tid] = best[1]
+    for hl in all_halls():
+        d, home = hall_town(hl, None)
+        if d <= STREET_KM: continue
+        best = min((math.hypot((hl['lat'] - lat) * 110.54, (hl['lon'] - lon) * 111.32 * math.cos(math.radians(lat))), tid) for tid, (lat, lon) in STORY.items())
+        out.setdefault(best[1], []).append((best[0], hl))
+    for v in out.values(): v.sort(key=lambda t: (t[1].get('place', ''), t[0]))
     return out
 
 def write_story():
-    """data/interiors/story.json: the Kingdom Halls in the story towns."""
+    """data/interiors/story.json: the Kingdom Halls reached from the story towns. One hall gets its own door; several share
+    a hallway with a door for each hall (the halls themselves are spread around the region in real life)."""
     ents, maps = [], []
-    for tid, hl in sorted(story_halls().items()):
-        addr = hall_address(hl)
-        bid = f"{tid}_kh"
+    for tid, lst in sorted(story_halls().items()):
         x, y = STORY_KH
-        ms, idx, title = kh_builder("Kingdom Hall of Jehovah's Witnesses", address=addr or None)(bid, tid, dict(to=tid, at=[x, y + 1], name="the door out to the street"), '')
-        maps += ms
-        ents.append(dict(map=tid, x=x, y=y, to=bid, index=idx, front=[x, y + 1], name=title, what="the Kingdom Hall of Jehovah's Witnesses" + (f", {addr}" if addr else '')))
-    json.dump(dict(town='story', attribution='Kingdom Hall positions from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0. Interiors invented for the game.',
+        out_warp = dict(to=tid, at=[x, y + 1], name="the door out to the street")
+        tname = TOWN_NAMES_.get(tid, tid.title())
+        if len(lst) == 1:
+            km, hl = lst[0]
+            addr = hall_where(hl)
+            bid = f"{tid}_kh"
+            ms, idx, title = kh_builder(hall_name(hl), address=addr or None, far=round(km))(bid, tid, out_warp, '')
+            maps += ms
+            ents.append(dict(map=tid, x=x, y=y, to=bid, index=idx, front=[x, y + 1], name=title,
+                             what=f"the {hall_name(hl)}, {addr} (in real life it's about {round(km)} kilometres from {tname}; here its door is in town)"))
+            continue
+        hall = f"{tid}_kh"
+        labels = [f"{hall_name(hl).replace(' of Jehovah' + chr(39) + 's Witnesses', '')}, {hall_where(hl)}" for km, hl in lst]
+        title = f"Kingdom Halls of the {tname} region"
+        m = arcade(hall, title, f"A quiet carpeted hallway with a door for each of the {len(lst)} Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away.",
+                   labels, out_warp, tid, ground='carpet')
+        targets = []
+        for k, (km, hl) in enumerate(lst):
+            bid = f"{hall}_{k + 1}"
+            ms, idx, t2 = kh_builder(hall_name(hl), address=hall_where(hl) or None, far=round(km))(bid, tid, dict(to=hall, index=k, name="the door back to the hallway"), '')
+            maps += ms
+            targets.append(dict(to=bid, index=idx, name=labels[k]))
+        finish_arcade(m, targets, out_warp)
+        maps.append(m)
+        ents.append(dict(map=tid, x=x, y=y, to=hall, index=len(lst), front=[x, y + 1], name=title, what=f"a hallway with doors to the {len(lst)} Kingdom Halls of the {tname} region"))
+    json.dump(dict(town='story', attribution='Kingdom Hall names and positions from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0. Interiors invented for the game.',
                    entrances=ents, maps=maps), open(os.path.join(ROOT, 'data/interiors/story.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0, separators=(',', ':'))
-    return sorted(story_halls())
+    return {k: len(v) for k, v in sorted(story_halls().items())}

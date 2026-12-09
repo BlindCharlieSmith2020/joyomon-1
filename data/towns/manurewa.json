@@ -10,7 +10,7 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhrrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrrrrrhhhhrrrrrhh",
+  "hhhhhhhhhrrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrrrrrhhhhrrrrrYh",
   "hhhhhhhhhhrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhrrrrrhrrh",
   "hhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrYYhrrrhhhrhhrh",
   "hhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrhhhhhrrhhh",
@@ -807,7 +807,7 @@
    "x": 57,
    "y": 38,
    "name": "Apna Spice Grocery Store",
-   "what": "a building with 7 businesses: Apna Spice Grocery Store, Apana Spice G Grocery Store, Hair & Beauty and 4 more, on Great South Road",
+   "what": "Apna Spice Grocery Store, a supermarket, on Great South Road",
    "enter": true
   },
   {
@@ -861,7 +861,7 @@
    "x": 11,
    "y": 18,
    "name": "Homai",
-   "what": "a building with 2 businesses: Homai and Manurewa Table Tennis Club, on Browns Road",
+   "what": "Homai, a railway station, on Browns Road",
    "enter": true
   },
   {
@@ -932,6 +932,13 @@
    "name": "Walpole Avenue Reserve",
    "what": "Walpole Avenue Reserve, a park with long grass",
    "walk": true
+  },
+  {
+   "x": 58,
+   "y": 1,
+   "name": "Kingdom Hall, 152 Dawson Road, Clover Park, Ōtara-Papatoetoe",
+   "what": "the Kingdom Hall of Jehovah's Witnesses, 152 Dawson Road, Clover Park, Ōtara-Papatoetoe (in real life it's a little further out; here it's at the edge of the map), on Lynmore Drive",
+   "enter": true
   },
   {
    "x": 28,
@@ -1027,8 +1034,8 @@
   {
    "x": 57,
    "y": 35,
-   "name": "Edens Dental Clinic and 5 more",
-   "what": "a building with 6 businesses: Edens Dental Clinic, Backyard Bar, Manurewa Discount Dairy and 3 more, on Great South Road",
+   "name": "Edens Dental Clinic and 8 more",
+   "what": "a building with 9 businesses: Edens Dental Clinic, Backyard Bar, Manurewa Discount Dairy and 6 more, on Great South Road",
    "enter": true
   },
   {
@@ -1195,8 +1202,8 @@
   {
    "x": 10,
    "y": 19,
-   "name": "Homai Bakery and 1 more",
-   "what": "a building with 2 businesses: Homai Bakery and The Clipper Kingz, on Browns Road",
+   "name": "Homai Bakery and 2 more",
+   "what": "a building with 3 businesses: Homai Bakery, The Clipper Kingz and Manurewa Table Tennis Club, on Browns Road",
    "enter": true
   },
   {
@@ -1363,8 +1370,8 @@
   {
    "x": 56,
    "y": 38,
-   "name": "Linsa Finance L8 and 1 more",
-   "what": "a building with 2 businesses: Linsa Finance L8 and All Property Maintenance Ltd, on Maich Road",
+   "name": "Linsa Finance L8 and 4 more",
+   "what": "a building with 5 businesses: Linsa Finance L8, Southside Wash n Dry, All Property Maintenance Ltd and 2 more, on Maich Road",
    "enter": true
   },
   {
@@ -1627,7 +1634,7 @@
    "x": 57,
    "y": 38,
    "name": "Apna Spice Grocery Store",
-   "what": "a building with 7 businesses: Apna Spice Grocery Store, Apana Spice G Grocery Store, Hair & Beauty and 4 more, on Great South Road",
+   "what": "Apna Spice Grocery Store, a supermarket, on Great South Road",
    "enter": true
   },
   {
@@ -1681,7 +1688,7 @@
    "x": 11,
    "y": 18,
    "name": "Homai",
-   "what": "a building with 2 businesses: Homai and Manurewa Table Tennis Club, on Browns Road",
+   "what": "Homai, a railway station, on Browns Road",
    "enter": true
   },
   {

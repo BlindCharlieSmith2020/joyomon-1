@@ -817,21 +817,21 @@
    "x": 13,
    "y": 35,
    "name": "PAK'nSAVE",
-   "what": "a building with 2 businesses: PAK'nSAVE and Tauranga Vets, on Cameron Road",
+   "what": "PAK'nSAVE, a supermarket, on Cameron Road",
    "enter": true
   },
   {
    "x": 25,
    "y": 15,
    "name": "Farmers",
-   "what": "a building with 5 businesses: Farmers, Eastern Ocean Restaurant, Midtown Minimart and 2 more, on Elizabeth Street",
+   "what": "Farmers, a department store, on Elizabeth Street",
    "enter": true
   },
   {
    "x": 27,
    "y": 14,
    "name": "Tauranga City Council",
-   "what": "a building with 6 businesses: Tauranga City Council, Hotel on Devonport, Quest Tauranga Central and 3 more, on Devonport Road",
+   "what": "Tauranga City Council, a council building, on The Strand",
    "enter": true
   },
   {
@@ -845,7 +845,7 @@
    "x": 25,
    "y": 9,
    "name": "i-Site Tauranga",
-   "what": "a building with 10 businesses: i-Site Tauranga, ASB Bank, TSB and 7 more, on Spring Street",
+   "what": "i-Site Tauranga, a visitor centre, on Willow Street",
    "enter": true
   },
   {
@@ -858,21 +858,21 @@
    "x": 23,
    "y": 15,
    "name": "Event Cinemas Tauranga Central",
-   "what": "a building with 4 businesses: Event Cinemas Tauranga Central, Dam Da, The Barrio Brothers and 1 more, on Elizabeth Street",
+   "what": "Event Cinemas Tauranga Central, a cinema, on Elizabeth Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 11,
    "name": "Rialto Cinemas",
-   "what": "a building with 5 businesses: Rialto Cinemas, Bank of New Zealand, KiwiPost and 2 more, on Spring Street",
+   "what": "Rialto Cinemas, a cinema, on Grey Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 5,
    "name": "Tauranga Art Gallery",
-   "what": "a building with 10 businesses: Tauranga Art Gallery, Kingsview Resort & Towers, Quest on Durham and 7 more, on Hamilton Street",
+   "what": "Tauranga Art Gallery, a gallery, on Willow Street",
    "enter": true
   },
   {
@@ -905,8 +905,8 @@
   {
    "x": 1,
    "y": 33,
-   "name": "Kingdom Hall",
-   "what": "the Kingdom Hall of Jehovah's Witnesses (in real life it's a little further out; here it's at the edge of the map), on Takitimu Drive",
+   "name": "Kingdom Hall, Judea, Tauranga",
+   "what": "the Kingdom Hall of Jehovah's Witnesses, Judea, Tauranga (in real life it's a little further out; here it's at the edge of the map), on Takitimu Drive",
    "enter": true
   },
   {
@@ -920,7 +920,7 @@
    "x": 24,
    "y": 9,
    "name": "Tauranga Library & Community Hub / He Puna Manawa and 9 more",
-   "what": "a building with 10 businesses: Tauranga Library & Community Hub / He Puna Manawa, Momo Teppan Yaki, Robert Harris and 7 more, on Spring Street",
+   "what": "a building with 10 businesses: Tauranga Library & Community Hub / He Puna Manawa, TSB, Cobb & Co and 7 more, on Spring Street",
    "enter": true
   },
   {
@@ -961,8 +961,8 @@
   {
    "x": 22,
    "y": 7,
-   "name": "Baycourt Community and Arts Centre and 2 more",
-   "what": "a building with 3 businesses: Baycourt Community and Arts Centre, Durham Court Motor Inn and The Barrel Room, on Wharf Street",
+   "name": "Baycourt Community and Arts Centre and 9 more",
+   "what": "a building with 10 businesses: Baycourt Community and Arts Centre, Durham Court Motor Inn, Kingsview Resort & Towers and 7 more, on Wharf Street",
    "enter": true
   },
   {
@@ -1032,14 +1032,14 @@
    "x": 26,
    "y": 12,
    "name": "Specsavers and 9 more",
-   "what": "a building with 10 businesses: Specsavers, SBS Bank, CBK and 7 more, on Devonport Road",
+   "what": "a building with 10 businesses: Specsavers, ASB Bank, Bank of New Zealand and 7 more, on Devonport Road",
    "enter": true
   },
   {
    "x": 21,
    "y": 15,
-   "name": "St Thomas Aquinas Parish and 2 more",
-   "what": "a building with 3 businesses: St Thomas Aquinas Parish, Number One Shoes and Toyota, on Elizabeth Street",
+   "name": "St Thomas Aquinas Parish and 3 more",
+   "what": "a building with 4 businesses: St Thomas Aquinas Parish, Kathmandu, Number One Shoes and 1 more, on Elizabeth Street",
    "enter": true
   },
   {
@@ -1047,6 +1047,13 @@
    "y": 14,
    "name": "Tauranga Art and Craft Centre",
    "what": "Tauranga Art and Craft Centre, a community centre, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 34,
+   "name": "Tauranga Vets and 2 more",
+   "what": "a building with 3 businesses: Tauranga Vets, Haumaru Sport and Recreation Centre and KFC, on Cameron Road",
    "enter": true
   },
   {
@@ -1066,15 +1073,15 @@
   {
    "x": 22,
    "y": 9,
-   "name": "Venue Finder",
-   "what": "Venue Finder, an events venue, on Spring Street",
+   "name": "Venue Finder and 1 more",
+   "what": "a building with 2 businesses: Venue Finder and Moxie Hair Studio, on Spring Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 12,
-   "name": "ANZ and 4 more",
-   "what": "a building with 5 businesses: ANZ, Banana Blossom Cafe, Carters photographics and 2 more, on Grey Street",
+   "name": "ANZ and 9 more",
+   "what": "a building with 10 businesses: ANZ, KiwiPost, Banana Blossom Cafe and 7 more, on Grey Street",
    "enter": true
   },
   {
@@ -1101,8 +1108,8 @@
   {
    "x": 24,
    "y": 2,
-   "name": "Clarence Hotel",
-   "what": "Clarence Hotel, a hotel, on McLean Street",
+   "name": "Clarence Hotel and 1 more",
+   "what": "a building with 2 businesses: Clarence Hotel and Ajna Cafe, on McLean Street",
    "enter": true
   },
   {
@@ -1113,31 +1120,24 @@
    "enter": true
   },
   {
-   "x": 11,
-   "y": 34,
-   "name": "Haumaru Sport and Recreation Centre and 1 more",
-   "what": "a building with 2 businesses: Haumaru Sport and Recreation Centre and KFC, on Cameron Road",
-   "enter": true
-  },
-  {
    "x": 25,
    "y": 14,
-   "name": "Life Pharmacy and 3 more",
-   "what": "a building with 4 businesses: Life Pharmacy, Mudan Tearoom And Eatery, Books a Plenty and 1 more, on Grey Street",
+   "name": "Life Pharmacy and 7 more",
+   "what": "a building with 8 businesses: Life Pharmacy, Quest Tauranga Central, Mudan Tearoom And Eatery and 5 more, on Grey Street",
    "enter": true
   },
   {
    "x": 27,
    "y": 15,
-   "name": "Loft 109 Backpackers Hostel and 4 more",
-   "what": "a building with 5 businesses: Loft 109 Backpackers Hostel, Golden Rice Thai Cuisine, H2O Gaming and Sports Bar and 2 more, on The Strand",
+   "name": "Loft 109 Backpackers Hostel and 8 more",
+   "what": "a building with 9 businesses: Loft 109 Backpackers Hostel, Golden Rice Thai Cuisine, H2O Gaming and Sports Bar and 6 more, on The Strand",
    "enter": true
   },
   {
    "x": 30,
    "y": 2,
-   "name": "Strand Motel and 1 more",
-   "what": "a building with 2 businesses: Strand Motel and Bobby's Fresh Fish Market, on Dive Crescent",
+   "name": "Strand Motel and 2 more",
+   "what": "a building with 3 businesses: Strand Motel, Bobby's Fresh Fish Market and Cafe on The Strand, on Dive Crescent",
    "enter": true
   },
   {
@@ -1171,8 +1171,8 @@
   {
    "x": 25,
    "y": 17,
-   "name": "Abrakebabra and 4 more",
-   "what": "a building with 5 businesses: Abrakebabra, Picnicka Bar & Grill, Subway and 2 more, on Elizabeth Street",
+   "name": "Abrakebabra and 5 more",
+   "what": "a building with 6 businesses: Abrakebabra, Picnicka Bar & Grill, Subway and 3 more, on Elizabeth Street",
    "enter": true
   },
   {
@@ -1185,8 +1185,8 @@
   {
    "x": 24,
    "y": 17,
-   "name": "But First Dessert",
-   "what": "But First Dessert, a restaurant, on First Avenue",
+   "name": "But First Dessert and 2 more",
+   "what": "a building with 3 businesses: But First Dessert, Dam Da and Eastern Ocean Restaurant, on First Avenue",
    "enter": true
   },
   {
@@ -1260,6 +1260,13 @@
    "enter": true
   },
   {
+   "x": 20,
+   "y": 9,
+   "name": "Rosscos Cafe and Bar and 2 more",
+   "what": "a building with 3 businesses: Rosscos Cafe and Bar, Bay City Mitsubishi and Ebbett Tauranga - Hyundai, Isuzu & Holden, on Cameron Road",
+   "enter": true
+  },
+  {
    "x": 22,
    "y": 21,
    "name": "The Cottage and 2 more",
@@ -1271,13 +1278,6 @@
    "y": 18,
    "name": "Animates",
    "what": "Animates, a pet shop, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 9,
-   "name": "Bay City Mitsubishi and 1 more",
-   "what": "a building with 2 businesses: Bay City Mitsubishi and Ebbett Tauranga - Hyundai, Isuzu & Holden, on Cameron Road",
    "enter": true
   },
   {
@@ -1432,36 +1432,31 @@
    "x": 13,
    "y": 35,
    "name": "PAK'nSAVE",
-   "what": "a building with 2 businesses: PAK'nSAVE and Tauranga Vets, on Cameron Road",
-   "enter": true
+   "what": "PAK'nSAVE, a supermarket, on Cameron Road"
   },
   {
    "x": 25,
    "y": 15,
    "name": "Farmers",
-   "what": "a building with 5 businesses: Farmers, Eastern Ocean Restaurant, Midtown Minimart and 2 more, on Elizabeth Street",
-   "enter": true
+   "what": "Farmers, a department store, on Elizabeth Street"
   },
   {
    "x": 27,
    "y": 14,
    "name": "Tauranga City Council",
-   "what": "a building with 6 businesses: Tauranga City Council, Hotel on Devonport, Quest Tauranga Central and 3 more, on Devonport Road",
-   "enter": true
+   "what": "Tauranga City Council, a council building, on The Strand"
   },
   {
    "x": 22,
    "y": 12,
    "name": "University of Waikato Tauranga Campus",
-   "what": "University of Waikato Tauranga Campus, an university campus, on Durham Street",
-   "enter": true
+   "what": "University of Waikato Tauranga Campus, an university, on Durham Street"
   },
   {
    "x": 25,
    "y": 9,
    "name": "i-Site Tauranga",
-   "what": "a building with 10 businesses: i-Site Tauranga, ASB Bank, TSB and 7 more, on Spring Street",
-   "enter": true
+   "what": "i-Site Tauranga, a visitor centre, on Willow Street"
   },
   {
    "x": 27,
@@ -1473,22 +1468,19 @@
    "x": 23,
    "y": 15,
    "name": "Event Cinemas Tauranga Central",
-   "what": "a building with 4 businesses: Event Cinemas Tauranga Central, Dam Da, The Barrio Brothers and 1 more, on Elizabeth Street",
-   "enter": true
+   "what": "Event Cinemas Tauranga Central, a cinema, on Elizabeth Street"
   },
   {
    "x": 24,
    "y": 11,
    "name": "Rialto Cinemas",
-   "what": "a building with 5 businesses: Rialto Cinemas, Bank of New Zealand, KiwiPost and 2 more, on Spring Street",
-   "enter": true
+   "what": "Rialto Cinemas, a cinema, on Grey Street"
   },
   {
    "x": 24,
    "y": 5,
    "name": "Tauranga Art Gallery",
-   "what": "a building with 10 businesses: Tauranga Art Gallery, Kingsview Resort & Towers, Quest on Durham and 7 more, on Hamilton Street",
-   "enter": true
+   "what": "Tauranga Art Gallery, a gallery, on Willow Street"
   },
   {
    "x": 30,

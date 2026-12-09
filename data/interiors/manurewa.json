@@ -4,9 +4,21 @@
 "entrances":[
 {
 "map":"manurewa",
+"x":58,
+"y":1,
+"to":"manurewa_b1",
+"index":0,
+"front":[
+58,
+2
+],
+"name":"Kingdom Hall of Jehovah's Witnesses, 152 Dawson Road, Clover Park, Ōtara-Papatoetoe"
+},
+{
+"map":"manurewa",
 "x":28,
 "y":11,
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":7,
 "front":[
 28,
@@ -18,7 +30,7 @@
 "map":"manurewa",
 "x":6,
 "y":20,
-"to":"manurewa_b2",
+"to":"manurewa_b3",
 "index":4,
 "front":[
 6,
@@ -30,23 +42,23 @@
 "map":"manurewa",
 "x":57,
 "y":38,
-"to":"manurewa_b3",
-"index":7,
+"to":"manurewa_b4",
+"index":0,
 "front":[
-57,
-37
+58,
+38
 ],
-"name":"Apna Spice Grocery Store and 6 more, Great South Road"
+"name":"Apna Spice Grocery Store"
 },
 {
 "map":"manurewa",
 "x":44,
 "y":33,
-"to":"manurewa_b4",
+"to":"manurewa_b5",
 "index":0,
 "front":[
-44,
-32
+45,
+33
 ],
 "name":"Jays Supermarket"
 },
@@ -54,7 +66,7 @@
 "map":"manurewa",
 "x":42,
 "y":5,
-"to":"manurewa_b5",
+"to":"manurewa_b6",
 "index":0,
 "front":[
 42,
@@ -66,7 +78,7 @@
 "map":"manurewa",
 "x":11,
 "y":1,
-"to":"manurewa_b6",
+"to":"manurewa_b7",
 "index":0,
 "front":[
 10,
@@ -78,7 +90,7 @@
 "map":"manurewa",
 "x":47,
 "y":10,
-"to":"manurewa_b7",
+"to":"manurewa_b8",
 "index":0,
 "front":[
 48,
@@ -90,7 +102,7 @@
 "map":"manurewa",
 "x":9,
 "y":19,
-"to":"manurewa_b8",
+"to":"manurewa_b9",
 "index":0,
 "front":[
 9,
@@ -102,19 +114,19 @@
 "map":"manurewa",
 "x":11,
 "y":18,
-"to":"manurewa_b9",
-"index":2,
+"to":"manurewa_b10",
+"index":0,
 "front":[
 11,
 19
 ],
-"name":"Homai and 1 more, Browns Road"
+"name":"Homai"
 },
 {
 "map":"manurewa",
 "x":2,
 "y":27,
-"to":"manurewa_b10",
+"to":"manurewa_b11",
 "index":0,
 "front":[
 1,
@@ -126,7 +138,7 @@
 "map":"manurewa",
 "x":23,
 "y":13,
-"to":"manurewa_b11",
+"to":"manurewa_b12",
 "index":0,
 "front":[
 23,
@@ -138,7 +150,7 @@
 "map":"manurewa",
 "x":57,
 "y":34,
-"to":"manurewa_b12",
+"to":"manurewa_b13",
 "index":0,
 "front":[
 56,
@@ -150,7 +162,7 @@
 "map":"manurewa",
 "x":27,
 "y":38,
-"to":"manurewa_b13",
+"to":"manurewa_b14",
 "index":0,
 "front":[
 27,
@@ -162,7 +174,7 @@
 "map":"manurewa",
 "x":1,
 "y":23,
-"to":"manurewa_b14",
+"to":"manurewa_b15",
 "index":0,
 "front":[
 1,
@@ -174,7 +186,7 @@
 "map":"manurewa",
 "x":46,
 "y":36,
-"to":"manurewa_b15",
+"to":"manurewa_b16",
 "index":0,
 "front":[
 46,
@@ -186,7 +198,7 @@
 "map":"manurewa",
 "x":50,
 "y":35,
-"to":"manurewa_b16",
+"to":"manurewa_b17",
 "index":2,
 "front":[
 50,
@@ -198,7 +210,7 @@
 "map":"manurewa",
 "x":56,
 "y":37,
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":10,
 "front":[
 56,
@@ -210,7 +222,7 @@
 "map":"manurewa",
 "x":13,
 "y":13,
-"to":"manurewa_b18",
+"to":"manurewa_b19",
 "index":0,
 "front":[
 14,
@@ -222,7 +234,7 @@
 "map":"manurewa",
 "x":43,
 "y":5,
-"to":"manurewa_b19",
+"to":"manurewa_b20",
 "index":0,
 "front":[
 43,
@@ -234,7 +246,7 @@
 "map":"manurewa",
 "x":33,
 "y":24,
-"to":"manurewa_b20",
+"to":"manurewa_b21",
 "index":0,
 "front":[
 33,
@@ -246,19 +258,19 @@
 "map":"manurewa",
 "x":57,
 "y":35,
-"to":"manurewa_b21",
-"index":6,
+"to":"manurewa_b22",
+"index":9,
 "front":[
 57,
 36
 ],
-"name":"Edens Dental Clinic and 5 more, Great South Road"
+"name":"Edens Dental Clinic and 8 more, Great South Road"
 },
 {
 "map":"manurewa",
 "x":55,
 "y":37,
-"to":"manurewa_b22",
+"to":"manurewa_b23",
 "index":0,
 "front":[
 55,
@@ -270,7 +282,7 @@
 "map":"manurewa",
 "x":43,
 "y":1,
-"to":"manurewa_b23",
+"to":"manurewa_b24",
 "index":0,
 "front":[
 44,
@@ -282,7 +294,7 @@
 "map":"manurewa",
 "x":46,
 "y":19,
-"to":"manurewa_b24",
+"to":"manurewa_b25",
 "index":0,
 "front":[
 45,
@@ -294,7 +306,7 @@
 "map":"manurewa",
 "x":41,
 "y":31,
-"to":"manurewa_b25",
+"to":"manurewa_b26",
 "index":0,
 "front":[
 41,
@@ -306,7 +318,7 @@
 "map":"manurewa",
 "x":43,
 "y":16,
-"to":"manurewa_b26",
+"to":"manurewa_b27",
 "index":0,
 "front":[
 43,
@@ -318,7 +330,7 @@
 "map":"manurewa",
 "x":53,
 "y":26,
-"to":"manurewa_b27",
+"to":"manurewa_b28",
 "index":0,
 "front":[
 52,
@@ -330,7 +342,7 @@
 "map":"manurewa",
 "x":55,
 "y":31,
-"to":"manurewa_b28",
+"to":"manurewa_b29",
 "index":0,
 "front":[
 54,
@@ -342,7 +354,7 @@
 "map":"manurewa",
 "x":56,
 "y":33,
-"to":"manurewa_b29",
+"to":"manurewa_b30",
 "index":0,
 "front":[
 56,
@@ -354,7 +366,7 @@
 "map":"manurewa",
 "x":26,
 "y":37,
-"to":"manurewa_b30",
+"to":"manurewa_b31",
 "index":0,
 "front":[
 26,
@@ -366,7 +378,7 @@
 "map":"manurewa",
 "x":52,
 "y":34,
-"to":"manurewa_b31",
+"to":"manurewa_b32",
 "index":0,
 "front":[
 52,
@@ -378,7 +390,7 @@
 "map":"manurewa",
 "x":39,
 "y":6,
-"to":"manurewa_b32",
+"to":"manurewa_b33",
 "index":0,
 "front":[
 39,
@@ -390,7 +402,7 @@
 "map":"manurewa",
 "x":2,
 "y":33,
-"to":"manurewa_b33",
+"to":"manurewa_b34",
 "index":0,
 "front":[
 3,
@@ -402,7 +414,7 @@
 "map":"manurewa",
 "x":32,
 "y":9,
-"to":"manurewa_b34",
+"to":"manurewa_b35",
 "index":0,
 "front":[
 32,
@@ -414,7 +426,7 @@
 "map":"manurewa",
 "x":44,
 "y":23,
-"to":"manurewa_b35",
+"to":"manurewa_b36",
 "index":0,
 "front":[
 45,
@@ -426,7 +438,7 @@
 "map":"manurewa",
 "x":27,
 "y":35,
-"to":"manurewa_b36",
+"to":"manurewa_b37",
 "index":0,
 "front":[
 27,
@@ -438,7 +450,7 @@
 "map":"manurewa",
 "x":17,
 "y":18,
-"to":"manurewa_b37",
+"to":"manurewa_b38",
 "index":0,
 "front":[
 17,
@@ -450,7 +462,7 @@
 "map":"manurewa",
 "x":14,
 "y":14,
-"to":"manurewa_b38",
+"to":"manurewa_b39",
 "index":0,
 "front":[
 14,
@@ -462,7 +474,7 @@
 "map":"manurewa",
 "x":13,
 "y":12,
-"to":"manurewa_b39",
+"to":"manurewa_b40",
 "index":0,
 "front":[
 14,
@@ -474,7 +486,7 @@
 "map":"manurewa",
 "x":13,
 "y":21,
-"to":"manurewa_b40",
+"to":"manurewa_b41",
 "index":4,
 "front":[
 13,
@@ -486,7 +498,7 @@
 "map":"manurewa",
 "x":45,
 "y":6,
-"to":"manurewa_b41",
+"to":"manurewa_b42",
 "index":3,
 "front":[
 45,
@@ -498,7 +510,7 @@
 "map":"manurewa",
 "x":14,
 "y":19,
-"to":"manurewa_b42",
+"to":"manurewa_b43",
 "index":3,
 "front":[
 14,
@@ -510,7 +522,7 @@
 "map":"manurewa",
 "x":49,
 "y":17,
-"to":"manurewa_b43",
+"to":"manurewa_b44",
 "index":0,
 "front":[
 49,
@@ -522,7 +534,7 @@
 "map":"manurewa",
 "x":37,
 "y":24,
-"to":"manurewa_b44",
+"to":"manurewa_b45",
 "index":0,
 "front":[
 37,
@@ -534,19 +546,19 @@
 "map":"manurewa",
 "x":10,
 "y":19,
-"to":"manurewa_b45",
-"index":2,
+"to":"manurewa_b46",
+"index":3,
 "front":[
 10,
 20
 ],
-"name":"Homai Bakery and 1 more, Browns Road"
+"name":"Homai Bakery and 2 more, Browns Road"
 },
 {
 "map":"manurewa",
 "x":33,
 "y":12,
-"to":"manurewa_b46",
+"to":"manurewa_b47",
 "index":0,
 "front":[
 33,
@@ -558,7 +570,7 @@
 "map":"manurewa",
 "x":47,
 "y":3,
-"to":"manurewa_b47",
+"to":"manurewa_b48",
 "index":0,
 "front":[
 47,
@@ -570,7 +582,7 @@
 "map":"manurewa",
 "x":49,
 "y":18,
-"to":"manurewa_b48",
+"to":"manurewa_b49",
 "index":0,
 "front":[
 50,
@@ -582,7 +594,7 @@
 "map":"manurewa",
 "x":53,
 "y":25,
-"to":"manurewa_b49",
+"to":"manurewa_b50",
 "index":0,
 "front":[
 52,
@@ -594,7 +606,7 @@
 "map":"manurewa",
 "x":46,
 "y":7,
-"to":"manurewa_b50",
+"to":"manurewa_b51",
 "index":0,
 "front":[
 46,
@@ -606,7 +618,7 @@
 "map":"manurewa",
 "x":10,
 "y":21,
-"to":"manurewa_b51",
+"to":"manurewa_b52",
 "index":2,
 "front":[
 10,
@@ -618,7 +630,7 @@
 "map":"manurewa",
 "x":15,
 "y":20,
-"to":"manurewa_b52",
+"to":"manurewa_b53",
 "index":0,
 "front":[
 15,
@@ -630,7 +642,7 @@
 "map":"manurewa",
 "x":43,
 "y":30,
-"to":"manurewa_b53",
+"to":"manurewa_b54",
 "index":0,
 "front":[
 43,
@@ -642,7 +654,7 @@
 "map":"manurewa",
 "x":47,
 "y":5,
-"to":"manurewa_b54",
+"to":"manurewa_b55",
 "index":0,
 "front":[
 47,
@@ -654,7 +666,7 @@
 "map":"manurewa",
 "x":55,
 "y":36,
-"to":"manurewa_b55",
+"to":"manurewa_b56",
 "index":0,
 "front":[
 55,
@@ -666,7 +678,7 @@
 "map":"manurewa",
 "x":51,
 "y":33,
-"to":"manurewa_b56",
+"to":"manurewa_b57",
 "index":0,
 "front":[
 51,
@@ -678,7 +690,7 @@
 "map":"manurewa",
 "x":19,
 "y":27,
-"to":"manurewa_b57",
+"to":"manurewa_b58",
 "index":0,
 "front":[
 19,
@@ -690,7 +702,7 @@
 "map":"manurewa",
 "x":9,
 "y":36,
-"to":"manurewa_b58",
+"to":"manurewa_b59",
 "index":0,
 "front":[
 10,
@@ -702,7 +714,7 @@
 "map":"manurewa",
 "x":48,
 "y":6,
-"to":"manurewa_b59",
+"to":"manurewa_b60",
 "index":0,
 "front":[
 47,
@@ -714,7 +726,7 @@
 "map":"manurewa",
 "x":13,
 "y":23,
-"to":"manurewa_b60",
+"to":"manurewa_b61",
 "index":0,
 "front":[
 13,
@@ -726,7 +738,7 @@
 "map":"manurewa",
 "x":44,
 "y":7,
-"to":"manurewa_b61",
+"to":"manurewa_b62",
 "index":0,
 "front":[
 44,
@@ -738,7 +750,7 @@
 "map":"manurewa",
 "x":41,
 "y":32,
-"to":"manurewa_b62",
+"to":"manurewa_b63",
 "index":0,
 "front":[
 41,
@@ -750,7 +762,7 @@
 "map":"manurewa",
 "x":38,
 "y":24,
-"to":"manurewa_b63",
+"to":"manurewa_b64",
 "index":0,
 "front":[
 38,
@@ -762,7 +774,7 @@
 "map":"manurewa",
 "x":43,
 "y":33,
-"to":"manurewa_b64",
+"to":"manurewa_b65",
 "index":0,
 "front":[
 43,
@@ -774,7 +786,7 @@
 "map":"manurewa",
 "x":37,
 "y":22,
-"to":"manurewa_b65",
+"to":"manurewa_b66",
 "index":0,
 "front":[
 37,
@@ -786,7 +798,7 @@
 "map":"manurewa",
 "x":13,
 "y":22,
-"to":"manurewa_b66",
+"to":"manurewa_b67",
 "index":0,
 "front":[
 12,
@@ -798,7 +810,7 @@
 "map":"manurewa",
 "x":11,
 "y":22,
-"to":"manurewa_b67",
+"to":"manurewa_b68",
 "index":0,
 "front":[
 11,
@@ -810,7 +822,7 @@
 "map":"manurewa",
 "x":54,
 "y":36,
-"to":"manurewa_b68",
+"to":"manurewa_b69",
 "index":0,
 "front":[
 54,
@@ -822,19 +834,19 @@
 "map":"manurewa",
 "x":56,
 "y":38,
-"to":"manurewa_b69",
-"index":2,
+"to":"manurewa_b70",
+"index":5,
 "front":[
 55,
 38
 ],
-"name":"Linsa Finance L8 and 1 more, Maich Road"
+"name":"Linsa Finance L8 and 4 more, Maich Road"
 },
 {
 "map":"manurewa",
 "x":50,
 "y":32,
-"to":"manurewa_b70",
+"to":"manurewa_b71",
 "index":0,
 "front":[
 50,
@@ -846,7 +858,7 @@
 "map":"manurewa",
 "x":46,
 "y":3,
-"to":"manurewa_b71",
+"to":"manurewa_b72",
 "index":0,
 "front":[
 46,
@@ -858,7 +870,7 @@
 "map":"manurewa",
 "x":12,
 "y":5,
-"to":"manurewa_b72",
+"to":"manurewa_b73",
 "index":0,
 "front":[
 12,
@@ -870,7 +882,7 @@
 "map":"manurewa",
 "x":30,
 "y":10,
-"to":"manurewa_b73",
+"to":"manurewa_b74",
 "index":4,
 "front":[
 30,
@@ -882,7 +894,7 @@
 "map":"manurewa",
 "x":14,
 "y":8,
-"to":"manurewa_b74",
+"to":"manurewa_b75",
 "index":0,
 "front":[
 13,
@@ -894,7 +906,7 @@
 "map":"manurewa",
 "x":43,
 "y":17,
-"to":"manurewa_b75",
+"to":"manurewa_b76",
 "index":0,
 "front":[
 43,
@@ -906,7 +918,7 @@
 "map":"manurewa",
 "x":49,
 "y":34,
-"to":"manurewa_b76",
+"to":"manurewa_b77",
 "index":0,
 "front":[
 49,
@@ -918,7 +930,7 @@
 "map":"manurewa",
 "x":23,
 "y":25,
-"to":"manurewa_b77",
+"to":"manurewa_b78",
 "index":0,
 "front":[
 23,
@@ -930,7 +942,7 @@
 "map":"manurewa",
 "x":29,
 "y":11,
-"to":"manurewa_b78",
+"to":"manurewa_b79",
 "index":0,
 "front":[
 29,
@@ -942,7 +954,7 @@
 "map":"manurewa",
 "x":48,
 "y":33,
-"to":"manurewa_b79",
+"to":"manurewa_b80",
 "index":0,
 "front":[
 48,
@@ -954,7 +966,7 @@
 "map":"manurewa",
 "x":31,
 "y":10,
-"to":"manurewa_b80",
+"to":"manurewa_b81",
 "index":0,
 "front":[
 31,
@@ -966,7 +978,7 @@
 "map":"manurewa",
 "x":27,
 "y":12,
-"to":"manurewa_b81",
+"to":"manurewa_b82",
 "index":0,
 "front":[
 27,
@@ -978,7 +990,7 @@
 "map":"manurewa",
 "x":33,
 "y":9,
-"to":"manurewa_b82",
+"to":"manurewa_b83",
 "index":0,
 "front":[
 33,
@@ -990,7 +1002,7 @@
 "map":"manurewa",
 "x":11,
 "y":2,
-"to":"manurewa_b83",
+"to":"manurewa_b84",
 "index":0,
 "front":[
 11,
@@ -1002,7 +1014,7 @@
 "map":"manurewa",
 "x":26,
 "y":12,
-"to":"manurewa_b84",
+"to":"manurewa_b85",
 "index":0,
 "front":[
 26,
@@ -1014,7 +1026,7 @@
 "map":"manurewa",
 "x":34,
 "y":30,
-"to":"manurewa_b85",
+"to":"manurewa_b86",
 "index":0,
 "front":[
 34,
@@ -1026,7 +1038,7 @@
 "map":"manurewa",
 "x":29,
 "y":21,
-"to":"manurewa_b86",
+"to":"manurewa_b87",
 "index":0,
 "front":[
 29,
@@ -1038,7 +1050,7 @@
 "map":"manurewa",
 "x":31,
 "y":19,
-"to":"manurewa_b87",
+"to":"manurewa_b88",
 "index":0,
 "front":[
 31,
@@ -1050,7 +1062,7 @@
 "map":"manurewa",
 "x":35,
 "y":13,
-"to":"manurewa_b88",
+"to":"manurewa_b89",
 "index":0,
 "front":[
 35,
@@ -1062,7 +1074,7 @@
 "map":"manurewa",
 "x":25,
 "y":12,
-"to":"manurewa_b89",
+"to":"manurewa_b90",
 "index":0,
 "front":[
 25,
@@ -1074,7 +1086,7 @@
 "map":"manurewa",
 "x":34,
 "y":9,
-"to":"manurewa_b90",
+"to":"manurewa_b91",
 "index":0,
 "front":[
 34,
@@ -1086,7 +1098,7 @@
 "map":"manurewa",
 "x":35,
 "y":8,
-"to":"manurewa_b91",
+"to":"manurewa_b92",
 "index":0,
 "front":[
 35,
@@ -1098,7 +1110,7 @@
 "map":"manurewa",
 "x":45,
 "y":35,
-"to":"manurewa_b92",
+"to":"manurewa_b93",
 "index":0,
 "front":[
 46,
@@ -1110,7 +1122,7 @@
 "map":"manurewa",
 "x":53,
 "y":32,
-"to":"manurewa_b93",
+"to":"manurewa_b94",
 "index":0,
 "front":[
 53,
@@ -1122,7 +1134,7 @@
 "map":"manurewa",
 "x":29,
 "y":13,
-"to":"manurewa_b94",
+"to":"manurewa_b95",
 "index":0,
 "front":[
 29,
@@ -1134,6 +1146,89 @@
 "maps":[
 {
 "id":"manurewa_b1",
+"name":"Kingdom Hall of Jehovah's Witnesses, 152 Dawson Road, Clover Park, Ōtara-Papatoetoe",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa",
+"at":[
+58,
+2
+],
+"name":"the door out to Lynmore Drive"
+}
+],
+"npcs":{
+"1":{
+"name":"Jack",
+"what":"Jack, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Jack. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Anahera",
+"what":"Anahera, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"manurewa_b2",
 "name":"Manurewa High School grounds",
 "rows":[
 "#####",
@@ -1154,37 +1249,37 @@
 "intro":"Manurewa High School. Paths lead from the gate to the main office, the library, the gym and the classroom blocks. Walking away from the way out, the doors on your left are: the main office, the gym, B block and D block. On your right: the library, A block and C block. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b1_1",
+"to":"manurewa_b2_1",
 "index":0,
 "name":"the main office"
 },
 {
-"to":"manurewa_b1_2",
+"to":"manurewa_b2_2",
 "index":0,
 "name":"the library"
 },
 {
-"to":"manurewa_b1_3",
+"to":"manurewa_b2_3",
 "index":0,
 "name":"the gym"
 },
 {
-"to":"manurewa_b1_4",
+"to":"manurewa_b2_4",
 "index":0,
 "name":"A block"
 },
 {
-"to":"manurewa_b1_5",
+"to":"manurewa_b2_5",
 "index":0,
 "name":"B block"
 },
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":0,
 "name":"C block"
 },
 {
-"to":"manurewa_b1_7",
+"to":"manurewa_b2_7",
 "index":0,
 "name":"D block"
 },
@@ -1221,7 +1316,7 @@
 "indoor":false
 },
 {
-"id":"manurewa_b1_1",
+"id":"manurewa_b2_1",
 "name":"The office, Manurewa High School",
 "rows":[
 "#########",
@@ -1238,15 +1333,15 @@
 "intro":"The school office. The counter is ahead and a few chairs are on your left. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":0,
 "name":"the door back out to the Manurewa High School grounds"
 }
 ],
 "npcs":{
 "1":{
-"name":"Grace",
-"what":"Grace, the office manager",
+"name":"Noah",
+"what":"Noah, the office manager",
 "talks":[
 {
 "acts":[
@@ -1279,7 +1374,7 @@
 }
 },
 {
-"id":"manurewa_b1_2",
+"id":"manurewa_b2_2",
 "name":"The library, Manurewa High School",
 "rows":[
 "###########",
@@ -1297,15 +1392,15 @@
 "intro":"The library. Bookcases stand in rows, and the issues desk is near the door. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":1,
 "name":"the door back out to the Manurewa High School grounds"
 }
 ],
 "npcs":{
 "1":{
-"name":"Tui",
-"what":"Tui, the librarian",
+"name":"Liam",
+"what":"Liam, the librarian",
 "talks":[
 {
 "acts":[
@@ -1322,8 +1417,8 @@
 ]
 },
 "2":{
-"name":"Anahera",
-"what":"Anahera, a student reading",
+"name":"Kahu",
+"what":"Kahu, a student reading",
 "talks":[
 {
 "acts":[
@@ -1352,7 +1447,7 @@
 }
 },
 {
-"id":"manurewa_b1_3",
+"id":"manurewa_b2_3",
 "name":"The gym, Manurewa High School",
 "rows":[
 "###########",
@@ -1370,15 +1465,15 @@
 "intro":"The gym. A big wooden floor, rows of chairs and a stage at the front. Your footsteps echo. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":2,
 "name":"the door back out to the Manurewa High School grounds"
 }
 ],
 "npcs":{
 "1":{
-"name":"Leilani",
-"what":"Leilani, setting out chairs",
+"name":"Olivia",
+"what":"Olivia, setting out chairs",
 "talks":[
 {
 "acts":[
@@ -1391,8 +1486,8 @@
 ]
 },
 "2":{
-"name":"Ngaire",
-"what":"Ngaire, practising on the stage",
+"name":"Sophie",
+"what":"Sophie, practising on the stage",
 "talks":[
 {
 "acts":[
@@ -1418,7 +1513,7 @@
 "echo":true
 },
 {
-"id":"manurewa_b1_4",
+"id":"manurewa_b2_4",
 "name":"A block, Manurewa High School",
 "rows":[
 "#####",
@@ -1435,27 +1530,27 @@
 "intro":"A block corridor. Walking away from the way out, the doors on your left are: A1 and A3. On your right: A2 and A4. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b1_4_1",
+"to":"manurewa_b2_4_1",
 "index":0,
 "name":"A1"
 },
 {
-"to":"manurewa_b1_4_2",
+"to":"manurewa_b2_4_2",
 "index":0,
 "name":"A2"
 },
 {
-"to":"manurewa_b1_4_3",
+"to":"manurewa_b2_4_3",
 "index":0,
 "name":"A3"
 },
 {
-"to":"manurewa_b1_4_4",
+"to":"manurewa_b2_4_4",
 "index":0,
 "name":"A4"
 },
 {
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":3,
 "name":"the door back out to the Manurewa High School grounds"
 }
@@ -1465,7 +1560,7 @@
 "echo":true
 },
 {
-"id":"manurewa_b1_4_1",
+"id":"manurewa_b2_4_1",
 "name":"A1, Manurewa High School",
 "rows":[
 "###########",
@@ -1484,15 +1579,15 @@
 "intro":"A1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_4",
+"to":"manurewa_b2_4",
 "index":0,
 "name":"the door back out to the A block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Ruby",
-"what":"Ruby, the teacher, at the front of A1",
+"name":"Ms Ana",
+"what":"Ana, the teacher, at the front of A1",
 "talks":[
 {
 "acts":[
@@ -1503,521 +1598,6 @@
 [
 "say",
 "It's maths: simultaneous equations."
-]
-]
-}
-]
-},
-"2":{
-"name":"Jack",
-"what":"Jack, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Are you new?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_4_2",
-"name":"A2, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"A2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_4",
-"index":1,
-"name":"the door back out to the A block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Noah",
-"what":"Noah, the teacher, at the front of A2",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to A2."
-],
-[
-"say",
-"Science: we're testing pH with cabbage water."
-]
-]
-}
-]
-},
-"2":{
-"name":"Sione",
-"what":"Sione, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Shh, I'm trying to finish before the bell!"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_4_3",
-"name":"A3, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"A3. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_4",
-"index":2,
-"name":"the door back out to the A block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Ngaire",
-"what":"Ngaire, the teacher, at the front of A3",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to A3."
-],
-[
-"say",
-"We're planning our NCEA research projects."
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Are you new?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_4_4",
-"name":"A4, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"A4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_4",
-"index":3,
-"name":"the door back out to the A block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Liam",
-"what":"Liam, the teacher, at the front of A4",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to A4."
-],
-[
-"say",
-"Digital technology: we're coding a quiz app."
-]
-]
-}
-]
-},
-"2":{
-"name":"Kahu",
-"what":"Kahu, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Shh, I'm trying to finish before the bell!"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_5",
-"name":"B block, Manurewa High School",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"B block corridor. Walking away from the way out, the doors on your left are: B1 and B3. On your right: B2 and B4. The way out is at the end you came in.",
-"warps":[
-{
-"to":"manurewa_b1_5_1",
-"index":0,
-"name":"B1"
-},
-{
-"to":"manurewa_b1_5_2",
-"index":0,
-"name":"B2"
-},
-{
-"to":"manurewa_b1_5_3",
-"index":0,
-"name":"B3"
-},
-{
-"to":"manurewa_b1_5_4",
-"index":0,
-"name":"B4"
-},
-{
-"to":"manurewa_b1",
-"index":4,
-"name":"the door back out to the Manurewa High School grounds"
-}
-],
-"npcs":{},
-"fixtures":{},
-"echo":true
-},
-{
-"id":"manurewa_b1_5_1",
-"name":"B1, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"B1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_5",
-"index":0,
-"name":"the door back out to the B block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Hemi",
-"what":"Hemi, the teacher, at the front of B1",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to B1."
-],
-[
-"say",
-"It's maths: simultaneous equations."
-]
-]
-}
-]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Are you new?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_5_2",
-"name":"B2, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"B2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_5",
-"index":1,
-"name":"the door back out to the B block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Ruby",
-"what":"Ruby, the teacher, at the front of B2",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to B2."
-],
-[
-"say",
-"Science: we're testing pH with cabbage water."
-]
-]
-}
-]
-},
-"2":{
-"name":"Jack",
-"what":"Jack, a student at a desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Shh, I'm trying to finish before the bell!"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"the whiteboard",
-"The whiteboard. Someone has drawn a smiley face in the corner."
-],
-"J":[
-"the teacher's desk",
-"The teacher's desk, with a mug of pens."
-],
-"R":[
-"rows of desks",
-"Rows of desks and chairs. A pencil case has been left open."
-],
-"A":[
-"the reading corner table",
-"The reading corner, with beanbags and books."
-]
-}
-},
-{
-"id":"manurewa_b1_5_3",
-"name":"B3, Manurewa High School",
-"rows":[
-"###########",
-"#GGG..J...#",
-"#....1....#",
-"#RR.RR.RR.#",
-"#.........#",
-"#RR.RR.RR2#",
-"#.........#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"B3. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
-"warps":[
-{
-"to":"manurewa_b1_5",
-"index":2,
-"name":"the door back out to the B block corridor"
-}
-],
-"npcs":{
-"1":{
-"name":"Ms Ana",
-"what":"Ana, the teacher, at the front of B3",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora! Welcome to B3."
-],
-[
-"say",
-"We're planning our NCEA research projects."
 ]
 ]
 }
@@ -2058,8 +1638,8 @@
 }
 },
 {
-"id":"manurewa_b1_5_4",
-"name":"B4, Manurewa High School",
+"id":"manurewa_b2_4_2",
+"name":"A2, Manurewa High School",
 "rows":[
 "###########",
 "#GGG..J...#",
@@ -2074,36 +1654,36 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"B4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"intro":"A2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_5",
-"index":3,
-"name":"the door back out to the B block corridor"
+"to":"manurewa_b2_4",
+"index":1,
+"name":"the door back out to the A block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Noah",
-"what":"Noah, the teacher, at the front of B4",
+"name":"Ms Anahera",
+"what":"Anahera, the teacher, at the front of A2",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora! Welcome to B4."
+"Kia ora! Welcome to A2."
 ],
 [
 "say",
-"Digital technology: we're coding a quiz app."
+"Science: we're testing pH with cabbage water."
 ]
 ]
 }
 ]
 },
 "2":{
-"name":"Sione",
-"what":"Sione, a student at a desk",
+"name":"Tui",
+"what":"Tui, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2136,74 +1716,8 @@
 }
 },
 {
-"id":"manurewa_b1_6",
-"name":"C block, ground floor, Manurewa High School",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"C block, ground floor. C block is two storeys: the stairs to the first floor are at the far end. Walking away from the way out, the doors on your left are: C1, C3, the visual resource centre, C5 and the stairs up to the first floor. On your right: C2, C4 and C6. The way out is at the end you came in.",
-"warps":[
-{
-"to":"manurewa_b1_6_1",
-"index":0,
-"name":"C1"
-},
-{
-"to":"manurewa_b1_6_2",
-"index":0,
-"name":"C2"
-},
-{
-"to":"manurewa_b1_6_3",
-"index":0,
-"name":"C3, the visual resource centre"
-},
-{
-"to":"manurewa_b1_6_4",
-"index":0,
-"name":"C4"
-},
-{
-"to":"manurewa_b1_6_5",
-"index":0,
-"name":"C5"
-},
-{
-"to":"manurewa_b1_6_6",
-"index":0,
-"name":"C6"
-},
-{
-"to":"manurewa_b1_6_up",
-"index":6,
-"name":"the stairs up to the first floor"
-},
-{
-"to":"manurewa_b1",
-"index":5,
-"name":"the door back out to the Manurewa High School grounds"
-}
-],
-"npcs":{},
-"fixtures":{},
-"echo":true
-},
-{
-"id":"manurewa_b1_6_1",
-"name":"C1, Manurewa High School",
+"id":"manurewa_b2_4_3",
+"name":"A3, Manurewa High School",
 "rows":[
 "###########",
 "#GGG..J...#",
@@ -2218,36 +1732,36 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"C1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"intro":"A3. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
-"index":0,
-"name":"the door back out to the C block corridor"
+"to":"manurewa_b2_4",
+"index":2,
+"name":"the door back out to the A block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Jin",
-"what":"Jin, the teacher, at the front of C1",
+"name":"Ms Kahu",
+"what":"Kahu, the teacher, at the front of A3",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora! Welcome to C1."
+"Kia ora! Welcome to A3."
 ],
 [
 "say",
-"It's maths: simultaneous equations."
+"We're planning our NCEA research projects."
 ]
 ]
 }
 ]
 },
 "2":{
-"name":"Olivia",
-"what":"Olivia, a student at a desk",
+"name":"Liam",
+"what":"Liam, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2280,8 +1794,8 @@
 }
 },
 {
-"id":"manurewa_b1_6_2",
-"name":"C2, Manurewa High School",
+"id":"manurewa_b2_4_4",
+"name":"A4, Manurewa High School",
 "rows":[
 "###########",
 "#GGG..J...#",
@@ -2296,36 +1810,36 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"C2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"intro":"A4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
-"index":1,
-"name":"the door back out to the C block corridor"
+"to":"manurewa_b2_4",
+"index":3,
+"name":"the door back out to the A block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Priya",
-"what":"Priya, the teacher, at the front of C2",
+"name":"Ms Kiri",
+"what":"Kiri, the teacher, at the front of A4",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora! Welcome to C2."
+"Kia ora! Welcome to A4."
 ],
 [
 "say",
-"Science: we're testing pH with cabbage water."
+"Digital technology: we're coding a quiz app."
 ]
 ]
 }
 ]
 },
 "2":{
-"name":"Moana",
-"what":"Moana, a student at a desk",
+"name":"Rangi",
+"what":"Rangi, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2358,7 +1872,588 @@
 }
 },
 {
-"id":"manurewa_b1_6_3",
+"id":"manurewa_b2_5",
+"name":"B block, Manurewa High School",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"B block corridor. Walking away from the way out, the doors on your left are: B1 and B3. On your right: B2 and B4. The way out is at the end you came in.",
+"warps":[
+{
+"to":"manurewa_b2_5_1",
+"index":0,
+"name":"B1"
+},
+{
+"to":"manurewa_b2_5_2",
+"index":0,
+"name":"B2"
+},
+{
+"to":"manurewa_b2_5_3",
+"index":0,
+"name":"B3"
+},
+{
+"to":"manurewa_b2_5_4",
+"index":0,
+"name":"B4"
+},
+{
+"to":"manurewa_b2",
+"index":4,
+"name":"the door back out to the Manurewa High School grounds"
+}
+],
+"npcs":{},
+"fixtures":{},
+"echo":true
+},
+{
+"id":"manurewa_b2_5_1",
+"name":"B1, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"B1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_5",
+"index":0,
+"name":"the door back out to the B block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Ben",
+"what":"Ben, the teacher, at the front of B1",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to B1."
+],
+[
+"say",
+"It's maths: simultaneous equations."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Are you new?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_5_2",
+"name":"B2, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"B2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_5",
+"index":1,
+"name":"the door back out to the B block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Hoani",
+"what":"Hoani, the teacher, at the front of B2",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to B2."
+],
+[
+"say",
+"Science: we're testing pH with cabbage water."
+]
+]
+}
+]
+},
+"2":{
+"name":"Rawiri",
+"what":"Rawiri, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Shh, I'm trying to finish before the bell!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_5_3",
+"name":"B3, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"B3. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_5",
+"index":2,
+"name":"the door back out to the B block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Manu",
+"what":"Manu, the teacher, at the front of B3",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to B3."
+],
+[
+"say",
+"We're planning our NCEA research projects."
+]
+]
+}
+]
+},
+"2":{
+"name":"Daniel",
+"what":"Daniel, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Are you new?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_5_4",
+"name":"B4, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"B4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_5",
+"index":3,
+"name":"the door back out to the B block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Wiremu",
+"what":"Wiremu, the teacher, at the front of B4",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to B4."
+],
+[
+"say",
+"Digital technology: we're coding a quiz app."
+]
+]
+}
+]
+},
+"2":{
+"name":"Losa",
+"what":"Losa, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Shh, I'm trying to finish before the bell!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_6",
+"name":"C block, ground floor, Manurewa High School",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"C block, ground floor. C block is two storeys: the stairs to the first floor are at the far end. Walking away from the way out, the doors on your left are: C1, C3, the visual resource centre, C5 and the stairs up to the first floor. On your right: C2, C4 and C6. The way out is at the end you came in.",
+"warps":[
+{
+"to":"manurewa_b2_6_1",
+"index":0,
+"name":"C1"
+},
+{
+"to":"manurewa_b2_6_2",
+"index":0,
+"name":"C2"
+},
+{
+"to":"manurewa_b2_6_3",
+"index":0,
+"name":"C3, the visual resource centre"
+},
+{
+"to":"manurewa_b2_6_4",
+"index":0,
+"name":"C4"
+},
+{
+"to":"manurewa_b2_6_5",
+"index":0,
+"name":"C5"
+},
+{
+"to":"manurewa_b2_6_6",
+"index":0,
+"name":"C6"
+},
+{
+"to":"manurewa_b2_6_up",
+"index":6,
+"name":"the stairs up to the first floor"
+},
+{
+"to":"manurewa_b2",
+"index":5,
+"name":"the door back out to the Manurewa High School grounds"
+}
+],
+"npcs":{},
+"fixtures":{},
+"echo":true
+},
+{
+"id":"manurewa_b2_6_1",
+"name":"C1, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"C1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_6",
+"index":0,
+"name":"the door back out to the C block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Kiri",
+"what":"Kiri, the teacher, at the front of C1",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to C1."
+],
+[
+"say",
+"It's maths: simultaneous equations."
+]
+]
+}
+]
+},
+"2":{
+"name":"Rangi",
+"what":"Rangi, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Are you new?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_6_2",
+"name":"C2, Manurewa High School",
+"rows":[
+"###########",
+"#GGG..J...#",
+"#....1....#",
+"#RR.RR.RR.#",
+"#.........#",
+"#RR.RR.RR2#",
+"#.........#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"C2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
+"warps":[
+{
+"to":"manurewa_b2_6",
+"index":1,
+"name":"the door back out to the C block corridor"
+}
+],
+"npcs":{
+"1":{
+"name":"Ms Olivia",
+"what":"Olivia, the teacher, at the front of C2",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! Welcome to C2."
+],
+[
+"say",
+"Science: we're testing pH with cabbage water."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, a student at a desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Shh, I'm trying to finish before the bell!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"the whiteboard",
+"The whiteboard. Someone has drawn a smiley face in the corner."
+],
+"J":[
+"the teacher's desk",
+"The teacher's desk, with a mug of pens."
+],
+"R":[
+"rows of desks",
+"Rows of desks and chairs. A pencil case has been left open."
+],
+"A":[
+"the reading corner table",
+"The reading corner, with beanbags and books."
+]
+}
+},
+{
+"id":"manurewa_b2_6_3",
 "name":"C3, the visual resource centre, Manurewa High School",
 "rows":[
 "#############",
@@ -2377,7 +2472,7 @@
 "intro":"C3, the visual resource centre. Shelves of braille books line the back wall, the embosser is in the back right corner, and desks with braille writers fill the room. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":2,
 "name":"the door back out to the C block corridor"
 }
@@ -2444,7 +2539,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_4",
+"id":"manurewa_b2_6_4",
 "name":"C4, Manurewa High School",
 "rows":[
 "###########",
@@ -2463,15 +2558,15 @@
 "intro":"C4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":3,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Lucas",
-"what":"Lucas, the teacher, at the front of C4",
+"name":"Ms Wiremu",
+"what":"Wiremu, the teacher, at the front of C4",
 "talks":[
 {
 "acts":[
@@ -2488,8 +2583,8 @@
 ]
 },
 "2":{
-"name":"Mei",
-"what":"Mei, a student at a desk",
+"name":"Losa",
+"what":"Losa, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2522,7 +2617,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_5",
+"id":"manurewa_b2_6_5",
 "name":"C5, Manurewa High School",
 "rows":[
 "###########",
@@ -2541,15 +2636,15 @@
 "intro":"C5. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":4,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Ruby",
-"what":"Ruby, the teacher, at the front of C5",
+"name":"Ms Rangi",
+"what":"Rangi, the teacher, at the front of C5",
 "talks":[
 {
 "acts":[
@@ -2566,8 +2661,8 @@
 ]
 },
 "2":{
-"name":"Jack",
-"what":"Jack, a student at a desk",
+"name":"Kiri",
+"what":"Kiri, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2600,7 +2695,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_6",
+"id":"manurewa_b2_6_6",
 "name":"C6, Manurewa High School",
 "rows":[
 "###########",
@@ -2619,15 +2714,15 @@
 "intro":"C6. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":5,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Hemi",
-"what":"Hemi, the teacher, at the front of C6",
+"name":"Ms Arjun",
+"what":"Arjun, the teacher, at the front of C6",
 "talks":[
 {
 "acts":[
@@ -2644,8 +2739,8 @@
 ]
 },
 "2":{
-"name":"Sophie",
-"what":"Sophie, a student at a desk",
+"name":"Mere",
+"what":"Mere, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2678,7 +2773,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up",
+"id":"manurewa_b2_6_up",
 "name":"C block, first floor, Manurewa High School",
 "rows":[
 "#####",
@@ -2697,37 +2792,37 @@
 "intro":"C block, first floor, at the top of the stairs. The floor creaks a little. Walking away from the way out, the doors on your left are: C7, C9 and C11. On your right: C8, C10 and C12. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b1_6_up_1",
+"to":"manurewa_b2_6_up_1",
 "index":0,
 "name":"C7"
 },
 {
-"to":"manurewa_b1_6_up_2",
+"to":"manurewa_b2_6_up_2",
 "index":0,
 "name":"C8"
 },
 {
-"to":"manurewa_b1_6_up_3",
+"to":"manurewa_b2_6_up_3",
 "index":0,
 "name":"C9"
 },
 {
-"to":"manurewa_b1_6_up_4",
+"to":"manurewa_b2_6_up_4",
 "index":0,
 "name":"C10"
 },
 {
-"to":"manurewa_b1_6_up_5",
+"to":"manurewa_b2_6_up_5",
 "index":0,
 "name":"C11"
 },
 {
-"to":"manurewa_b1_6_up_6",
+"to":"manurewa_b2_6_up_6",
 "index":0,
 "name":"C12"
 },
 {
-"to":"manurewa_b1_6",
+"to":"manurewa_b2_6",
 "index":6,
 "name":"the stairs down to the ground floor"
 }
@@ -2737,7 +2832,7 @@
 "echo":true
 },
 {
-"id":"manurewa_b1_6_up_1",
+"id":"manurewa_b2_6_up_1",
 "name":"C7, Manurewa High School",
 "rows":[
 "###########",
@@ -2756,15 +2851,15 @@
 "intro":"C7. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":0,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Noah",
-"what":"Noah, the teacher, at the front of C7",
+"name":"Ms Kahu",
+"what":"Kahu, the teacher, at the front of C7",
 "talks":[
 {
 "acts":[
@@ -2781,8 +2876,8 @@
 ]
 },
 "2":{
-"name":"Sione",
-"what":"Sione, a student at a desk",
+"name":"Liam",
+"what":"Liam, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2815,7 +2910,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up_2",
+"id":"manurewa_b2_6_up_2",
 "name":"C8, Manurewa High School",
 "rows":[
 "###########",
@@ -2834,15 +2929,15 @@
 "intro":"C8. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":1,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Ben",
-"what":"Ben, the teacher, at the front of C8",
+"name":"Ms Noah",
+"what":"Noah, the teacher, at the front of C8",
 "talks":[
 {
 "acts":[
@@ -2859,8 +2954,8 @@
 ]
 },
 "2":{
-"name":"Mia",
-"what":"Mia, a student at a desk",
+"name":"Sione",
+"what":"Sione, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2893,7 +2988,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up_3",
+"id":"manurewa_b2_6_up_3",
 "name":"C9, Manurewa High School",
 "rows":[
 "###########",
@@ -2912,15 +3007,15 @@
 "intro":"C9. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":2,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Leilani",
-"what":"Leilani, the teacher, at the front of C9",
+"name":"Ms Mei",
+"what":"Mei, the teacher, at the front of C9",
 "talks":[
 {
 "acts":[
@@ -2937,8 +3032,8 @@
 ]
 },
 "2":{
-"name":"Grace",
-"what":"Grace, a student at a desk",
+"name":"Lucas",
+"what":"Lucas, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -2971,7 +3066,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up_4",
+"id":"manurewa_b2_6_up_4",
 "name":"C10, Manurewa High School",
 "rows":[
 "###########",
@@ -2990,15 +3085,15 @@
 "intro":"C10. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":3,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Tui",
-"what":"Tui, the teacher, at the front of C10",
+"name":"Ms Daniel",
+"what":"Daniel, the teacher, at the front of C10",
 "talks":[
 {
 "acts":[
@@ -3015,8 +3110,8 @@
 ]
 },
 "2":{
-"name":"Anahera",
-"what":"Anahera, a student at a desk",
+"name":"Manu",
+"what":"Manu, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3049,7 +3144,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up_5",
+"id":"manurewa_b2_6_up_5",
 "name":"C11, Manurewa High School",
 "rows":[
 "###########",
@@ -3068,15 +3163,15 @@
 "intro":"C11. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":4,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Ngaire",
-"what":"Ngaire, the teacher, at the front of C11",
+"name":"Ms Olivia",
+"what":"Olivia, the teacher, at the front of C11",
 "talks":[
 {
 "acts":[
@@ -3093,8 +3188,8 @@
 ]
 },
 "2":{
-"name":"Fetu",
-"what":"Fetu, a student at a desk",
+"name":"Jin",
+"what":"Jin, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3127,7 +3222,7 @@
 }
 },
 {
-"id":"manurewa_b1_6_up_6",
+"id":"manurewa_b2_6_up_6",
 "name":"C12, Manurewa High School",
 "rows":[
 "###########",
@@ -3146,15 +3241,15 @@
 "intro":"C12. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_6_up",
+"to":"manurewa_b2_6_up",
 "index":5,
 "name":"the door back out to the C block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Hana",
-"what":"Hana, the teacher, at the front of C12",
+"name":"Ms Losa",
+"what":"Losa, the teacher, at the front of C12",
 "talks":[
 {
 "acts":[
@@ -3171,8 +3266,8 @@
 ]
 },
 "2":{
-"name":"Aroha",
-"what":"Aroha, a student at a desk",
+"name":"Wiremu",
+"what":"Wiremu, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3205,7 +3300,7 @@
 }
 },
 {
-"id":"manurewa_b1_7",
+"id":"manurewa_b2_7",
 "name":"D block, Manurewa High School",
 "rows":[
 "#####",
@@ -3222,27 +3317,27 @@
 "intro":"D block corridor. Walking away from the way out, the doors on your left are: D1 and D3. On your right: D2 and D4. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b1_7_1",
+"to":"manurewa_b2_7_1",
 "index":0,
 "name":"D1"
 },
 {
-"to":"manurewa_b1_7_2",
+"to":"manurewa_b2_7_2",
 "index":0,
 "name":"D2"
 },
 {
-"to":"manurewa_b1_7_3",
+"to":"manurewa_b2_7_3",
 "index":0,
 "name":"D3"
 },
 {
-"to":"manurewa_b1_7_4",
+"to":"manurewa_b2_7_4",
 "index":0,
 "name":"D4"
 },
 {
-"to":"manurewa_b1",
+"to":"manurewa_b2",
 "index":6,
 "name":"the door back out to the Manurewa High School grounds"
 }
@@ -3252,7 +3347,7 @@
 "echo":true
 },
 {
-"id":"manurewa_b1_7_1",
+"id":"manurewa_b2_7_1",
 "name":"D1, Manurewa High School",
 "rows":[
 "###########",
@@ -3271,7 +3366,7 @@
 "intro":"D1. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_7",
+"to":"manurewa_b2_7",
 "index":0,
 "name":"the door back out to the D block corridor"
 }
@@ -3330,7 +3425,7 @@
 }
 },
 {
-"id":"manurewa_b1_7_2",
+"id":"manurewa_b2_7_2",
 "name":"D2, Manurewa High School",
 "rows":[
 "###########",
@@ -3349,15 +3444,15 @@
 "intro":"D2. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_7",
+"to":"manurewa_b2_7",
 "index":1,
 "name":"the door back out to the D block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Mei",
-"what":"Mei, the teacher, at the front of D2",
+"name":"Ms Hana",
+"what":"Hana, the teacher, at the front of D2",
 "talks":[
 {
 "acts":[
@@ -3374,8 +3469,8 @@
 ]
 },
 "2":{
-"name":"Lucas",
-"what":"Lucas, a student at a desk",
+"name":"Aroha",
+"what":"Aroha, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3408,7 +3503,7 @@
 }
 },
 {
-"id":"manurewa_b1_7_3",
+"id":"manurewa_b2_7_3",
 "name":"D3, Manurewa High School",
 "rows":[
 "###########",
@@ -3427,15 +3522,15 @@
 "intro":"D3. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_7",
+"to":"manurewa_b2_7",
 "index":2,
 "name":"the door back out to the D block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Anahera",
-"what":"Anahera, the teacher, at the front of D3",
+"name":"Ms Priya",
+"what":"Priya, the teacher, at the front of D3",
 "talks":[
 {
 "acts":[
@@ -3452,8 +3547,8 @@
 ]
 },
 "2":{
-"name":"Tui",
-"what":"Tui, a student at a desk",
+"name":"Moana",
+"what":"Moana, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3486,7 +3581,7 @@
 }
 },
 {
-"id":"manurewa_b1_7_4",
+"id":"manurewa_b2_7_4",
 "name":"D4, Manurewa High School",
 "rows":[
 "###########",
@@ -3505,15 +3600,15 @@
 "intro":"D4. Desks stand in rows facing the whiteboard at the front, and the teacher's desk is up front on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b1_7",
+"to":"manurewa_b2_7",
 "index":3,
 "name":"the door back out to the D block corridor"
 }
 ],
 "npcs":{
 "1":{
-"name":"Ms Arjun",
-"what":"Arjun, the teacher, at the front of D4",
+"name":"Ms Manu",
+"what":"Manu, the teacher, at the front of D4",
 "talks":[
 {
 "acts":[
@@ -3530,8 +3625,8 @@
 ]
 },
 "2":{
-"name":"Mere",
-"what":"Mere, a student at a desk",
+"name":"Daniel",
+"what":"Daniel, a student at a desk",
 "talks":[
 {
 "acts":[
@@ -3564,7 +3659,7 @@
 }
 },
 {
-"id":"manurewa_b2",
+"id":"manurewa_b3",
 "name":"BLENNZ Homai campus grounds",
 "rows":[
 "#####",
@@ -3581,22 +3676,22 @@
 "intro":"The BLENNZ Homai campus, the Blind and Low Vision Education Network New Zealand. A path with tactile paving leads past reception, the learning centre, the orientation and mobility base and Manuka hostel. Walking away from the way out, the doors on your left are: reception and the orientation and mobility base. On your right: the learning centre and Manuka hostel. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b2_1",
+"to":"manurewa_b3_1",
 "index":0,
 "name":"reception"
 },
 {
-"to":"manurewa_b2_2",
+"to":"manurewa_b3_2",
 "index":0,
 "name":"the learning centre"
 },
 {
-"to":"manurewa_b2_3",
+"to":"manurewa_b3_3",
 "index":0,
 "name":"the orientation and mobility base"
 },
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":0,
 "name":"Manuka hostel"
 },
@@ -3614,7 +3709,7 @@
 "indoor":false
 },
 {
-"id":"manurewa_b2_1",
+"id":"manurewa_b3_1",
 "name":"Reception, BLENNZ Homai campus",
 "rows":[
 "#########",
@@ -3631,7 +3726,7 @@
 "intro":"The campus reception. The front desk is ahead. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2",
+"to":"manurewa_b3",
 "index":0,
 "name":"the door back out to the BLENNZ Homai campus grounds"
 }
@@ -3686,7 +3781,7 @@
 }
 },
 {
-"id":"manurewa_b2_2",
+"id":"manurewa_b3_2",
 "name":"The learning centre, BLENNZ Homai campus",
 "rows":[
 "#############",
@@ -3704,7 +3799,7 @@
 "intro":"The learning centre. Bookcases of braille along the back, desks with braille writers in the middle, and an embosser in the corner. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2",
+"to":"manurewa_b3",
 "index":1,
 "name":"the door back out to the BLENNZ Homai campus grounds"
 }
@@ -3763,7 +3858,7 @@
 }
 },
 {
-"id":"manurewa_b2_3",
+"id":"manurewa_b3_3",
 "name":"Orientation and mobility base, BLENNZ Homai campus",
 "rows":[
 "#########",
@@ -3780,7 +3875,7 @@
 "intro":"The orientation and mobility base. Racks of long canes are along the back wall. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2",
+"to":"manurewa_b3",
 "index":2,
 "name":"the door back out to the BLENNZ Homai campus grounds"
 }
@@ -3817,7 +3912,7 @@
 }
 },
 {
-"id":"manurewa_b2_4",
+"id":"manurewa_b3_4",
 "name":"Manuka hostel hallway, BLENNZ Homai",
 "rows":[
 "#####",
@@ -3848,92 +3943,92 @@
 "intro":"Manuka hostel: a long, cold, echoey hallway with tiled floors and 15 bedrooms. Walking away from the way out, the doors on your left are: Bedroom 1, Bedroom 3, Bedroom 5, Bedroom 7, Bedroom 9, Bedroom 11, Bedroom 13, Bedroom 15 and the bathroom. On your right: Bedroom 2, Bedroom 4, Bedroom 6, Bedroom 8, Bedroom 10, Bedroom 12, Bedroom 14 and the lounge and kitchen. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b2_4_1",
+"to":"manurewa_b3_4_1",
 "index":0,
 "name":"Bedroom 1"
 },
 {
-"to":"manurewa_b2_4_2",
+"to":"manurewa_b3_4_2",
 "index":0,
 "name":"Bedroom 2"
 },
 {
-"to":"manurewa_b2_4_3",
+"to":"manurewa_b3_4_3",
 "index":0,
 "name":"Bedroom 3"
 },
 {
-"to":"manurewa_b2_4_4",
+"to":"manurewa_b3_4_4",
 "index":0,
 "name":"Bedroom 4"
 },
 {
-"to":"manurewa_b2_4_5",
+"to":"manurewa_b3_4_5",
 "index":0,
 "name":"Bedroom 5"
 },
 {
-"to":"manurewa_b2_4_6",
+"to":"manurewa_b3_4_6",
 "index":0,
 "name":"Bedroom 6"
 },
 {
-"to":"manurewa_b2_4_7",
+"to":"manurewa_b3_4_7",
 "index":0,
 "name":"Bedroom 7"
 },
 {
-"to":"manurewa_b2_4_8",
+"to":"manurewa_b3_4_8",
 "index":0,
 "name":"Bedroom 8"
 },
 {
-"to":"manurewa_b2_4_9",
+"to":"manurewa_b3_4_9",
 "index":0,
 "name":"Bedroom 9"
 },
 {
-"to":"manurewa_b2_4_10",
+"to":"manurewa_b3_4_10",
 "index":0,
 "name":"Bedroom 10"
 },
 {
-"to":"manurewa_b2_4_11",
+"to":"manurewa_b3_4_11",
 "index":0,
 "name":"Bedroom 11"
 },
 {
-"to":"manurewa_b2_4_12",
+"to":"manurewa_b3_4_12",
 "index":0,
 "name":"Bedroom 12"
 },
 {
-"to":"manurewa_b2_4_13",
+"to":"manurewa_b3_4_13",
 "index":0,
 "name":"Bedroom 13"
 },
 {
-"to":"manurewa_b2_4_14",
+"to":"manurewa_b3_4_14",
 "index":0,
 "name":"Bedroom 14"
 },
 {
-"to":"manurewa_b2_4_15",
+"to":"manurewa_b3_4_15",
 "index":0,
 "name":"Bedroom 15"
 },
 {
-"to":"manurewa_b2_4_lounge",
+"to":"manurewa_b3_4_lounge",
 "index":0,
 "name":"the lounge and kitchen"
 },
 {
-"to":"manurewa_b2_4_bathroom",
+"to":"manurewa_b3_4_bathroom",
 "index":0,
 "name":"the bathroom"
 },
 {
-"to":"manurewa_b2",
+"to":"manurewa_b3",
 "index":3,
 "name":"the door back out to the BLENNZ Homai campus grounds"
 }
@@ -3967,7 +4062,7 @@
 ]
 },
 {
-"id":"manurewa_b2_4_1",
+"id":"manurewa_b3_4_1",
 "name":"Bedroom 1, Manuka hostel",
 "rows":[
 "#######",
@@ -3983,7 +4078,7 @@
 "intro":"Bedroom 1. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":0,
 "name":"the door back out to the hallway"
 }
@@ -3998,7 +4093,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_2",
+"id":"manurewa_b3_4_2",
 "name":"Bedroom 2, Manuka hostel",
 "rows":[
 "#######",
@@ -4014,7 +4109,7 @@
 "intro":"Bedroom 2. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":1,
 "name":"the door back out to the hallway"
 }
@@ -4029,7 +4124,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_3",
+"id":"manurewa_b3_4_3",
 "name":"Bedroom 3, Manuka hostel",
 "rows":[
 "#######",
@@ -4045,7 +4140,7 @@
 "intro":"Bedroom 3. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":2,
 "name":"the door back out to the hallway"
 }
@@ -4060,7 +4155,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_4",
+"id":"manurewa_b3_4_4",
 "name":"Bedroom 4, Manuka hostel",
 "rows":[
 "#######",
@@ -4076,15 +4171,15 @@
 "intro":"Bedroom 4. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":3,
 "name":"the door back out to the hallway"
 }
 ],
 "npcs":{
 "1":{
-"name":"Kiri",
-"what":"Kiri, a student unpacking a suitcase",
+"name":"Tevita",
+"what":"Tevita, a student unpacking a suitcase",
 "talks":[
 {
 "acts":[
@@ -4106,7 +4201,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_5",
+"id":"manurewa_b3_4_5",
 "name":"Bedroom 5, Manuka hostel",
 "rows":[
 "#######",
@@ -4122,7 +4217,7 @@
 "intro":"Bedroom 5. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":4,
 "name":"the door back out to the hallway"
 }
@@ -4137,7 +4232,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_6",
+"id":"manurewa_b3_4_6",
 "name":"Bedroom 6, Manuka hostel",
 "rows":[
 "#######",
@@ -4153,7 +4248,7 @@
 "intro":"Bedroom 6. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":5,
 "name":"the door back out to the hallway"
 }
@@ -4168,7 +4263,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_7",
+"id":"manurewa_b3_4_7",
 "name":"Bedroom 7, Manuka hostel",
 "rows":[
 "#######",
@@ -4184,7 +4279,7 @@
 "intro":"Bedroom 7. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":6,
 "name":"the door back out to the hallway"
 }
@@ -4199,7 +4294,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_8",
+"id":"manurewa_b3_4_8",
 "name":"Bedroom 8, Manuka hostel",
 "rows":[
 "#######",
@@ -4215,7 +4310,7 @@
 "intro":"Bedroom 8. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":7,
 "name":"the door back out to the hallway"
 }
@@ -4230,7 +4325,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_9",
+"id":"manurewa_b3_4_9",
 "name":"Bedroom 9, Manuka hostel",
 "rows":[
 "#######",
@@ -4246,15 +4341,15 @@
 "intro":"Bedroom 9. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":8,
 "name":"the door back out to the hallway"
 }
 ],
 "npcs":{
 "1":{
-"name":"Rangi",
-"what":"Rangi, a student unpacking a suitcase",
+"name":"Emma",
+"what":"Emma, a student unpacking a suitcase",
 "talks":[
 {
 "acts":[
@@ -4276,7 +4371,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_10",
+"id":"manurewa_b3_4_10",
 "name":"Bedroom 10, Manuka hostel",
 "rows":[
 "#######",
@@ -4292,7 +4387,7 @@
 "intro":"Bedroom 10. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":9,
 "name":"the door back out to the hallway"
 }
@@ -4307,7 +4402,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_11",
+"id":"manurewa_b3_4_11",
 "name":"Bedroom 11, Manuka hostel",
 "rows":[
 "#######",
@@ -4323,7 +4418,7 @@
 "intro":"Bedroom 11. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":10,
 "name":"the door back out to the hallway"
 }
@@ -4338,7 +4433,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_12",
+"id":"manurewa_b3_4_12",
 "name":"Bedroom 12, Manuka hostel",
 "rows":[
 "#######",
@@ -4354,7 +4449,7 @@
 "intro":"Bedroom 12. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":11,
 "name":"the door back out to the hallway"
 }
@@ -4369,7 +4464,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_13",
+"id":"manurewa_b3_4_13",
 "name":"Bedroom 13, Manuka hostel",
 "rows":[
 "#######",
@@ -4385,15 +4480,15 @@
 "intro":"Bedroom 13. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":12,
 "name":"the door back out to the hallway"
 }
 ],
 "npcs":{
 "1":{
-"name":"Olivia",
-"what":"Olivia, a student unpacking a suitcase",
+"name":"Grace",
+"what":"Grace, a student unpacking a suitcase",
 "talks":[
 {
 "acts":[
@@ -4415,7 +4510,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_14",
+"id":"manurewa_b3_4_14",
 "name":"Bedroom 14, Manuka hostel",
 "rows":[
 "#######",
@@ -4431,7 +4526,7 @@
 "intro":"Bedroom 14. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":13,
 "name":"the door back out to the hallway"
 }
@@ -4446,7 +4541,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_15",
+"id":"manurewa_b3_4_15",
 "name":"Bedroom 15, Manuka hostel",
 "rows":[
 "#######",
@@ -4462,7 +4557,7 @@
 "intro":"Bedroom 15. A single bed is against the left wall, with a wardrobe at the back and a little desk. It's chilly. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":14,
 "name":"the door back out to the hallway"
 }
@@ -4477,7 +4572,7 @@
 "warmth":0.35
 },
 {
-"id":"manurewa_b2_4_lounge",
+"id":"manurewa_b3_4_lounge",
 "name":"Lounge and kitchen, Manuka hostel",
 "rows":[
 "###########",
@@ -4494,7 +4589,7 @@
 "intro":"The lounge and kitchen. It's warm in here. The kitchen bench is on the left, a couch on the right. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":15,
 "name":"the door back out to the hallway"
 }
@@ -4531,7 +4626,7 @@
 }
 },
 {
-"id":"manurewa_b2_4_bathroom",
+"id":"manurewa_b3_4_bathroom",
 "name":"Bathroom, Manuka hostel",
 "rows":[
 "#########",
@@ -4546,7 +4641,7 @@
 "intro":"The bathroom. Toilets, basins and showers along the far wall. The tiles are icy under your feet. The door is behind you.",
 "warps":[
 {
-"to":"manurewa_b2_4",
+"to":"manurewa_b3_4",
 "index":16,
 "name":"the door back out to the hallway"
 }
@@ -4557,7 +4652,7 @@
 "warmth":0.25
 },
 {
-"id":"manurewa_b3_1",
+"id":"manurewa_b4",
 "name":"Apna Spice Grocery Store, Great South Road",
 "rows":[
 "#############",
@@ -4577,9 +4672,12 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b3",
-"index":0,
-"name":"the door back to the hall on Great South Road"
+"to":"manurewa",
+"at":[
+58,
+38
+],
+"name":"the door out to Great South Road"
 }
 ],
 "npcs":{
@@ -4632,438 +4730,7 @@
 }
 },
 {
-"id":"manurewa_b3_2",
-"name":"Apana Spice G Grocery Store, Great South Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":1,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Anahera",
-"what":"Anahera, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Apana Spice G Grocery Store! Have a look around."
-],
-[
-"say",
-"This is a grocery shop, right here on Great South Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Tui",
-"what":"Tui, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"manurewa_b3_3",
-"name":"Hair & Beauty, Great South Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":2,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Anahera",
-"what":"Anahera, the stylist with a comb",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Hair & Beauty! Take a seat if you'd like."
-],
-[
-"say",
-"This is a beauty salon, right here on Great South Road."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
-],
-"Z":[
-"the counter",
-"The front counter, with a booking book."
-]
-}
-},
-{
-"id":"manurewa_b3_4",
-"name":"Southside Wash n Dry, Great South Road",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":3,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Ruby",
-"what":"Ruby, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Southside Wash n Dry! Have a look around."
-],
-[
-"say",
-"Machines take coins or card. The dryers on the end are the hottest."
-]
-]
-}
-]
-},
-"2":{
-"name":"Jack",
-"what":"Jack, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"manurewa_b3_5",
-"name":"Mike Lucas Law Firm, Great South Road",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":4,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Kahu",
-"what":"Kahu, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Mike Lucas Law Firm! How can I help?"
-],
-[
-"say",
-"We're a law firm. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"manurewa_b3_6",
-"name":"Munro's Building, Great South Road",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":5,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Grace",
-"what":"Grace, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Munro's Building! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"manurewa_b3_7",
-"name":"Tech Square, Great South Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"concrete",
-"music":"mus_auckland",
-"amb":"amb_garage",
-"town":"manurewa",
-"intro":"It smells of oil and metal. A radio plays in the workshop, and the counter is near the door. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b3",
-"index":6,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the mechanic wiping their hands",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Gidday! Be with you in a sec."
-],
-[
-"say",
-"This is an electronics repair workshop, right here on Great South Road."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves of parts",
-"Shelves of parts and tools. Everything is a bit greasy."
-],
-"Z":[
-"the counter",
-"The workshop counter."
-]
-}
-},
-{
-"id":"manurewa_b3",
-"name":"Shops and offices on Great South Road: Apna Spice Grocery Store and 6 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"A shared entrance hall on Great South Road, with 7 doors. Walking away from the way out, the doors on your left are: Apna Spice Grocery Store, a supermarket, Hair & Beauty, a beauty salon, Mike Lucas Law Firm, a law firm and Tech Square, an electronics repair workshop. On your right: Apana Spice G Grocery Store, a grocery shop, Southside Wash n Dry, a laundromat and Munro's Building, a building. The way out is at the end you came in.",
-"warps":[
-{
-"to":"manurewa_b3_1",
-"index":0,
-"name":"Apna Spice Grocery Store, a supermarket"
-},
-{
-"to":"manurewa_b3_2",
-"index":0,
-"name":"Apana Spice G Grocery Store, a grocery shop"
-},
-{
-"to":"manurewa_b3_3",
-"index":0,
-"name":"Hair & Beauty, a beauty salon"
-},
-{
-"to":"manurewa_b3_4",
-"index":0,
-"name":"Southside Wash n Dry, a laundromat"
-},
-{
-"to":"manurewa_b3_5",
-"index":0,
-"name":"Mike Lucas Law Firm, a law firm"
-},
-{
-"to":"manurewa_b3_6",
-"index":0,
-"name":"Munro's Building, a building"
-},
-{
-"to":"manurewa_b3_7",
-"index":0,
-"name":"Tech Square, an electronics repair workshop"
-},
-{
-"to":"manurewa",
-"at":[
-57,
-37
-],
-"name":"the door out to Great South Road"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"manurewa_b4",
+"id":"manurewa_b5",
 "name":"Jays Supermarket, Jellicoe Road",
 "rows":[
 "#############",
@@ -5085,8 +4752,8 @@
 {
 "to":"manurewa",
 "at":[
-44,
-32
+45,
+33
 ],
 "name":"the door out to Jellicoe Road"
 }
@@ -5141,7 +4808,7 @@
 }
 },
 {
-"id":"manurewa_b5",
+"id":"manurewa_b6",
 "name":"Manukau Health Park, Browns Road",
 "rows":[
 "###########",
@@ -5213,7 +4880,7 @@
 }
 },
 {
-"id":"manurewa_b6",
+"id":"manurewa_b7",
 "name":"Ignite Colleges, Dalgety Drive",
 "rows":[
 "###########",
@@ -5289,7 +4956,7 @@
 }
 },
 {
-"id":"manurewa_b7",
+"id":"manurewa_b8",
 "name":"Alden Manurewa Care Home, Great South Road",
 "rows":[
 "#########",
@@ -5351,7 +5018,7 @@
 }
 },
 {
-"id":"manurewa_b8",
+"id":"manurewa_b9",
 "name":"Blind, low-vision NZ, Browns Road",
 "rows":[
 "#########",
@@ -5413,7 +5080,7 @@
 }
 },
 {
-"id":"manurewa_b9_1",
+"id":"manurewa_b10",
 "name":"Homai, Browns Road",
 "rows":[
 "#########",
@@ -5431,9 +5098,12 @@
 "intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b9",
-"index":0,
-"name":"the door back to the hall on Browns Road"
+"to":"manurewa",
+"at":[
+11,
+19
+],
+"name":"the door out to Browns Road"
 }
 ],
 "npcs":{
@@ -5472,103 +5142,7 @@
 }
 },
 {
-"id":"manurewa_b9_2",
-"name":"Manurewa Table Tennis Club, Browns Road",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b9",
-"index":1,
-"name":"the door back to the hall on Browns Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Hoani",
-"what":"Hoani, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Manurewa Table Tennis Club! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"manurewa_b9",
-"name":"Shops and offices on Browns Road: Homai and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"A shared entrance hall on Browns Road, with 2 doors. Walking away from the way out, the doors on your left are: Homai, a railway station. On your right: Manurewa Table Tennis Club, a building. The way out is at the end you came in.",
-"warps":[
-{
-"to":"manurewa_b9_1",
-"index":0,
-"name":"Homai, a railway station"
-},
-{
-"to":"manurewa_b9_2",
-"index":0,
-"name":"Manurewa Table Tennis Club, a building"
-},
-{
-"to":"manurewa",
-"at":[
-11,
-19
-],
-"name":"the door out to Browns Road"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"manurewa_b10",
+"id":"manurewa_b11",
 "name":"Clendon Park School, Rowandale Avenue",
 "rows":[
 "###########",
@@ -5644,7 +5218,7 @@
 }
 },
 {
-"id":"manurewa_b11",
+"id":"manurewa_b12",
 "name":"Homai School, Browns Road",
 "rows":[
 "###########",
@@ -5720,7 +5294,7 @@
 }
 },
 {
-"id":"manurewa_b12",
+"id":"manurewa_b13",
 "name":"Manurewa Central Primary School, Great South Road",
 "rows":[
 "###########",
@@ -5796,7 +5370,7 @@
 }
 },
 {
-"id":"manurewa_b13",
+"id":"manurewa_b14",
 "name":"Saint Anne's Catholic School, Russell Road",
 "rows":[
 "###########",
@@ -5872,7 +5446,7 @@
 }
 },
 {
-"id":"manurewa_b14",
+"id":"manurewa_b15",
 "name":"Te Wharekura o Manurewa, Browns Road",
 "rows":[
 "###########",
@@ -5948,7 +5522,7 @@
 }
 },
 {
-"id":"manurewa_b15",
+"id":"manurewa_b16",
 "name":"Community Probation Services, Beatty Avenue",
 "rows":[
 "#########",
@@ -6010,7 +5584,7 @@
 }
 },
 {
-"id":"manurewa_b16_1",
+"id":"manurewa_b17_1",
 "name":"Assyrian Church, Maich Road",
 "rows":[
 "###########",
@@ -6030,7 +5604,7 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b16",
+"to":"manurewa_b17",
 "index":0,
 "name":"the door back to the hall on Maich Road"
 }
@@ -6081,7 +5655,7 @@
 }
 },
 {
-"id":"manurewa_b16_2",
+"id":"manurewa_b17_2",
 "name":"Life Church, Maich Road",
 "rows":[
 "###########",
@@ -6101,7 +5675,7 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b16",
+"to":"manurewa_b17",
 "index":1,
 "name":"the door back to the hall on Maich Road"
 }
@@ -6152,7 +5726,7 @@
 }
 },
 {
-"id":"manurewa_b16",
+"id":"manurewa_b17",
 "name":"Shops and offices on Maich Road: Assyrian Church and 1 more",
 "rows":[
 "#####",
@@ -6167,12 +5741,12 @@
 "intro":"A shared entrance hall on Maich Road, with 2 doors. Walking away from the way out, the doors on your left are: Assyrian Church, a church. On your right: Life Church, a church. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b16_1",
+"to":"manurewa_b17_1",
 "index":0,
 "name":"Assyrian Church, a church"
 },
 {
-"to":"manurewa_b16_2",
+"to":"manurewa_b17_2",
 "index":0,
 "name":"Life Church, a church"
 },
@@ -6189,7 +5763,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b17_1",
+"id":"manurewa_b18_1",
 "name":"Audika hearing clinic, Great South Road",
 "rows":[
 "###########",
@@ -6207,7 +5781,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":0,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6258,7 +5832,7 @@
 }
 },
 {
-"id":"manurewa_b17_2",
+"id":"manurewa_b18_2",
 "name":"Awanui Labs, Great South Road",
 "rows":[
 "###########",
@@ -6276,7 +5850,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":1,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6327,7 +5901,7 @@
 }
 },
 {
-"id":"manurewa_b17_3",
+"id":"manurewa_b18_3",
 "name":"Frith & Laird Visique, Great South Road",
 "rows":[
 "###########",
@@ -6345,7 +5919,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":2,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6396,7 +5970,7 @@
 }
 },
 {
-"id":"manurewa_b17_4",
+"id":"manurewa_b18_4",
 "name":"Manurewa Medical, Great South Road",
 "rows":[
 "###########",
@@ -6414,7 +5988,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":3,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6465,7 +6039,7 @@
 }
 },
 {
-"id":"manurewa_b17_5",
+"id":"manurewa_b18_5",
 "name":"Manurewa Medical Centre Pharmacy, Great South Road",
 "rows":[
 "#########",
@@ -6482,7 +6056,7 @@
 "intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":4,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6523,7 +6097,7 @@
 }
 },
 {
-"id":"manurewa_b17_6",
+"id":"manurewa_b18_6",
 "name":"Mithaiwala Indian Vegetarian Restaurant, Great South Road",
 "rows":[
 "###########",
@@ -6541,7 +6115,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":5,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6587,7 +6161,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b17_7",
+"id":"manurewa_b18_7",
 "name":"Punjabi Tadka, Great South Road",
 "rows":[
 "###########",
@@ -6605,7 +6179,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
+"to":"manurewa_b18",
 "index":6,
 "name":"the door back to the hall on Great South Road"
 }
@@ -6651,7 +6225,75 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b17_8",
+"id":"manurewa_b18_8",
+"name":"Apana Spice G Grocery Store, Great South Road",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..12.#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b18",
+"index":7,
+"name":"the door back to the hall on Great South Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Anahera",
+"what":"Anahera, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Apana Spice G Grocery Store! Have a look around."
+],
+[
+"say",
+"This is a grocery shop, right here on Great South Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tui",
+"what":"Tui, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"manurewa_b18_9",
 "name":"Golden Fade Barbershop, Great South Road",
 "rows":[
 "#########",
@@ -6668,8 +6310,8 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
-"index":7,
+"to":"manurewa_b18",
+"index":8,
 "name":"the door back to the hall on Great South Road"
 }
 ],
@@ -6705,8 +6347,8 @@
 }
 },
 {
-"id":"manurewa_b17_9",
-"name":"Hair Makeover, Great South Road",
+"id":"manurewa_b18_10",
+"name":"Hair & Beauty, Great South Road",
 "rows":[
 "#########",
 "#G.G.G.G#",
@@ -6722,25 +6364,25 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b17",
-"index":8,
+"to":"manurewa_b18",
+"index":9,
 "name":"the door back to the hall on Great South Road"
 }
 ],
 "npcs":{
 "1":{
-"name":"Aroha",
-"what":"Aroha, the stylist with a comb",
+"name":"Anahera",
+"what":"Anahera, the stylist with a comb",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Hair Makeover! Take a seat if you'd like."
+"Kia ora, welcome to Hair & Beauty! Take a seat if you'd like."
 ],
 [
 "say",
-"Take a seat. A trim, or something new today?"
+"This is a beauty salon, right here on Great South Road."
 ]
 ]
 }
@@ -6759,66 +6401,7 @@
 }
 },
 {
-"id":"manurewa_b17_10",
-"name":"Profound Immigration Advice, Great South Road",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_auckland",
-"amb":"amb_indoor",
-"town":"manurewa",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"manurewa_b17",
-"index":9,
-"name":"the door back to the hall on Great South Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Jack",
-"what":"Jack, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Profound Immigration Advice! How can I help?"
-],
-[
-"say",
-"We're a company office. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"manurewa_b17",
+"id":"manurewa_b18",
 "name":"Shops and offices on Great South Road: Audika hearing clinic and 9 more",
 "rows":[
 "#####",
@@ -6838,57 +6421,57 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"A shared entrance hall on Great South Road, with 10 doors. Walking away from the way out, the doors on your left are: Audika hearing clinic, a hearing clinic, Frith & Laird Visique, an optometrist, Manurewa Medical Centre Pharmacy, a pharmacy, Punjabi Tadka, a restaurant and Hair Makeover, a hairdresser. On your right: Awanui Labs, a clinic, Manurewa Medical, a medical centre, Mithaiwala Indian Vegetarian Restaurant, a restaurant, Golden Fade Barbershop, a hairdresser and Profound Immigration Advice, a company office. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Great South Road, with 10 doors. Walking away from the way out, the doors on your left are: Audika hearing clinic, a hearing clinic, Frith & Laird Visique, an optometrist, Manurewa Medical Centre Pharmacy, a pharmacy, Punjabi Tadka, a restaurant and Golden Fade Barbershop, a hairdresser. On your right: Awanui Labs, a clinic, Manurewa Medical, a medical centre, Mithaiwala Indian Vegetarian Restaurant, a restaurant, Apana Spice G Grocery Store, a grocery shop and Hair & Beauty, a beauty salon. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b17_1",
+"to":"manurewa_b18_1",
 "index":0,
 "name":"Audika hearing clinic, a hearing clinic"
 },
 {
-"to":"manurewa_b17_2",
+"to":"manurewa_b18_2",
 "index":0,
 "name":"Awanui Labs, a clinic"
 },
 {
-"to":"manurewa_b17_3",
+"to":"manurewa_b18_3",
 "index":0,
 "name":"Frith & Laird Visique, an optometrist"
 },
 {
-"to":"manurewa_b17_4",
+"to":"manurewa_b18_4",
 "index":0,
 "name":"Manurewa Medical, a medical centre"
 },
 {
-"to":"manurewa_b17_5",
+"to":"manurewa_b18_5",
 "index":0,
 "name":"Manurewa Medical Centre Pharmacy, a pharmacy"
 },
 {
-"to":"manurewa_b17_6",
+"to":"manurewa_b18_6",
 "index":0,
 "name":"Mithaiwala Indian Vegetarian Restaurant, a restaurant"
 },
 {
-"to":"manurewa_b17_7",
+"to":"manurewa_b18_7",
 "index":0,
 "name":"Punjabi Tadka, a restaurant"
 },
 {
-"to":"manurewa_b17_8",
+"to":"manurewa_b18_8",
+"index":0,
+"name":"Apana Spice G Grocery Store, a grocery shop"
+},
+{
+"to":"manurewa_b18_9",
 "index":0,
 "name":"Golden Fade Barbershop, a hairdresser"
 },
 {
-"to":"manurewa_b17_9",
+"to":"manurewa_b18_10",
 "index":0,
-"name":"Hair Makeover, a hairdresser"
-},
-{
-"to":"manurewa_b17_10",
-"index":0,
-"name":"Profound Immigration Advice, a company office"
+"name":"Hair & Beauty, a beauty salon"
 },
 {
 "to":"manurewa",
@@ -6903,7 +6486,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b18",
+"id":"manurewa_b19",
 "name":"Baitul Muqeet Mosque, Dalgety Drive",
 "rows":[
 "###########",
@@ -6977,7 +6560,7 @@
 }
 },
 {
-"id":"manurewa_b19",
+"id":"manurewa_b20",
 "name":"Browns Road Dental, Browns Road",
 "rows":[
 "###########",
@@ -7049,7 +6632,7 @@
 }
 },
 {
-"id":"manurewa_b20",
+"id":"manurewa_b21",
 "name":"Congregational Christian Church of Samoa, Jellicoe Road",
 "rows":[
 "###########",
@@ -7123,7 +6706,7 @@
 }
 },
 {
-"id":"manurewa_b21_1",
+"id":"manurewa_b22_1",
 "name":"Edens Dental Clinic, Great South Road",
 "rows":[
 "###########",
@@ -7141,7 +6724,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
+"to":"manurewa_b22",
 "index":0,
 "name":"the door back to the hall on Great South Road"
 }
@@ -7192,7 +6775,7 @@
 }
 },
 {
-"id":"manurewa_b21_2",
+"id":"manurewa_b22_2",
 "name":"Backyard Bar, Great South Road",
 "rows":[
 "###########",
@@ -7210,7 +6793,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
+"to":"manurewa_b22",
 "index":1,
 "name":"the door back to the hall on Great South Road"
 }
@@ -7256,7 +6839,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b21_3",
+"id":"manurewa_b22_3",
 "name":"Manurewa Discount Dairy, Great South Road",
 "rows":[
 "#########",
@@ -7273,7 +6856,7 @@
 "intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
+"to":"manurewa_b22",
 "index":2,
 "name":"the door back to the hall on Great South Road"
 }
@@ -7305,7 +6888,61 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b21_4",
+"id":"manurewa_b22_4",
+"name":"Hair Makeover, Great South Road",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b22",
+"index":3,
+"name":"the door back to the hall on Great South Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Aroha",
+"what":"Aroha, the stylist with a comb",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Hair Makeover! Take a seat if you'd like."
+],
+[
+"say",
+"Take a seat. A trim, or something new today?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+],
+"Z":[
+"the counter",
+"The front counter, with a booking book."
+]
+}
+},
+{
+"id":"manurewa_b22_5",
 "name":"Pro Nails & Beauty Spa, Great South Road",
 "rows":[
 "#########",
@@ -7322,8 +6959,8 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
-"index":3,
+"to":"manurewa_b22",
+"index":4,
 "name":"the door back to the hall on Great South Road"
 }
 ],
@@ -7359,7 +6996,7 @@
 }
 },
 {
-"id":"manurewa_b21_5",
+"id":"manurewa_b22_6",
 "name":"Self Service Laundromat, Great South Road",
 "rows":[
 "###########",
@@ -7377,8 +7014,8 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
-"index":4,
+"to":"manurewa_b22",
+"index":5,
 "name":"the door back to the hall on Great South Road"
 }
 ],
@@ -7428,7 +7065,7 @@
 }
 },
 {
-"id":"manurewa_b21_6",
+"id":"manurewa_b22_7",
 "name":"Thirsty Liquor, Great South Road",
 "rows":[
 "###########",
@@ -7446,8 +7083,8 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b21",
-"index":5,
+"to":"manurewa_b22",
+"index":6,
 "name":"the door back to the hall on Great South Road"
 }
 ],
@@ -7497,8 +7134,121 @@
 }
 },
 {
-"id":"manurewa_b21",
-"name":"Shops and offices on Great South Road: Edens Dental Clinic and 5 more",
+"id":"manurewa_b22_8",
+"name":"Profound Immigration Advice, Great South Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b22",
+"index":7,
+"name":"the door back to the hall on Great South Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Jack",
+"what":"Jack, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Profound Immigration Advice! How can I help?"
+],
+[
+"say",
+"We're a company office. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"manurewa_b22_9",
+"name":"Tech Square, Great South Road",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"concrete",
+"music":"mus_auckland",
+"amb":"amb_garage",
+"town":"manurewa",
+"intro":"It smells of oil and metal. A radio plays in the workshop, and the counter is near the door. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b22",
+"index":8,
+"name":"the door back to the hall on Great South Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the mechanic wiping their hands",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Gidday! Be with you in a sec."
+],
+[
+"say",
+"This is an electronics repair workshop, right here on Great South Road."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves of parts",
+"Shelves of parts and tools. Everything is a bit greasy."
+],
+"Z":[
+"the counter",
+"The workshop counter."
+]
+}
+},
+{
+"id":"manurewa_b22",
+"name":"Shops and offices on Great South Road: Edens Dental Clinic and 8 more",
 "rows":[
 "#####",
 "D...D",
@@ -7507,43 +7257,62 @@
 "#...#",
 "D...D",
 "#...#",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"A shared entrance hall on Great South Road, with 6 doors. Walking away from the way out, the doors on your left are: Edens Dental Clinic, a dental clinic, Manurewa Discount Dairy, a dairy and Self Service Laundromat, a laundromat. On your right: Backyard Bar, a bar, Pro Nails & Beauty Spa, a beauty salon and Thirsty Liquor, a bottle store. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Great South Road, with 9 doors. Walking away from the way out, the doors on your left are: Edens Dental Clinic, a dental clinic, Manurewa Discount Dairy, a dairy, Pro Nails & Beauty Spa, a beauty salon, Thirsty Liquor, a bottle store and Tech Square, an electronics repair workshop. On your right: Backyard Bar, a bar, Hair Makeover, a hairdresser, Self Service Laundromat, a laundromat and Profound Immigration Advice, a company office. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b21_1",
+"to":"manurewa_b22_1",
 "index":0,
 "name":"Edens Dental Clinic, a dental clinic"
 },
 {
-"to":"manurewa_b21_2",
+"to":"manurewa_b22_2",
 "index":0,
 "name":"Backyard Bar, a bar"
 },
 {
-"to":"manurewa_b21_3",
+"to":"manurewa_b22_3",
 "index":0,
 "name":"Manurewa Discount Dairy, a dairy"
 },
 {
-"to":"manurewa_b21_4",
+"to":"manurewa_b22_4",
+"index":0,
+"name":"Hair Makeover, a hairdresser"
+},
+{
+"to":"manurewa_b22_5",
 "index":0,
 "name":"Pro Nails & Beauty Spa, a beauty salon"
 },
 {
-"to":"manurewa_b21_5",
+"to":"manurewa_b22_6",
 "index":0,
 "name":"Self Service Laundromat, a laundromat"
 },
 {
-"to":"manurewa_b21_6",
+"to":"manurewa_b22_7",
 "index":0,
 "name":"Thirsty Liquor, a bottle store"
+},
+{
+"to":"manurewa_b22_8",
+"index":0,
+"name":"Profound Immigration Advice, a company office"
+},
+{
+"to":"manurewa_b22_9",
+"index":0,
+"name":"Tech Square, an electronics repair workshop"
 },
 {
 "to":"manurewa",
@@ -7558,7 +7327,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b22",
+"id":"manurewa_b23",
 "name":"Greenstone Family Clinic, Maich Road",
 "rows":[
 "###########",
@@ -7630,7 +7399,7 @@
 }
 },
 {
-"id":"manurewa_b23",
+"id":"manurewa_b24",
 "name":"Manukau SuperClinic, Great South Road",
 "rows":[
 "###########",
@@ -7702,7 +7471,7 @@
 }
 },
 {
-"id":"manurewa_b24",
+"id":"manurewa_b25",
 "name":"Manurewa Bible Church, Maich Road",
 "rows":[
 "###########",
@@ -7776,7 +7545,7 @@
 }
 },
 {
-"id":"manurewa_b25",
+"id":"manurewa_b26",
 "name":"Manurewa New Life Church, Jellicoe Road",
 "rows":[
 "###########",
@@ -7850,7 +7619,7 @@
 }
 },
 {
-"id":"manurewa_b26",
+"id":"manurewa_b27",
 "name":"Masjid Ayesha, Maich Road",
 "rows":[
 "###########",
@@ -7924,7 +7693,7 @@
 }
 },
 {
-"id":"manurewa_b27",
+"id":"manurewa_b28",
 "name":"Nanaksar Sikh Temple, Great South Road",
 "rows":[
 "###########",
@@ -7998,7 +7767,7 @@
 }
 },
 {
-"id":"manurewa_b28",
+"id":"manurewa_b29",
 "name":"Pet Doctors, Great South Road",
 "rows":[
 "###########",
@@ -8070,7 +7839,7 @@
 }
 },
 {
-"id":"manurewa_b29",
+"id":"manurewa_b30",
 "name":"Saint Andrews Church, Great South Road",
 "rows":[
 "###########",
@@ -8144,7 +7913,7 @@
 }
 },
 {
-"id":"manurewa_b30",
+"id":"manurewa_b31",
 "name":"Saint Anne's Catholic Church, Russell Road",
 "rows":[
 "###########",
@@ -8218,7 +7987,7 @@
 }
 },
 {
-"id":"manurewa_b31",
+"id":"manurewa_b32",
 "name":"Saint Marys Assyrian Church of the East, Maich Road",
 "rows":[
 "###########",
@@ -8292,7 +8061,7 @@
 }
 },
 {
-"id":"manurewa_b32",
+"id":"manurewa_b33",
 "name":"University of Otago Faculty of Dentistry, Browns Road",
 "rows":[
 "###########",
@@ -8364,7 +8133,7 @@
 }
 },
 {
-"id":"manurewa_b33",
+"id":"manurewa_b34",
 "name":"Aliiz Kitchen, Rowandale Avenue",
 "rows":[
 "###########",
@@ -8431,7 +8200,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b34",
+"id":"manurewa_b35",
 "name":"All About Children - Browns, Browns Road",
 "rows":[
 "#########",
@@ -8503,7 +8272,7 @@
 }
 },
 {
-"id":"manurewa_b35",
+"id":"manurewa_b36",
 "name":"BestStart Maich Road, Maich Road",
 "rows":[
 "#########",
@@ -8575,7 +8344,7 @@
 }
 },
 {
-"id":"manurewa_b36",
+"id":"manurewa_b37",
 "name":"BestStart Manurewa Central, Russell Road",
 "rows":[
 "#########",
@@ -8647,7 +8416,7 @@
 }
 },
 {
-"id":"manurewa_b37",
+"id":"manurewa_b38",
 "name":"Browns Road Superette, Browns Road",
 "rows":[
 "#########",
@@ -8699,7 +8468,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b38",
+"id":"manurewa_b39",
 "name":"Daigety Lunch Bar, Dalgety Drive",
 "rows":[
 "###########",
@@ -8766,7 +8535,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b39",
+"id":"manurewa_b40",
 "name":"Dalgety Lunch Bar, Dalgety Drive",
 "rows":[
 "#########",
@@ -8827,7 +8596,7 @@
 }
 },
 {
-"id":"manurewa_b40_1",
+"id":"manurewa_b41_1",
 "name":"Flying Eagle Takeaway, Gloucester Road",
 "rows":[
 "###########",
@@ -8845,7 +8614,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b40",
+"to":"manurewa_b41",
 "index":0,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -8891,7 +8660,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b40_2",
+"id":"manurewa_b41_2",
 "name":"Homai Superette, Gloucester Road",
 "rows":[
 "#########",
@@ -8908,7 +8677,7 @@
 "intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b40",
+"to":"manurewa_b41",
 "index":1,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -8940,7 +8709,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b40_3",
+"id":"manurewa_b41_3",
 "name":"Raja Barbershop, Gloucester Road",
 "rows":[
 "#########",
@@ -8957,7 +8726,7 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b40",
+"to":"manurewa_b41",
 "index":2,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -8994,7 +8763,7 @@
 }
 },
 {
-"id":"manurewa_b40_4",
+"id":"manurewa_b41_4",
 "name":"H and H Automotive, Gloucester Road",
 "rows":[
 "#########",
@@ -9011,7 +8780,7 @@
 "intro":"It smells of oil and metal. A radio plays in the workshop, and the counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b40",
+"to":"manurewa_b41",
 "index":3,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -9048,7 +8817,7 @@
 }
 },
 {
-"id":"manurewa_b40",
+"id":"manurewa_b41",
 "name":"Shops and offices on Gloucester Road: Flying Eagle Takeaway and 3 more",
 "rows":[
 "#####",
@@ -9065,22 +8834,22 @@
 "intro":"A shared entrance hall on Gloucester Road, with 4 doors. Walking away from the way out, the doors on your left are: Flying Eagle Takeaway, a takeaway shop and Raja Barbershop, a hairdresser. On your right: Homai Superette, a dairy and H and H Automotive, a car repair workshop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b40_1",
+"to":"manurewa_b41_1",
 "index":0,
 "name":"Flying Eagle Takeaway, a takeaway shop"
 },
 {
-"to":"manurewa_b40_2",
+"to":"manurewa_b41_2",
 "index":0,
 "name":"Homai Superette, a dairy"
 },
 {
-"to":"manurewa_b40_3",
+"to":"manurewa_b41_3",
 "index":0,
 "name":"Raja Barbershop, a hairdresser"
 },
 {
-"to":"manurewa_b40_4",
+"to":"manurewa_b41_4",
 "index":0,
 "name":"H and H Automotive, a car repair workshop"
 },
@@ -9097,7 +8866,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b41_1",
+"id":"manurewa_b42_1",
 "name":"Food Pantry, Browns Road",
 "rows":[
 "#########",
@@ -9114,7 +8883,7 @@
 "intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b41",
+"to":"manurewa_b42",
 "index":0,
 "name":"the door back to the hall on Browns Road"
 }
@@ -9146,7 +8915,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b41_2",
+"id":"manurewa_b42_2",
 "name":"Spice Star Indian Takeaway, Browns Road",
 "rows":[
 "###########",
@@ -9164,7 +8933,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b41",
+"to":"manurewa_b42",
 "index":1,
 "name":"the door back to the hall on Browns Road"
 }
@@ -9210,7 +8979,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b41_3",
+"id":"manurewa_b42_3",
 "name":"Liquor Spot, Browns Road",
 "rows":[
 "###########",
@@ -9228,7 +8997,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b41",
+"to":"manurewa_b42",
 "index":2,
 "name":"the door back to the hall on Browns Road"
 }
@@ -9279,7 +9048,7 @@
 }
 },
 {
-"id":"manurewa_b41",
+"id":"manurewa_b42",
 "name":"Shops and offices on Browns Road: Food Pantry and 2 more",
 "rows":[
 "#####",
@@ -9296,17 +9065,17 @@
 "intro":"A shared entrance hall on Browns Road, with 3 doors. Walking away from the way out, the doors on your left are: Food Pantry, a dairy and Liquor Spot, a bottle store. On your right: Spice Star Indian Takeaway, a takeaway shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b41_1",
+"to":"manurewa_b42_1",
 "index":0,
 "name":"Food Pantry, a dairy"
 },
 {
-"to":"manurewa_b41_2",
+"to":"manurewa_b42_2",
 "index":0,
 "name":"Spice Star Indian Takeaway, a takeaway shop"
 },
 {
-"to":"manurewa_b41_3",
+"to":"manurewa_b42_3",
 "index":0,
 "name":"Liquor Spot, a bottle store"
 },
@@ -9323,7 +9092,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b42_1",
+"id":"manurewa_b43_1",
 "name":"Food to Go, Gloucester Road",
 "rows":[
 "###########",
@@ -9341,7 +9110,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b42",
+"to":"manurewa_b43",
 "index":0,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -9387,7 +9156,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b42_2",
+"id":"manurewa_b43_2",
 "name":"Munch Shop, Gloucester Road",
 "rows":[
 "#########",
@@ -9404,7 +9173,7 @@
 "intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b42",
+"to":"manurewa_b43",
 "index":1,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -9436,7 +9205,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b42_3",
+"id":"manurewa_b43_3",
 "name":"Saturday's Burger & Chicken, Gloucester Road",
 "rows":[
 "###########",
@@ -9454,7 +9223,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b42",
+"to":"manurewa_b43",
 "index":2,
 "name":"the door back to the hall on Gloucester Road"
 }
@@ -9500,7 +9269,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b42",
+"id":"manurewa_b43",
 "name":"Shops and offices on Gloucester Road: Food to Go and 2 more",
 "rows":[
 "#####",
@@ -9517,17 +9286,17 @@
 "intro":"A shared entrance hall on Gloucester Road, with 3 doors. Walking away from the way out, the doors on your left are: Food to Go, a takeaway shop and Saturday's Burger & Chicken, a takeaway shop. On your right: Munch Shop, a dairy. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b42_1",
+"to":"manurewa_b43_1",
 "index":0,
 "name":"Food to Go, a takeaway shop"
 },
 {
-"to":"manurewa_b42_2",
+"to":"manurewa_b43_2",
 "index":0,
 "name":"Munch Shop, a dairy"
 },
 {
-"to":"manurewa_b42_3",
+"to":"manurewa_b43_3",
 "index":0,
 "name":"Saturday's Burger & Chicken, a takeaway shop"
 },
@@ -9544,7 +9313,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b43",
+"id":"manurewa_b44",
 "name":"Grande Vue Dairy, Great South Road",
 "rows":[
 "#########",
@@ -9596,7 +9365,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b44",
+"id":"manurewa_b45",
 "name":"Halsey Road Foodmarket, Halsey Road",
 "rows":[
 "#########",
@@ -9648,7 +9417,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b45_1",
+"id":"manurewa_b46_1",
 "name":"Homai Bakery, Browns Road",
 "rows":[
 "#########",
@@ -9665,7 +9434,7 @@
 "intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b45",
+"to":"manurewa_b46",
 "index":0,
 "name":"the door back to the hall on Browns Road"
 }
@@ -9706,7 +9475,7 @@
 }
 },
 {
-"id":"manurewa_b45_2",
+"id":"manurewa_b46_2",
 "name":"The Clipper Kingz, Browns Road",
 "rows":[
 "#########",
@@ -9723,7 +9492,7 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b45",
+"to":"manurewa_b46",
 "index":1,
 "name":"the door back to the hall on Browns Road"
 }
@@ -9760,11 +9529,72 @@
 }
 },
 {
-"id":"manurewa_b45",
-"name":"Shops and offices on Browns Road: Homai Bakery and 1 more",
+"id":"manurewa_b46_3",
+"name":"Manurewa Table Tennis Club, Browns Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b46",
+"index":2,
+"name":"the door back to the hall on Browns Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Hoani",
+"what":"Hoani, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Manurewa Table Tennis Club! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"manurewa_b46",
+"name":"Shops and offices on Browns Road: Homai Bakery and 2 more",
 "rows":[
 "#####",
 "D...D",
+"#...#",
+"D...#",
 "#...#",
 "##E##"
 ],
@@ -9772,17 +9602,22 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"A shared entrance hall on Browns Road, with 2 doors. Walking away from the way out, the doors on your left are: Homai Bakery, a bakery. On your right: The Clipper Kingz, a hairdresser. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Browns Road, with 3 doors. Walking away from the way out, the doors on your left are: Homai Bakery, a bakery and Manurewa Table Tennis Club, a building. On your right: The Clipper Kingz, a hairdresser. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b45_1",
+"to":"manurewa_b46_1",
 "index":0,
 "name":"Homai Bakery, a bakery"
 },
 {
-"to":"manurewa_b45_2",
+"to":"manurewa_b46_2",
 "index":0,
 "name":"The Clipper Kingz, a hairdresser"
+},
+{
+"to":"manurewa_b46_3",
+"index":0,
+"name":"Manurewa Table Tennis Club, a building"
 },
 {
 "to":"manurewa",
@@ -9797,7 +9632,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b46",
+"id":"manurewa_b47",
 "name":"Little Bunny Childcare, Adams Road",
 "rows":[
 "#########",
@@ -9869,7 +9704,7 @@
 }
 },
 {
-"id":"manurewa_b47",
+"id":"manurewa_b48",
 "name":"Mobil Mart, Orams Road",
 "rows":[
 "#########",
@@ -9921,7 +9756,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b48",
+"id":"manurewa_b49",
 "name":"Nanaksar Educare Centre, Great South Road",
 "rows":[
 "#########",
@@ -9993,7 +9828,7 @@
 }
 },
 {
-"id":"manurewa_b49",
+"id":"manurewa_b50",
 "name":"Nanaksar Education Phulwari, Great South Road",
 "rows":[
 "#########",
@@ -10065,7 +9900,7 @@
 }
 },
 {
-"id":"manurewa_b50",
+"id":"manurewa_b51",
 "name":"Northside Bakehouse, Great South Road",
 "rows":[
 "#########",
@@ -10126,7 +9961,7 @@
 }
 },
 {
-"id":"manurewa_b51_1",
+"id":"manurewa_b52_1",
 "name":"Palm Court Bakery Cafe, Browns Road",
 "rows":[
 "###########",
@@ -10144,7 +9979,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b51",
+"to":"manurewa_b52",
 "index":0,
 "name":"the door back to the hall on Browns Road"
 }
@@ -10190,7 +10025,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b51_2",
+"id":"manurewa_b52_2",
 "name":"Phnom Penh Restaurant & Cafe, Browns Road",
 "rows":[
 "###########",
@@ -10208,7 +10043,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b51",
+"to":"manurewa_b52",
 "index":1,
 "name":"the door back to the hall on Browns Road"
 }
@@ -10254,7 +10089,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b51",
+"id":"manurewa_b52",
 "name":"Shops and offices on Browns Road: Palm Court Bakery Cafe and 1 more",
 "rows":[
 "#####",
@@ -10269,12 +10104,12 @@
 "intro":"A shared entrance hall on Browns Road, with 2 doors. Walking away from the way out, the doors on your left are: Palm Court Bakery Cafe, a café. On your right: Phnom Penh Restaurant & Cafe, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b51_1",
+"to":"manurewa_b52_1",
 "index":0,
 "name":"Palm Court Bakery Cafe, a café"
 },
 {
-"to":"manurewa_b51_2",
+"to":"manurewa_b52_2",
 "index":0,
 "name":"Phnom Penh Restaurant & Cafe, a restaurant"
 },
@@ -10291,7 +10126,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b52",
+"id":"manurewa_b53",
 "name":"Pizza Club, Gloucester Road",
 "rows":[
 "###########",
@@ -10358,7 +10193,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b53",
+"id":"manurewa_b54",
 "name":"Pukeko Preschool Manurewa, Jellicoe Road",
 "rows":[
 "#########",
@@ -10430,7 +10265,7 @@
 }
 },
 {
-"id":"manurewa_b54",
+"id":"manurewa_b55",
 "name":"Rata Vine Takeaway, Great South Road",
 "rows":[
 "###########",
@@ -10497,7 +10332,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b55",
+"id":"manurewa_b56",
 "name":"Shum Island Fruit and Veges, Northcrest Way",
 "rows":[
 "#########",
@@ -10558,7 +10393,7 @@
 }
 },
 {
-"id":"manurewa_b56",
+"id":"manurewa_b57",
 "name":"Small Oaks Early Learning Centre, Maich Road",
 "rows":[
 "#########",
@@ -10630,7 +10465,7 @@
 }
 },
 {
-"id":"manurewa_b57",
+"id":"manurewa_b58",
 "name":"Te Kōhanga Reo o Te Tīmatatanga, Berkeley Road",
 "rows":[
 "#########",
@@ -10702,7 +10537,7 @@
 }
 },
 {
-"id":"manurewa_b58",
+"id":"manurewa_b59",
 "name":"Te Tuareka O Manurewa Punanga Reo, Harrow Place",
 "rows":[
 "#########",
@@ -10774,7 +10609,7 @@
 }
 },
 {
-"id":"manurewa_b59",
+"id":"manurewa_b60",
 "name":"The King Meat and Spices, Great South Road",
 "rows":[
 "#########",
@@ -10835,7 +10670,7 @@
 }
 },
 {
-"id":"manurewa_b60",
+"id":"manurewa_b61",
 "name":"The Treasure Cove Early Learning Centre, Russell Road",
 "rows":[
 "#########",
@@ -10907,7 +10742,7 @@
 }
 },
 {
-"id":"manurewa_b61",
+"id":"manurewa_b62",
 "name":"Tuitui Educare, Browns Road",
 "rows":[
 "#########",
@@ -10979,7 +10814,7 @@
 }
 },
 {
-"id":"manurewa_b62",
+"id":"manurewa_b63",
 "name":"White Heron Learning Centre - Manurewa, Jutland Road",
 "rows":[
 "#########",
@@ -11051,7 +10886,7 @@
 }
 },
 {
-"id":"manurewa_b63",
+"id":"manurewa_b64",
 "name":"Danny's Barber Shop, Halsey Road",
 "rows":[
 "#########",
@@ -11108,7 +10943,7 @@
 }
 },
 {
-"id":"manurewa_b64",
+"id":"manurewa_b65",
 "name":"Dobi Express Laundry, Jutland Road",
 "rows":[
 "#########",
@@ -11179,7 +11014,7 @@
 }
 },
 {
-"id":"manurewa_b65",
+"id":"manurewa_b66",
 "name":"Halsey Vape Centre, Halsey Road",
 "rows":[
 "###########",
@@ -11251,7 +11086,7 @@
 }
 },
 {
-"id":"manurewa_b66",
+"id":"manurewa_b67",
 "name":"Homai Laundrette, Russell Road",
 "rows":[
 "###########",
@@ -11323,7 +11158,7 @@
 }
 },
 {
-"id":"manurewa_b67",
+"id":"manurewa_b68",
 "name":"Kevins Laundromat, Russell Road",
 "rows":[
 "###########",
@@ -11395,7 +11230,7 @@
 }
 },
 {
-"id":"manurewa_b68",
+"id":"manurewa_b69",
 "name":"Laundry Services, Maich Road",
 "rows":[
 "###########",
@@ -11467,7 +11302,7 @@
 }
 },
 {
-"id":"manurewa_b69_1",
+"id":"manurewa_b70_1",
 "name":"Linsa Finance L8, Maich Road",
 "rows":[
 "###########",
@@ -11485,7 +11320,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b69",
+"to":"manurewa_b70",
 "index":0,
 "name":"the door back to the hall on Maich Road"
 }
@@ -11536,7 +11371,76 @@
 }
 },
 {
-"id":"manurewa_b69_2",
+"id":"manurewa_b70_2",
+"name":"Southside Wash n Dry, Maich Road",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b70",
+"index":1,
+"name":"the door back to the hall on Maich Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Ruby",
+"what":"Ruby, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Southside Wash n Dry! Have a look around."
+],
+[
+"say",
+"Machines take coins or card. The dryers on the end are the hottest."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jack",
+"what":"Jack, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"manurewa_b70_3",
 "name":"All Property Maintenance Ltd, Maich Road",
 "rows":[
 "#########",
@@ -11554,8 +11458,8 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b69",
-"index":1,
+"to":"manurewa_b70",
+"index":2,
 "name":"the door back to the hall on Maich Road"
 }
 ],
@@ -11595,11 +11499,133 @@
 }
 },
 {
-"id":"manurewa_b69",
-"name":"Shops and offices on Maich Road: Linsa Finance L8 and 1 more",
+"id":"manurewa_b70_4",
+"name":"Mike Lucas Law Firm, Maich Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b70",
+"index":3,
+"name":"the door back to the hall on Maich Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Kahu",
+"what":"Kahu, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Mike Lucas Law Firm! How can I help?"
+],
+[
+"say",
+"We're a law firm. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"manurewa_b70_5",
+"name":"Munro's Building, Maich Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"manurewa",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"manurewa_b70",
+"index":4,
+"name":"the door back to the hall on Maich Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Grace",
+"what":"Grace, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Munro's Building! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"manurewa_b70",
+"name":"Shops and offices on Maich Road: Linsa Finance L8 and 4 more",
 "rows":[
 "#####",
 "D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...#",
 "#...#",
 "##E##"
 ],
@@ -11607,17 +11633,32 @@
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"manurewa",
-"intro":"A shared entrance hall on Maich Road, with 2 doors. Walking away from the way out, the doors on your left are: Linsa Finance L8, a money lender shop. On your right: All Property Maintenance Ltd, a company office. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Maich Road, with 5 doors. Walking away from the way out, the doors on your left are: Linsa Finance L8, a money lender shop, All Property Maintenance Ltd, a company office and Munro's Building, a building. On your right: Southside Wash n Dry, a laundromat and Mike Lucas Law Firm, a law firm. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b69_1",
+"to":"manurewa_b70_1",
 "index":0,
 "name":"Linsa Finance L8, a money lender shop"
 },
 {
-"to":"manurewa_b69_2",
+"to":"manurewa_b70_2",
+"index":0,
+"name":"Southside Wash n Dry, a laundromat"
+},
+{
+"to":"manurewa_b70_3",
 "index":0,
 "name":"All Property Maintenance Ltd, a company office"
+},
+{
+"to":"manurewa_b70_4",
+"index":0,
+"name":"Mike Lucas Law Firm, a law firm"
+},
+{
+"to":"manurewa_b70_5",
+"index":0,
+"name":"Munro's Building, a building"
 },
 {
 "to":"manurewa",
@@ -11632,7 +11673,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b70",
+"id":"manurewa_b71",
 "name":"Manukau City Funeral Services, Maich Road",
 "rows":[
 "#########",
@@ -11703,7 +11744,7 @@
 }
 },
 {
-"id":"manurewa_b71",
+"id":"manurewa_b72",
 "name":"Mobil, Great South Road",
 "rows":[
 "#########",
@@ -11778,7 +11819,7 @@
 }
 },
 {
-"id":"manurewa_b72",
+"id":"manurewa_b73",
 "name":"Peter Hay, Dalgety Drive",
 "rows":[
 "#########",
@@ -11849,7 +11890,7 @@
 }
 },
 {
-"id":"manurewa_b73_1",
+"id":"manurewa_b74_1",
 "name":"A Block, Browns Road",
 "rows":[
 "#########",
@@ -11867,7 +11908,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b73",
+"to":"manurewa_b74",
 "index":0,
 "name":"the door back to the hall on Browns Road"
 }
@@ -11908,7 +11949,7 @@
 }
 },
 {
-"id":"manurewa_b73_2",
+"id":"manurewa_b74_2",
 "name":"F Block, Browns Road",
 "rows":[
 "#########",
@@ -11926,7 +11967,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b73",
+"to":"manurewa_b74",
 "index":1,
 "name":"the door back to the hall on Browns Road"
 }
@@ -11967,7 +12008,7 @@
 }
 },
 {
-"id":"manurewa_b73_3",
+"id":"manurewa_b74_3",
 "name":"L Block, Browns Road",
 "rows":[
 "#########",
@@ -11985,7 +12026,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b73",
+"to":"manurewa_b74",
 "index":2,
 "name":"the door back to the hall on Browns Road"
 }
@@ -12026,7 +12067,7 @@
 }
 },
 {
-"id":"manurewa_b73_4",
+"id":"manurewa_b74_4",
 "name":"Y Block, Browns Road",
 "rows":[
 "#########",
@@ -12044,7 +12085,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"manurewa_b73",
+"to":"manurewa_b74",
 "index":3,
 "name":"the door back to the hall on Browns Road"
 }
@@ -12085,7 +12126,7 @@
 }
 },
 {
-"id":"manurewa_b73",
+"id":"manurewa_b74",
 "name":"Shops and offices on Browns Road: A Block and 3 more",
 "rows":[
 "#####",
@@ -12102,22 +12143,22 @@
 "intro":"A shared entrance hall on Browns Road, with 4 doors. Walking away from the way out, the doors on your left are: A Block, a building and L Block, a building. On your right: F Block, a building and Y Block, a building. The way out is at the end you came in.",
 "warps":[
 {
-"to":"manurewa_b73_1",
+"to":"manurewa_b74_1",
 "index":0,
 "name":"A Block, a building"
 },
 {
-"to":"manurewa_b73_2",
+"to":"manurewa_b74_2",
 "index":0,
 "name":"F Block, a building"
 },
 {
-"to":"manurewa_b73_3",
+"to":"manurewa_b74_3",
 "index":0,
 "name":"L Block, a building"
 },
 {
-"to":"manurewa_b73_4",
+"to":"manurewa_b74_4",
 "index":0,
 "name":"Y Block, a building"
 },
@@ -12134,7 +12175,7 @@
 "fixtures":{}
 },
 {
-"id":"manurewa_b74",
+"id":"manurewa_b75",
 "name":"Americold, Dalgety Drive",
 "rows":[
 "#########",
@@ -12196,7 +12237,7 @@
 }
 },
 {
-"id":"manurewa_b75",
+"id":"manurewa_b76",
 "name":"Ayesha Halal Certification Ltd, Clark Street",
 "rows":[
 "#########",
@@ -12258,7 +12299,7 @@
 }
 },
 {
-"id":"manurewa_b76",
+"id":"manurewa_b77",
 "name":"Baz Auto Services, Maich Road",
 "rows":[
 "#########",
@@ -12315,7 +12356,7 @@
 }
 },
 {
-"id":"manurewa_b77",
+"id":"manurewa_b78",
 "name":"Dutch Prefabricated House, Gloucester Road",
 "rows":[
 "#########",
@@ -12377,7 +12418,7 @@
 }
 },
 {
-"id":"manurewa_b78",
+"id":"manurewa_b79",
 "name":"E Block, Browns Road",
 "rows":[
 "#########",
@@ -12439,7 +12480,7 @@
 }
 },
 {
-"id":"manurewa_b79",
+"id":"manurewa_b80",
 "name":"Fountains Funerals, Beatty Avenue",
 "rows":[
 "#########",
@@ -12501,7 +12542,7 @@
 }
 },
 {
-"id":"manurewa_b80",
+"id":"manurewa_b81",
 "name":"H Block, Browns Road",
 "rows":[
 "#########",
@@ -12563,7 +12604,7 @@
 }
 },
 {
-"id":"manurewa_b81",
+"id":"manurewa_b82",
 "name":"Hall, Browns Road",
 "rows":[
 "#########",
@@ -12625,7 +12666,7 @@
 }
 },
 {
-"id":"manurewa_b82",
+"id":"manurewa_b83",
 "name":"I Block, Browns Road",
 "rows":[
 "#########",
@@ -12687,7 +12728,7 @@
 }
 },
 {
-"id":"manurewa_b83",
+"id":"manurewa_b84",
 "name":"JJ Richards and Sons NZ, Dalgety Drive",
 "rows":[
 "#########",
@@ -12749,7 +12790,7 @@
 }
 },
 {
-"id":"manurewa_b84",
+"id":"manurewa_b85",
 "name":"M Block, Browns Road",
 "rows":[
 "#########",
@@ -12811,7 +12852,7 @@
 }
 },
 {
-"id":"manurewa_b85",
+"id":"manurewa_b86",
 "name":"Manurewa Amateur Athletic & Harrier Club, Gloucester Road",
 "rows":[
 "#########",
@@ -12873,7 +12914,7 @@
 }
 },
 {
-"id":"manurewa_b86",
+"id":"manurewa_b87",
 "name":"Manurewa Cricket Club, Jellicoe Road",
 "rows":[
 "#########",
@@ -12935,7 +12976,7 @@
 }
 },
 {
-"id":"manurewa_b87",
+"id":"manurewa_b88",
 "name":"Manurewa War Memorial Park Grandstand, Gibbs Road",
 "rows":[
 "#########",
@@ -12997,7 +13038,7 @@
 }
 },
 {
-"id":"manurewa_b88",
+"id":"manurewa_b89",
 "name":"McEwan House Rest Home, Maungarua Lane",
 "rows":[
 "#########",
@@ -13059,7 +13100,7 @@
 }
 },
 {
-"id":"manurewa_b89",
+"id":"manurewa_b90",
 "name":"Office, Browns Road",
 "rows":[
 "#########",
@@ -13121,7 +13162,7 @@
 }
 },
 {
-"id":"manurewa_b90",
+"id":"manurewa_b91",
 "name":"S Block, Browns Road",
 "rows":[
 "#########",
@@ -13183,7 +13224,7 @@
 }
 },
 {
-"id":"manurewa_b91",
+"id":"manurewa_b92",
 "name":"T Block, Browns Road",
 "rows":[
 "#########",
@@ -13245,7 +13286,7 @@
 }
 },
 {
-"id":"manurewa_b92",
+"id":"manurewa_b93",
 "name":"Te Kotahitanga Ki Manurewa Kokiri Centre, Beatty Avenue",
 "rows":[
 "#########",
@@ -13307,7 +13348,7 @@
 }
 },
 {
-"id":"manurewa_b93",
+"id":"manurewa_b94",
 "name":"Unique Cars (NZ ) Ltd, Great South Road",
 "rows":[
 "#########",
@@ -13369,7 +13410,7 @@
 }
 },
 {
-"id":"manurewa_b94",
+"id":"manurewa_b95",
 "name":"Whare, Browns Road",
 "rows":[
 "#########",

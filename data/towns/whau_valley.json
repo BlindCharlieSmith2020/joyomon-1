@@ -478,36 +478,31 @@
    "x": 34,
    "y": 15,
    "name": "People Potential Kensington Campus",
-   "what": "People Potential Kensington Campus, a campus, on Moody Avenue",
-   "enter": true
+   "what": "People Potential Kensington Campus, a campus, on Moody Avenue"
   },
   {
    "x": 27,
    "y": 16,
    "name": "Saint Francis Xavier Catholic School",
-   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street",
-   "enter": true
+   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street"
   },
   {
    "x": 30,
    "y": 17,
    "name": "St. Francis Xavier Catholic Church",
-   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road",
-   "enter": true
+   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road"
   },
   {
    "x": 33,
    "y": 7,
    "name": "Whau Valley School",
-   "what": "Whau Valley School, a school, on Moody Avenue",
-   "enter": true
+   "what": "Whau Valley School, a school, on Moody Avenue"
   },
   {
    "x": 32,
    "y": 15,
    "name": "Askew Denture Services",
-   "what": "Askew Denture Services, a dental clinic, on Moody Avenue",
-   "enter": true
+   "what": "Askew Denture Services, a health service, on Moody Avenue"
   }
  ],
  "baseNotes": []

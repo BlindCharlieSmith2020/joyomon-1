@@ -254,7 +254,7 @@
    "x": 30,
    "y": 16,
    "name": "St. Patricks Church",
-   "what": "St. Patricks Church, a church, on Mangawharariki Road",
+   "what": "St. Patricks Church, a church, on Raumaewa Road",
    "enter": true
   },
   {
@@ -353,8 +353,7 @@
    "x": 24,
    "y": 21,
    "name": "Mangaweka Hall",
-   "what": "Mangaweka Hall, a community centre, on Koraenui Street",
-   "enter": true
+   "what": "Mangaweka Hall, the village hall, on Koraenui Street"
   },
   {
    "x": 27,
@@ -366,29 +365,25 @@
    "x": 23,
    "y": 13,
    "name": "Mangaweka Fire Station",
-   "what": "Mangaweka Fire Station, a fire station, on Broadway",
-   "enter": true
+   "what": "Mangaweka Fire Station, a fire station, on Broadway"
   },
   {
    "x": 28,
    "y": 12,
    "name": "Mangaweka School",
-   "what": "Mangaweka School, a school, on Raumaewa Road",
-   "enter": true
+   "what": "Mangaweka School, a school, on Raumaewa Road"
   },
   {
    "x": 30,
    "y": 16,
    "name": "St. Patricks Church",
-   "what": "St. Patricks Church, a church, on Mangawharariki Road",
-   "enter": true
+   "what": "St. Patricks Church, a church, on Raumaewa Road"
   },
   {
    "x": 20,
    "y": 22,
    "name": "The Dukes Roadhouse",
-   "what": "The Dukes Roadhouse, a café, on Koraenui Street",
-   "enter": true
+   "what": "The Dukes Roadhouse, a café, on Koraenui Street"
   }
  ],
  "baseNotes": []

@@ -22,7 +22,7 @@
   "h\",\"\",\"\",rrrr\"rrrrr\",rrrrrrr\"rrrrrrrrrrrrrrh",
   "h,\"\",\"\",\"rYhr,rYYrY,Yrrrrr\"\"YrYYYrYYhYYrrrhh",
   "h\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\",\"\",rYhhrYYYrrrYrDYrr,YYrYhYrYYhhYrrhhh",
+  "h\",\"\",\"\",rYhhrYYYrrrYrDYrr,YYrYYYrYYhhYrrhhh",
   "h,\"\",\"\",\"rrrrrrrrrrY1rrrrrrrrrrrrrrrrrrrrrrh",
   "h\"\",\"\",\"\"rYYYrYYrrrYrrDYrrrYr\"rYYrYhhYYrrhYh",
   "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrr,rrrrrrrrrrrrrh",
@@ -37,7 +37,7 @@
   "h\",\"\"rrYYrYrrrrrrrrrrrrrrrrrrrYYYrYYYYrrrrrh",
   "h,\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
   "h\"rrYr,\"YrYYYrYYYrYYrrrrrrYYYrYrrrYYYrrrrYYh",
-  "hrrYhr\"hhrYrrrrrrrYhYrYYYrrrrrYYrrrrrYYrrrrh",
+  "hrrYhr\"hYrYrrrrrrrYhYrYYYrrrrrYYrrrrrYYrrrrh",
   "hrrhhr\"hYrYYYrYYYrYhYrYYYrrrrrYYrrYYrrrrrrrh",
   "hrrrhr,hYrrrhrrrrrYYYrrrrrYYYrYhhrYhYhYrrrrh",
   "hrhrrrhhYrhrrrYhhrrrrrYYYrrrYrhhYrhhhhYrrYrh",
@@ -1781,7 +1781,7 @@
    "x": 9,
    "y": 22,
    "name": "Antigua Boat Sheds",
-   "what": "a building with 3 businesses: Antigua Boat Sheds, Manawa and Boat Shed Cafe, on Antigua Street",
+   "what": "Antigua Boat Sheds, a canoe hire shop, on Cambridge Terrace",
    "enter": true
   },
   {
@@ -1794,63 +1794,63 @@
    "x": 35,
    "y": 25,
    "name": "Bombay Bazaar",
-   "what": "Bombay Bazaar, a supermarket, on Saint Asaph Street",
+   "what": "Bombay Bazaar, a supermarket, on Tuam Street",
    "enter": true
   },
   {
    "x": 22,
    "y": 23,
    "name": "FreshChoice",
-   "what": "a building with 10 businesses: FreshChoice, Flare, Strong and 7 more, on Tuam Street",
+   "what": "FreshChoice, a supermarket, on Lichfield Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 23,
    "name": "Guthrey Centre",
-   "what": "a building with 10 businesses: Guthrey Centre, BB Vietnamese Street Food, Black and White Coffee Cartel and 7 more, on Tuam Street",
+   "what": "Guthrey Centre, a shopping centre, on Tuam Street",
    "enter": true
   },
   {
    "x": 20,
    "y": 30,
    "name": "South City Shopping Centre",
-   "what": "a building with 10 businesses: South City Shopping Centre, Bento Bowl, Japanz Bakery and 7 more, on Bath Street",
+   "what": "South City Shopping Centre, a shopping centre, on Colombo Street",
    "enter": true
   },
   {
    "x": 30,
    "y": 29,
    "name": "ARA Library",
-   "what": "a building with 2 businesses: ARA Library and Gordon Harris, on Madras Street",
+   "what": "ARA Library, a library, on Madras Street",
    "enter": true
   },
   {
    "x": 15,
    "y": 13,
    "name": "Canterbury Museum Pop-Up",
-   "what": "a building with 2 businesses: Canterbury Museum Pop-Up and Lumino The Dentists, on Gloucester Street",
+   "what": "Canterbury Museum Pop-Up, a museum, on Gloucester Street",
    "enter": true
   },
   {
    "x": 6,
    "y": 22,
    "name": "Christchurch Hospital",
-   "what": "a building with 2 businesses: Christchurch Hospital and Christchurch Public Hospital, on Riccarton Avenue",
+   "what": "Christchurch Hospital, a hospital, on Riccarton Avenue",
    "enter": true
   },
   {
    "x": 8,
    "y": 25,
    "name": "Christchurch Outpatients",
-   "what": "Christchurch Outpatients, a health service, on Saint Asaph Street",
+   "what": "Christchurch Outpatients, a health service, on Antigua Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 15,
    "name": "Our City O-Tautahi",
-   "what": "a building with 10 businesses: Our City O-Tautahi, Exhibition Foyer, Rakaia Foyer and 7 more, on Worcester Street",
+   "what": "Our City O-Tautahi, a museum, on Cathedral Square",
    "enter": true
   },
   {
@@ -1920,7 +1920,7 @@
    "x": 20,
    "y": 23,
    "name": "A&C Homestore and 9 more",
-   "what": "a building with 10 businesses: A&C Homestore, Hoyts, Unichem and 7 more, on Tuam Street",
+   "what": "a building with 10 businesses: A&C Homestore, Flare, Hoyts and 7 more, on Tuam Street",
    "enter": true
   },
   {
@@ -1969,7 +1969,7 @@
    "x": 19,
    "y": 30,
    "name": "Reduced to Clear and 9 more",
-   "what": "a building with 10 businesses: Reduced to Clear, Chop N Wok, Muffin Break and 7 more, on Bath Street",
+   "what": "a building with 10 businesses: Reduced to Clear, Bento Bowl, Chop N Wok and 7 more, on Bath Street",
    "enter": true
   },
   {
@@ -2010,8 +2010,8 @@
   {
    "x": 30,
    "y": 28,
-   "name": "Ara Institute of Canterbury (Madras St campus)",
-   "what": "Ara Institute of Canterbury (Madras St campus), an university campus, on Madras Street",
+   "name": "Ara Institute of Canterbury (Madras St campus) and 1 more",
+   "what": "a building with 2 businesses: Ara Institute of Canterbury (Madras St campus) and Gordon Harris, on Madras Street",
    "enter": true
   },
   {
@@ -2045,8 +2045,8 @@
   {
    "x": 14,
    "y": 13,
-   "name": "CoCA",
-   "what": "CoCA, a gallery, on Gloucester Street",
+   "name": "CoCA and 1 more",
+   "what": "a building with 2 businesses: CoCA and Lumino The Dentists, on Gloucester Street",
    "enter": true
   },
   {
@@ -2116,7 +2116,7 @@
    "x": 16,
    "y": 23,
    "name": "St Michael's Church School and 9 more",
-   "what": "a building with 10 businesses: St Michael's Church School, St Michael and All Angels Anglican Church, Cluck Cluck Slurp and 7 more, on Tuam Street",
+   "what": "a building with 10 businesses: St Michael's Church School, St Michael and All Angels Anglican Church, Canterbury Brewers Collective and 7 more, on Tuam Street",
    "enter": true
   },
   {
@@ -2143,8 +2143,8 @@
   {
    "x": 12,
    "y": 17,
-   "name": "The Physics Room and 3 more",
-   "what": "a building with 4 businesses: The Physics Room, Ashley and Martin, Haka House Christchurch and 1 more, on Hereford Street",
+   "name": "The Physics Room and 4 more",
+   "what": "a building with 5 businesses: The Physics Room, Ashley and Martin, Haka House Christchurch and 2 more, on Hereford Street",
    "enter": true
   },
   {
@@ -2164,8 +2164,8 @@
   {
    "x": 8,
    "y": 22,
-   "name": "University of Otago, Department of Paediatrics and 1 more",
-   "what": "a building with 2 businesses: University of Otago, Department of Paediatrics and Pegasus Arms, on Oxford Terrace",
+   "name": "University of Otago, Department of Paediatrics and 2 more",
+   "what": "a building with 3 businesses: University of Otago, Department of Paediatrics, Boat Shed Cafe and Pegasus Arms, on Oxford Terrace",
    "enter": true
   },
   {
@@ -2186,7 +2186,7 @@
    "x": 23,
    "y": 23,
    "name": "Bus Interchange and 9 more",
-   "what": "a building with 10 businesses: Bus Interchange, Akin, Lo-Fi Burgers and 7 more, on Tuam Street",
+   "what": "a building with 10 businesses: Bus Interchange, Akin, Coffee Culture and 7 more, on Tuam Street",
    "enter": true
   },
   {
@@ -2297,8 +2297,8 @@
   {
    "x": 5,
    "y": 22,
-   "name": "Christchurch Nurses Memorial Chapel",
-   "what": "Christchurch Nurses Memorial Chapel, a church, on Riccarton Avenue",
+   "name": "Christchurch Nurses Memorial Chapel and 1 more",
+   "what": "a building with 2 businesses: Christchurch Nurses Memorial Chapel and Christchurch Public Hospital, on Riccarton Avenue",
    "enter": true
   },
   {
@@ -2358,6 +2358,13 @@
    "enter": true
   },
   {
+   "x": 8,
+   "y": 28,
+   "name": "Manawa",
+   "what": "Manawa, a health service, on Antigua Street",
+   "enter": true
+  },
+  {
    "x": 28,
    "y": 5,
    "name": "Nawawi Centre",
@@ -2368,7 +2375,7 @@
    "x": 27,
    "y": 19,
    "name": "OPSM and 9 more",
-   "what": "a building with 10 businesses: OPSM, Basmati's, Terry's and 7 more, on Cashel Street",
+   "what": "a building with 10 businesses: OPSM, Basmati's, Mugen and 7 more, on Cashel Street",
    "enter": true
   },
   {
@@ -2442,6 +2449,20 @@
    "enter": true
   },
   {
+   "x": 18,
+   "y": 11,
+   "name": "Te Pae / Christchurch Convention Centre and 3 more",
+   "what": "a building with 4 businesses: Te Pae / Christchurch Convention Centre, Ice Cream Charlie, Millie's House and 1 more, on Armagh Street",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "name": "Te Pae Lounge and 9 more",
+   "what": "a building with 10 businesses: Te Pae Lounge, MetroMart, Miro and 7 more, on Cambridge Terrace",
+   "enter": true
+  },
+  {
    "x": 42,
    "y": 15,
    "name": "Te Rangimārie Centre",
@@ -2456,10 +2477,10 @@
    "enter": true
   },
   {
-   "x": 18,
+   "x": 28,
    "y": 11,
-   "name": "The Piano and 3 more",
-   "what": "a building with 4 businesses: The Piano, Ice Cream Charlie, Millie's House and 1 more, on Armagh Street",
+   "name": "The Piano and 1 more",
+   "what": "a building with 2 businesses: The Piano and Casa Publica, on Armagh Street",
    "enter": true
   },
   {
@@ -2491,6 +2512,13 @@
    "enter": true
   },
   {
+   "x": 15,
+   "y": 15,
+   "name": "Waitaki and 9 more",
+   "what": "a building with 10 businesses: Waitaki, Lux Espresso, Manu and 7 more, on Cambridge Terrace",
+   "enter": true
+  },
+  {
    "x": 18,
    "y": 3,
    "name": "Youth Hub Christchurch",
@@ -2501,7 +2529,7 @@
    "x": 27,
    "y": 21,
    "name": "ASB Bank and 9 more",
-   "what": "a building with 10 businesses: ASB Bank, Dux Central, Pot Sticker Dumpling Bar and 7 more, on Lichfield Street",
+   "what": "a building with 10 businesses: ASB Bank, Dux Central, Nucleus and 7 more, on Lichfield Street",
    "enter": true
   },
   {
@@ -2535,8 +2563,8 @@
   {
    "x": 18,
    "y": 30,
-   "name": "Chemist Warehouse and 5 more",
-   "what": "a building with 6 businesses: Chemist Warehouse, Claw Cage, Cockram MG and 3 more, on Bath Street",
+   "name": "Chemist Warehouse and 7 more",
+   "what": "a building with 8 businesses: Chemist Warehouse, Claw Cage, Cockram MG and 5 more, on Bath Street",
    "enter": true
   },
   {
@@ -2662,7 +2690,7 @@
    "x": 28,
    "y": 19,
    "name": "Les Mills Gym and 9 more",
-   "what": "a building with 10 businesses: Les Mills Gym, Glassons, H&M and 7 more, on Cashel Street",
+   "what": "a building with 10 businesses: Les Mills Gym, Get Flocked, Glassons and 7 more, on Cashel Street",
    "enter": true
   },
   {
@@ -2774,14 +2802,7 @@
    "x": 27,
    "y": 15,
    "name": "Urbanz Accommodation Christchurch and 9 more",
-   "what": "a building with 10 businesses: Urbanz Accommodation Christchurch, Sakimoto, Tramway Restaurant and 7 more, on Worcester Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 15,
-   "name": "Westpac and 9 more",
-   "what": "a building with 10 businesses: Westpac, Lux Espresso, Manu and 7 more, on Cambridge Terrace",
+   "what": "a building with 10 businesses: Urbanz Accommodation Christchurch, Junction Convenience, Sakimoto and 7 more, on Worcester Street",
    "enter": true
   },
   {
@@ -2794,8 +2815,8 @@
   {
    "x": 20,
    "y": 28,
-   "name": "A Rolling Stone and 4 more",
-   "what": "a building with 5 businesses: A Rolling Stone, Serve Social, Teaseme and 2 more, on The Greenway",
+   "name": "A Rolling Stone and 7 more",
+   "what": "a building with 8 businesses: A Rolling Stone, Holey Moley, Mister Minit and 5 more, on The Greenway",
    "enter": true
   },
   {
@@ -2850,8 +2871,8 @@
   {
    "x": 18,
    "y": 29,
-   "name": "BBQ Brazil and 2 more",
-   "what": "a building with 3 businesses: BBQ Brazil, Subway and Maher, on Durham Street South",
+   "name": "BBQ Brazil and 6 more",
+   "what": "a building with 7 businesses: BBQ Brazil, Subway, Flawless Face & Beauty and 4 more, on Durham Street South",
    "enter": true
   },
   {
@@ -2879,7 +2900,7 @@
    "x": 18,
    "y": 27,
    "name": "Baretta Bar & Restaurant and 9 more",
-   "what": "a building with 10 businesses: Baretta Bar & Restaurant, Tea palace, Thai Bites and 7 more, on Saint Asaph Street",
+   "what": "a building with 10 businesses: Baretta Bar & Restaurant, Indo Tempeh, Pretty Good Pizza and 7 more, on Saint Asaph Street",
    "enter": true
   },
   {
@@ -2904,10 +2925,10 @@
    "enter": true
   },
   {
-   "x": 16,
-   "y": 13,
-   "name": "Better Burger and 8 more",
-   "what": "a building with 9 businesses: Better Burger, MetroMart, Miro and 6 more, on Cambridge Terrace",
+   "x": 12,
+   "y": 19,
+   "name": "Better Burger and 9 more",
+   "what": "a building with 10 businesses: Better Burger, King of Snake, Ramen Ria and 7 more, on Cashel Street",
    "enter": true
   },
   {
@@ -2960,24 +2981,10 @@
    "enter": true
   },
   {
-   "x": 28,
-   "y": 11,
-   "name": "Casa Publica",
-   "what": "Casa Publica, a restaurant, on Armagh Street",
-   "enter": true
-  },
-  {
    "x": 41,
    "y": 19,
    "name": "Cashel Street Foodmarket and 2 more",
    "what": "a building with 3 businesses: Cashel Street Foodmarket, Cashel Street Takeways and Kebab & Grill Corner Linwood, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 19,
-   "name": "Chiwahwah and 9 more",
-   "what": "a building with 10 businesses: Chiwahwah, West End Express Mart, Whiskey Fiddle and 7 more, on Cashel Street",
    "enter": true
   },
   {
@@ -3016,6 +3023,20 @@
    "enter": true
   },
   {
+   "x": 16,
+   "y": 27,
+   "name": "Empire Coffee and 6 more",
+   "what": "a building with 7 businesses: Empire Coffee, The Dounut Dispensary, The Mediterranean Food Co and 4 more, on Walker Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 27,
+   "name": "Flash Browns",
+   "what": "Flash Browns, a takeaway shop, on Walker Street",
+   "enter": true
+  },
+  {
    "x": 32,
    "y": 22,
    "name": "Galaxy Arcade",
@@ -3037,10 +3058,10 @@
    "enter": true
   },
   {
-   "x": 16,
-   "y": 27,
-   "name": "Hikari Sushi Train and 2 more",
-   "what": "a building with 3 businesses: Hikari Sushi Train, Armstrong's Opel and Heron Coffee Roasters, on Walker Street",
+   "x": 27,
+   "y": 17,
+   "name": "Gumption and 9 more",
+   "what": "a building with 10 businesses: Gumption, Mexico, O.G.B Bar & Cafe and 7 more, on Hereford Street",
    "enter": true
   },
   {
@@ -3058,17 +3079,10 @@
    "enter": true
   },
   {
-   "x": 15,
-   "y": 27,
-   "name": "Indo Tempeh",
-   "what": "Indo Tempeh, a takeaway shop, on Walker Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 17,
-   "name": "Junction Convenience and 9 more",
-   "what": "a building with 10 businesses: Junction Convenience, Mexico, O.G.B Bar & Cafe and 7 more, on Hereford Street",
+   "x": 20,
+   "y": 32,
+   "name": "Japanz Bakery and 1 more",
+   "what": "a building with 2 businesses: Japanz Bakery and The Christmas Collective, on Bath Street",
    "enter": true
   },
   {
@@ -3527,13 +3541,6 @@
    "enter": true
   },
   {
-   "x": 20,
-   "y": 32,
-   "name": "The Christmas Collective",
-   "what": "The Christmas Collective, a party shop, on Bath Street",
-   "enter": true
-  },
-  {
    "x": 37,
    "y": 11,
    "name": "The Dog Groomer",
@@ -3660,6 +3667,13 @@
    "enter": true
   },
   {
+   "x": 31,
+   "y": 13,
+   "name": "Sēmisi Fetokai Potauaine",
+   "what": "Sēmisi Fetokai Potauaine, a visitor centre, on Gloucester Street",
+   "enter": true
+  },
+  {
    "x": 4,
    "y": 21,
    "name": "World Peace Bell Association",
@@ -3773,8 +3787,7 @@
    "x": 9,
    "y": 22,
    "name": "Antigua Boat Sheds",
-   "what": "a building with 3 businesses: Antigua Boat Sheds, Manawa and Boat Shed Cafe, on Antigua Street",
-   "enter": true
+   "what": "the Antigua Boat Sheds, where you can hire a punt or canoe on the Avon River, Ōtākaro, on Cambridge Terrace"
   },
   {
    "x": 30,
@@ -3786,64 +3799,55 @@
    "x": 35,
    "y": 25,
    "name": "Bombay Bazaar",
-   "what": "Bombay Bazaar, a supermarket, on Saint Asaph Street",
-   "enter": true
+   "what": "Bombay Bazaar, a supermarket, on Tuam Street"
   },
   {
    "x": 22,
    "y": 23,
    "name": "FreshChoice",
-   "what": "a building with 10 businesses: FreshChoice, Flare, Strong and 7 more, on Tuam Street",
-   "enter": true
+   "what": "FreshChoice, a supermarket, on Lichfield Street"
   },
   {
    "x": 19,
    "y": 23,
    "name": "Guthrey Centre",
-   "what": "a building with 10 businesses: Guthrey Centre, BB Vietnamese Street Food, Black and White Coffee Cartel and 7 more, on Tuam Street",
-   "enter": true
+   "what": "Guthrey Centre, a shopping centre, on Tuam Street"
   },
   {
    "x": 20,
    "y": 30,
    "name": "South City Shopping Centre",
-   "what": "a building with 10 businesses: South City Shopping Centre, Bento Bowl, Japanz Bakery and 7 more, on Bath Street",
-   "enter": true
+   "what": "South City Shopping Centre, a shopping centre, on Colombo Street"
   },
   {
    "x": 30,
    "y": 29,
    "name": "ARA Library",
-   "what": "a building with 2 businesses: ARA Library and Gordon Harris, on Madras Street",
-   "enter": true
+   "what": "ARA Library, a library, on Madras Street"
   },
   {
    "x": 15,
    "y": 13,
    "name": "Canterbury Museum Pop-Up",
-   "what": "a building with 2 businesses: Canterbury Museum Pop-Up and Lumino The Dentists, on Gloucester Street",
-   "enter": true
+   "what": "Canterbury Museum Pop-Up, a museum, on Gloucester Street"
   },
   {
    "x": 6,
    "y": 22,
    "name": "Christchurch Hospital",
-   "what": "a building with 2 businesses: Christchurch Hospital and Christchurch Public Hospital, on Riccarton Avenue",
-   "enter": true
+   "what": "Christchurch Hospital, a hospital, on Riccarton Avenue"
   },
   {
    "x": 8,
    "y": 25,
    "name": "Christchurch Outpatients",
-   "what": "Christchurch Outpatients, a health service, on Saint Asaph Street",
-   "enter": true
+   "what": "Christchurch Outpatients, a hospital, on Antigua Street"
   },
   {
    "x": 19,
    "y": 15,
    "name": "Our City O-Tautahi",
-   "what": "a building with 10 businesses: Our City O-Tautahi, Exhibition Foyer, Rakaia Foyer and 7 more, on Worcester Street",
-   "enter": true
+   "what": "Our City O-Tautahi, a museum, on Cathedral Square"
   },
   {
    "x": 29,

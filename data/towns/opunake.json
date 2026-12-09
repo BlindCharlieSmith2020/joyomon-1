@@ -619,14 +619,14 @@
    "x": 27,
    "y": 14,
    "name": "Ōpunake LibraryPlus",
-   "what": "Ōpunake LibraryPlus, a library, on Tasman Street",
+   "what": "Ōpunake LibraryPlus, a library, on Ihaia Road",
    "enter": true
   },
   {
    "x": 20,
    "y": 9,
    "name": "Four Square",
-   "what": "Four Square, a supermarket, on Havelock Street",
+   "what": "Four Square, a supermarket, on King Street",
    "enter": true
   },
   {
@@ -878,8 +878,7 @@
    "x": 22,
    "y": 11,
    "name": "Everybody's Theatre",
-   "what": "Everybody's Theatre, a cinema, on Tasman Street",
-   "enter": true
+   "what": "Everybody's Theatre, the town's cinema, on Tasman Street"
   },
   {
    "x": 25,
@@ -891,29 +890,25 @@
    "x": 27,
    "y": 14,
    "name": "Ōpunake LibraryPlus",
-   "what": "Ōpunake LibraryPlus, a library, on Tasman Street",
-   "enter": true
+   "what": "Ōpunake LibraryPlus, on Ihaia Road"
   },
   {
    "x": 20,
    "y": 9,
    "name": "Four Square",
-   "what": "Four Square, a supermarket, on Havelock Street",
-   "enter": true
+   "what": "Four Square, a supermarket, on King Street"
   },
   {
    "x": 19,
    "y": 15,
    "name": "Town Hall",
-   "what": "Town Hall, a council building, on Domett Street",
-   "enter": true
+   "what": "Town Hall, a council building, on Domett Street"
   },
   {
    "x": 18,
    "y": 9,
    "name": "Opunake police station",
-   "what": "Opunake police station, a police station, on Tasman Street",
-   "enter": true
+   "what": "Opunake police station, a police station, on Tasman Street"
   },
   {
    "x": 17,
@@ -943,15 +938,13 @@
    "x": 24,
    "y": 9,
    "name": "Opunake Fire Station",
-   "what": "Opunake Fire Station, a fire station, on King Street",
-   "enter": true
+   "what": "Opunake Fire Station, a fire station, on King Street"
   },
   {
    "x": 16,
    "y": 22,
    "name": "Opunake Surf Life Saving Club",
-   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road",
-   "enter": true
+   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road"
   }
  ],
  "baseNotes": []

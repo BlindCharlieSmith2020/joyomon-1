@@ -14,7 +14,7 @@
   "hh\"\"hhhhhhhh\"hh\",rrhrrrrYYhhrhhhhYhhrrrrrYYh",
   "hhhhhhhhhhhhh\"\",\"rrrrrhrrhhYrhhhhrrrrhhYrYhh",
   "hhhhhhhhhhhh\"\",\"\"rYrYrrYrhYhrrrrrrrhhhrrrhhh",
-  "hhhhhhhhhhhh\",\"\",rhrrYrhrhrrrrrrYrhrrrrhrrhh",
+  "hhhhhhhhhhhh\",\"\",rYrrYrhrhrrrrrrYrhrrrrhrrhh",
   "hhhhhhhhhhhh,\"\",\"rYYrYrrrrrYrhrrYrrrhhhhhrhh",
   "hhhhhhhhhhhh\"\"rrrrrrrrrrYrrYrrrrhrhhhhhhhrYh",
   "hhhhhhhhhhhhrrr\",\"rrrrYrYrYrrhrrrrrrhhhhhrrh",
@@ -23,15 +23,15 @@
   "hhhhhhhhhhYhrrr\",rrrrYrYrYYrYrrrrhrrrrrhhhhh",
   "hhhhhhhhYYrrrYrY\"rYYrrrrrYrrYrhrrrhhhrrrrrhh",
   "hhhhhhhhrrrYrrrYrrrrYrrYrrrrrrYrhrrrrr,hhrrh",
-  "hhhhhhhhrrh\"Yrrrrr1rrrrrhhrrrrrrYhhhrrrrrhhh",
+  "hhhhhhhhrrh\"Yrrrrr1rrrrrYYrrrrrrYhhhrrrrrhhh",
   "hhhhhhhhhrrhhYrrrrrYYrDrrrrhhYrrrrrrrhhhrrrh",
-  "hhhhhhhhhhrrh\",YrDrrrrrYYrrrrrrhhhYrrrrrhhhh",
+  "hhhhhhhhhhrrY\",YrDrrrrrYYrrrrrrhhhYrrrrrhhhh",
   "hhhhhhhhhhhrrr\"rrrYYrDrrrr\"\",YrYhhhrrhYrrrrh",
   "hhhhhhhhhhhhhrrrYrrrrrYYYrrrrrrYhhhrrrrhhhhh",
   "hhhhhhhhhhhhhhrrrYYYrrrrrrYYYrrrrrhrhhrrrrrE",
   "hhhhhhhhhhhhhhYYrrrrrYYYrrrrrrYYrrrrrrhhrrhh",
-  "hhhhhhhhhhhhhhhhYh,rrrrrrYYhrrYrrYhYYrrrrrrh",
-  "hhhhhhhhhhhhhhhhhhhrr2YrrrrrrrYrYhYYrrhrrhrh",
+  "hhhhhhhhhhhhhhhhYY,rrrrrrYYhrrYrrYhYYrrrrrrh",
+  "hhhhhhhhhhhhhhhhhhYrr2YrrrrrrrYrYhYYrrhrrhrh",
   "hhhhhhhhhhhhhhhhhhh=rrrrrYYrrrrrhYrrrrYhrhrh",
   "hhhhhhhhhhhhhhhhhhh~==rrrrrYr\",rrrrYYrhhrrrh",
   "hhhhhhhhhhhhhhhhhhh~~~=rrrrrr,\"rrrrrhrrrrrhh",
@@ -841,56 +841,56 @@
    "x": 23,
    "y": 11,
    "name": "PAK'nSAVE",
-   "what": "a building with 2 businesses: PAK'nSAVE and Pack & Pedal, on Tamamutu Street",
+   "what": "PAK'nSAVE, a supermarket, on Taniwha Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 6,
    "name": "Woolworths",
-   "what": "a building with 2 businesses: Woolworths and David's Hair Design, on Spa Road",
+   "what": "Woolworths, a supermarket, on Nukuhau Street",
    "enter": true
   },
   {
    "x": 15,
    "y": 16,
    "name": "Taupō Public Library",
-   "what": "a building with 9 businesses: Taupō Public Library, Unichem, Kebab Turka and 6 more, on Tongariro Street",
+   "what": "Taupō Public Library, a library, on Story Place",
    "enter": true
   },
   {
    "x": 19,
    "y": 19,
    "name": "Coolest McDonald's in the world",
-   "what": "a building with 7 businesses: Coolest McDonald's in the world, Indian Affair restaurant and Bar, Piccolo Cafe and 4 more, on Ruapehu Street",
+   "what": "Coolest McDonald's in the world, a visitor centre, on Ruapehu Street",
    "enter": true
   },
   {
    "x": 17,
    "y": 19,
    "name": "Farmers",
-   "what": "a building with 7 businesses: Farmers, Indian Delights, KFC and 4 more, on Roberts Street",
+   "what": "Farmers, a department store, on Roberts Street",
    "enter": true
   },
   {
    "x": 13,
    "y": 15,
    "name": "I Station",
-   "what": "a building with 2 businesses: I Station and Taupō Museum and Art Gallery, on Story Place",
+   "what": "I Station, a visitor centre, on Story Place",
    "enter": true
   },
   {
    "x": 21,
    "y": 10,
    "name": "Smiths City",
-   "what": "a building with 8 businesses: Smiths City, Incredible India, Chef's Complements and 5 more, on Pāora Hapi Street",
+   "what": "Smiths City, a department store, on Ruapehu Street",
    "enter": true
   },
   {
    "x": 23,
    "y": 16,
    "name": "Taupō District Council",
-   "what": "a building with 3 businesses: Taupō District Council, Taupo Urban Backpackers and BP, on Te Heuheu Street",
+   "what": "Taupō District Council, a council building, on Horomātangi Street",
    "enter": true
   },
   {
@@ -903,7 +903,7 @@
    "x": 18,
    "y": 12,
    "name": "Artofact Gallery",
-   "what": "a building with 10 businesses: Artofact Gallery, Best Kebabs, Coffee Plus and 7 more, on Horomātangi Street",
+   "what": "Artofact Gallery, a gallery, on Tongariro Street",
    "enter": true
   },
   {
@@ -944,8 +944,8 @@
   {
    "x": 22,
    "y": 8,
-   "name": "Guthrie Bowron Taupo",
-   "what": "Guthrie Bowron Taupo, a hardware store, on Ruapehu Street",
+   "name": "Guthrie Bowron Taupo and 1 more",
+   "what": "a building with 2 businesses: Guthrie Bowron Taupo and The 2 Plus Shop, on Ruapehu Street",
    "enter": true
   },
   {
@@ -970,6 +970,13 @@
    "enter": true
   },
   {
+   "x": 13,
+   "y": 12,
+   "name": "Taupō Museum and Art Gallery and 3 more",
+   "what": "a building with 4 businesses: Taupō Museum and Art Gallery, Taupō District Court, Taupō Customer & Visitor Centre and 1 more, on Story Place",
+   "enter": true
+  },
+  {
    "x": 25,
    "y": 2,
    "name": "Te Kura Kaupapa Māori o Whakarewa I Te Reo Ki Tuwharetoa",
@@ -988,13 +995,6 @@
    "y": 12,
    "name": "Starlight Cinema Centre and 9 more",
    "what": "a building with 10 businesses: Starlight Cinema Centre, Kiwibank, Classic Taupo café and 7 more, on Horomātangi Street",
-   "enter": true
-  },
-  {
-   "x": 13,
-   "y": 12,
-   "name": "Taupō District Court",
-   "what": "Taupō District Court, a courthouse, on Story Place",
    "enter": true
   },
   {
@@ -1021,8 +1021,8 @@
   {
    "x": 19,
    "y": 15,
-   "name": "Bay Audiology Taupo and 6 more",
-   "what": "a building with 7 businesses: Bay Audiology Taupo, The Cooperative Bank, Brumbys Bakery and 4 more, on Te Heuheu Street",
+   "name": "Bay Audiology Taupo and 9 more",
+   "what": "a building with 10 businesses: Bay Audiology Taupo, The Cooperative Bank, Brumbys Bakery and 7 more, on Te Heuheu Street",
    "enter": true
   },
   {
@@ -1091,8 +1091,8 @@
   {
    "x": 15,
    "y": 20,
-   "name": "The Refinery and 2 more",
-   "what": "a building with 3 businesses: The Refinery, Mulligans Public House and Waterside Restaurant & Bar, on Tongariro Street",
+   "name": "The Refinery and 4 more",
+   "what": "a building with 5 businesses: The Refinery, Kebab Turka, Mulligans Public House and 2 more, on Tongariro Street",
    "enter": true
   },
   {
@@ -1105,8 +1105,8 @@
   {
    "x": 15,
    "y": 13,
-   "name": "resonate. and 5 more",
-   "what": "a building with 6 businesses: resonate., Bank of New Zealand, Body Fuel and 3 more, on Story Place",
+   "name": "resonate. and 9 more",
+   "what": "a building with 10 businesses: resonate., Bank of New Zealand, Unichem and 7 more, on Story Place",
    "enter": true
   },
   {
@@ -1119,8 +1119,8 @@
   {
    "x": 20,
    "y": 15,
-   "name": "ASB Bank and 7 more",
-   "what": "a building with 8 businesses: ASB Bank, Cafe and Creperie, Double Shot Cafe and 5 more, on Te Heuheu Street",
+   "name": "ASB Bank and 9 more",
+   "what": "a building with 10 businesses: ASB Bank, Cafe and Creperie, Double Shot Cafe and 7 more, on Te Heuheu Street",
    "enter": true
   },
   {
@@ -1217,15 +1217,15 @@
   {
    "x": 22,
    "y": 18,
-   "name": "First Credit Union and 3 more",
-   "what": "a building with 4 businesses: First Credit Union, Plateau Bar and Eatery, Drive EV and 1 more, on Tūwharetoa Street",
+   "name": "First Credit Union and 6 more",
+   "what": "a building with 7 businesses: First Credit Union, Master of India, Piccolo Cafe and 4 more, on Tūwharetoa Street",
    "enter": true
   },
   {
    "x": 16,
    "y": 18,
-   "name": "Global Backpackers and 5 more",
-   "what": "a building with 6 businesses: Global Backpackers, Cornerstone Taproom, Finns Bistro and Beer Garden and 3 more, on Roberts Street",
+   "name": "Global Backpackers and 9 more",
+   "what": "a building with 10 businesses: Global Backpackers, Cornerstone Taproom, Finns Bistro and Beer Garden and 7 more, on Roberts Street",
    "enter": true
   },
   {
@@ -1280,8 +1280,8 @@
   {
    "x": 19,
    "y": 17,
-   "name": "NZ Post and 6 more",
-   "what": "a building with 7 businesses: NZ Post, Noodle Canteen, Pitch Sports Bar and 4 more, on Tūwharetoa Street",
+   "name": "NZ Post and 8 more",
+   "what": "a building with 9 businesses: NZ Post, Indian Affair restaurant and Bar, Noodle Canteen and 6 more, on Tūwharetoa Street",
    "enter": true
   },
   {
@@ -1303,6 +1303,13 @@
    "y": 10,
    "name": "Red Rose Motel",
    "what": "Red Rose Motel, a motel, on Kaimanawa Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "name": "Taupo Urban Backpackers and 1 more",
+   "what": "a building with 2 businesses: Taupo Urban Backpackers and Caltex Taupo, on Te Heuheu Street",
    "enter": true
   },
   {
@@ -1356,9 +1363,9 @@
   },
   {
    "x": 24,
-   "y": 16,
-   "name": "BestStart Te Heuheu Street Kindy and 1 more",
-   "what": "a building with 2 businesses: BestStart Te Heuheu Street Kindy and Caltex Taupo, on Te Heuheu Street",
+   "y": 18,
+   "name": "BestStart Te Heuheu Street Kindy and 2 more",
+   "what": "a building with 3 businesses: BestStart Te Heuheu Street Kindy, The Op Shop and Z Taupo, on Tītīraupenga Street",
    "enter": true
   },
   {
@@ -1385,15 +1392,15 @@
   {
    "x": 18,
    "y": 19,
-   "name": "Cafe Baku and 4 more",
-   "what": "a building with 5 businesses: Cafe Baku, Dixie Browns, Lone Star Cafe and 2 more, on Roberts Street",
+   "name": "Cafe Baku and 7 more",
+   "what": "a building with 8 businesses: Cafe Baku, Dixie Browns, Kebabiya and 5 more, on Roberts Street",
    "enter": true
   },
   {
    "x": 18,
    "y": 17,
-   "name": "Cobb & Co. and 5 more",
-   "what": "a building with 6 businesses: Cobb & Co., Hell Pizza, Robert Harris and 3 more, on Tūwharetoa Street",
+   "name": "Cobb & Co. and 6 more",
+   "what": "a building with 7 businesses: Cobb & Co., Hell Pizza, Robert Harris and 4 more, on Tūwharetoa Street",
    "enter": true
   },
   {
@@ -1406,8 +1413,8 @@
   {
    "x": 23,
    "y": 10,
-   "name": "Fine Fettle Cafe",
-   "what": "Fine Fettle Cafe, a café, on Ruapehu Street",
+   "name": "Fine Fettle Cafe and 4 more",
+   "what": "a building with 5 businesses: Fine Fettle Cafe, Taopo Hobbies, Tech Central and 2 more, on Ruapehu Street",
    "enter": true
   },
   {
@@ -1425,6 +1432,27 @@
    "enter": true
   },
   {
+   "x": 24,
+   "y": 8,
+   "name": "Incredible India",
+   "what": "Incredible India, a restaurant, on Pāora Hapi Street",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 21,
+   "name": "Indian Delights",
+   "what": "Indian Delights, a restaurant, on Roberts Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 21,
+   "name": "KFC",
+   "what": "KFC, a takeaway shop, on Roberts Street",
+   "enter": true
+  },
+  {
    "x": 27,
    "y": 6,
    "name": "Krishna Foods and Spices and 1 more",
@@ -1439,24 +1467,10 @@
    "enter": true
   },
   {
-   "x": 24,
-   "y": 18,
-   "name": "Master of India and 2 more",
-   "what": "a building with 3 businesses: Master of India, The Op Shop and Z Taupo, on Tītīraupenga Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 21,
-   "name": "Pub & Grub",
-   "what": "Pub & Grub, a pub, on Roberts Street",
-   "enter": true
-  },
-  {
    "x": 18,
    "y": 6,
-   "name": "Roots Waffle Café",
-   "what": "Roots Waffle Café, a café, on Tongariro Street",
+   "name": "Roots Waffle Café and 1 more",
+   "what": "a building with 2 businesses: Roots Waffle Café and David's Hair Design, on Tongariro Street",
    "enter": true
   },
   {
@@ -1475,9 +1489,9 @@
   },
   {
    "x": 24,
-   "y": 8,
-   "name": "Streetwise Coffee",
-   "what": "Streetwise Coffee, a café, on Pāora Hapi Street",
+   "y": 7,
+   "name": "Streetwise Coffee and 1 more",
+   "what": "a building with 2 businesses: Streetwise Coffee and Avis, on Spa Road",
    "enter": true
   },
   {
@@ -1502,6 +1516,13 @@
    "enter": true
   },
   {
+   "x": 18,
+   "y": 22,
+   "name": "Vietnamese Joint",
+   "what": "Vietnamese Joint, a restaurant, on Lake Terrace",
+   "enter": true
+  },
+  {
    "x": 25,
    "y": 11,
    "name": "Appliance Plus",
@@ -1513,6 +1534,20 @@
    "y": 5,
    "name": "Carpet Court",
    "what": "Carpet Court, a carpet shop, on Oruanui Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "name": "Gordon's Outdoor Equipment Co.",
+   "what": "Gordon's Outdoor Equipment Co., an outdoor shop, on Horomātangi Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "name": "Hamills Fishing & Hunting",
+   "what": "Hamills Fishing & Hunting, a fishing shop, on Nukuhau Street",
    "enter": true
   },
   {
@@ -1544,24 +1579,24 @@
    "enter": true
   },
   {
+   "x": 24,
+   "y": 14,
+   "name": "Spark",
+   "what": "Spark, a phone shop, on Horomātangi Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 14,
+   "name": "Super Dollars",
+   "what": "Super Dollars, a variety store, on Tītīraupenga Street",
+   "enter": true
+  },
+  {
    "x": 41,
    "y": 3,
    "name": "Suzuki",
    "what": "Suzuki, a car yard, on Tonga Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 13,
-   "name": "Whitcoulls",
-   "what": "Whitcoulls, a bookshop, on Horomātangi Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 7,
-   "name": "Avis",
-   "what": "Avis, a car rental office, on Spa Road",
    "enter": true
   },
   {
@@ -1604,6 +1639,13 @@
    "y": 17,
    "name": "Te Whare Oranga Wairua Maori Women's Refuge",
    "what": "Te Whare Oranga Wairua Maori Women's Refuge, a community service, on Williams Street",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 16,
+   "name": "The Battle of The Mountains, for the Love of Pihanga",
+   "what": "The Battle of The Mountains, for the Love of Pihanga, a visitor centre, on Ferry Road",
    "enter": true
   },
   {
@@ -1703,8 +1745,7 @@
    "x": 15,
    "y": 12,
    "name": "Great Lake Centre",
-   "what": "Great Lake Centre, a theatre, on Story Place",
-   "enter": true
+   "what": "the Great Lake Centre, the town’s theatre and events centre, on Story Place"
   },
   {
    "x": 11,
@@ -1716,57 +1757,49 @@
    "x": 23,
    "y": 11,
    "name": "PAK'nSAVE",
-   "what": "a building with 2 businesses: PAK'nSAVE and Pack & Pedal, on Tamamutu Street",
-   "enter": true
+   "what": "PAK'nSAVE, a supermarket, on Taniwha Street"
   },
   {
    "x": 19,
    "y": 6,
    "name": "Woolworths",
-   "what": "a building with 2 businesses: Woolworths and David's Hair Design, on Spa Road",
-   "enter": true
+   "what": "Woolworths, a supermarket, on Nukuhau Street"
   },
   {
    "x": 15,
    "y": 16,
    "name": "Taupō Public Library",
-   "what": "a building with 9 businesses: Taupō Public Library, Unichem, Kebab Turka and 6 more, on Tongariro Street",
-   "enter": true
+   "what": "Taupō Public Library, a library, on Story Place"
   },
   {
    "x": 19,
    "y": 19,
    "name": "Coolest McDonald's in the world",
-   "what": "a building with 7 businesses: Coolest McDonald's in the world, Indian Affair restaurant and Bar, Piccolo Cafe and 4 more, on Ruapehu Street",
-   "enter": true
+   "what": "Coolest McDonald's in the world, a visitor centre, on Ruapehu Street"
   },
   {
    "x": 17,
    "y": 19,
    "name": "Farmers",
-   "what": "a building with 7 businesses: Farmers, Indian Delights, KFC and 4 more, on Roberts Street",
-   "enter": true
+   "what": "Farmers, a department store, on Roberts Street"
   },
   {
    "x": 13,
    "y": 15,
    "name": "I Station",
-   "what": "a building with 2 businesses: I Station and Taupō Museum and Art Gallery, on Story Place",
-   "enter": true
+   "what": "I Station, a visitor centre, on Story Place"
   },
   {
    "x": 21,
    "y": 10,
    "name": "Smiths City",
-   "what": "a building with 8 businesses: Smiths City, Incredible India, Chef's Complements and 5 more, on Pāora Hapi Street",
-   "enter": true
+   "what": "Smiths City, a department store, on Ruapehu Street"
   },
   {
    "x": 23,
    "y": 16,
    "name": "Taupō District Council",
-   "what": "a building with 3 businesses: Taupō District Council, Taupo Urban Backpackers and BP, on Te Heuheu Street",
-   "enter": true
+   "what": "Taupō District Council, a council building, on Horomātangi Street"
   },
   {
    "x": 8,
@@ -1778,8 +1811,7 @@
    "x": 18,
    "y": 12,
    "name": "Artofact Gallery",
-   "what": "a building with 10 businesses: Artofact Gallery, Best Kebabs, Coffee Plus and 7 more, on Horomātangi Street",
-   "enter": true
+   "what": "Artofact Gallery, a gallery, on Tongariro Street"
   },
   {
    "x": 29,

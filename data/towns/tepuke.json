@@ -593,7 +593,7 @@
    "x": 23,
    "y": 14,
    "name": "Capitol Cinema",
-   "what": "a building with 2 businesses: Capitol Cinema and Super Liquor, on Jocelyn Street",
+   "what": "Capitol Cinema, a cinema, on Jocelyn Street",
    "enter": true
   },
   {
@@ -613,7 +613,7 @@
    "x": 28,
    "y": 20,
    "name": "Super Clearance",
-   "what": "a building with 4 businesses: Super Clearance, Ella 's Cafe, Subway and 1 more, on Jellicoe Street",
+   "what": "Super Clearance, a supermarket, on Jellicoe Street",
    "enter": true
   },
   {
@@ -632,7 +632,7 @@
    "x": 7,
    "y": 17,
    "name": "Saint Patricks Hall",
-   "what": "Saint Patricks Hall, a community centre, on Queen Street",
+   "what": "Saint Patricks Hall, a community centre, on Beatty Avenue",
    "enter": true
   },
   {
@@ -645,7 +645,7 @@
    "x": 18,
    "y": 22,
    "name": "Te Puke Fire Station",
-   "what": "Te Puke Fire Station, a fire station, on Gilmore Street",
+   "what": "Te Puke Fire Station, a fire station, on Boucher Avenue",
    "enter": true
   },
   {
@@ -693,8 +693,8 @@
   {
    "x": 1,
    "y": 8,
-   "name": "Kingdom Hall",
-   "what": "the Kingdom Hall of Jehovah's Witnesses (in real life it's a little further out; here it's at the edge of the map), on Bainbridge Avenue",
+   "name": "Kingdom Hall, Te Puke",
+   "what": "the Kingdom Hall of Jehovah's Witnesses, Te Puke (in real life it's a little further out; here it's at the edge of the map), on Bainbridge Avenue",
    "enter": true
   },
   {
@@ -721,8 +721,8 @@
   {
    "x": 22,
    "y": 14,
-   "name": "Western Bay of Plenty District Council and Library and 1 more",
-   "what": "a building with 2 businesses: Western Bay of Plenty District Council and Library and Te Puke War Memorial Hall, on Jellicoe Street",
+   "name": "Western Bay of Plenty District Council and Library and 2 more",
+   "what": "a building with 3 businesses: Western Bay of Plenty District Council and Library, Te Puke War Memorial Hall and Super Liquor, on Jellicoe Street",
    "enter": true
   },
   {
@@ -805,8 +805,8 @@
   {
    "x": 28,
    "y": 21,
-   "name": "Westpac",
-   "what": "Westpac, a bank, on Oxford Street",
+   "name": "Westpac and 2 more",
+   "what": "a building with 3 businesses: Westpac, Ella 's Cafe and Subway, on Oxford Street",
    "enter": true
   },
   {
@@ -826,8 +826,8 @@
   {
    "x": 29,
    "y": 21,
-   "name": "Chinese Smorgasbord and 2 more",
-   "what": "a building with 3 businesses: Chinese Smorgasbord, The Orchard Thieves and United Video, on Jellicoe Street",
+   "name": "Chinese Smorgasbord and 3 more",
+   "what": "a building with 4 businesses: Chinese Smorgasbord, The Orchard Thieves, The Bottle-O and 1 more, on Jellicoe Street",
    "enter": true
   },
   {
@@ -985,8 +985,7 @@
    "x": 23,
    "y": 14,
    "name": "Capitol Cinema",
-   "what": "a building with 2 businesses: Capitol Cinema and Super Liquor, on Jocelyn Street",
-   "enter": true
+   "what": "the Capitol Cinema, on Jocelyn Street"
   },
   {
    "x": 40,
@@ -998,15 +997,13 @@
    "x": 25,
    "y": 12,
    "name": "New World",
-   "what": "New World, a supermarket, on Jocelyn Street",
-   "enter": true
+   "what": "New World, a supermarket, on Jocelyn Street"
   },
   {
    "x": 28,
    "y": 20,
    "name": "Super Clearance",
-   "what": "a building with 4 businesses: Super Clearance, Ella 's Cafe, Subway and 1 more, on Jellicoe Street",
-   "enter": true
+   "what": "Super Clearance, a supermarket, on Jellicoe Street"
   },
   {
    "x": 32,
@@ -1024,8 +1021,7 @@
    "x": 7,
    "y": 17,
    "name": "Saint Patricks Hall",
-   "what": "Saint Patricks Hall, a community centre, on Queen Street",
-   "enter": true
+   "what": "Saint Patricks Hall, a community centre, on Beatty Avenue"
   },
   {
    "x": 2,
@@ -1037,29 +1033,25 @@
    "x": 18,
    "y": 22,
    "name": "Te Puke Fire Station",
-   "what": "Te Puke Fire Station, a fire station, on Gilmore Street",
-   "enter": true
+   "what": "Te Puke Fire Station, a fire station, on Boucher Avenue"
   },
   {
    "x": 26,
    "y": 15,
    "name": "Harvest Church",
-   "what": "Harvest Church, a church, on Commerce Lane",
-   "enter": true
+   "what": "Harvest Church, a church, on Commerce Lane"
   },
   {
    "x": 7,
    "y": 19,
    "name": "Saint Patricks Catholic Church",
-   "what": "Saint Patricks Catholic Church, a church, on Queen Street",
-   "enter": true
+   "what": "Saint Patricks Catholic Church, a church, on Queen Street"
   },
   {
    "x": 6,
    "y": 27,
    "name": "Te Puke High School",
-   "what": "Te Puke High School, a school, on Tui Street",
-   "enter": true
+   "what": "Te Puke High School, a school, on Tui Street"
   },
   {
    "x": 28,

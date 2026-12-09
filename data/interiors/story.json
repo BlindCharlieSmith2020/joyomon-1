@@ -1,6 +1,4531 @@
 {
 "town":"story",
-"attribution":"Kingdom Hall positions from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0. Interiors invented for the game.",
-"entrances":[],
-"maps":[]
+"attribution":"Kingdom Hall names and positions from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0. Interiors invented for the game.",
+"entrances":[
+{
+"map":"auckland",
+"x":13,
+"y":3,
+"to":"auckland_kh",
+"index":13,
+"front":[
+13,
+4
+],
+"name":"Kingdom Halls of the Auckland region",
+"what":"a hallway with doors to the 13 Kingdom Halls of the Auckland region"
+},
+{
+"map":"fiordland",
+"x":13,
+"y":3,
+"to":"fiordland_kh",
+"index":0,
+"front":[
+13,
+4
+],
+"name":"Kingdom Hall of Jehovah's Witnesses, Waimate",
+"what":"the Kingdom Hall of Jehovah's Witnesses, Waimate (in real life it's about 271 kilometres from Fiordland; here its door is in town)"
+},
+{
+"map":"kaikoura",
+"x":13,
+"y":3,
+"to":"kaikoura_kh",
+"index":0,
+"front":[
+13,
+4
+],
+"name":"Kingdom Hall of Jehovah's Witnesses, Temuka",
+"what":"the Kingdom Hall of Jehovah's Witnesses, Temuka (in real life it's about 283 kilometres from Kaikōura; here its door is in town)"
+},
+{
+"map":"rakiura",
+"x":13,
+"y":3,
+"to":"rakiura_kh",
+"index":3,
+"front":[
+13,
+4
+],
+"name":"Kingdom Halls of the Rakiura region",
+"what":"a hallway with doors to the 3 Kingdom Halls of the Rakiura region"
+},
+{
+"map":"rotorua",
+"x":13,
+"y":3,
+"to":"rotorua_kh",
+"index":12,
+"front":[
+13,
+4
+],
+"name":"Kingdom Halls of the Rotorua region",
+"what":"a hallway with doors to the 12 Kingdom Halls of the Rotorua region"
+},
+{
+"map":"tongariro",
+"x":13,
+"y":3,
+"to":"tongariro_kh",
+"index":7,
+"front":[
+13,
+4
+],
+"name":"Kingdom Halls of the Tongariro region",
+"what":"a hallway with doors to the 7 Kingdom Halls of the Tongariro region"
+},
+{
+"map":"wellington",
+"x":13,
+"y":3,
+"to":"wellington_kh",
+"index":12,
+"front":[
+13,
+4
+],
+"name":"Kingdom Halls of the Wellington region",
+"what":"a hallway with doors to the 12 Kingdom Halls of the Wellington region"
+},
+{
+"map":"whangarei",
+"x":13,
+"y":3,
+"to":"whangarei_kh",
+"index":0,
+"front":[
+13,
+4
+],
+"name":"Kingdom Hall of Jehovah's Witnesses, Waipapa Road, Waipapa, Kerikeri",
+"what":"the Kingdom Hall of Jehovah's Witnesses, Waipapa Road, Waipapa, Kerikeri (in real life it's about 67 kilometres from Whangārei; here its door is in town)"
+}
+],
+"maps":[
+{
+"id":"auckland_kh_1",
+"name":"Kingdom Hall of Jehovah's Witnesses, 22 Saint Georges Road, Avondale, Whau",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 22 Saint Georges Road, Avondale, Whau, about 8 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":0,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Rawiri",
+"what":"Rawiri, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Rawiri. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Sione",
+"what":"Sione, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_2",
+"name":"Kingdom Hall of Jehovah's Witnesses, Favona, Māngere-Ōtāhuhu",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Favona, Māngere-Ōtāhuhu, about 12 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":1,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ana",
+"what":"Ana, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ana. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Wei",
+"what":"Wei, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_3",
+"name":"Kingdom Hall of Jehovah's Witnesses, 3 Hepburn Street, Freemans Bay, Auckland",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 3 Hepburn Street, Freemans Bay, Auckland, about 2 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":2,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Arjun",
+"what":"Arjun, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Arjun. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jack",
+"what":"Jack, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_4",
+"name":"Kingdom Hall of Jehovah's Witnesses, 9 Glenview Road, Glen Eden, Waitākere Ranges",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 9 Glenview Road, Glen Eden, Waitākere Ranges, about 12 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":3,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ruby",
+"what":"Ruby, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ruby. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tui",
+"what":"Tui, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_5",
+"name":"Kingdom Hall of Jehovah's Witnesses, Golflands, Howick",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Golflands, Howick, about 16 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":4,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ngaire. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Leilani",
+"what":"Leilani, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_6",
+"name":"Kingdom Hall of Jehovah's Witnesses, Ostend, Waiheke",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Ostend, Waiheke, about 26 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":5,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Charlotte",
+"what":"Charlotte, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Charlotte. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Liam",
+"what":"Liam, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_7",
+"name":"Kingdom Hall of Jehovah's Witnesses, Panmure, Maungakiekie-Tāmaki",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Panmure, Maungakiekie-Tāmaki, about 9 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":6,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Jin",
+"what":"Jin, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Jin. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_8",
+"name":"Assembly Hall of Jehovah's Witnesses, Papakura",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a big, calm assembly hall, with long rows of padded seats facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Papakura, about 29 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":7,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Leilani",
+"what":"Leilani, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Leilani. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tevita",
+"what":"Tevita, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_9",
+"name":"Kingdom Hall of Jehovah's Witnesses, Stanmore Bay, Hibiscus and Bays",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Stanmore Bay, Hibiscus and Bays, about 25 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":8,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Sophie. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_10",
+"name":"Kingdom Hall of Jehovah's Witnesses, Thames",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Thames, about 77 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":9,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ngaire. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Leilani",
+"what":"Leilani, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_11",
+"name":"Kingdom Hall of Jehovah's Witnesses, Unsworth Heights, Upper Harbour",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Unsworth Heights, Upper Harbour, about 10 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":10,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mere",
+"what":"Mere, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mere. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ruby",
+"what":"Ruby, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_12",
+"name":"Kingdom Hall of Jehovah's Witnesses, Waiuku, Franklin",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Waiuku, Franklin, about 45 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":11,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Daniel. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Sophie",
+"what":"Sophie, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh_13",
+"name":"Kingdom Hall of Jehovah's Witnesses, Westgate, Henderson-Massey",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Westgate, Henderson-Massey, about 14 kilometres away.",
+"warps":[
+{
+"to":"auckland_kh",
+"index":12,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Hemi. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"auckland_kh",
+"name":"Kingdom Halls of the Auckland region",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"carpet",
+"music":"mus_auckland",
+"amb":"amb_indoor",
+"town":"auckland",
+"intro":"A quiet carpeted hallway with a door for each of the 13 Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away. Walking away from the way out, the doors on your left are: Kingdom Hall, 22 Saint Georges Road, Avondale, Whau, Kingdom Hall, 3 Hepburn Street, Freemans Bay, Auckland, Kingdom Hall, Golflands, Howick, Kingdom Hall, Panmure, Maungakiekie-Tāmaki, Kingdom Hall, Stanmore Bay, Hibiscus and Bays, Kingdom Hall, Unsworth Heights, Upper Harbour and Kingdom Hall, Westgate, Henderson-Massey. On your right: Kingdom Hall, Favona, Māngere-Ōtāhuhu, Kingdom Hall, 9 Glenview Road, Glen Eden, Waitākere Ranges, Kingdom Hall, Ostend, Waiheke, Assembly Hall, Papakura, Kingdom Hall, Thames and Kingdom Hall, Waiuku, Franklin. The way out is at the end you came in.",
+"warps":[
+{
+"to":"auckland_kh_1",
+"index":0,
+"name":"Kingdom Hall, 22 Saint Georges Road, Avondale, Whau"
+},
+{
+"to":"auckland_kh_2",
+"index":0,
+"name":"Kingdom Hall, Favona, Māngere-Ōtāhuhu"
+},
+{
+"to":"auckland_kh_3",
+"index":0,
+"name":"Kingdom Hall, 3 Hepburn Street, Freemans Bay, Auckland"
+},
+{
+"to":"auckland_kh_4",
+"index":0,
+"name":"Kingdom Hall, 9 Glenview Road, Glen Eden, Waitākere Ranges"
+},
+{
+"to":"auckland_kh_5",
+"index":0,
+"name":"Kingdom Hall, Golflands, Howick"
+},
+{
+"to":"auckland_kh_6",
+"index":0,
+"name":"Kingdom Hall, Ostend, Waiheke"
+},
+{
+"to":"auckland_kh_7",
+"index":0,
+"name":"Kingdom Hall, Panmure, Maungakiekie-Tāmaki"
+},
+{
+"to":"auckland_kh_8",
+"index":0,
+"name":"Assembly Hall, Papakura"
+},
+{
+"to":"auckland_kh_9",
+"index":0,
+"name":"Kingdom Hall, Stanmore Bay, Hibiscus and Bays"
+},
+{
+"to":"auckland_kh_10",
+"index":0,
+"name":"Kingdom Hall, Thames"
+},
+{
+"to":"auckland_kh_11",
+"index":0,
+"name":"Kingdom Hall, Unsworth Heights, Upper Harbour"
+},
+{
+"to":"auckland_kh_12",
+"index":0,
+"name":"Kingdom Hall, Waiuku, Franklin"
+},
+{
+"to":"auckland_kh_13",
+"index":0,
+"name":"Kingdom Hall, Westgate, Henderson-Massey"
+},
+{
+"to":"auckland",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"fiordland_kh",
+"name":"Kingdom Hall of Jehovah's Witnesses, Waimate",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_fiordland",
+"amb":"amb_indoor",
+"town":"fiordland",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Waimate, about 271 kilometres away.",
+"warps":[
+{
+"to":"fiordland",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{
+"1":{
+"name":"Lucas",
+"what":"Lucas, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Lucas. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hana",
+"what":"Hana, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"kaikoura_kh",
+"name":"Kingdom Hall of Jehovah's Witnesses, Temuka",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_kaikoura",
+"amb":"amb_indoor",
+"town":"kaikoura",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Temuka, about 283 kilometres away.",
+"warps":[
+{
+"to":"kaikoura",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{
+"1":{
+"name":"Grace",
+"what":"Grace, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Grace. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tama",
+"what":"Tama, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rakiura_kh_1",
+"name":"Kingdom Hall of Jehovah's Witnesses, 72-74 Gormack Street, Balclutha",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rakiura",
+"amb":"amb_indoor",
+"town":"rakiura",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 72-74 Gormack Street, Balclutha, about 144 kilometres away.",
+"warps":[
+{
+"to":"rakiura_kh",
+"index":0,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Hemi. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rakiura_kh_2",
+"name":"Kingdom Hall of Jehovah's Witnesses, Dunedin Central, Dunedin",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rakiura",
+"amb":"amb_indoor",
+"town":"rakiura",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Dunedin Central, Dunedin, about 213 kilometres away.",
+"warps":[
+{
+"to":"rakiura_kh",
+"index":1,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mia",
+"what":"Mia, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mia. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Rawiri",
+"what":"Rawiri, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rakiura_kh_3",
+"name":"Kingdom Hall of Jehovah's Witnesses, Mosgiel",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rakiura",
+"amb":"amb_indoor",
+"town":"rakiura",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Mosgiel, about 205 kilometres away.",
+"warps":[
+{
+"to":"rakiura_kh",
+"index":2,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Sophie. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rakiura_kh",
+"name":"Kingdom Halls of the Rakiura region",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"carpet",
+"music":"mus_rakiura",
+"amb":"amb_indoor",
+"town":"rakiura",
+"intro":"A quiet carpeted hallway with a door for each of the 3 Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away. Walking away from the way out, the doors on your left are: Kingdom Hall, 72-74 Gormack Street, Balclutha and Kingdom Hall, Mosgiel. On your right: Kingdom Hall, Dunedin Central, Dunedin. The way out is at the end you came in.",
+"warps":[
+{
+"to":"rakiura_kh_1",
+"index":0,
+"name":"Kingdom Hall, 72-74 Gormack Street, Balclutha"
+},
+{
+"to":"rakiura_kh_2",
+"index":0,
+"name":"Kingdom Hall, Dunedin Central, Dunedin"
+},
+{
+"to":"rakiura_kh_3",
+"index":0,
+"name":"Kingdom Hall, Mosgiel"
+},
+{
+"to":"rakiura",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"rotorua_kh_1",
+"name":"Kingdom Hall of Jehovah's Witnesses, Awatapu, Whakatāne",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Awatapu, Whakatāne, about 66 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":0,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Sione",
+"what":"Sione, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Sione. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_2",
+"name":"Kingdom Hall of Jehovah's Witnesses, 27 Pukeroa Road, Chedworth, Hamilton",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 27 Pukeroa Road, Chedworth, Hamilton, about 94 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":1,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Anahera",
+"what":"Anahera, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Anahera. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Arjun",
+"what":"Arjun, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_3",
+"name":"Kingdom Hall of Jehovah's Witnesses, Fairy Springs, Rotorua",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Fairy Springs, Rotorua, about 3 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":2,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Emma. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Isla",
+"what":"Isla, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_4",
+"name":"Kingdom Hall of Jehovah's Witnesses, 157 Park Road, Katikati",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 157 Park Road, Katikati, about 72 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":3,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Hemi. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_5",
+"name":"Kingdom Hall of Jehovah's Witnesses, Kawerau District",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Kawerau District, about 38 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":4,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ruby",
+"what":"Ruby, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ruby. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tui",
+"what":"Tui, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_6",
+"name":"Kingdom Hall of Jehovah's Witnesses, Morrinsville",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Morrinsville, about 82 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":5,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mei",
+"what":"Mei, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mei. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Aroha",
+"what":"Aroha, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_7",
+"name":"Kingdom Hall of Jehovah's Witnesses, Nawton, Hamilton City",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Nawton, Hamilton City, about 96 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":6,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Emma. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Isla",
+"what":"Isla, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_8",
+"name":"Kingdom Hall of Jehovah's Witnesses, Putāruru",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Putāruru, about 42 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":7,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Liam",
+"what":"Liam, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Liam. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Priya",
+"what":"Priya, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_9",
+"name":"Kingdom Hall of Jehovah's Witnesses, Pāpāmoa Beach, Pāpāmoa",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Pāpāmoa Beach, Pāpāmoa, about 49 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":8,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mere",
+"what":"Mere, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mere. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ruby",
+"what":"Ruby, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_10",
+"name":"Kingdom Hall of Jehovah's Witnesses, Te Aroha",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Te Aroha, about 83 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":9,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Sophie. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_11",
+"name":"Kingdom Hall of Jehovah's Witnesses, Tokoroa",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Tokoroa, about 35 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":10,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Sophie. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh_12",
+"name":"Kingdom Hall of Jehovah's Witnesses, Waihī",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Waihī, about 90 kilometres away.",
+"warps":[
+{
+"to":"rotorua_kh",
+"index":11,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Liam",
+"what":"Liam, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Liam. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Priya",
+"what":"Priya, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"rotorua_kh",
+"name":"Kingdom Halls of the Rotorua region",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"##E##"
+],
+"ground":"carpet",
+"music":"mus_rotorua",
+"amb":"amb_indoor",
+"town":"rotorua",
+"intro":"A quiet carpeted hallway with a door for each of the 12 Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away. Walking away from the way out, the doors on your left are: Kingdom Hall, Awatapu, Whakatāne, Kingdom Hall, Fairy Springs, Rotorua, Kingdom Hall, Kawerau District, Kingdom Hall, Nawton, Hamilton City, Kingdom Hall, Pāpāmoa Beach, Pāpāmoa and Kingdom Hall, Tokoroa. On your right: Kingdom Hall, 27 Pukeroa Road, Chedworth, Hamilton, Kingdom Hall, 157 Park Road, Katikati, Kingdom Hall, Morrinsville, Kingdom Hall, Putāruru, Kingdom Hall, Te Aroha and Kingdom Hall, Waihī. The way out is at the end you came in.",
+"warps":[
+{
+"to":"rotorua_kh_1",
+"index":0,
+"name":"Kingdom Hall, Awatapu, Whakatāne"
+},
+{
+"to":"rotorua_kh_2",
+"index":0,
+"name":"Kingdom Hall, 27 Pukeroa Road, Chedworth, Hamilton"
+},
+{
+"to":"rotorua_kh_3",
+"index":0,
+"name":"Kingdom Hall, Fairy Springs, Rotorua"
+},
+{
+"to":"rotorua_kh_4",
+"index":0,
+"name":"Kingdom Hall, 157 Park Road, Katikati"
+},
+{
+"to":"rotorua_kh_5",
+"index":0,
+"name":"Kingdom Hall, Kawerau District"
+},
+{
+"to":"rotorua_kh_6",
+"index":0,
+"name":"Kingdom Hall, Morrinsville"
+},
+{
+"to":"rotorua_kh_7",
+"index":0,
+"name":"Kingdom Hall, Nawton, Hamilton City"
+},
+{
+"to":"rotorua_kh_8",
+"index":0,
+"name":"Kingdom Hall, Putāruru"
+},
+{
+"to":"rotorua_kh_9",
+"index":0,
+"name":"Kingdom Hall, Pāpāmoa Beach, Pāpāmoa"
+},
+{
+"to":"rotorua_kh_10",
+"index":0,
+"name":"Kingdom Hall, Te Aroha"
+},
+{
+"to":"rotorua_kh_11",
+"index":0,
+"name":"Kingdom Hall, Tokoroa"
+},
+{
+"to":"rotorua_kh_12",
+"index":0,
+"name":"Kingdom Hall, Waihī"
+},
+{
+"to":"rotorua",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"tongariro_kh_1",
+"name":"Kingdom Hall of Jehovah's Witnesses, Mahora, Hastings",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Mahora, Hastings, about 114 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":0,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Tevita",
+"what":"Tevita, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Tevita. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ngaire",
+"what":"Ngaire, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_2",
+"name":"Kingdom Hall of Jehovah's Witnesses, Ohakune",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Ohakune, about 59 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":1,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Jin",
+"what":"Jin, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Jin. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_3",
+"name":"Kingdom Hall of Jehovah's Witnesses, 35 Wycliffe Street, Onekawa, Napier City",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 35 Wycliffe Street, Onekawa, Napier City, about 110 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":2,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Hemi. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_4",
+"name":"Kingdom Hall of Jehovah's Witnesses, Saint Johns Hill, Whanganui",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Saint Johns Hill, Whanganui, about 123 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":3,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Losa",
+"what":"Losa, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Losa. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Lucas",
+"what":"Lucas, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_5",
+"name":"Kingdom Hall of Jehovah's Witnesses, Te Kūiti",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Te Kūiti, about 91 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":4,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mia",
+"what":"Mia, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mia. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Rawiri",
+"what":"Rawiri, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_6",
+"name":"Kingdom Hall of Jehovah's Witnesses, Tūrangi",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":5,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Charlotte",
+"what":"Charlotte, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Charlotte. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Liam",
+"what":"Liam, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh_7",
+"name":"Kingdom Hall of Jehovah's Witnesses, 8 Mclean Street, Wairoa",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 8 Mclean Street, Wairoa, about 140 kilometres away.",
+"warps":[
+{
+"to":"tongariro_kh",
+"index":6,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Raj",
+"what":"Raj, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Raj. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kahu",
+"what":"Kahu, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tongariro_kh",
+"name":"Kingdom Halls of the Tongariro region",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"carpet",
+"music":"mus_tongariro",
+"amb":"amb_indoor",
+"town":"tongariro",
+"intro":"A quiet carpeted hallway with a door for each of the 7 Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away. Walking away from the way out, the doors on your left are: Kingdom Hall, Mahora, Hastings, Kingdom Hall, 35 Wycliffe Street, Onekawa, Napier City, Kingdom Hall, Te Kūiti and Kingdom Hall, 8 Mclean Street, Wairoa. On your right: Kingdom Hall, Ohakune, Kingdom Hall, Saint Johns Hill, Whanganui and Kingdom Hall, Tūrangi. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tongariro_kh_1",
+"index":0,
+"name":"Kingdom Hall, Mahora, Hastings"
+},
+{
+"to":"tongariro_kh_2",
+"index":0,
+"name":"Kingdom Hall, Ohakune"
+},
+{
+"to":"tongariro_kh_3",
+"index":0,
+"name":"Kingdom Hall, 35 Wycliffe Street, Onekawa, Napier City"
+},
+{
+"to":"tongariro_kh_4",
+"index":0,
+"name":"Kingdom Hall, Saint Johns Hill, Whanganui"
+},
+{
+"to":"tongariro_kh_5",
+"index":0,
+"name":"Kingdom Hall, Te Kūiti"
+},
+{
+"to":"tongariro_kh_6",
+"index":0,
+"name":"Kingdom Hall, Tūrangi"
+},
+{
+"to":"tongariro_kh_7",
+"index":0,
+"name":"Kingdom Hall, 8 Mclean Street, Wairoa"
+},
+{
+"to":"tongariro",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"wellington_kh_1",
+"name":"Kingdom Hall of Jehovah's Witnesses, 142 Fitzherbert Street, Featherston",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 142 Fitzherbert Street, Featherston, about 50 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":0,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Charlotte",
+"what":"Charlotte, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Charlotte. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Liam",
+"what":"Liam, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_2",
+"name":"Kingdom Hall of Jehovah's Witnesses, 97-99 Beattie Street, Feilding",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 97-99 Beattie Street, Feilding, about 135 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":1,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Mei",
+"what":"Mei, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Mei. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Aroha",
+"what":"Aroha, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_3",
+"name":"Kingdom Hall of Jehovah's Witnesses, 27 Tacy Street, Kilbirnie, Wellington",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 27 Tacy Street, Kilbirnie, Wellington, about 4 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":2,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Losa",
+"what":"Losa, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Losa. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Lucas",
+"what":"Lucas, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_4",
+"name":"Kingdom Hall of Jehovah's Witnesses, 7 College Street, Motueka",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 7 College Street, Motueka, about 150 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":3,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Isla",
+"what":"Isla, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Isla. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kiri",
+"what":"Kiri, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_5",
+"name":"Kingdom Hall of Jehovah's Witnesses, Naenae, Lower Hutt",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Naenae, Lower Hutt, about 18 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":4,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Tevita",
+"what":"Tevita, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Tevita. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ngaire",
+"what":"Ngaire, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_6",
+"name":"Kingdom Hall of Jehovah's Witnesses, 97 Newlands Road, Newlands, Wellington",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 97 Newlands Road, Newlands, Wellington, about 7 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":5,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Raj",
+"what":"Raj, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Raj. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kahu",
+"what":"Kahu, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_7",
+"name":"Kingdom Hall of Jehovah's Witnesses, Pahiatua",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Pahiatua, about 128 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":6,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Liam",
+"what":"Liam, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Liam. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Priya",
+"what":"Priya, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_8",
+"name":"Kingdom Hall of Jehovah's Witnesses, Palmerston North Central, Palmerston North",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Palmerston North Central, Palmerston North, about 125 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":7,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Isla",
+"what":"Isla, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Isla. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kiri",
+"what":"Kiri, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_9",
+"name":"Kingdom Hall of Jehovah's Witnesses, Picton",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Picton, about 64 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":8,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Jin",
+"what":"Jin, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Jin. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_10",
+"name":"Kingdom Hall of Jehovah's Witnesses, 14 Kivell Street, Rānui, Porirua",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 14 Kivell Street, Rānui, Porirua, about 17 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":9,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ben",
+"what":"Ben, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ben. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hoani",
+"what":"Hoani, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_11",
+"name":"Kingdom Hall of Jehovah's Witnesses, Solway",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Solway, about 79 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":10,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Hoani",
+"what":"Hoani, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Hoani. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Noah",
+"what":"Noah, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh_12",
+"name":"Kingdom Hall of Jehovah's Witnesses, 249 Mill Road, Ōtaki",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at 249 Mill Road, Ōtaki, about 66 kilometres away.",
+"warps":[
+{
+"to":"wellington_kh",
+"index":11,
+"name":"the door back to the hallway"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Ngaire. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Leilani",
+"what":"Leilani, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"wellington_kh",
+"name":"Kingdom Halls of the Wellington region",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"##E##"
+],
+"ground":"carpet",
+"music":"mus_wellington",
+"amb":"amb_indoor",
+"town":"wellington",
+"intro":"A quiet carpeted hallway with a door for each of the 12 Kingdom Halls in this part of the country. In real life they're spread around the region; here they're all a short walk away. Walking away from the way out, the doors on your left are: Kingdom Hall, 142 Fitzherbert Street, Featherston, Kingdom Hall, 27 Tacy Street, Kilbirnie, Wellington, Kingdom Hall, Naenae, Lower Hutt, Kingdom Hall, Pahiatua, Kingdom Hall, Picton and Kingdom Hall, Solway. On your right: Kingdom Hall, 97-99 Beattie Street, Feilding, Kingdom Hall, 7 College Street, Motueka, Kingdom Hall, 97 Newlands Road, Newlands, Wellington, Kingdom Hall, Palmerston North Central, Palmerston North, Kingdom Hall, 14 Kivell Street, Rānui, Porirua and Kingdom Hall, 249 Mill Road, Ōtaki. The way out is at the end you came in.",
+"warps":[
+{
+"to":"wellington_kh_1",
+"index":0,
+"name":"Kingdom Hall, 142 Fitzherbert Street, Featherston"
+},
+{
+"to":"wellington_kh_2",
+"index":0,
+"name":"Kingdom Hall, 97-99 Beattie Street, Feilding"
+},
+{
+"to":"wellington_kh_3",
+"index":0,
+"name":"Kingdom Hall, 27 Tacy Street, Kilbirnie, Wellington"
+},
+{
+"to":"wellington_kh_4",
+"index":0,
+"name":"Kingdom Hall, 7 College Street, Motueka"
+},
+{
+"to":"wellington_kh_5",
+"index":0,
+"name":"Kingdom Hall, Naenae, Lower Hutt"
+},
+{
+"to":"wellington_kh_6",
+"index":0,
+"name":"Kingdom Hall, 97 Newlands Road, Newlands, Wellington"
+},
+{
+"to":"wellington_kh_7",
+"index":0,
+"name":"Kingdom Hall, Pahiatua"
+},
+{
+"to":"wellington_kh_8",
+"index":0,
+"name":"Kingdom Hall, Palmerston North Central, Palmerston North"
+},
+{
+"to":"wellington_kh_9",
+"index":0,
+"name":"Kingdom Hall, Picton"
+},
+{
+"to":"wellington_kh_10",
+"index":0,
+"name":"Kingdom Hall, 14 Kivell Street, Rānui, Porirua"
+},
+{
+"to":"wellington_kh_11",
+"index":0,
+"name":"Kingdom Hall, Solway"
+},
+{
+"to":"wellington_kh_12",
+"index":0,
+"name":"Kingdom Hall, 249 Mill Road, Ōtaki"
+},
+{
+"to":"wellington",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"whangarei_kh",
+"name":"Kingdom Hall of Jehovah's Witnesses, Waipapa Road, Waipapa, Kerikeri",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you. In real life this hall is at Waipapa Road, Waipapa, Kerikeri, about 67 kilometres away.",
+"warps":[
+{
+"to":"whangarei",
+"at":[
+13,
+4
+],
+"name":"the door out to the street"
+}
+],
+"npcs":{
+"1":{
+"name":"Grace",
+"what":"Grace, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Grace. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tama",
+"what":"Tama, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+}
+]
 }

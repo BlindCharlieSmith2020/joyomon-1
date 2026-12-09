@@ -17,9 +17,9 @@
   "hhhrrrrrrYr\"\",\"\"hrhhrrrrrrYhhhhhhrhhhhrYhhhh",
   "hhrrhrhhrrrr,\"\",\"rrrrrrrYrrrhhhhYrrhrYrrrrhh",
   "hrrrrrrrhrrr\"\",\"rhrrrrrrrrrrrrrrYrrhrYrrrrhh",
-  "hhrrrrrrrhrr\",\"\"rYhhrYhhYrrhrhrrrrrrrrrrrrrh",
-  "hhhhhhhhhhhr,\"YrrrhYrYrrrrrrr\"rhhrhhhhrhhhhh",
-  "hhhhhhhhhhhrr\"YrYrYYrYYYYrhrrrhhhrhhhhrhhhhh",
+  "hhrrrrrrrhrr\",\"\"rYhYrYYYYrrhrhrrrrrrrrrrrrrh",
+  "hhhhhhhhhhhr,\"YrrrYYrYrrrrrrr\"rhhrhhhhrhhhhh",
+  "hhhhhhhhhhhrr\"YrYrYYrYYYYrYrrrhhhrhhhhrhhhhh",
   "hhhhhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrhhrhhhhh",
   "hhhhrhhhhhrrrr\"rYYYYr2YrYrYrrYhhhrhrrrrrhhhh",
   "hrrhrrrrrrrhhrrrYhhYrrrrrrYYrrrhhrhhhhrhhhhh",
@@ -1153,14 +1153,14 @@
    "x": 19,
    "y": 20,
    "name": "Christ Church Cathedral",
-   "what": "a building with 10 businesses: Christ Church Cathedral, Nelson Women's Club, Culture Beer House and 7 more, on Selwyn Place",
+   "what": "Christ Church Cathedral, a church, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 21,
    "y": 20,
    "name": "Nelson Provincial Museum",
-   "what": "a building with 10 businesses: Nelson Provincial Museum, Matthews Sports Vision, Nelson Club and 7 more, on Selwyn Place",
+   "what": "Nelson Provincial Museum, a museum, on Trafalgar Street",
    "enter": true
   },
   {
@@ -1180,14 +1180,14 @@
    "x": 16,
    "y": 18,
    "name": "Asian Food Store",
-   "what": "a building with 10 businesses: Asian Food Store, Aspire Church, The Refinery ArtSpace and 7 more, on Hardy Street",
+   "what": "Asian Food Store, a supermarket, on Rutherford Street",
    "enter": true
   },
   {
    "x": 18,
    "y": 18,
    "name": "CJ Asian Supermarket",
-   "what": "a building with 10 businesses: CJ Asian Supermarket, Still Point Acupuncture, Cook's Corner and 7 more, on Hardy Street",
+   "what": "CJ Asian Supermarket, a supermarket, on Hardy Street",
    "enter": true
   },
   {
@@ -1208,21 +1208,21 @@
    "x": 21,
    "y": 10,
    "name": "DOC Whakatū / Nelson Visitor Centre",
-   "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Halifax Street",
+   "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 14,
    "name": "Farmers",
-   "what": "a building with 10 businesses: Farmers, Auroratech Backpackers, Westpac and 7 more, on Bridge Street",
+   "what": "Farmers, a department store, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 5,
    "y": 22,
    "name": "Harvey Norman",
-   "what": "a building with 2 businesses: Harvey Norman and Resene, on Saint Vincent Street",
+   "what": "Harvey Norman, a department store, on Saint Vincent Street",
    "enter": true
   },
   {
@@ -1235,21 +1235,21 @@
    "x": 21,
    "y": 8,
    "name": "Trafalgar Street Hall",
-   "what": "Trafalgar Street Hall, a council building, on Grove Street",
+   "what": "Trafalgar Street Hall, a council building, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 12,
    "name": "Arty Nelson Gallery",
-   "what": "a building with 10 businesses: Arty Nelson Gallery, Porter Rheumatology, Miki D's Gym and 7 more, on Halifax Street",
+   "what": "Arty Nelson Gallery, a gallery, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 10,
    "name": "Bill Burke Gallery",
-   "what": "a building with 3 businesses: Bill Burke Gallery, Bliss and Suzuki, on Halifax Street",
+   "what": "Bill Burke Gallery, a gallery, on Ajax Avenue",
    "enter": true
   },
   {
@@ -1311,8 +1311,8 @@
   {
    "x": 13,
    "y": 18,
-   "name": "Big Save Furniture and 3 more",
-   "what": "a building with 4 businesses: Big Save Furniture, Pizza Hut, Ima Asian Spa and 1 more, on Hardy Street",
+   "name": "Big Save Furniture and 9 more",
+   "what": "a building with 10 businesses: Big Save Furniture, Lone Star, Pizza Hut and 7 more, on Hardy Street",
    "enter": true
   },
   {
@@ -1354,7 +1354,7 @@
    "x": 17,
    "y": 18,
    "name": "Jaycar - Nelson Electronics and 9 more",
-   "what": "a building with 10 businesses: Jaycar - Nelson Electronics, Hot Clay Gallery, Haven Health Collective and 7 more, on Hardy Street",
+   "what": "a building with 10 businesses: Jaycar - Nelson Electronics, Hot Clay Gallery, Aspire Church and 7 more, on Hardy Street",
    "enter": true
   },
   {
@@ -1395,8 +1395,8 @@
   {
    "x": 17,
    "y": 12,
-   "name": "SaveMore and 4 more",
-   "what": "a building with 5 businesses: SaveMore, Craft Beer Depot, Call a geek and 2 more, on Halifax Street",
+   "name": "SaveMore and 6 more",
+   "what": "a building with 7 businesses: SaveMore, Craft Beer Depot, Call a geek and 4 more, on Halifax Street",
    "enter": true
   },
   {
@@ -1417,7 +1417,7 @@
    "x": 22,
    "y": 18,
    "name": "Two Dollars Things and 9 more",
-   "what": "a building with 10 businesses: Two Dollars Things, Kiwibank, Mailboxes + Parcel Collection and 7 more, on Hardy Street",
+   "what": "a building with 10 businesses: Two Dollars Things, The Chiro Pad, Kiwibank and 7 more, on Hardy Street",
    "enter": true
   },
   {
@@ -1451,8 +1451,8 @@
   {
    "x": 24,
    "y": 22,
-   "name": "Boost Your Learning and 6 more",
-   "what": "a building with 7 businesses: Boost Your Learning, Sports Therapy, Broccoli Row Café and 4 more, on Nile Street",
+   "name": "Boost Your Learning and 9 more",
+   "what": "a building with 10 businesses: Boost Your Learning, Saint Johns in the City, Sports Therapy and 7 more, on Nile Street",
    "enter": true
   },
   {
@@ -1472,8 +1472,8 @@
   {
    "x": 17,
    "y": 22,
-   "name": "Flamedaisy Glass Design and 7 more",
-   "what": "a building with 8 businesses: Flamedaisy Glass Design, Rutherford Hotel, Atom Café and 5 more, on Nile Street West",
+   "name": "Flamedaisy Glass Design and 9 more",
+   "what": "a building with 10 businesses: Flamedaisy Glass Design, Rutherford Hotel, Atom Café and 7 more, on Nile Street West",
    "enter": true
   },
   {
@@ -1507,8 +1507,8 @@
   {
    "x": 22,
    "y": 24,
-   "name": "Nelson Centre of Musical Arts",
-   "what": "Nelson Centre of Musical Arts, a music school, on Nile Street",
+   "name": "Nelson Centre of Musical Arts and 1 more",
+   "what": "a building with 2 businesses: Nelson Centre of Musical Arts and The Inn Between, on Nile Street",
    "enter": true
   },
   {
@@ -1522,7 +1522,7 @@
    "x": 17,
    "y": 20,
    "name": "Nelson English Centre and 9 more",
-   "what": "a building with 10 businesses: Nelson English Centre, Back Alley Cafe, East St Cafe and 7 more, on Selwyn Place",
+   "what": "a building with 10 businesses: Nelson English Centre, Nelson Club, Back Alley Cafe and 7 more, on Selwyn Place",
    "enter": true
   },
   {
@@ -1535,8 +1535,8 @@
   {
    "x": 16,
    "y": 12,
-   "name": "Parker Gallery and 1 more",
-   "what": "a building with 2 businesses: Parker Gallery and Hattie's Cafe, on Halifax Street",
+   "name": "Parker Gallery and 3 more",
+   "what": "a building with 4 businesses: Parker Gallery, Hattie's Cafe, Zink and 1 more, on Halifax Street",
    "enter": true
   },
   {
@@ -1550,7 +1550,7 @@
    "x": 17,
    "y": 14,
    "name": "Quiet Dog Gallery and 9 more",
-   "what": "a building with 10 businesses: Quiet Dog Gallery, Noel Leeming, One NZ and 7 more, on Bridge Street",
+   "what": "a building with 10 businesses: Quiet Dog Gallery, Jewel Beetle, Lincraft and 7 more, on Bridge Street",
    "enter": true
   },
   {
@@ -1564,7 +1564,7 @@
    "x": 22,
    "y": 12,
    "name": "The Gallery and 9 more",
-   "what": "a building with 10 businesses: The Gallery, Quin Dental, Southern Rehab and 7 more, on New Street",
+   "what": "a building with 10 businesses: The Gallery, Porter Rheumatology, Quin Dental and 7 more, on New Street",
    "enter": true
   },
   {
@@ -1591,8 +1591,8 @@
   {
    "x": 27,
    "y": 16,
-   "name": "Nelson Courthouse and 4 more",
-   "what": "a building with 5 businesses: Nelson Courthouse, Harley Street Medical, Benjamin Black Goldsmith and 2 more, on Bridge Street",
+   "name": "Nelson Courthouse and 7 more",
+   "what": "a building with 8 businesses: Nelson Courthouse, Harley Street Medical, Benjamin Black Goldsmith and 5 more, on Bridge Street",
    "enter": true
   },
   {
@@ -1613,7 +1613,7 @@
    "x": 19,
    "y": 13,
    "name": "State Cinemas and 9 more",
-   "what": "a building with 10 businesses: State Cinemas, NBS, SBS Bank and 7 more, on Trafalgar Street",
+   "what": "a building with 10 businesses: State Cinemas, Auroratech Backpackers, Miki D's Gym and 7 more, on Trafalgar Street",
    "enter": true
   },
   {
@@ -1647,8 +1647,8 @@
   {
    "x": 17,
    "y": 24,
-   "name": "Bay Audiology and 3 more",
-   "what": "a building with 4 businesses: Bay Audiology, Dr L.W. Hornbeck, INP Medical Clinic and 1 more, on Nile Street West",
+   "name": "Bay Audiology and 4 more",
+   "what": "a building with 5 businesses: Bay Audiology, Dr L.W. Hornbeck, INP Medical Clinic and 2 more, on Nile Street West",
    "enter": true
   },
   {
@@ -1669,7 +1669,7 @@
    "x": 23,
    "y": 17,
    "name": "Chiropractic Life Nelson and 9 more",
-   "what": "a building with 10 businesses: Chiropractic Life Nelson, Rome, The Indian Cafe and 7 more, on Alma Street",
+   "what": "a building with 10 businesses: Chiropractic Life Nelson, Mama San, Mango and 7 more, on Alma Street",
    "enter": true
   },
   {
@@ -1682,22 +1682,22 @@
   {
    "x": 16,
    "y": 20,
-   "name": "Dr Lee, K. Im and 8 more",
-   "what": "a building with 9 businesses: Dr Lee, K. Im, Mr Music, Newton's Paints & Crafts and 6 more, on Selwyn Place",
+   "name": "Dr Lee, K. Im and 9 more",
+   "what": "a building with 10 businesses: Dr Lee, K. Im, Tern Coffee House, Tong Tara Thai Restaurant and 7 more, on Selwyn Place",
    "enter": true
   },
   {
    "x": 27,
    "y": 18,
-   "name": "Dr Nick Anticich and 6 more",
-   "what": "a building with 7 businesses: Dr Nick Anticich, Nelson Orthopaedic Group, Nelson Care Chemist and 4 more, on Hardy Street",
+   "name": "Dr Nick Anticich and 9 more",
+   "what": "a building with 10 businesses: Dr Nick Anticich, Nelson Orthopaedic Group, Nelson Care Chemist and 7 more, on Hardy Street",
    "enter": true
   },
   {
    "x": 19,
    "y": 18,
    "name": "Equilibrium and 9 more",
-   "what": "a building with 10 businesses: Equilibrium, ASB Bank, Devon's Bakery and 7 more, on Hardy Street",
+   "what": "a building with 10 businesses: Equilibrium, Still Point Acupuncture, ASB Bank and 7 more, on Hardy Street",
    "enter": true
   },
   {
@@ -1711,14 +1711,14 @@
    "x": 18,
    "y": 16,
    "name": "Gentle Dentle and 9 more",
-   "what": "a building with 10 businesses: Gentle Dentle, Tasty Tucker - Bakery & Cafe, 68 Lashes and Nails and 7 more, on Bridge Street",
+   "what": "a building with 10 businesses: Gentle Dentle, Safari Treats, Sushi House and 7 more, on Bridge Street",
    "enter": true
   },
   {
    "x": 23,
    "y": 10,
-   "name": "Harrington Eyecare",
-   "what": "Harrington Eyecare, an optometrist, on Halifax Street",
+   "name": "Harrington Eyecare and 1 more",
+   "what": "a building with 2 businesses: Harrington Eyecare and Bliss, on Halifax Street",
    "enter": true
   },
   {
@@ -1731,29 +1731,36 @@
   {
    "x": 18,
    "y": 12,
-   "name": "Impact Christian Church Assembly of God and 5 more",
-   "what": "a building with 6 businesses: Impact Christian Church Assembly of God, Halifax Cafe, Kathmandu and 3 more, on Halifax Street",
+   "name": "Impact Christian Church Assembly of God and 9 more",
+   "what": "a building with 10 businesses: Impact Christian Church Assembly of God, Halifax Cafe, Kathmandu and 7 more, on Halifax Street",
    "enter": true
   },
   {
    "x": 15,
    "y": 20,
-   "name": "Magenta Creative Space and 2 more",
-   "what": "a building with 3 businesses: Magenta Creative Space, La Forme and Wafu Bistro, on Selwyn Place",
+   "name": "Magenta Creative Space and 4 more",
+   "what": "a building with 5 businesses: Magenta Creative Space, La Forme, Wafu Bistro and 2 more, on Selwyn Place",
    "enter": true
   },
   {
    "x": 21,
    "y": 17,
+   "name": "Matthews Sports Vision and 9 more",
+   "what": "a building with 10 businesses: Matthews Sports Vision, Nelson Women's Club, Specsavers and 7 more, on Trafalgar Street",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 16,
    "name": "Motus Physio and 9 more",
-   "what": "a building with 10 businesses: Motus Physio, Specsavers, The Mission Fellowship and 7 more, on Trafalgar Street",
+   "what": "a building with 10 businesses: Motus Physio, Nelson Osteopathic Clinic, OPSM and 7 more, on Bridge Street",
    "enter": true
   },
   {
    "x": 18,
    "y": 14,
    "name": "Munro Dental and 9 more",
-   "what": "a building with 10 businesses: Munro Dental, Body Fit Training, Kebab Kitchen and 7 more, on Bridge Street",
+   "what": "a building with 10 businesses: Munro Dental, Body Fit Training, Westpac and 7 more, on Bridge Street",
    "enter": true
   },
   {
@@ -1766,15 +1773,15 @@
   {
    "x": 22,
    "y": 10,
-   "name": "Nelson Dental Centre",
-   "what": "Nelson Dental Centre, a dental clinic, on Halifax Street",
+   "name": "Nelson Dental Centre and 1 more",
+   "what": "a building with 2 businesses: Nelson Dental Centre and Nelson City Framers, on Halifax Street",
    "enter": true
   },
   {
    "x": 27,
    "y": 20,
-   "name": "Nelson ENT and 3 more",
-   "what": "a building with 4 businesses: Nelson ENT, Seido Karate Nelson, Southtec NZ and 1 more, on Hardy Street",
+   "name": "Nelson ENT and 4 more",
+   "what": "a building with 5 businesses: Nelson ENT, Seido Karate Nelson, Beggs and 2 more, on Hardy Street",
    "enter": true
   },
   {
@@ -1806,13 +1813,6 @@
    "enter": true
   },
   {
-   "x": 19,
-   "y": 16,
-   "name": "Nelson Osteopathic Clinic and 9 more",
-   "what": "a building with 10 businesses: Nelson Osteopathic Clinic, OPSM, Bank of New Zealand and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
    "x": 28,
    "y": 20,
    "name": "Nelson Plastic Surgery",
@@ -1837,7 +1837,7 @@
    "x": 16,
    "y": 16,
    "name": "Ruru Remedial Care and 9 more",
-   "what": "a building with 10 businesses: Ruru Remedial Care, Massage Works, Rollo's outdoor centre and 7 more, on Haven Road",
+   "what": "a building with 10 businesses: Ruru Remedial Care, Living Light, Massage Works and 7 more, on Haven Road",
    "enter": true
   },
   {
@@ -1997,8 +1997,8 @@
   {
    "x": 16,
    "y": 13,
-   "name": "The Gravity Well and 7 more",
-   "what": "a building with 8 businesses: The Gravity Well, Connings Pop Up, Foxglove & Find Forest Pop Up and 5 more, on Haven Road",
+   "name": "The Gravity Well and 9 more",
+   "what": "a building with 10 businesses: The Gravity Well, Connings Pop Up, Foxglove & Find Forest Pop Up and 7 more, on Haven Road",
    "enter": true
   },
   {
@@ -2011,8 +2011,8 @@
   {
    "x": 19,
    "y": 9,
-   "name": "Tides Hotel and 4 more",
-   "what": "a building with 5 businesses: Tides Hotel, River Kitchen, Tides Bar & Eatery and 2 more, on Trafalgar Street",
+   "name": "Tides Hotel and 8 more",
+   "what": "a building with 9 businesses: Tides Hotel, River Kitchen, Tides Bar & Eatery and 6 more, on Trafalgar Street",
    "enter": true
   },
   {
@@ -2072,6 +2072,13 @@
    "enter": true
   },
   {
+   "x": 15,
+   "y": 22,
+   "name": "Lombardi's",
+   "what": "Lombardi's, a restaurant, on Nile Street West",
+   "enter": true
+  },
+  {
    "x": 2,
    "y": 27,
    "name": "Mean Greens Fruit and Veges",
@@ -2097,6 +2104,13 @@
    "y": 14,
    "name": "Nelson Training Centre and 2 more",
    "what": "a building with 3 businesses: Nelson Training Centre, Tasman Physio and Evo Cycles, on Vanguard Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 16,
+   "name": "Oriental and 5 more",
+   "what": "a building with 6 businesses: Oriental, Float Shop, SPCA Op Shop and 3 more, on Vanguard Street",
    "enter": true
   },
   {
@@ -2128,6 +2142,13 @@
    "enter": true
   },
   {
+   "x": 13,
+   "y": 17,
+   "name": "Takor Thai and 1 more",
+   "what": "a building with 2 businesses: Takor Thai and Op Shop on Vanguard, on Vanguard Street",
+   "enter": true
+  },
+  {
    "x": 6,
    "y": 3,
    "name": "BP",
@@ -2139,13 +2160,6 @@
    "y": 23,
    "name": "BYD",
    "what": "BYD, a car yard, on Rutherford Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 22,
-   "name": "Bodyhaven Spa",
-   "what": "Bodyhaven Spa, a beauty salon, on Nile Street West",
    "enter": true
   },
   {
@@ -2170,17 +2184,17 @@
    "enter": true
   },
   {
+   "x": 22,
+   "y": 25,
+   "name": "Eclectic Antique Centre",
+   "what": "Eclectic Antique Centre, an antiques shop, on Shelbourne Street",
+   "enter": true
+  },
+  {
    "x": 13,
    "y": 31,
    "name": "Evolve Ink",
    "what": "Evolve Ink, a tattoo studio, on Waimea Road",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 16,
-   "name": "Float Shop and 3 more",
-   "what": "a building with 4 businesses: Float Shop, SPCA Op Shop, The Outlet and 1 more, on Vanguard Street",
    "enter": true
   },
   {
@@ -2212,6 +2226,13 @@
    "enter": true
   },
   {
+   "x": 21,
+   "y": 9,
+   "name": "KJ Style and 1 more",
+   "what": "a building with 2 businesses: KJ Style and Nelson Shared Pathways, on Ajax Avenue",
+   "enter": true
+  },
+  {
    "x": 24,
    "y": 8,
    "name": "Little Dove Cafe",
@@ -2233,13 +2254,6 @@
    "enter": true
   },
   {
-   "x": 22,
-   "y": 25,
-   "name": "Mariposa",
-   "what": "Mariposa, a clothing shop, on Shelbourne Street",
-   "enter": true
-  },
-  {
    "x": 13,
    "y": 24,
    "name": "Mitsubishi",
@@ -2254,17 +2268,24 @@
    "enter": true
   },
   {
-   "x": 13,
-   "y": 17,
-   "name": "Op Shop on Vanguard",
-   "what": "Op Shop on Vanguard, an op shop, on Vanguard Street",
+   "x": 18,
+   "y": 9,
+   "name": "Nelson Tailors Menswear",
+   "what": "Nelson Tailors Menswear, a clothing shop, on Tahaki Street",
    "enter": true
   },
   {
-   "x": 21,
-   "y": 9,
-   "name": "Savemart and 1 more",
-   "what": "a building with 2 businesses: Savemart and Nelson Shared Pathways, on Ajax Avenue",
+   "x": 19,
+   "y": 8,
+   "name": "Pre-Loved Style",
+   "what": "Pre-Loved Style, a clothing shop, on Hathaway Terrace",
+   "enter": true
+  },
+  {
+   "x": 4,
+   "y": 23,
+   "name": "Resene and 2 more",
+   "what": "a building with 3 businesses: Resene, Turners Cars and Mechanical Repair, on Saint Vincent Street",
    "enter": true
   },
   {
@@ -2296,10 +2317,17 @@
    "enter": true
   },
   {
+   "x": 26,
+   "y": 10,
+   "name": "Suzuki",
+   "what": "Suzuki, a car yard, on Riverside",
+   "enter": true
+  },
+  {
    "x": 13,
    "y": 22,
-   "name": "Taylor's Cars and 1 more",
-   "what": "a building with 2 businesses: Taylor's Cars and Tony's Tyre Service, on Rutherford Street",
+   "name": "TAB and 2 more",
+   "what": "a building with 3 businesses: TAB, Taylor's Cars and Tony's Tyre Service, on Rutherford Street",
    "enter": true
   },
   {
@@ -2310,10 +2338,10 @@
    "enter": true
   },
   {
-   "x": 4,
-   "y": 23,
-   "name": "Turners Cars and 1 more",
-   "what": "a building with 2 businesses: Turners Cars and Mechanical Repair, on Saint Vincent Street",
+   "x": 23,
+   "y": 8,
+   "name": "Woman",
+   "what": "Woman, a beauty salon, on Ajax Avenue",
    "enter": true
   },
   {
@@ -2321,6 +2349,13 @@
    "y": 20,
    "name": "npd",
    "what": "npd, a petrol station, on Saint Vincent Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "name": "Anchor Print",
+   "what": "Anchor Print, a print shop, on Ajax Avenue",
    "enter": true
   },
   {
@@ -2451,22 +2486,19 @@
    "x": 19,
    "y": 20,
    "name": "Christ Church Cathedral",
-   "what": "a building with 10 businesses: Christ Church Cathedral, Nelson Women's Club, Culture Beer House and 7 more, on Selwyn Place",
-   "enter": true
+   "what": "Christ Church Cathedral, at the top of the Church Steps on Trafalgar Street, on Trafalgar Street"
   },
   {
    "x": 21,
    "y": 20,
    "name": "Nelson Provincial Museum",
-   "what": "a building with 10 businesses: Nelson Provincial Museum, Matthews Sports Vision, Nelson Club and 7 more, on Selwyn Place",
-   "enter": true
+   "what": "Nelson Provincial Museum, Pupuri Taonga o Te Tai Ao, on Trafalgar Street"
   },
   {
    "x": 18,
    "y": 10,
    "name": "Elma Turner Library",
-   "what": "Elma Turner Library, a library, on Halifax Street",
-   "enter": true
+   "what": "Elma Turner Library, on Halifax Street"
   },
   {
    "x": 37,
@@ -2478,50 +2510,43 @@
    "x": 16,
    "y": 18,
    "name": "Asian Food Store",
-   "what": "a building with 10 businesses: Asian Food Store, Aspire Church, The Refinery ArtSpace and 7 more, on Hardy Street",
-   "enter": true
+   "what": "Asian Food Store, a supermarket, on Rutherford Street"
   },
   {
    "x": 18,
    "y": 18,
    "name": "CJ Asian Supermarket",
-   "what": "a building with 10 businesses: CJ Asian Supermarket, Still Point Acupuncture, Cook's Corner and 7 more, on Hardy Street",
-   "enter": true
+   "what": "CJ Asian Supermarket, a supermarket, on Hardy Street"
   },
   {
    "x": 31,
    "y": 29,
    "name": "Southern Cross Nelson Hospital",
-   "what": "Southern Cross Nelson Hospital, a hospital, on Manuka Street",
-   "enter": true
+   "what": "Southern Cross Nelson Hospital, a hospital, on Manuka Street"
   },
   {
    "x": 41,
    "y": 19,
    "name": "Botanical Reserve",
-   "what": "Botanical Reserve, a visitor centre, on Hardy Street East",
-   "enter": true
+   "what": "Botanical Reserve, a visitor centre, on Hardy Street East"
   },
   {
    "x": 21,
    "y": 10,
    "name": "DOC Whakatū / Nelson Visitor Centre",
-   "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Halifax Street",
-   "enter": true
+   "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Trafalgar Street"
   },
   {
    "x": 19,
    "y": 14,
    "name": "Farmers",
-   "what": "a building with 10 businesses: Farmers, Auroratech Backpackers, Westpac and 7 more, on Bridge Street",
-   "enter": true
+   "what": "Farmers, a department store, on Trafalgar Street"
   },
   {
    "x": 5,
    "y": 22,
    "name": "Harvey Norman",
-   "what": "a building with 2 businesses: Harvey Norman and Resene, on Saint Vincent Street",
-   "enter": true
+   "what": "Harvey Norman, a department store, on Saint Vincent Street"
   },
   {
    "x": 18,
@@ -2533,22 +2558,19 @@
    "x": 21,
    "y": 8,
    "name": "Trafalgar Street Hall",
-   "what": "Trafalgar Street Hall, a council building, on Grove Street",
-   "enter": true
+   "what": "Trafalgar Street Hall, a council building, on Trafalgar Street"
   },
   {
    "x": 19,
    "y": 12,
    "name": "Arty Nelson Gallery",
-   "what": "a building with 10 businesses: Arty Nelson Gallery, Porter Rheumatology, Miki D's Gym and 7 more, on Halifax Street",
-   "enter": true
+   "what": "Arty Nelson Gallery, a gallery, on Trafalgar Street"
   },
   {
    "x": 24,
    "y": 10,
    "name": "Bill Burke Gallery",
-   "what": "a building with 3 businesses: Bill Burke Gallery, Bliss and Suzuki, on Halifax Street",
-   "enter": true
+   "what": "Bill Burke Gallery, a gallery, on Ajax Avenue"
   },
   {
    "x": 19,

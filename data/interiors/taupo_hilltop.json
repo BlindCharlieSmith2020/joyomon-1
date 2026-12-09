@@ -12,7 +12,7 @@
 37,
 24
 ],
-"name":"Kingdom Hall of Jehovah's Witnesses"
+"name":"Kingdom Hall of Jehovah's Witnesses, Hilltop, Taupō"
 },
 {
 "map":"taupo_hilltop",
@@ -45,8 +45,8 @@
 "to":"taupo_hilltop_b4",
 "index":0,
 "front":[
-33,
-7
+32,
+6
 ],
 "name":"Four Square"
 },
@@ -69,8 +69,8 @@
 "to":"taupo_hilltop_b6",
 "index":0,
 "front":[
-43,
-9
+44,
+10
 ],
 "name":"Advance Church"
 },
@@ -390,7 +390,7 @@
 "maps":[
 {
 "id":"taupo_hilltop_b1",
-"name":"Kingdom Hall of Jehovah's Witnesses",
+"name":"Kingdom Hall of Jehovah's Witnesses, Hilltop, Taupō",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -1850,8 +1850,8 @@
 {
 "to":"taupo_hilltop",
 "at":[
-33,
-7
+32,
+6
 ],
 "name":"the door out to Taharepa Road"
 }
@@ -2000,8 +2000,8 @@
 {
 "to":"taupo_hilltop",
 "at":[
-43,
-9
+44,
+10
 ],
 "name":"the door out to Mānuka Street"
 }

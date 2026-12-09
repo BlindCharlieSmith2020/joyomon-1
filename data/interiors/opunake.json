@@ -21,8 +21,8 @@
 "to":"opunake_b2",
 "index":0,
 "front":[
-27,
-15
+28,
+14
 ],
 "name":"Ōpunake LibraryPlus"
 },
@@ -33,8 +33,8 @@
 "to":"opunake_b3",
 "index":0,
 "front":[
-20,
-10
+21,
+9
 ],
 "name":"Four Square"
 },
@@ -45,8 +45,8 @@
 "to":"opunake_b4",
 "index":0,
 "front":[
-19,
-14
+20,
+15
 ],
 "name":"Town Hall"
 },
@@ -57,8 +57,8 @@
 "to":"opunake_b5",
 "index":0,
 "front":[
-18,
-10
+17,
+9
 ],
 "name":"Opunake police station"
 },
@@ -69,8 +69,8 @@
 "to":"opunake_b6",
 "index":0,
 "front":[
-24,
-10
+23,
+9
 ],
 "name":"Opunake Fire Station"
 },
@@ -366,7 +366,7 @@
 },
 {
 "id":"opunake_b2",
-"name":"Ōpunake LibraryPlus, Tasman Street",
+"name":"Ōpunake LibraryPlus, Ihaia Road",
 "rows":[
 "###########",
 "#JJJ.JJJ.J#",
@@ -385,10 +385,10 @@
 {
 "to":"opunake",
 "at":[
-27,
-15
+28,
+14
 ],
-"name":"the door out to Tasman Street"
+"name":"the door out to Ihaia Road"
 }
 ],
 "npcs":{
@@ -404,7 +404,7 @@
 ],
 [
 "say",
-"This is a library, right here on Tasman Street."
+"This is a library, right here on Ihaia Road."
 ]
 ]
 }
@@ -442,7 +442,7 @@
 },
 {
 "id":"opunake_b3",
-"name":"Four Square, Havelock Street",
+"name":"Four Square, King Street",
 "rows":[
 "#############",
 "#GGGG.GGGG..#",
@@ -463,10 +463,10 @@
 {
 "to":"opunake",
 "at":[
-20,
-10
+21,
+9
 ],
-"name":"the door out to Havelock Street"
+"name":"the door out to King Street"
 }
 ],
 "npcs":{
@@ -539,8 +539,8 @@
 {
 "to":"opunake",
 "at":[
-19,
-14
+20,
+15
 ],
 "name":"the door out to Domett Street"
 }
@@ -601,8 +601,8 @@
 {
 "to":"opunake",
 "at":[
-18,
-10
+17,
+9
 ],
 "name":"the door out to Tasman Street"
 }
@@ -663,8 +663,8 @@
 {
 "to":"opunake",
 "at":[
-24,
-10
+23,
+9
 ],
 "name":"the door out to King Street"
 }

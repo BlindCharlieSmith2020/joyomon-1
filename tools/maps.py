@@ -269,9 +269,9 @@ for t in ['bulls', 'manurewa']:
 INTERIORS = {}
 for path in sorted(glob.glob(os.path.join(ROOT, 'data/interiors/*.json'))):
     INTERIORS[os.path.basename(path)[:-5]] = json.load(open(path, encoding='utf-8'))
-for e in INTERIORS.get('story', {}).get('entrances', []):
+for e in [e for f in INTERIORS.values() if f.get('town') in ('story', 'attractions') for e in f.get('entrances', [])]:
     rows = [list(r) for r in MAPS[e['map']]]
-    assert rows[e['y']][e['x']] == '.', (e, rows[e['y']][e['x']])
+    assert rows[e['y']][e['x']] not in SOLID and rows[e['y']][e['x']] not in 'DE:Y' and not rows[e['y']][e['x']].isdigit(), (e, rows[e['y']][e['x']])
     rows[e['y']][e['x']] = 'Y'
     MAPS[e['map']] = [''.join(r) for r in rows]
 

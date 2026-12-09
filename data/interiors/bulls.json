@@ -31,24 +31,24 @@
 "x":30,
 "y":11,
 "to":"bulls_b3",
-"index":2,
+"index":0,
 "front":[
-30,
-12
+31,
+11
 ],
-"name":"Bulls Library and 1 more, Criterion Street"
+"name":"Bulls Library"
 },
 {
 "map":"bulls",
 "x":28,
 "y":12,
 "to":"bulls_b4",
-"index":2,
+"index":0,
 "front":[
 28,
 13
 ],
-"name":"Bulls Museum and 1 more, Criterion Street"
+"name":"Bulls Museum"
 },
 {
 "map":"bulls",
@@ -57,8 +57,8 @@
 "to":"bulls_b5",
 "index":0,
 "front":[
-27,
-14
+28,
+13
 ],
 "name":"Bulls Town Hall"
 },
@@ -103,12 +103,12 @@
 "x":29,
 "y":12,
 "to":"bulls_b9",
-"index":0,
+"index":3,
 "front":[
 29,
 13
 ],
-"name":"Bulls Medical Centre"
+"name":"Bulls Medical Centre and 2 more, Criterion Street"
 },
 {
 "map":"bulls",
@@ -1177,7 +1177,7 @@
 }
 },
 {
-"id":"bulls_b3_1",
+"id":"bulls_b3",
 "name":"Bulls Library, Criterion Street",
 "rows":[
 "###########",
@@ -1195,9 +1195,12 @@
 "intro":"It's quiet. Bookcases stand in rows, and the issues desk is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"bulls_b3",
-"index":0,
-"name":"the door back to the hall on Criterion Street"
+"to":"bulls",
+"at":[
+31,
+11
+],
+"name":"the door out to Criterion Street"
 }
 ],
 "npcs":{
@@ -1250,103 +1253,7 @@
 }
 },
 {
-"id":"bulls_b3_2",
-"name":"Bulls RSA, Criterion Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"bulls_b3",
-"index":1,
-"name":"the door back to the hall on Criterion Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Tui",
-"what":"Tui, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bulls RSA! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"bulls_b3",
-"name":"Shops and offices on Criterion Street: Bulls Library and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"A shared entrance hall on Criterion Street, with 2 doors. Walking away from the way out, the doors on your left are: Bulls Library, a library. On your right: Bulls RSA, a building. The way out is at the end you came in.",
-"warps":[
-{
-"to":"bulls_b3_1",
-"index":0,
-"name":"Bulls Library, a library"
-},
-{
-"to":"bulls_b3_2",
-"index":0,
-"name":"Bulls RSA, a building"
-},
-{
-"to":"bulls",
-"at":[
-30,
-12
-],
-"name":"the door out to Criterion Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"bulls_b4_1",
+"id":"bulls_b4",
 "name":"Bulls Museum, Criterion Street",
 "rows":[
 "###########",
@@ -1364,9 +1271,12 @@
 "intro":"Display cases stand in rows. Voices are hushed. The way out is behind you.",
 "warps":[
 {
-"to":"bulls_b4",
-"index":0,
-"name":"the door back to the hall on Criterion Street"
+"to":"bulls",
+"at":[
+28,
+13
+],
+"name":"the door out to Criterion Street"
 }
 ],
 "npcs":{
@@ -1415,102 +1325,6 @@
 }
 },
 {
-"id":"bulls_b4_2",
-"name":"Stables, Criterion Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"bulls_b4",
-"index":1,
-"name":"the door back to the hall on Criterion Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Stables! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"bulls_b4",
-"name":"Shops and offices on Criterion Street: Bulls Museum and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"A shared entrance hall on Criterion Street, with 2 doors. Walking away from the way out, the doors on your left are: Bulls Museum, a museum. On your right: Stables, a building. The way out is at the end you came in.",
-"warps":[
-{
-"to":"bulls_b4_1",
-"index":0,
-"name":"Bulls Museum, a museum"
-},
-{
-"to":"bulls_b4_2",
-"index":0,
-"name":"Stables, a building"
-},
-{
-"to":"bulls",
-"at":[
-28,
-13
-],
-"name":"the door out to Criterion Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
 "id":"bulls_b5",
 "name":"Bulls Town Hall, Criterion Street",
 "rows":[
@@ -1531,8 +1345,8 @@
 {
 "to":"bulls",
 "at":[
-27,
-14
+28,
+13
 ],
 "name":"the door out to Criterion Street"
 }
@@ -1755,7 +1569,7 @@
 }
 },
 {
-"id":"bulls_b9",
+"id":"bulls_b9_1",
 "name":"Bulls Medical Centre, Criterion Street",
 "rows":[
 "###########",
@@ -1773,12 +1587,9 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-29,
-13
-],
-"name":"the door out to Criterion Street"
+"to":"bulls_b9",
+"index":0,
+"name":"the door back to the hall on Criterion Street"
 }
 ],
 "npcs":{
@@ -1825,6 +1636,168 @@
 "You sit in the waiting room for a moment."
 ]
 }
+},
+{
+"id":"bulls_b9_2",
+"name":"Bulls RSA, Criterion Street",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b9",
+"index":1,
+"name":"the door back to the hall on Criterion Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Tui",
+"what":"Tui, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Bulls RSA! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"bulls_b9_3",
+"name":"Stables, Criterion Street",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b9",
+"index":2,
+"name":"the door back to the hall on Criterion Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Stables! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"bulls_b9",
+"name":"Shops and offices on Criterion Street: Bulls Medical Centre and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on Criterion Street, with 3 doors. Walking away from the way out, the doors on your left are: Bulls Medical Centre, a medical centre and Stables, a building. On your right: Bulls RSA, a building. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b9_1",
+"index":0,
+"name":"Bulls Medical Centre, a medical centre"
+},
+{
+"to":"bulls_b9_2",
+"index":0,
+"name":"Bulls RSA, a building"
+},
+{
+"to":"bulls_b9_3",
+"index":0,
+"name":"Stables, a building"
+},
+{
+"to":"bulls",
+"at":[
+29,
+13
+],
+"name":"the door out to Criterion Street"
+}
+],
+"npcs":{},
+"fixtures":{}
 },
 {
 "id":"bulls_b10",

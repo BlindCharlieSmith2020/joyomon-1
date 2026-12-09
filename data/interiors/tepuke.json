@@ -12,19 +12,19 @@
 1,
 7
 ],
-"name":"Kingdom Hall of Jehovah's Witnesses"
+"name":"Kingdom Hall of Jehovah's Witnesses, Te Puke"
 },
 {
 "map":"tepuke",
 "x":23,
 "y":14,
 "to":"tepuke_b2",
-"index":2,
+"index":0,
 "front":[
-23,
-15
+24,
+14
 ],
-"name":"Capitol Cinema and 1 more, Jocelyn Street"
+"name":"Capitol Cinema"
 },
 {
 "map":"tepuke",
@@ -43,12 +43,12 @@
 "x":28,
 "y":20,
 "to":"tepuke_b4",
-"index":4,
+"index":0,
 "front":[
-28,
-19
+29,
+20
 ],
-"name":"Super Clearance and 3 more, Jellicoe Street"
+"name":"Super Clearance"
 },
 {
 "map":"tepuke",
@@ -57,8 +57,8 @@
 "to":"tepuke_b5",
 "index":0,
 "front":[
-7,
-18
+8,
+17
 ],
 "name":"Saint Patricks Hall"
 },
@@ -69,8 +69,8 @@
 "to":"tepuke_b6",
 "index":0,
 "front":[
-18,
-23
+19,
+22
 ],
 "name":"Te Puke Fire Station"
 },
@@ -81,8 +81,8 @@
 "to":"tepuke_b7",
 "index":0,
 "front":[
-26,
-16
+25,
+15
 ],
 "name":"Harvest Church"
 },
@@ -151,12 +151,12 @@
 "x":22,
 "y":14,
 "to":"tepuke_b13",
-"index":2,
+"index":3,
 "front":[
 22,
 15
 ],
-"name":"Western Bay of Plenty District Council and Library and 1 more, Jellicoe Street"
+"name":"Western Bay of Plenty District Council and Library and 2 more, Jellicoe Street"
 },
 {
 "map":"tepuke",
@@ -295,12 +295,12 @@
 "x":28,
 "y":21,
 "to":"tepuke_b25",
-"index":0,
+"index":3,
 "front":[
 27,
 21
 ],
-"name":"Westpac"
+"name":"Westpac and 2 more, Oxford Street"
 },
 {
 "map":"tepuke",
@@ -331,12 +331,12 @@
 "x":29,
 "y":21,
 "to":"tepuke_b28",
-"index":3,
+"index":4,
 "front":[
 29,
 20
 ],
-"name":"Chinese Smorgasbord and 2 more, Jellicoe Street"
+"name":"Chinese Smorgasbord and 3 more, Jellicoe Street"
 },
 {
 "map":"tepuke",
@@ -486,7 +486,7 @@
 "maps":[
 {
 "id":"tepuke_b1",
-"name":"Kingdom Hall of Jehovah's Witnesses",
+"name":"Kingdom Hall of Jehovah's Witnesses, Te Puke",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -568,7 +568,7 @@
 }
 },
 {
-"id":"tepuke_b2_1",
+"id":"tepuke_b2",
 "name":"Capitol Cinema, Jocelyn Street",
 "rows":[
 "###########",
@@ -588,9 +588,12 @@
 "intro":"Rows of seats slope down towards the stage. The way out is behind you.",
 "warps":[
 {
-"to":"tepuke_b2",
-"index":0,
-"name":"the door back to the hall on Jocelyn Street"
+"to":"tepuke",
+"at":[
+24,
+14
+],
+"name":"the door out to Jocelyn Street"
 }
 ],
 "npcs":{
@@ -623,112 +626,6 @@
 "The stage. The curtain is closed."
 ]
 }
-},
-{
-"id":"tepuke_b2_2",
-"name":"Super Liquor, Jocelyn Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tepuke",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tepuke_b2",
-"index":1,
-"name":"the door back to the hall on Jocelyn Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Daniel",
-"what":"Daniel, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Super Liquor! Have a look around."
-],
-[
-"say",
-"ID please if you're buying. Soft drinks are in the fridge by the door."
-]
-]
-}
-]
-},
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tepuke_b2",
-"name":"Shops and offices on Jocelyn Street: Capitol Cinema and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tepuke",
-"intro":"A shared entrance hall on Jocelyn Street, with 2 doors. Walking away from the way out, the doors on your left are: Capitol Cinema, a cinema. On your right: Super Liquor, a bottle store. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tepuke_b2_1",
-"index":0,
-"name":"Capitol Cinema, a cinema"
-},
-{
-"to":"tepuke_b2_2",
-"index":0,
-"name":"Super Liquor, a bottle store"
-},
-{
-"to":"tepuke",
-"at":[
-23,
-15
-],
-"name":"the door out to Jocelyn Street"
-}
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"tepuke_b3",
@@ -809,7 +706,7 @@
 }
 },
 {
-"id":"tepuke_b4_1",
+"id":"tepuke_b4",
 "name":"Super Clearance, Jellicoe Street",
 "rows":[
 "#############",
@@ -829,9 +726,12 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tepuke_b4",
-"index":0,
-"name":"the door back to the hall on Jellicoe Street"
+"to":"tepuke",
+"at":[
+29,
+20
+],
+"name":"the door out to Jellicoe Street"
 }
 ],
 "npcs":{
@@ -884,254 +784,8 @@
 }
 },
 {
-"id":"tepuke_b4_2",
-"name":"Ella 's Cafe, Jellicoe Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tepuke",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tepuke_b4",
-"index":1,
-"name":"the door back to the hall on Jellicoe Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Emma",
-"what":"Emma, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Ella 's Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Jellicoe Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Ana",
-"what":"Ana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tepuke_b4_3",
-"name":"Subway, Jellicoe Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tepuke",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tepuke_b4",
-"index":2,
-"name":"the door back to the hall on Jellicoe Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hemi",
-"what":"Hemi, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Subway! What can I get for you today?"
-],
-[
-"say",
-"This is a takeaway shop, right here on Jellicoe Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tepuke_b4_4",
-"name":"The Bottle-O, Jellicoe Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tepuke",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tepuke_b4",
-"index":3,
-"name":"the door back to the hall on Jellicoe Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ngaire",
-"what":"Ngaire, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Bottle-O! Have a look around."
-],
-[
-"say",
-"ID please if you're buying. Soft drinks are in the fridge by the door."
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tepuke_b4",
-"name":"Shops and offices on Jellicoe Street: Super Clearance and 3 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tepuke",
-"intro":"A shared entrance hall on Jellicoe Street, with 4 doors. Walking away from the way out, the doors on your left are: Super Clearance, a supermarket and Subway, a takeaway shop. On your right: Ella 's Cafe, a café and The Bottle-O, a bottle store. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tepuke_b4_1",
-"index":0,
-"name":"Super Clearance, a supermarket"
-},
-{
-"to":"tepuke_b4_2",
-"index":0,
-"name":"Ella 's Cafe, a café"
-},
-{
-"to":"tepuke_b4_3",
-"index":0,
-"name":"Subway, a takeaway shop"
-},
-{
-"to":"tepuke_b4_4",
-"index":0,
-"name":"The Bottle-O, a bottle store"
-},
-{
-"to":"tepuke",
-"at":[
-28,
-19
-],
-"name":"the door out to Jellicoe Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
 "id":"tepuke_b5",
-"name":"Saint Patricks Hall, Queen Street",
+"name":"Saint Patricks Hall, Beatty Avenue",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -1150,10 +804,10 @@
 {
 "to":"tepuke",
 "at":[
-7,
-18
+8,
+17
 ],
-"name":"the door out to Queen Street"
+"name":"the door out to Beatty Avenue"
 }
 ],
 "npcs":{
@@ -1169,7 +823,7 @@
 ],
 [
 "say",
-"This is a community centre, right here on Queen Street."
+"This is a community centre, right here on Beatty Avenue."
 ]
 ]
 }
@@ -1189,7 +843,7 @@
 },
 {
 "id":"tepuke_b6",
-"name":"Te Puke Fire Station, Gilmore Street",
+"name":"Te Puke Fire Station, Boucher Avenue",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -1208,10 +862,10 @@
 {
 "to":"tepuke",
 "at":[
-18,
-23
+19,
+22
 ],
-"name":"the door out to Gilmore Street"
+"name":"the door out to Boucher Avenue"
 }
 ],
 "npcs":{
@@ -1227,7 +881,7 @@
 ],
 [
 "say",
-"This is a fire station, right here on Gilmore Street."
+"This is a fire station, right here on Boucher Avenue."
 ]
 ]
 }
@@ -1272,8 +926,8 @@
 {
 "to":"tepuke",
 "at":[
-26,
-16
+25,
+15
 ],
 "name":"the door out to Commerce Lane"
 }
@@ -2424,11 +2078,82 @@
 }
 },
 {
+"id":"tepuke_b13_3",
+"name":"Super Liquor, Jellicoe Street",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tepuke",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tepuke_b13",
+"index":2,
+"name":"the door back to the hall on Jellicoe Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Super Liquor! Have a look around."
+],
+[
+"say",
+"ID please if you're buying. Soft drinks are in the fridge by the door."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
 "id":"tepuke_b13",
-"name":"Shops and offices on Jellicoe Street: Western Bay of Plenty District Council and Library and 1 more",
+"name":"Shops and offices on Jellicoe Street: Western Bay of Plenty District Council and Library and 2 more",
 "rows":[
 "#####",
 "D...D",
+"#...#",
+"D...#",
 "#...#",
 "##E##"
 ],
@@ -2436,7 +2161,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tepuke",
-"intro":"A shared entrance hall on Jellicoe Street, with 2 doors. Walking away from the way out, the doors on your left are: Western Bay of Plenty District Council and Library, a library. On your right: Te Puke War Memorial Hall, a public building. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Jellicoe Street, with 3 doors. Walking away from the way out, the doors on your left are: Western Bay of Plenty District Council and Library, a library and Super Liquor, a bottle store. On your right: Te Puke War Memorial Hall, a public building. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tepuke_b13_1",
@@ -2447,6 +2172,11 @@
 "to":"tepuke_b13_2",
 "index":0,
 "name":"Te Puke War Memorial Hall, a public building"
+},
+{
+"to":"tepuke_b13_3",
+"index":0,
+"name":"Super Liquor, a bottle store"
 },
 {
 "to":"tepuke",
@@ -4064,7 +3794,7 @@
 }
 },
 {
-"id":"tepuke_b25",
+"id":"tepuke_b25_1",
 "name":"Westpac, Oxford Street",
 "rows":[
 "#########",
@@ -4082,12 +3812,9 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tepuke",
-"at":[
-27,
-21
-],
-"name":"the door out to Oxford Street"
+"to":"tepuke_b25",
+"index":0,
+"name":"the door back to the hall on Oxford Street"
 }
 ],
 "npcs":{
@@ -4124,6 +3851,178 @@
 "A cash machine with a talking headphone socket."
 ]
 }
+},
+{
+"id":"tepuke_b25_2",
+"name":"Ella 's Cafe, Oxford Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tepuke",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tepuke_b25",
+"index":1,
+"name":"the door back to the hall on Oxford Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Ella 's Cafe! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Oxford Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Ana",
+"what":"Ana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tepuke_b25_3",
+"name":"Subway, Oxford Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tepuke",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tepuke_b25",
+"index":2,
+"name":"the door back to the hall on Oxford Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Subway! What can I get for you today?"
+],
+[
+"say",
+"This is a takeaway shop, right here on Oxford Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Sophie",
+"what":"Sophie, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tepuke_b25",
+"name":"Shops and offices on Oxford Street: Westpac and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tepuke",
+"intro":"A shared entrance hall on Oxford Street, with 3 doors. Walking away from the way out, the doors on your left are: Westpac, a bank and Subway, a takeaway shop. On your right: Ella 's Cafe, a café. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tepuke_b25_1",
+"index":0,
+"name":"Westpac, a bank"
+},
+{
+"to":"tepuke_b25_2",
+"index":0,
+"name":"Ella 's Cafe, a café"
+},
+{
+"to":"tepuke_b25_3",
+"index":0,
+"name":"Subway, a takeaway shop"
+},
+{
+"to":"tepuke",
+"at":[
+27,
+21
+],
+"name":"the door out to Oxford Street"
+}
+],
+"npcs":{},
+"fixtures":{}
 },
 {
 "id":"tepuke_b26_1",
@@ -4636,6 +4535,75 @@
 },
 {
 "id":"tepuke_b28_3",
+"name":"The Bottle-O, Jellicoe Street",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tepuke",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tepuke_b28",
+"index":2,
+"name":"the door back to the hall on Jellicoe Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Bottle-O! Have a look around."
+],
+[
+"say",
+"ID please if you're buying. Soft drinks are in the fridge by the door."
+]
+]
+}
+]
+},
+"2":{
+"name":"Fetu",
+"what":"Fetu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"tepuke_b28_4",
 "name":"United Video, Jellicoe Street",
 "rows":[
 "#########",
@@ -4653,7 +4621,7 @@
 "warps":[
 {
 "to":"tepuke_b28",
-"index":2,
+"index":3,
 "name":"the door back to the hall on Jellicoe Street"
 }
 ],
@@ -4704,12 +4672,12 @@
 },
 {
 "id":"tepuke_b28",
-"name":"Shops and offices on Jellicoe Street: Chinese Smorgasbord and 2 more",
+"name":"Shops and offices on Jellicoe Street: Chinese Smorgasbord and 3 more",
 "rows":[
 "#####",
 "D...D",
 "#...#",
-"D...#",
+"D...D",
 "#...#",
 "##E##"
 ],
@@ -4717,7 +4685,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tepuke",
-"intro":"A shared entrance hall on Jellicoe Street, with 3 doors. Walking away from the way out, the doors on your left are: Chinese Smorgasbord, a restaurant and United Video, a video shop. On your right: The Orchard Thieves, a restaurant. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Jellicoe Street, with 4 doors. Walking away from the way out, the doors on your left are: Chinese Smorgasbord, a restaurant and The Bottle-O, a bottle store. On your right: The Orchard Thieves, a restaurant and United Video, a video shop. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tepuke_b28_1",
@@ -4731,6 +4699,11 @@
 },
 {
 "to":"tepuke_b28_3",
+"index":0,
+"name":"The Bottle-O, a bottle store"
+},
+{
+"to":"tepuke_b28_4",
 "index":0,
 "name":"United Video, a video shop"
 },

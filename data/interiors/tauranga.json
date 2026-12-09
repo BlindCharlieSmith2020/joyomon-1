@@ -12,43 +12,43 @@
 1,
 34
 ],
-"name":"Kingdom Hall of Jehovah's Witnesses"
+"name":"Kingdom Hall of Jehovah's Witnesses, Judea, Tauranga"
 },
 {
 "map":"tauranga",
 "x":13,
 "y":35,
 "to":"tauranga_b2",
-"index":2,
+"index":0,
 "front":[
-13,
-34
+12,
+35
 ],
-"name":"PAK'nSAVE and 1 more, Cameron Road"
+"name":"PAK'nSAVE"
 },
 {
 "map":"tauranga",
 "x":25,
 "y":15,
 "to":"tauranga_b3",
-"index":5,
+"index":0,
 "front":[
 25,
 16
 ],
-"name":"Farmers and 4 more, Elizabeth Street"
+"name":"Farmers"
 },
 {
 "map":"tauranga",
 "x":27,
 "y":14,
 "to":"tauranga_b4",
-"index":6,
+"index":0,
 "front":[
-27,
-13
+28,
+14
 ],
-"name":"Tauranga City Council and 5 more, Devonport Road"
+"name":"Tauranga City Council"
 },
 {
 "map":"tauranga",
@@ -67,48 +67,48 @@
 "x":25,
 "y":9,
 "to":"tauranga_b6",
-"index":10,
+"index":0,
 "front":[
-25,
-10
+26,
+9
 ],
-"name":"i-Site Tauranga and 9 more, Spring Street"
+"name":"i-Site Tauranga"
 },
 {
 "map":"tauranga",
 "x":23,
 "y":15,
 "to":"tauranga_b7",
-"index":4,
+"index":0,
 "front":[
 23,
 16
 ],
-"name":"Event Cinemas Tauranga Central and 3 more, Elizabeth Street"
+"name":"Event Cinemas Tauranga Central"
 },
 {
 "map":"tauranga",
 "x":24,
 "y":11,
 "to":"tauranga_b8",
-"index":5,
+"index":0,
 "front":[
-24,
-10
+25,
+11
 ],
-"name":"Rialto Cinemas and 4 more, Spring Street"
+"name":"Rialto Cinemas"
 },
 {
 "map":"tauranga",
 "x":24,
 "y":5,
 "to":"tauranga_b9",
-"index":10,
+"index":0,
 "front":[
-24,
-6
+25,
+5
 ],
-"name":"Tauranga Art Gallery and 9 more, Hamilton Street"
+"name":"Tauranga Art Gallery"
 },
 {
 "map":"tauranga",
@@ -199,12 +199,12 @@
 "x":22,
 "y":7,
 "to":"tauranga_b17",
-"index":3,
+"index":10,
 "front":[
 22,
 8
 ],
-"name":"Baycourt Community and Arts Centre and 2 more, Wharf Street"
+"name":"Baycourt Community and Arts Centre and 9 more, Wharf Street"
 },
 {
 "map":"tauranga",
@@ -331,12 +331,12 @@
 "x":21,
 "y":15,
 "to":"tauranga_b28",
-"index":3,
+"index":4,
 "front":[
 21,
 16
 ],
-"name":"St Thomas Aquinas Parish and 2 more, Elizabeth Street"
+"name":"St Thomas Aquinas Parish and 3 more, Elizabeth Street"
 },
 {
 "map":"tauranga",
@@ -352,9 +352,21 @@
 },
 {
 "map":"tauranga",
+"x":11,
+"y":34,
+"to":"tauranga_b30",
+"index":3,
+"front":[
+11,
+35
+],
+"name":"Tauranga Vets and 2 more, Cameron Road"
+},
+{
+"map":"tauranga",
 "x":23,
 "y":19,
-"to":"tauranga_b30",
+"to":"tauranga_b31",
 "index":3,
 "front":[
 23,
@@ -366,7 +378,7 @@
 "map":"tauranga",
 "x":17,
 "y":20,
-"to":"tauranga_b31",
+"to":"tauranga_b32",
 "index":0,
 "front":[
 17,
@@ -378,31 +390,31 @@
 "map":"tauranga",
 "x":22,
 "y":9,
-"to":"tauranga_b32",
-"index":0,
+"to":"tauranga_b33",
+"index":2,
 "front":[
 22,
 10
 ],
-"name":"Venue Finder"
+"name":"Venue Finder and 1 more, Spring Street"
 },
 {
 "map":"tauranga",
 "x":24,
 "y":12,
-"to":"tauranga_b33",
-"index":5,
+"to":"tauranga_b34",
+"index":10,
 "front":[
 24,
 13
 ],
-"name":"ANZ and 4 more, Grey Street"
+"name":"ANZ and 9 more, Grey Street"
 },
 {
 "map":"tauranga",
 "x":18,
 "y":20,
-"to":"tauranga_b34",
+"to":"tauranga_b35",
 "index":0,
 "front":[
 18,
@@ -414,7 +426,7 @@
 "map":"tauranga",
 "x":21,
 "y":19,
-"to":"tauranga_b35",
+"to":"tauranga_b36",
 "index":0,
 "front":[
 21,
@@ -426,7 +438,7 @@
 "map":"tauranga",
 "x":27,
 "y":20,
-"to":"tauranga_b36",
+"to":"tauranga_b37",
 "index":0,
 "front":[
 27,
@@ -438,19 +450,19 @@
 "map":"tauranga",
 "x":24,
 "y":2,
-"to":"tauranga_b37",
-"index":0,
+"to":"tauranga_b38",
+"index":2,
 "front":[
 24,
 3
 ],
-"name":"Clarence Hotel"
+"name":"Clarence Hotel and 1 more, McLean Street"
 },
 {
 "map":"tauranga",
 "x":23,
 "y":30,
-"to":"tauranga_b38",
+"to":"tauranga_b39",
 "index":0,
 "front":[
 22,
@@ -460,51 +472,39 @@
 },
 {
 "map":"tauranga",
-"x":11,
-"y":34,
-"to":"tauranga_b39",
-"index":2,
-"front":[
-11,
-35
-],
-"name":"Haumaru Sport and Recreation Centre and 1 more, Cameron Road"
-},
-{
-"map":"tauranga",
 "x":25,
 "y":14,
 "to":"tauranga_b40",
-"index":4,
+"index":8,
 "front":[
 25,
 13
 ],
-"name":"Life Pharmacy and 3 more, Grey Street"
+"name":"Life Pharmacy and 7 more, Grey Street"
 },
 {
 "map":"tauranga",
 "x":27,
 "y":15,
 "to":"tauranga_b41",
-"index":5,
+"index":9,
 "front":[
 28,
 15
 ],
-"name":"Loft 109 Backpackers Hostel and 4 more, The Strand"
+"name":"Loft 109 Backpackers Hostel and 8 more, The Strand"
 },
 {
 "map":"tauranga",
 "x":30,
 "y":2,
 "to":"tauranga_b42",
-"index":2,
+"index":3,
 "front":[
 29,
 2
 ],
-"name":"Strand Motel and 1 more, Dive Crescent"
+"name":"Strand Motel and 2 more, Dive Crescent"
 },
 {
 "map":"tauranga",
@@ -559,12 +559,12 @@
 "x":25,
 "y":17,
 "to":"tauranga_b47",
-"index":5,
+"index":6,
 "front":[
 25,
 16
 ],
-"name":"Abrakebabra and 4 more, Elizabeth Street"
+"name":"Abrakebabra and 5 more, Elizabeth Street"
 },
 {
 "map":"tauranga",
@@ -583,12 +583,12 @@
 "x":24,
 "y":17,
 "to":"tauranga_b49",
-"index":0,
+"index":3,
 "front":[
 24,
 18
 ],
-"name":"But First Dessert"
+"name":"But First Dessert and 2 more, First Avenue"
 },
 {
 "map":"tauranga",
@@ -712,9 +712,21 @@
 },
 {
 "map":"tauranga",
+"x":20,
+"y":9,
+"to":"tauranga_b60",
+"index":3,
+"front":[
+20,
+10
+],
+"name":"Rosscos Cafe and Bar and 2 more, Cameron Road"
+},
+{
+"map":"tauranga",
 "x":22,
 "y":21,
-"to":"tauranga_b60",
+"to":"tauranga_b61",
 "index":3,
 "front":[
 22,
@@ -726,25 +738,13 @@
 "map":"tauranga",
 "x":18,
 "y":18,
-"to":"tauranga_b61",
+"to":"tauranga_b62",
 "index":0,
 "front":[
 18,
 19
 ],
 "name":"Animates"
-},
-{
-"map":"tauranga",
-"x":20,
-"y":9,
-"to":"tauranga_b62",
-"index":2,
-"front":[
-20,
-10
-],
-"name":"Bay City Mitsubishi and 1 more, Cameron Road"
 },
 {
 "map":"tauranga",
@@ -834,7 +834,7 @@
 "maps":[
 {
 "id":"tauranga_b1",
-"name":"Kingdom Hall of Jehovah's Witnesses",
+"name":"Kingdom Hall of Jehovah's Witnesses, Judea, Tauranga",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -916,7 +916,7 @@
 }
 },
 {
-"id":"tauranga_b2_1",
+"id":"tauranga_b2",
 "name":"PAK'nSAVE, Cameron Road",
 "rows":[
 "#############",
@@ -936,9 +936,12 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
-"index":0,
-"name":"the door back to the hall on Cameron Road"
+"to":"tauranga",
+"at":[
+12,
+35
+],
+"name":"the door out to Cameron Road"
 }
 ],
 "npcs":{
@@ -991,113 +994,7 @@
 }
 },
 {
-"id":"tauranga_b2_2",
-"name":"Tauranga Vets, Cameron Road",
-"rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
-],
-"ground":"tile",
-"music":"mus_clinic",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b2",
-"index":1,
-"name":"the door back to the hall on Cameron Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Sophie",
-"what":"Sophie, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome. Have a seat and we'll call your name."
-],
-[
-"say",
-"This is a vet clinic. If it's an emergency, call one one one."
-]
-]
-}
-]
-},
-"2":{
-"name":"Hemi",
-"what":"Hemi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I've been waiting a while, but they're lovely here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the reception desk",
-"The reception desk, with a sign-in screen."
-],
-"O":[
-"a row of waiting room chairs",
-"You sit in the waiting room for a moment."
-]
-}
-},
-{
-"id":"tauranga_b2",
-"name":"Shops and offices on Cameron Road: PAK'nSAVE and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: PAK'nSAVE, a supermarket. On your right: Tauranga Vets, a vet clinic. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b2_1",
-"index":0,
-"name":"PAK'nSAVE, a supermarket"
-},
-{
-"to":"tauranga_b2_2",
-"index":0,
-"name":"Tauranga Vets, a vet clinic"
-},
-{
-"to":"tauranga",
-"at":[
-13,
-34
-],
-"name":"the door out to Cameron Road"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tauranga_b3_1",
+"id":"tauranga_b3",
 "name":"Farmers, Elizabeth Street",
 "rows":[
 "#############",
@@ -1117,9 +1014,12 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
-"index":0,
-"name":"the door back to the hall on Elizabeth Street"
+"to":"tauranga",
+"at":[
+25,
+16
+],
+"name":"the door out to Elizabeth Street"
 }
 ],
 "npcs":{
@@ -1168,299 +1068,8 @@
 }
 },
 {
-"id":"tauranga_b3_2",
-"name":"Eastern Ocean Restaurant, Elizabeth Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b3",
-"index":1,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Mei",
-"what":"Mei, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Eastern Ocean Restaurant! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Elizabeth Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Lucas",
-"what":"Lucas, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b3_3",
-"name":"Midtown Minimart, Elizabeth Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b3",
-"index":2,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Olivia",
-"what":"Olivia, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Midtown Minimart! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b3_4",
-"name":"One Tree Bakery, Elizabeth Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b3",
-"index":3,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Jack",
-"what":"Jack, the person behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to One Tree Bakery! What can I get you?"
-],
-[
-"say",
-"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of fresh food and treats."
-],
-"Z":[
-"the counter",
-"The counter, with a glass cabinet full of goodies."
-]
-}
-},
-{
-"id":"tauranga_b3_5",
-"name":"Turkish To Go, Elizabeth Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b3",
-"index":4,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Isla",
-"what":"Isla, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Turkish To Go! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Elizabeth Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Wei",
-"what":"Wei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b3",
-"name":"Shops and offices on Elizabeth Street: Farmers and 4 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Elizabeth Street, with 5 doors. Walking away from the way out, the doors on your left are: Farmers, a department store, Midtown Minimart, a dairy and Turkish To Go, a restaurant. On your right: Eastern Ocean Restaurant, a restaurant and One Tree Bakery, a bakery. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b3_1",
-"index":0,
-"name":"Farmers, a department store"
-},
-{
-"to":"tauranga_b3_2",
-"index":0,
-"name":"Eastern Ocean Restaurant, a restaurant"
-},
-{
-"to":"tauranga_b3_3",
-"index":0,
-"name":"Midtown Minimart, a dairy"
-},
-{
-"to":"tauranga_b3_4",
-"index":0,
-"name":"One Tree Bakery, a bakery"
-},
-{
-"to":"tauranga_b3_5",
-"index":0,
-"name":"Turkish To Go, a restaurant"
-},
-{
-"to":"tauranga",
-"at":[
-25,
-16
-],
-"name":"the door out to Elizabeth Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tauranga_b4_1",
-"name":"Tauranga City Council, Devonport Road",
+"id":"tauranga_b4",
+"name":"Tauranga City Council, The Strand",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -1477,9 +1086,12 @@
 "intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b4",
-"index":0,
-"name":"the door back to the hall on Devonport Road"
+"to":"tauranga",
+"at":[
+28,
+14
+],
+"name":"the door out to The Strand"
 }
 ],
 "npcs":{
@@ -1495,7 +1107,7 @@
 ],
 [
 "say",
-"This is a council building, right here on Devonport Road."
+"This is a council building, right here on The Strand."
 ]
 ]
 }
@@ -1516,394 +1128,6 @@
 "A noticeboard covered in flyers."
 ]
 }
-},
-{
-"id":"tauranga_b4_2",
-"name":"Hotel on Devonport, Devonport Road",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b4",
-"index":1,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Sophie",
-"what":"Sophie, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Hotel on Devonport! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a hotel, right here on Devonport Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Hemi",
-"what":"Hemi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"tauranga_b4_3",
-"name":"Quest Tauranga Central, Devonport Road",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b4",
-"index":2,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Ben",
-"what":"Ben, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Quest Tauranga Central! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a hotel, right here on Devonport Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Mia",
-"what":"Mia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"tauranga_b4_4",
-"name":"Mediterraneo Cafe, Devonport Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b4",
-"index":3,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Sione",
-"what":"Sione, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Mediterraneo Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Devonport Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Noah",
-"what":"Noah, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b4_5",
-"name":"Yoku Japanese Cafe, Devonport Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b4",
-"index":4,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Wei",
-"what":"Wei, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Yoku Japanese Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Devonport Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Isla",
-"what":"Isla, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b4_6",
-"name":"Taking Shape, Devonport Road",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b4",
-"index":5,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the shop assistant by the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Taking Shape! Just browsing? Let me know if you need a hand."
-],
-[
-"say",
-"The fitting rooms are at the back. Let me know if you need a different size."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"racks of clothes",
-"Racks of clothes. The fabric is soft, and the hangers clack together."
-],
-"Z":[
-"the counter",
-"The counter, with a pile of paper bags."
-]
-}
-},
-{
-"id":"tauranga_b4",
-"name":"Shops and offices on Devonport Road: Tauranga City Council and 5 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Devonport Road, with 6 doors. Walking away from the way out, the doors on your left are: Tauranga City Council, a council building, Quest Tauranga Central, a hotel and Yoku Japanese Cafe, a restaurant. On your right: Hotel on Devonport, a hotel, Mediterraneo Cafe, a café and Taking Shape, a clothing shop. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b4_1",
-"index":0,
-"name":"Tauranga City Council, a council building"
-},
-{
-"to":"tauranga_b4_2",
-"index":0,
-"name":"Hotel on Devonport, a hotel"
-},
-{
-"to":"tauranga_b4_3",
-"index":0,
-"name":"Quest Tauranga Central, a hotel"
-},
-{
-"to":"tauranga_b4_4",
-"index":0,
-"name":"Mediterraneo Cafe, a café"
-},
-{
-"to":"tauranga_b4_5",
-"index":0,
-"name":"Yoku Japanese Cafe, a restaurant"
-},
-{
-"to":"tauranga_b4_6",
-"index":0,
-"name":"Taking Shape, a clothing shop"
-},
-{
-"to":"tauranga",
-"at":[
-27,
-13
-],
-"name":"the door out to Devonport Road"
-}
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"tauranga_b5",
@@ -1982,8 +1206,8 @@
 }
 },
 {
-"id":"tauranga_b6_1",
-"name":"i-Site Tauranga, Spring Street",
+"id":"tauranga_b6",
+"name":"i-Site Tauranga, Willow Street",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -2000,9 +1224,12 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b6",
-"index":0,
-"name":"the door back to the hall on Spring Street"
+"to":"tauranga",
+"at":[
+26,
+9
+],
+"name":"the door out to Willow Street"
 }
 ],
 "npcs":{
@@ -2041,658 +1268,7 @@
 }
 },
 {
-"id":"tauranga_b6_2",
-"name":"ASB Bank, Spring Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":1,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Mia",
-"what":"Mia, the teller at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to ASB Bank! How can I help you today?"
-],
-[
-"say",
-"This is a bank, right here on Spring Street."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the counter",
-"The bank counter."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a cash machine",
-"A cash machine with a talking headphone socket."
-]
-}
-},
-{
-"id":"tauranga_b6_3",
-"name":"TSB, Spring Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":2,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Fetu",
-"what":"Fetu, the teller at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to TSB! How can I help you today?"
-],
-[
-"say",
-"This is a bank, right here on Spring Street."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the counter",
-"The bank counter."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a cash machine",
-"A cash machine with a talking headphone socket."
-]
-}
-},
-{
-"id":"tauranga_b6_4",
-"name":"Cobb & Co, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":3,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Charlotte",
-"what":"Charlotte, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Cobb & Co! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Raj",
-"what":"Raj, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_5",
-"name":"Cornerstone Pub, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":4,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Daniel",
-"what":"Daniel, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Cornerstone Pub! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Great fish and chips. Proper battered, none of that crumbed stuff."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_6",
-"name":"Costantinopoli, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":5,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Sophie",
-"what":"Sophie, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Costantinopoli! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Hemi",
-"what":"Hemi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_7",
-"name":"Crown & Badger, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":6,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Losa",
-"what":"Losa, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Crown & Badger! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Wiremu",
-"what":"Wiremu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The quiz night here is tough. We came third last week."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_8",
-"name":"Dry Dock Cafe, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":7,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Dry Dock Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Daniel",
-"what":"Daniel, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_9",
-"name":"India Today, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":8,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to India Today! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Moana",
-"what":"Moana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6_10",
-"name":"La Mexicana restaurant, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b6",
-"index":9,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Jin",
-"what":"Jin, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to La Mexicana restaurant! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Olivia",
-"what":"Olivia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b6",
-"name":"Shops and offices on Spring Street: i-Site Tauranga and 9 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Spring Street, with 10 doors. Walking away from the way out, the doors on your left are: i-Site Tauranga, a visitor centre, TSB, a bank, Cornerstone Pub, a bar, Crown & Badger, a bar and India Today, a restaurant. On your right: ASB Bank, a bank, Cobb & Co, a restaurant, Costantinopoli, a restaurant, Dry Dock Cafe, a café and La Mexicana restaurant, a restaurant. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b6_1",
-"index":0,
-"name":"i-Site Tauranga, a visitor centre"
-},
-{
-"to":"tauranga_b6_2",
-"index":0,
-"name":"ASB Bank, a bank"
-},
-{
-"to":"tauranga_b6_3",
-"index":0,
-"name":"TSB, a bank"
-},
-{
-"to":"tauranga_b6_4",
-"index":0,
-"name":"Cobb & Co, a restaurant"
-},
-{
-"to":"tauranga_b6_5",
-"index":0,
-"name":"Cornerstone Pub, a bar"
-},
-{
-"to":"tauranga_b6_6",
-"index":0,
-"name":"Costantinopoli, a restaurant"
-},
-{
-"to":"tauranga_b6_7",
-"index":0,
-"name":"Crown & Badger, a bar"
-},
-{
-"to":"tauranga_b6_8",
-"index":0,
-"name":"Dry Dock Cafe, a café"
-},
-{
-"to":"tauranga_b6_9",
-"index":0,
-"name":"India Today, a restaurant"
-},
-{
-"to":"tauranga_b6_10",
-"index":0,
-"name":"La Mexicana restaurant, a restaurant"
-},
-{
-"to":"tauranga",
-"at":[
-25,
-10
-],
-"name":"the door out to Spring Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tauranga_b7_1",
+"id":"tauranga_b7",
 "name":"Event Cinemas Tauranga Central, Elizabeth Street",
 "rows":[
 "###########",
@@ -2712,9 +1288,12 @@
 "intro":"Rows of seats slope down towards the stage. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
-"index":0,
-"name":"the door back to the hall on Elizabeth Street"
+"to":"tauranga",
+"at":[
+23,
+16
+],
+"name":"the door out to Elizabeth Street"
 }
 ],
 "npcs":{
@@ -2749,254 +1328,8 @@
 }
 },
 {
-"id":"tauranga_b7_2",
-"name":"Dam Da, Elizabeth Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b7",
-"index":1,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Raj",
-"what":"Raj, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Dam Da! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Elizabeth Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Charlotte",
-"what":"Charlotte, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b7_3",
-"name":"The Barrio Brothers, Elizabeth Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b7",
-"index":2,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ngaire",
-"what":"Ngaire, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Barrio Brothers! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Elizabeth Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b7_4",
-"name":"Kathmandu, Elizabeth Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b7",
-"index":3,
-"name":"the door back to the hall on Elizabeth Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Daniel",
-"what":"Daniel, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Kathmandu! Have a look around."
-],
-[
-"say",
-"This is an outdoor shop, right here on Elizabeth Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tauranga_b7",
-"name":"Shops and offices on Elizabeth Street: Event Cinemas Tauranga Central and 3 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Elizabeth Street, with 4 doors. Walking away from the way out, the doors on your left are: Event Cinemas Tauranga Central, a cinema and The Barrio Brothers, a restaurant. On your right: Dam Da, a restaurant and Kathmandu, an outdoor shop. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b7_1",
-"index":0,
-"name":"Event Cinemas Tauranga Central, a cinema"
-},
-{
-"to":"tauranga_b7_2",
-"index":0,
-"name":"Dam Da, a restaurant"
-},
-{
-"to":"tauranga_b7_3",
-"index":0,
-"name":"The Barrio Brothers, a restaurant"
-},
-{
-"to":"tauranga_b7_4",
-"index":0,
-"name":"Kathmandu, an outdoor shop"
-},
-{
-"to":"tauranga",
-"at":[
-23,
-16
-],
-"name":"the door out to Elizabeth Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tauranga_b8_1",
-"name":"Rialto Cinemas, Spring Street",
+"id":"tauranga_b8",
+"name":"Rialto Cinemas, Grey Street",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -3015,9 +1348,12 @@
 "intro":"Rows of seats slope down towards the stage. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
-"index":0,
-"name":"the door back to the hall on Spring Street"
+"to":"tauranga",
+"at":[
+25,
+11
+],
+"name":"the door out to Grey Street"
 }
 ],
 "npcs":{
@@ -3033,7 +1369,7 @@
 ],
 [
 "say",
-"This is a cinema, right here on Spring Street."
+"This is a cinema, right here on Grey Street."
 ]
 ]
 }
@@ -3052,291 +1388,8 @@
 }
 },
 {
-"id":"tauranga_b8_2",
-"name":"Bank of New Zealand, Spring Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b8",
-"index":1,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hemi",
-"what":"Hemi, the teller at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bank of New Zealand! How can I help you today?"
-],
-[
-"say",
-"This is a bank, right here on Spring Street."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the counter",
-"The bank counter."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a cash machine",
-"A cash machine with a talking headphone socket."
-]
-}
-},
-{
-"id":"tauranga_b8_3",
-"name":"KiwiPost, Spring Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b8",
-"index":2,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Lucas",
-"what":"Lucas, the teller at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to KiwiPost! How can I help you today?"
-],
-[
-"say",
-"This is a post shop, right here on Spring Street."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the counter",
-"The bank counter."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a cash machine",
-"A cash machine with a talking headphone socket."
-]
-}
-},
-{
-"id":"tauranga_b8_4",
-"name":"Moxie Hair Studio, Spring Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b8",
-"index":3,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hoani",
-"what":"Hoani, the stylist with a comb",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Moxie Hair Studio! Take a seat if you'd like."
-],
-[
-"say",
-"Take a seat. A trim, or something new today?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
-],
-"Z":[
-"the counter",
-"The front counter, with a booking book."
-]
-}
-},
-{
-"id":"tauranga_b8_5",
-"name":"Paper Plus, Spring Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b8",
-"index":4,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Isla",
-"what":"Isla, the bookseller by the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Paper Plus! Looking for anything in particular?"
-],
-[
-"say",
-"New releases are on the front table. We can order in large print or audio editions too."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"bookshelves",
-"Shelves of books. You catch the smell of new pages."
-],
-"Z":[
-"the counter",
-"The counter, with bookmarks in a jar."
-]
-}
-},
-{
-"id":"tauranga_b8",
-"name":"Shops and offices on Spring Street: Rialto Cinemas and 4 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Spring Street, with 5 doors. Walking away from the way out, the doors on your left are: Rialto Cinemas, a cinema, KiwiPost, a post shop and Paper Plus, a bookshop. On your right: Bank of New Zealand, a bank and Moxie Hair Studio, a hairdresser. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b8_1",
-"index":0,
-"name":"Rialto Cinemas, a cinema"
-},
-{
-"to":"tauranga_b8_2",
-"index":0,
-"name":"Bank of New Zealand, a bank"
-},
-{
-"to":"tauranga_b8_3",
-"index":0,
-"name":"KiwiPost, a post shop"
-},
-{
-"to":"tauranga_b8_4",
-"index":0,
-"name":"Moxie Hair Studio, a hairdresser"
-},
-{
-"to":"tauranga_b8_5",
-"index":0,
-"name":"Paper Plus, a bookshop"
-},
-{
-"to":"tauranga",
-"at":[
-24,
-10
-],
-"name":"the door out to Spring Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_1",
-"name":"Tauranga Art Gallery, Hamilton Street",
+"id":"tauranga_b9",
+"name":"Tauranga Art Gallery, Willow Street",
 "rows":[
 "###########",
 "#G.G.G.G.G#",
@@ -3353,9 +1406,12 @@
 "intro":"Display cases stand in rows. Voices are hushed. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b9",
-"index":0,
-"name":"the door back to the hall on Hamilton Street"
+"to":"tauranga",
+"at":[
+25,
+5
+],
+"name":"the door out to Willow Street"
 }
 ],
 "npcs":{
@@ -3371,7 +1427,7 @@
 ],
 [
 "say",
-"This is a gallery, right here on Hamilton Street."
+"This is a gallery, right here on Willow Street."
 ]
 ]
 }
@@ -3402,683 +1458,6 @@
 "The front desk."
 ]
 }
-},
-{
-"id":"tauranga_b9_2",
-"name":"Kingsview Resort & Towers, Hamilton Street",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":1,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ben",
-"what":"Ben, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Kingsview Resort & Towers! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a hotel, right here on Hamilton Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Mia",
-"what":"Mia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"tauranga_b9_3",
-"name":"Quest on Durham, Hamilton Street",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":2,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Emma",
-"what":"Emma, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Quest on Durham! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a hotel, right here on Hamilton Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Ana",
-"what":"Ana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"tauranga_b9_4",
-"name":"Ajna Cafe, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":3,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ngaire",
-"what":"Ngaire, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Ajna Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_5",
-"name":"Brooklyn Patio Eatery, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":4,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Rawiri",
-"what":"Rawiri, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Brooklyn Patio Eatery! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Hoani",
-"what":"Hoani, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_6",
-"name":"Cafe on The Strand, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":5,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Cafe on The Strand! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Daniel",
-"what":"Daniel, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_7",
-"name":"Karma Sports Bar, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":6,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Tevita",
-"what":"Tevita, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Karma Sports Bar! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Tama",
-"what":"Tama, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The quiz night here is tough. We came third last week."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_8",
-"name":"Lone Star Cafe, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":7,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Sophie",
-"what":"Sophie, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Lone Star Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Hemi",
-"what":"Hemi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_9",
-"name":"Macau Lounge, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":8,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Isla",
-"what":"Isla, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Macau Lounge! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Wei",
-"what":"Wei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9_10",
-"name":"Miss Gee’s Bar & Eatery, Hamilton Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b9",
-"index":9,
-"name":"the door back to the hall on Hamilton Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hana",
-"what":"Hana, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Miss Gee’s Bar & Eatery! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Hamilton Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Aroha",
-"what":"Aroha, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The quiz night here is tough. We came third last week."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b9",
-"name":"Shops and offices on Hamilton Street: Tauranga Art Gallery and 9 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Hamilton Street, with 10 doors. Walking away from the way out, the doors on your left are: Tauranga Art Gallery, a gallery, Quest on Durham, a hotel, Brooklyn Patio Eatery, a café, Karma Sports Bar, a bar and Macau Lounge, a restaurant. On your right: Kingsview Resort & Towers, a hotel, Ajna Cafe, a café, Cafe on The Strand, a café, Lone Star Cafe, a café and Miss Gee’s Bar & Eatery, a bar. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b9_1",
-"index":0,
-"name":"Tauranga Art Gallery, a gallery"
-},
-{
-"to":"tauranga_b9_2",
-"index":0,
-"name":"Kingsview Resort & Towers, a hotel"
-},
-{
-"to":"tauranga_b9_3",
-"index":0,
-"name":"Quest on Durham, a hotel"
-},
-{
-"to":"tauranga_b9_4",
-"index":0,
-"name":"Ajna Cafe, a café"
-},
-{
-"to":"tauranga_b9_5",
-"index":0,
-"name":"Brooklyn Patio Eatery, a café"
-},
-{
-"to":"tauranga_b9_6",
-"index":0,
-"name":"Cafe on The Strand, a café"
-},
-{
-"to":"tauranga_b9_7",
-"index":0,
-"name":"Karma Sports Bar, a bar"
-},
-{
-"to":"tauranga_b9_8",
-"index":0,
-"name":"Lone Star Cafe, a café"
-},
-{
-"to":"tauranga_b9_9",
-"index":0,
-"name":"Macau Lounge, a restaurant"
-},
-{
-"to":"tauranga_b9_10",
-"index":0,
-"name":"Miss Gee’s Bar & Eatery, a bar"
-},
-{
-"to":"tauranga",
-"at":[
-24,
-6
-],
-"name":"the door out to Hamilton Street"
-}
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"tauranga_b10_1",
@@ -4318,6 +1697,449 @@
 },
 {
 "id":"tauranga_b11_2",
+"name":"TSB, Spring Street",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":1,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Fetu",
+"what":"Fetu, the teller at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to TSB! How can I help you today?"
+],
+[
+"say",
+"This is a bank, right here on Spring Street."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"the counter",
+"The bank counter."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a cash machine",
+"A cash machine with a talking headphone socket."
+]
+}
+},
+{
+"id":"tauranga_b11_3",
+"name":"Cobb & Co, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":2,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Charlotte",
+"what":"Charlotte, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Cobb & Co! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Raj",
+"what":"Raj, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_4",
+"name":"Cornerstone Pub, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":3,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Cornerstone Pub! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Great fish and chips. Proper battered, none of that crumbed stuff."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_5",
+"name":"Costantinopoli, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":4,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Costantinopoli! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Hemi",
+"what":"Hemi, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_6",
+"name":"Crown & Badger, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":5,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Losa",
+"what":"Losa, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Crown & Badger! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Wiremu",
+"what":"Wiremu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The quiz night here is tough. We came third last week."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_7",
+"name":"India Today, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":6,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to India Today! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Moana",
+"what":"Moana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_8",
+"name":"Karma Sports Bar, Spring Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b11",
+"index":7,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Tevita",
+"what":"Tevita, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Karma Sports Bar! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Spring Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tama",
+"what":"Tama, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The quiz night here is tough. We came third last week."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b11_9",
 "name":"Momo Teppan Yaki, Spring Street",
 "rows":[
 "###########",
@@ -4336,7 +2158,7 @@
 "warps":[
 {
 "to":"tauranga_b11",
-"index":1,
+"index":8,
 "name":"the door back to the hall on Spring Street"
 }
 ],
@@ -4381,7 +2203,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b11_3",
+"id":"tauranga_b11_10",
 "name":"Robert Harris, Spring Street",
 "rows":[
 "###########",
@@ -4400,7 +2222,7 @@
 "warps":[
 {
 "to":"tauranga_b11",
-"index":2,
+"index":9,
 "name":"the door back to the hall on Spring Street"
 }
 ],
@@ -4445,454 +2267,6 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b11_4",
-"name":"Rosscos Cafe and Bar, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":3,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Daniel",
-"what":"Daniel, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Rosscos Cafe and Bar! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_5",
-"name":"Rye American Kitchen and Spirits, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":4,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ngaire",
-"what":"Ngaire, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Rye American Kitchen and Spirits! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_6",
-"name":"Thai Thani 2, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":5,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Anahera",
-"what":"Anahera, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Thai Thani 2! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Tui",
-"what":"Tui, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_7",
-"name":"The Grocer, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":6,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Wiremu",
-"what":"Wiremu, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Grocer! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Losa",
-"what":"Losa, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_8",
-"name":"The Hop House, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":7,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Emma",
-"what":"Emma, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Hop House! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Ana",
-"what":"Ana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Great fish and chips. Proper battered, none of that crumbed stuff."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_9",
-"name":"The Nourished Eatery - Vitality Kitchen, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":8,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hoani",
-"what":"Hoani, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Nourished Eatery - Vitality Kitchen! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Rawiri",
-"what":"Rawiri, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b11_10",
-"name":"The Phoenix, Spring Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b11",
-"index":9,
-"name":"the door back to the hall on Spring Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Wei",
-"what":"Wei, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Phoenix! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Spring Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Isla",
-"what":"Isla, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The quiz night here is tough. We came third last week."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
 "id":"tauranga_b11",
 "name":"Shops and offices on Spring Street: Tauranga Library & Community Hub / He Puna Manawa and 9 more",
 "rows":[
@@ -4913,7 +2287,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Spring Street, with 10 doors. Walking away from the way out, the doors on your left are: Tauranga Library & Community Hub / He Puna Manawa, a library, Robert Harris, a café, Rye American Kitchen and Spirits, a restaurant, The Grocer, a restaurant and The Nourished Eatery - Vitality Kitchen, a restaurant. On your right: Momo Teppan Yaki, a restaurant, Rosscos Cafe and Bar, a café, Thai Thani 2, a restaurant, The Hop House, a bar and The Phoenix, a bar. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Spring Street, with 10 doors. Walking away from the way out, the doors on your left are: Tauranga Library & Community Hub / He Puna Manawa, a library, Cobb & Co, a restaurant, Costantinopoli, a restaurant, India Today, a restaurant and Momo Teppan Yaki, a restaurant. On your right: TSB, a bank, Cornerstone Pub, a bar, Crown & Badger, a bar, Karma Sports Bar, a bar and Robert Harris, a café. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b11_1",
@@ -4923,47 +2297,47 @@
 {
 "to":"tauranga_b11_2",
 "index":0,
-"name":"Momo Teppan Yaki, a restaurant"
+"name":"TSB, a bank"
 },
 {
 "to":"tauranga_b11_3",
 "index":0,
-"name":"Robert Harris, a café"
+"name":"Cobb & Co, a restaurant"
 },
 {
 "to":"tauranga_b11_4",
 "index":0,
-"name":"Rosscos Cafe and Bar, a café"
+"name":"Cornerstone Pub, a bar"
 },
 {
 "to":"tauranga_b11_5",
 "index":0,
-"name":"Rye American Kitchen and Spirits, a restaurant"
+"name":"Costantinopoli, a restaurant"
 },
 {
 "to":"tauranga_b11_6",
 "index":0,
-"name":"Thai Thani 2, a restaurant"
+"name":"Crown & Badger, a bar"
 },
 {
 "to":"tauranga_b11_7",
 "index":0,
-"name":"The Grocer, a restaurant"
+"name":"India Today, a restaurant"
 },
 {
 "to":"tauranga_b11_8",
 "index":0,
-"name":"The Hop House, a bar"
+"name":"Karma Sports Bar, a bar"
 },
 {
 "to":"tauranga_b11_9",
 "index":0,
-"name":"The Nourished Eatery - Vitality Kitchen, a restaurant"
+"name":"Momo Teppan Yaki, a restaurant"
 },
 {
 "to":"tauranga_b11_10",
 "index":0,
-"name":"The Phoenix, a bar"
+"name":"Robert Harris, a café"
 },
 {
 "to":"tauranga",
@@ -5659,6 +3033,342 @@
 },
 {
 "id":"tauranga_b17_3",
+"name":"Kingsview Resort & Towers, Wharf Street",
+"rows":[
+"###########",
+"#ZZZ1...OO#",
+"#.........#",
+"#.A..A..OO#",
+"#..2......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":2,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ben",
+"what":"Ben, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Kingsview Resort & Towers! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a hotel, right here on Wharf Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"tauranga_b17_4",
+"name":"Quest on Durham, Wharf Street",
+"rows":[
+"###########",
+"#ZZZ1...OO#",
+"#.........#",
+"#.A..A..OO#",
+"#..2......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":3,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Quest on Durham! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a hotel, right here on Wharf Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ana",
+"what":"Ana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"tauranga_b17_5",
+"name":"Dry Dock Cafe, Wharf Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":4,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Dry Dock Cafe! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Wharf Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Daniel",
+"what":"Daniel, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b17_6",
+"name":"Rye American Kitchen and Spirits, Wharf Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":5,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Rye American Kitchen and Spirits! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Wharf Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Fetu",
+"what":"Fetu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b17_7",
+"name":"Thai Thani 2, Wharf Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":6,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Anahera",
+"what":"Anahera, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Thai Thani 2! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Wharf Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tui",
+"what":"Tui, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b17_8",
 "name":"The Barrel Room, Wharf Street",
 "rows":[
 "###########",
@@ -5677,7 +3387,7 @@
 "warps":[
 {
 "to":"tauranga_b17",
-"index":2,
+"index":7,
 "name":"the door back to the hall on Wharf Street"
 }
 ],
@@ -5722,13 +3432,147 @@
 "fixtures":{}
 },
 {
+"id":"tauranga_b17_9",
+"name":"The Phoenix, Wharf Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":8,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Wei",
+"what":"Wei, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Phoenix! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Wharf Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Isla",
+"what":"Isla, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The quiz night here is tough. We came third last week."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b17_10",
+"name":"Volare Italian restaurant, Wharf Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b17",
+"index":9,
+"name":"the door back to the hall on Wharf Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Kahu",
+"what":"Kahu, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Volare Italian restaurant! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Wharf Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Liam",
+"what":"Liam, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
 "id":"tauranga_b17",
-"name":"Shops and offices on Wharf Street: Baycourt Community and Arts Centre and 2 more",
+"name":"Shops and offices on Wharf Street: Baycourt Community and Arts Centre and 9 more",
 "rows":[
 "#####",
 "D...D",
 "#...#",
-"D...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
 "#...#",
 "##E##"
 ],
@@ -5736,7 +3580,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Wharf Street, with 3 doors. Walking away from the way out, the doors on your left are: Baycourt Community and Arts Centre, an arts centre and The Barrel Room, a pub. On your right: Durham Court Motor Inn, a hotel. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Wharf Street, with 10 doors. Walking away from the way out, the doors on your left are: Baycourt Community and Arts Centre, an arts centre, Kingsview Resort & Towers, a hotel, Dry Dock Cafe, a café, Thai Thani 2, a restaurant and The Phoenix, a bar. On your right: Durham Court Motor Inn, a hotel, Quest on Durham, a hotel, Rye American Kitchen and Spirits, a restaurant, The Barrel Room, a pub and Volare Italian restaurant, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b17_1",
@@ -5751,7 +3595,42 @@
 {
 "to":"tauranga_b17_3",
 "index":0,
+"name":"Kingsview Resort & Towers, a hotel"
+},
+{
+"to":"tauranga_b17_4",
+"index":0,
+"name":"Quest on Durham, a hotel"
+},
+{
+"to":"tauranga_b17_5",
+"index":0,
+"name":"Dry Dock Cafe, a café"
+},
+{
+"to":"tauranga_b17_6",
+"index":0,
+"name":"Rye American Kitchen and Spirits, a restaurant"
+},
+{
+"to":"tauranga_b17_7",
+"index":0,
+"name":"Thai Thani 2, a restaurant"
+},
+{
+"to":"tauranga_b17_8",
+"index":0,
 "name":"The Barrel Room, a pub"
+},
+{
+"to":"tauranga_b17_9",
+"index":0,
+"name":"The Phoenix, a bar"
+},
+{
+"to":"tauranga_b17_10",
+"index":0,
+"name":"Volare Italian restaurant, a restaurant"
 },
 {
 "to":"tauranga",
@@ -6879,7 +4758,7 @@
 },
 {
 "id":"tauranga_b27_2",
-"name":"SBS Bank, Devonport Road",
+"name":"ASB Bank, Devonport Road",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -6898,6 +4777,196 @@
 {
 "to":"tauranga_b27",
 "index":1,
+"name":"the door back to the hall on Devonport Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Mia",
+"what":"Mia, the teller at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to ASB Bank! How can I help you today?"
+],
+[
+"say",
+"This is a bank, right here on Devonport Road."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"the counter",
+"The bank counter."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a cash machine",
+"A cash machine with a talking headphone socket."
+]
+}
+},
+{
+"id":"tauranga_b27_3",
+"name":"Bank of New Zealand, Devonport Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b27",
+"index":2,
+"name":"the door back to the hall on Devonport Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Hemi",
+"what":"Hemi, the teller at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Bank of New Zealand! How can I help you today?"
+],
+[
+"say",
+"This is a bank, right here on Devonport Road."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"the counter",
+"The bank counter."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a cash machine",
+"A cash machine with a talking headphone socket."
+]
+}
+},
+{
+"id":"tauranga_b27_4",
+"name":"Hotel on Devonport, Devonport Road",
+"rows":[
+"###########",
+"#ZZZ1...OO#",
+"#.........#",
+"#.A..A..OO#",
+"#..2......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b27",
+"index":3,
+"name":"the door back to the hall on Devonport Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Hotel on Devonport! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a hotel, right here on Devonport Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hemi",
+"what":"Hemi, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"tauranga_b27_5",
+"name":"SBS Bank, Devonport Road",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b27",
+"index":4,
 "name":"the door back to the hall on Devonport Road"
 }
 ],
@@ -6937,7 +5006,7 @@
 }
 },
 {
-"id":"tauranga_b27_3",
+"id":"tauranga_b27_6",
 "name":"CBK, Devonport Road",
 "rows":[
 "###########",
@@ -6956,7 +5025,7 @@
 "warps":[
 {
 "to":"tauranga_b27",
-"index":2,
+"index":5,
 "name":"the door back to the hall on Devonport Road"
 }
 ],
@@ -7001,7 +5070,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b27_4",
+"id":"tauranga_b27_7",
 "name":"Falafel Metro, Devonport Road",
 "rows":[
 "###########",
@@ -7020,7 +5089,7 @@
 "warps":[
 {
 "to":"tauranga_b27",
-"index":3,
+"index":6,
 "name":"the door back to the hall on Devonport Road"
 }
 ],
@@ -7065,7 +5134,71 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b27_5",
+"id":"tauranga_b27_8",
+"name":"La Mexicana restaurant, Devonport Road",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b27",
+"index":7,
+"name":"the door back to the hall on Devonport Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Jin",
+"what":"Jin, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to La Mexicana restaurant! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Devonport Road."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b27_9",
 "name":"Little India, Devonport Road",
 "rows":[
 "###########",
@@ -7084,7 +5217,7 @@
 "warps":[
 {
 "to":"tauranga_b27",
-"index":4,
+"index":8,
 "name":"the door back to the hall on Devonport Road"
 }
 ],
@@ -7129,8 +5262,8 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b27_6",
-"name":"Plute juice bar, Devonport Road",
+"id":"tauranga_b27_10",
+"name":"Mediterraneo Cafe, Devonport Road",
 "rows":[
 "###########",
 "#LK#..QQ..#",
@@ -7148,7 +5281,7 @@
 "warps":[
 {
 "to":"tauranga_b27",
-"index":5,
+"index":9,
 "name":"the door back to the hall on Devonport Road"
 }
 ],
@@ -7161,7 +5294,7 @@
 "acts":[
 [
 "say",
-"Kia ora, welcome to Plute juice bar! What can I get for you today?"
+"Kia ora, welcome to Mediterraneo Cafe! What can I get for you today?"
 ],
 [
 "say",
@@ -7183,7 +5316,7 @@
 "acts":[
 [
 "say",
-"I come here every morning. Same table, same flat white."
+"The cheese scones here are huge. Get one!"
 ]
 ]
 }
@@ -7191,267 +5324,6 @@
 }
 },
 "fixtures":{}
-},
-{
-"id":"tauranga_b27_7",
-"name":"Starbucks, Devonport Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b27",
-"index":6,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Tevita",
-"what":"Tevita, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Starbucks! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Devonport Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Tama",
-"what":"Tama, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b27_8",
-"name":"The Terrace, Devonport Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b27",
-"index":7,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Wei",
-"what":"Wei, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Terrace! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Devonport Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Isla",
-"what":"Isla, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b27_9",
-"name":"Volare Italian restaurant, Devonport Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b27",
-"index":8,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Kahu",
-"what":"Kahu, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Volare Italian restaurant! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Devonport Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Liam",
-"what":"Liam, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b27_10",
-"name":"Sammies, Devonport Road",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b27",
-"index":9,
-"name":"the door back to the hall on Devonport Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Leilani",
-"what":"Leilani, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Sammies! Have a look around."
-],
-[
-"say",
-"This is a coffee shop, right here on Devonport Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Grace",
-"what":"Grace, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
 },
 {
 "id":"tauranga_b27",
@@ -7474,7 +5346,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Devonport Road, with 10 doors. Walking away from the way out, the doors on your left are: Specsavers, an optometrist, CBK, a bar, Little India, a restaurant, Starbucks, a café and Volare Italian restaurant, a restaurant. On your right: SBS Bank, a bank, Falafel Metro, a restaurant, Plute juice bar, a café, The Terrace, a café and Sammies, a coffee shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Devonport Road, with 10 doors. Walking away from the way out, the doors on your left are: Specsavers, an optometrist, Bank of New Zealand, a bank, SBS Bank, a bank, Falafel Metro, a restaurant and Little India, a restaurant. On your right: ASB Bank, a bank, Hotel on Devonport, a hotel, CBK, a bar, La Mexicana restaurant, a restaurant and Mediterraneo Cafe, a café. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b27_1",
@@ -7484,47 +5356,47 @@
 {
 "to":"tauranga_b27_2",
 "index":0,
-"name":"SBS Bank, a bank"
+"name":"ASB Bank, a bank"
 },
 {
 "to":"tauranga_b27_3",
 "index":0,
-"name":"CBK, a bar"
+"name":"Bank of New Zealand, a bank"
 },
 {
 "to":"tauranga_b27_4",
 "index":0,
-"name":"Falafel Metro, a restaurant"
+"name":"Hotel on Devonport, a hotel"
 },
 {
 "to":"tauranga_b27_5",
 "index":0,
-"name":"Little India, a restaurant"
+"name":"SBS Bank, a bank"
 },
 {
 "to":"tauranga_b27_6",
 "index":0,
-"name":"Plute juice bar, a café"
+"name":"CBK, a bar"
 },
 {
 "to":"tauranga_b27_7",
 "index":0,
-"name":"Starbucks, a café"
+"name":"Falafel Metro, a restaurant"
 },
 {
 "to":"tauranga_b27_8",
 "index":0,
-"name":"The Terrace, a café"
+"name":"La Mexicana restaurant, a restaurant"
 },
 {
 "to":"tauranga_b27_9",
 "index":0,
-"name":"Volare Italian restaurant, a restaurant"
+"name":"Little India, a restaurant"
 },
 {
 "to":"tauranga_b27_10",
 "index":0,
-"name":"Sammies, a coffee shop"
+"name":"Mediterraneo Cafe, a café"
 },
 {
 "to":"tauranga",
@@ -7611,6 +5483,75 @@
 },
 {
 "id":"tauranga_b28_2",
+"name":"Kathmandu, Elizabeth Street",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b28",
+"index":1,
+"name":"the door back to the hall on Elizabeth Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Kathmandu! Have a look around."
+],
+[
+"say",
+"This is an outdoor shop, right here on Elizabeth Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"tauranga_b28_3",
 "name":"Number One Shoes, Elizabeth Street",
 "rows":[
 "###########",
@@ -7629,7 +5570,7 @@
 "warps":[
 {
 "to":"tauranga_b28",
-"index":1,
+"index":2,
 "name":"the door back to the hall on Elizabeth Street"
 }
 ],
@@ -7665,7 +5606,7 @@
 }
 },
 {
-"id":"tauranga_b28_3",
+"id":"tauranga_b28_4",
 "name":"Toyota, Elizabeth Street",
 "rows":[
 "###########",
@@ -7684,7 +5625,7 @@
 "warps":[
 {
 "to":"tauranga_b28",
-"index":2,
+"index":3,
 "name":"the door back to the hall on Elizabeth Street"
 }
 ],
@@ -7735,12 +5676,12 @@
 },
 {
 "id":"tauranga_b28",
-"name":"Shops and offices on Elizabeth Street: St Thomas Aquinas Parish and 2 more",
+"name":"Shops and offices on Elizabeth Street: St Thomas Aquinas Parish and 3 more",
 "rows":[
 "#####",
 "D...D",
 "#...#",
-"D...#",
+"D...D",
 "#...#",
 "##E##"
 ],
@@ -7748,7 +5689,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Elizabeth Street, with 3 doors. Walking away from the way out, the doors on your left are: St Thomas Aquinas Parish, a church and Toyota, a car yard. On your right: Number One Shoes, a shoe shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Elizabeth Street, with 4 doors. Walking away from the way out, the doors on your left are: St Thomas Aquinas Parish, a church and Number One Shoes, a shoe shop. On your right: Kathmandu, an outdoor shop and Toyota, a car yard. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b28_1",
@@ -7758,10 +5699,15 @@
 {
 "to":"tauranga_b28_2",
 "index":0,
-"name":"Number One Shoes, a shoe shop"
+"name":"Kathmandu, an outdoor shop"
 },
 {
 "to":"tauranga_b28_3",
+"index":0,
+"name":"Number One Shoes, a shoe shop"
+},
+{
+"to":"tauranga_b28_4",
 "index":0,
 "name":"Toyota, a car yard"
 },
@@ -7837,7 +5783,7 @@
 },
 {
 "id":"tauranga_b30_1",
-"name":"Team Dental, Second Avenue",
+"name":"Tauranga Vets, Cameron Road",
 "rows":[
 "###########",
 "#LK#.R.R..#",
@@ -7855,6 +5801,251 @@
 "warps":[
 {
 "to":"tauranga_b30",
+"index":0,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome. Have a seat and we'll call your name."
+],
+[
+"say",
+"This is a vet clinic. If it's an emergency, call one one one."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hemi",
+"what":"Hemi, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I've been waiting a while, but they're lovely here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"the reception desk",
+"The reception desk, with a sign-in screen."
+],
+"O":[
+"a row of waiting room chairs",
+"You sit in the waiting room for a moment."
+]
+}
+},
+{
+"id":"tauranga_b30_2",
+"name":"Haumaru Sport and Recreation Centre, Cameron Road",
+"rows":[
+"###########",
+"#GG.GG.GG.#",
+"#.........#",
+"#.........#",
+"#RR1...2..#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_gym",
+"town":"tauranga",
+"intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b30",
+"index":1,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Ana",
+"what":"Ana, the person at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Haumaru Sport and Recreation Centre! Classes are on the board."
+],
+[
+"say",
+"This is a sports centre, right here on Cameron Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Emma",
+"what":"Emma, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Leg day. Never again. Until Thursday."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"exercise machines",
+"Exercise machines. Something clanks and whirrs."
+],
+"R":[
+"the front desk",
+"The front desk."
+]
+}
+},
+{
+"id":"tauranga_b30_3",
+"name":"KFC, Cameron Road",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b30",
+"index":2,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Grace",
+"what":"Grace, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to KFC! What can I get for you today?"
+],
+[
+"say",
+"This is a takeaway shop, right here on Cameron Road."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Leilani",
+"what":"Leilani, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b30",
+"name":"Shops and offices on Cameron Road: Tauranga Vets and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A shared entrance hall on Cameron Road, with 3 doors. Walking away from the way out, the doors on your left are: Tauranga Vets, a vet clinic and KFC, a takeaway shop. On your right: Haumaru Sport and Recreation Centre, a sports centre. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tauranga_b30_1",
+"index":0,
+"name":"Tauranga Vets, a vet clinic"
+},
+{
+"to":"tauranga_b30_2",
+"index":0,
+"name":"Haumaru Sport and Recreation Centre, a sports centre"
+},
+{
+"to":"tauranga_b30_3",
+"index":0,
+"name":"KFC, a takeaway shop"
+},
+{
+"to":"tauranga",
+"at":[
+11,
+35
+],
+"name":"the door out to Cameron Road"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"tauranga_b31_1",
+"name":"Team Dental, Second Avenue",
+"rows":[
+"###########",
+"#LK#.R.R..#",
+"#tt#......#",
+"##t#..1...#",
+"#.........#",
+"#OOO..2OOO#",
+"#####E#####"
+],
+"ground":"tile",
+"music":"mus_clinic",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b31",
 "index":0,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -7905,7 +6096,7 @@
 }
 },
 {
-"id":"tauranga_b30_2",
+"id":"tauranga_b31_2",
 "name":"Alimento, Second Avenue",
 "rows":[
 "###########",
@@ -7923,7 +6114,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b30",
+"to":"tauranga_b31",
 "index":1,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -7969,7 +6160,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b30_3",
+"id":"tauranga_b31_3",
 "name":"Grindz Cafe, Second Avenue",
 "rows":[
 "###########",
@@ -7987,7 +6178,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b30",
+"to":"tauranga_b31",
 "index":2,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -8033,7 +6224,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b30",
+"id":"tauranga_b31",
 "name":"Shops and offices on Second Avenue: Team Dental and 2 more",
 "rows":[
 "#####",
@@ -8050,17 +6241,17 @@
 "intro":"A shared entrance hall on Second Avenue, with 3 doors. Walking away from the way out, the doors on your left are: Team Dental, a dental clinic and Grindz Cafe, a café. On your right: Alimento, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b30_1",
+"to":"tauranga_b31_1",
 "index":0,
 "name":"Team Dental, a dental clinic"
 },
 {
-"to":"tauranga_b30_2",
+"to":"tauranga_b31_2",
 "index":0,
 "name":"Alimento, a restaurant"
 },
 {
-"to":"tauranga_b30_3",
+"to":"tauranga_b31_3",
 "index":0,
 "name":"Grindz Cafe, a café"
 },
@@ -8077,7 +6268,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b31",
+"id":"tauranga_b32",
 "name":"The Centre for Health, Third Avenue",
 "rows":[
 "###########",
@@ -8149,7 +6340,7 @@
 }
 },
 {
-"id":"tauranga_b32",
+"id":"tauranga_b33_1",
 "name":"Venue Finder, Spring Street",
 "rows":[
 "###########",
@@ -8167,12 +6358,9 @@
 "intro":"It's a big hall with rows of chairs and a stage at the front. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga",
-"at":[
-22,
-10
-],
-"name":"the door out to Spring Street"
+"to":"tauranga_b33",
+"index":0,
+"name":"the door back to the hall on Spring Street"
 }
 ],
 "npcs":{
@@ -8207,7 +6395,98 @@
 }
 },
 {
-"id":"tauranga_b33_1",
+"id":"tauranga_b33_2",
+"name":"Moxie Hair Studio, Spring Street",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b33",
+"index":1,
+"name":"the door back to the hall on Spring Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Hoani",
+"what":"Hoani, the stylist with a comb",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Moxie Hair Studio! Take a seat if you'd like."
+],
+[
+"say",
+"Take a seat. A trim, or something new today?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+],
+"Z":[
+"the counter",
+"The front counter, with a booking book."
+]
+}
+},
+{
+"id":"tauranga_b33",
+"name":"Shops and offices on Spring Street: Venue Finder and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A shared entrance hall on Spring Street, with 2 doors. Walking away from the way out, the doors on your left are: Venue Finder, an events venue. On your right: Moxie Hair Studio, a hairdresser. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tauranga_b33_1",
+"index":0,
+"name":"Venue Finder, an events venue"
+},
+{
+"to":"tauranga_b33_2",
+"index":0,
+"name":"Moxie Hair Studio, a hairdresser"
+},
+{
+"to":"tauranga",
+"at":[
+22,
+10
+],
+"name":"the door out to Spring Street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"tauranga_b34_1",
 "name":"ANZ, Grey Street",
 "rows":[
 "#########",
@@ -8225,7 +6504,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b33",
+"to":"tauranga_b34",
 "index":0,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8266,7 +6545,66 @@
 }
 },
 {
-"id":"tauranga_b33_2",
+"id":"tauranga_b34_2",
+"name":"KiwiPost, Grey Street",
+"rows":[
+"#########",
+"#R.R.R.J#",
+"#.......#",
+"#RR1....#",
+"#.......#",
+"#OO.....#",
+"####E####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b34",
+"index":1,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Lucas",
+"what":"Lucas, the teller at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to KiwiPost! How can I help you today?"
+],
+[
+"say",
+"This is a post shop, right here on Grey Street."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"the counter",
+"The bank counter."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a cash machine",
+"A cash machine with a talking headphone socket."
+]
+}
+},
+{
+"id":"tauranga_b34_3",
 "name":"Banana Blossom Cafe, Grey Street",
 "rows":[
 "###########",
@@ -8284,8 +6622,8 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b33",
-"index":1,
+"to":"tauranga_b34",
+"index":2,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -8330,7 +6668,199 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b33_3",
+"id":"tauranga_b34_4",
+"name":"Starbucks, Grey Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b34",
+"index":3,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Tevita",
+"what":"Tevita, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Starbucks! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Grey Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tama",
+"what":"Tama, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b34_5",
+"name":"The Hop House, Grey Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b34",
+"index":4,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Hop House! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Grey Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Ana",
+"what":"Ana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Great fish and chips. Proper battered, none of that crumbed stuff."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b34_6",
+"name":"The Terrace, Grey Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b34",
+"index":5,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Wei",
+"what":"Wei, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Terrace! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Grey Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Isla",
+"what":"Isla, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b34_7",
 "name":"Carters photographics, Grey Street",
 "rows":[
 "###########",
@@ -8348,8 +6878,8 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b33",
-"index":2,
+"to":"tauranga_b34",
+"index":6,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -8399,7 +6929,7 @@
 }
 },
 {
-"id":"tauranga_b33_4",
+"id":"tauranga_b34_8",
 "name":"Clever Kids NZ, Grey Street",
 "rows":[
 "###########",
@@ -8417,8 +6947,8 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b33",
-"index":3,
+"to":"tauranga_b34",
+"index":7,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -8468,42 +6998,43 @@
 }
 },
 {
-"id":"tauranga_b33_5",
-"name":"The Sugaring Room, Grey Street",
+"id":"tauranga_b34_9",
+"name":"Paper Plus, Grey Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1......#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b33",
-"index":4,
+"to":"tauranga_b34",
+"index":8,
 "name":"the door back to the hall on Grey Street"
 }
 ],
 "npcs":{
 "1":{
-"name":"Priya",
-"what":"Priya, the stylist with a comb",
+"name":"Isla",
+"what":"Isla, the bookseller by the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to The Sugaring Room! Take a seat if you'd like."
+"Kia ora, welcome to Paper Plus! Looking for anything in particular?"
 ],
 [
 "say",
-"This is a beauty salon, right here on Grey Street."
+"New releases are on the front table. We can order in large print or audio editions too."
 ]
 ]
 }
@@ -8512,25 +7043,98 @@
 },
 "fixtures":{
 "G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+"bookshelves",
+"Shelves of books. You catch the smell of new pages."
 ],
 "Z":[
 "the counter",
-"The front counter, with a booking book."
+"The counter, with bookmarks in a jar."
 ]
 }
 },
 {
-"id":"tauranga_b33",
-"name":"Shops and offices on Grey Street: ANZ and 4 more",
+"id":"tauranga_b34_10",
+"name":"Sammies, Grey Street",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b34",
+"index":9,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Leilani",
+"what":"Leilani, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Sammies! Have a look around."
+],
+[
+"say",
+"This is a coffee shop, right here on Grey Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Grace",
+"what":"Grace, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"tauranga_b34",
+"name":"Shops and offices on Grey Street: ANZ and 9 more",
 "rows":[
 "#####",
 "D...D",
 "#...#",
 "D...D",
 "#...#",
-"D...#",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
+"D...D",
 "#...#",
 "##E##"
 ],
@@ -8538,32 +7142,57 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Grey Street, with 5 doors. Walking away from the way out, the doors on your left are: ANZ, a bank, Carters photographics, a photo shop and The Sugaring Room, a beauty salon. On your right: Banana Blossom Cafe, a café and Clever Kids NZ, a toy shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Grey Street, with 10 doors. Walking away from the way out, the doors on your left are: ANZ, a bank, Banana Blossom Cafe, a café, The Hop House, a bar, Carters photographics, a photo shop and Paper Plus, a bookshop. On your right: KiwiPost, a post shop, Starbucks, a café, The Terrace, a café, Clever Kids NZ, a toy shop and Sammies, a coffee shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b33_1",
+"to":"tauranga_b34_1",
 "index":0,
 "name":"ANZ, a bank"
 },
 {
-"to":"tauranga_b33_2",
+"to":"tauranga_b34_2",
+"index":0,
+"name":"KiwiPost, a post shop"
+},
+{
+"to":"tauranga_b34_3",
 "index":0,
 "name":"Banana Blossom Cafe, a café"
 },
 {
-"to":"tauranga_b33_3",
+"to":"tauranga_b34_4",
+"index":0,
+"name":"Starbucks, a café"
+},
+{
+"to":"tauranga_b34_5",
+"index":0,
+"name":"The Hop House, a bar"
+},
+{
+"to":"tauranga_b34_6",
+"index":0,
+"name":"The Terrace, a café"
+},
+{
+"to":"tauranga_b34_7",
 "index":0,
 "name":"Carters photographics, a photo shop"
 },
 {
-"to":"tauranga_b33_4",
+"to":"tauranga_b34_8",
 "index":0,
 "name":"Clever Kids NZ, a toy shop"
 },
 {
-"to":"tauranga_b33_5",
+"to":"tauranga_b34_9",
 "index":0,
-"name":"The Sugaring Room, a beauty salon"
+"name":"Paper Plus, a bookshop"
+},
+{
+"to":"tauranga_b34_10",
+"index":0,
+"name":"Sammies, a coffee shop"
 },
 {
 "to":"tauranga",
@@ -8578,7 +7207,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b34",
+"id":"tauranga_b35",
 "name":"Beyond Fitness, Third Avenue",
 "rows":[
 "###########",
@@ -8649,7 +7278,7 @@
 }
 },
 {
-"id":"tauranga_b35",
+"id":"tauranga_b36",
 "name":"Chemist Warehouse, Second Avenue",
 "rows":[
 "###########",
@@ -8711,7 +7340,7 @@
 }
 },
 {
-"id":"tauranga_b36",
+"id":"tauranga_b37",
 "name":"CitySide Hotel, Second Avenue",
 "rows":[
 "###########",
@@ -8786,7 +7415,7 @@
 }
 },
 {
-"id":"tauranga_b37",
+"id":"tauranga_b38_1",
 "name":"Clarence Hotel, McLean Street",
 "rows":[
 "###########",
@@ -8803,12 +7432,9 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga",
-"at":[
-24,
-3
-],
-"name":"the door out to McLean Street"
+"to":"tauranga_b38",
+"index":0,
+"name":"the door back to the hall on McLean Street"
 }
 ],
 "npcs":{
@@ -8861,7 +7487,108 @@
 }
 },
 {
+"id":"tauranga_b38_2",
+"name":"Ajna Cafe, McLean Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b38",
+"index":1,
+"name":"the door back to the hall on McLean Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Ajna Cafe! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on McLean Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Fetu",
+"what":"Fetu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
 "id":"tauranga_b38",
+"name":"Shops and offices on McLean Street: Clarence Hotel and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A shared entrance hall on McLean Street, with 2 doors. Walking away from the way out, the doors on your left are: Clarence Hotel, a hotel. On your right: Ajna Cafe, a café. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tauranga_b38_1",
+"index":0,
+"name":"Clarence Hotel, a hotel"
+},
+{
+"to":"tauranga_b38_2",
+"index":0,
+"name":"Ajna Cafe, a café"
+},
+{
+"to":"tauranga",
+"at":[
+24,
+3
+],
+"name":"the door out to McLean Street"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"tauranga_b39",
 "name":"Harbour View Motel, Fifth Avenue East",
 "rows":[
 "###########",
@@ -8936,175 +7663,6 @@
 }
 },
 {
-"id":"tauranga_b39_1",
-"name":"Haumaru Sport and Recreation Centre, Cameron Road",
-"rows":[
-"###########",
-"#GG.GG.GG.#",
-"#.........#",
-"#.........#",
-"#RR1...2..#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_gym",
-"town":"tauranga",
-"intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b39",
-"index":0,
-"name":"the door back to the hall on Cameron Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Ana",
-"what":"Ana, the person at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Haumaru Sport and Recreation Centre! Classes are on the board."
-],
-[
-"say",
-"This is a sports centre, right here on Cameron Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Emma",
-"what":"Emma, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Leg day. Never again. Until Thursday."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"exercise machines",
-"Exercise machines. Something clanks and whirrs."
-],
-"R":[
-"the front desk",
-"The front desk."
-]
-}
-},
-{
-"id":"tauranga_b39_2",
-"name":"KFC, Cameron Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_cafe",
-"town":"tauranga",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b39",
-"index":1,
-"name":"the door back to the hall on Cameron Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Grace",
-"what":"Grace, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to KFC! What can I get for you today?"
-],
-[
-"say",
-"This is a takeaway shop, right here on Cameron Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Leilani",
-"what":"Leilani, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tauranga_b39",
-"name":"Shops and offices on Cameron Road: Haumaru Sport and Recreation Centre and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: Haumaru Sport and Recreation Centre, a sports centre. On your right: KFC, a takeaway shop. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b39_1",
-"index":0,
-"name":"Haumaru Sport and Recreation Centre, a sports centre"
-},
-{
-"to":"tauranga_b39_2",
-"index":0,
-"name":"KFC, a takeaway shop"
-},
-{
-"to":"tauranga",
-"at":[
-11,
-35
-],
-"name":"the door out to Cameron Road"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
 "id":"tauranga_b40_1",
 "name":"Life Pharmacy, Grey Street",
 "rows":[
@@ -9165,6 +7723,78 @@
 },
 {
 "id":"tauranga_b40_2",
+"name":"Quest Tauranga Central, Grey Street",
+"rows":[
+"###########",
+"#ZZZ1...OO#",
+"#.........#",
+"#.A..A..OO#",
+"#..2......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b40",
+"index":1,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ben",
+"what":"Ben, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Quest Tauranga Central! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a hotel, right here on Grey Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"tauranga_b40_3",
 "name":"Mudan Tearoom And Eatery, Grey Street",
 "rows":[
 "###########",
@@ -9183,7 +7813,7 @@
 "warps":[
 {
 "to":"tauranga_b40",
-"index":1,
+"index":2,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -9228,7 +7858,135 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40_3",
+"id":"tauranga_b40_4",
+"name":"Plute juice bar, Grey Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b40",
+"index":3,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Sione",
+"what":"Sione, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Plute juice bar! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Grey Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Noah",
+"what":"Noah, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b40_5",
+"name":"The Barrio Brothers, Grey Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b40",
+"index":4,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Barrio Brothers! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Grey Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Fetu",
+"what":"Fetu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b40_6",
 "name":"Books a Plenty, Grey Street",
 "rows":[
 "###########",
@@ -9247,7 +8005,7 @@
 "warps":[
 {
 "to":"tauranga_b40",
-"index":2,
+"index":5,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -9283,7 +8041,7 @@
 }
 },
 {
-"id":"tauranga_b40_4",
+"id":"tauranga_b40_7",
 "name":"Macpac, Grey Street",
 "rows":[
 "###########",
@@ -9302,7 +8060,7 @@
 "warps":[
 {
 "to":"tauranga_b40",
-"index":3,
+"index":6,
 "name":"the door back to the hall on Grey Street"
 }
 ],
@@ -9352,10 +8110,68 @@
 }
 },
 {
+"id":"tauranga_b40_8",
+"name":"The Sugaring Room, Grey Street",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b40",
+"index":7,
+"name":"the door back to the hall on Grey Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the stylist with a comb",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Sugaring Room! Take a seat if you'd like."
+],
+[
+"say",
+"This is a beauty salon, right here on Grey Street."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+],
+"Z":[
+"the counter",
+"The front counter, with a booking book."
+]
+}
+},
+{
 "id":"tauranga_b40",
-"name":"Shops and offices on Grey Street: Life Pharmacy and 3 more",
+"name":"Shops and offices on Grey Street: Life Pharmacy and 7 more",
 "rows":[
 "#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
 "D...D",
 "#...#",
 "D...D",
@@ -9366,7 +8182,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Grey Street, with 4 doors. Walking away from the way out, the doors on your left are: Life Pharmacy, a pharmacy and Books a Plenty, a bookshop. On your right: Mudan Tearoom And Eatery, a restaurant and Macpac, an outdoor shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Grey Street, with 8 doors. Walking away from the way out, the doors on your left are: Life Pharmacy, a pharmacy, Mudan Tearoom And Eatery, a restaurant, The Barrio Brothers, a restaurant and Macpac, an outdoor shop. On your right: Quest Tauranga Central, a hotel, Plute juice bar, a café, Books a Plenty, a bookshop and The Sugaring Room, a beauty salon. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b40_1",
@@ -9376,17 +8192,37 @@
 {
 "to":"tauranga_b40_2",
 "index":0,
-"name":"Mudan Tearoom And Eatery, a restaurant"
+"name":"Quest Tauranga Central, a hotel"
 },
 {
 "to":"tauranga_b40_3",
 "index":0,
-"name":"Books a Plenty, a bookshop"
+"name":"Mudan Tearoom And Eatery, a restaurant"
 },
 {
 "to":"tauranga_b40_4",
 "index":0,
+"name":"Plute juice bar, a café"
+},
+{
+"to":"tauranga_b40_5",
+"index":0,
+"name":"The Barrio Brothers, a restaurant"
+},
+{
+"to":"tauranga_b40_6",
+"index":0,
+"name":"Books a Plenty, a bookshop"
+},
+{
+"to":"tauranga_b40_7",
+"index":0,
 "name":"Macpac, an outdoor shop"
+},
+{
+"to":"tauranga_b40_8",
+"index":0,
+"name":"The Sugaring Room, a beauty salon"
 },
 {
 "to":"tauranga",
@@ -9729,10 +8565,240 @@
 "fixtures":{}
 },
 {
+"id":"tauranga_b41_6",
+"name":"Midtown Minimart, The Strand",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b41",
+"index":5,
+"name":"the door back to the hall on The Strand"
+}
+],
+"npcs":{
+"1":{
+"name":"Olivia",
+"what":"Olivia, the dairy owner",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Midtown Minimart! What can I get you?"
+],
+[
+"say",
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b41_7",
+"name":"One Tree Bakery, The Strand",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..1..#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b41",
+"index":6,
+"name":"the door back to the hall on The Strand"
+}
+],
+"npcs":{
+"1":{
+"name":"Jack",
+"what":"Jack, the person behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to One Tree Bakery! What can I get you?"
+],
+[
+"say",
+"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of fresh food and treats."
+],
+"Z":[
+"the counter",
+"The counter, with a glass cabinet full of goodies."
+]
+}
+},
+{
+"id":"tauranga_b41_8",
+"name":"Yoku Japanese Cafe, The Strand",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b41",
+"index":7,
+"name":"the door back to the hall on The Strand"
+}
+],
+"npcs":{
+"1":{
+"name":"Wei",
+"what":"Wei, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Yoku Japanese Cafe! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on The Strand."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Isla",
+"what":"Isla, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b41_9",
+"name":"Taking Shape, The Strand",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1......#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b41",
+"index":8,
+"name":"the door back to the hall on The Strand"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the shop assistant by the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Taking Shape! Just browsing? Let me know if you need a hand."
+],
+[
+"say",
+"The fitting rooms are at the back. Let me know if you need a different size."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"racks of clothes",
+"Racks of clothes. The fabric is soft, and the hangers clack together."
+],
+"Z":[
+"the counter",
+"The counter, with a pile of paper bags."
+]
+}
+},
+{
 "id":"tauranga_b41",
-"name":"Shops and offices on The Strand: Loft 109 Backpackers Hostel and 4 more",
+"name":"Shops and offices on The Strand: Loft 109 Backpackers Hostel and 8 more",
 "rows":[
 "#####",
+"D...D",
+"#...#",
+"D...D",
+"#...#",
 "D...D",
 "#...#",
 "D...D",
@@ -9745,7 +8811,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on The Strand, with 5 doors. Walking away from the way out, the doors on your left are: Loft 109 Backpackers Hostel, a hotel, H2O Gaming and Sports Bar, a bar and Martys Bar, a bar. On your right: Golden Rice Thai Cuisine, a restaurant and Harbourside Restaurant, a restaurant. The way out is at the end you came in.",
+"intro":"A shared entrance hall on The Strand, with 9 doors. Walking away from the way out, the doors on your left are: Loft 109 Backpackers Hostel, a hotel, H2O Gaming and Sports Bar, a bar, Martys Bar, a bar, One Tree Bakery, a bakery and Taking Shape, a clothing shop. On your right: Golden Rice Thai Cuisine, a restaurant, Harbourside Restaurant, a restaurant, Midtown Minimart, a dairy and Yoku Japanese Cafe, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b41_1",
@@ -9771,6 +8837,26 @@
 "to":"tauranga_b41_5",
 "index":0,
 "name":"Martys Bar, a bar"
+},
+{
+"to":"tauranga_b41_6",
+"index":0,
+"name":"Midtown Minimart, a dairy"
+},
+{
+"to":"tauranga_b41_7",
+"index":0,
+"name":"One Tree Bakery, a bakery"
+},
+{
+"to":"tauranga_b41_8",
+"index":0,
+"name":"Yoku Japanese Cafe, a restaurant"
+},
+{
+"to":"tauranga_b41_9",
+"index":0,
+"name":"Taking Shape, a clothing shop"
 },
 {
 "to":"tauranga",
@@ -9915,11 +9001,77 @@
 }
 },
 {
+"id":"tauranga_b42_3",
+"name":"Cafe on The Strand, Dive Crescent",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b42",
+"index":2,
+"name":"the door back to the hall on Dive Crescent"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Cafe on The Strand! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Dive Crescent."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Daniel",
+"what":"Daniel, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
 "id":"tauranga_b42",
-"name":"Shops and offices on Dive Crescent: Strand Motel and 1 more",
+"name":"Shops and offices on Dive Crescent: Strand Motel and 2 more",
 "rows":[
 "#####",
 "D...D",
+"#...#",
+"D...#",
 "#...#",
 "##E##"
 ],
@@ -9927,7 +9079,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Dive Crescent, with 2 doors. Walking away from the way out, the doors on your left are: Strand Motel, a motel. On your right: Bobby's Fresh Fish Market, a fish shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Dive Crescent, with 3 doors. Walking away from the way out, the doors on your left are: Strand Motel, a motel and Cafe on The Strand, a café. On your right: Bobby's Fresh Fish Market, a fish shop. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b42_1",
@@ -9938,6 +9090,11 @@
 "to":"tauranga_b42_2",
 "index":0,
 "name":"Bobby's Fresh Fish Market, a fish shop"
+},
+{
+"to":"tauranga_b42_3",
+"index":0,
+"name":"Cafe on The Strand, a café"
 },
 {
 "to":"tauranga",
@@ -10890,6 +10047,70 @@
 },
 {
 "id":"tauranga_b47_5",
+"name":"Turkish To Go, Elizabeth Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b47",
+"index":4,
+"name":"the door back to the hall on Elizabeth Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Isla",
+"what":"Isla, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Turkish To Go! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Elizabeth Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Wei",
+"what":"Wei, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b47_6",
 "name":"Baywatch On Time, Elizabeth Street",
 "rows":[
 "#########",
@@ -10907,7 +10128,7 @@
 "warps":[
 {
 "to":"tauranga_b47",
-"index":4,
+"index":5,
 "name":"the door back to the hall on Elizabeth Street"
 }
 ],
@@ -10958,14 +10179,14 @@
 },
 {
 "id":"tauranga_b47",
-"name":"Shops and offices on Elizabeth Street: Abrakebabra and 4 more",
+"name":"Shops and offices on Elizabeth Street: Abrakebabra and 5 more",
 "rows":[
 "#####",
 "D...D",
 "#...#",
 "D...D",
 "#...#",
-"D...#",
+"D...D",
 "#...#",
 "##E##"
 ],
@@ -10973,7 +10194,7 @@
 "music":"mus_bayofplenty",
 "amb":"amb_indoor",
 "town":"tauranga",
-"intro":"A shared entrance hall on Elizabeth Street, with 5 doors. Walking away from the way out, the doors on your left are: Abrakebabra, a takeaway shop, Subway, a takeaway shop and Baywatch On Time, a watches shop. On your right: Picnicka Bar & Grill, a restaurant and Sushi Queen, a restaurant. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Elizabeth Street, with 6 doors. Walking away from the way out, the doors on your left are: Abrakebabra, a takeaway shop, Subway, a takeaway shop and Turkish To Go, a restaurant. On your right: Picnicka Bar & Grill, a restaurant, Sushi Queen, a restaurant and Baywatch On Time, a watches shop. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tauranga_b47_1",
@@ -10997,6 +10218,11 @@
 },
 {
 "to":"tauranga_b47_5",
+"index":0,
+"name":"Turkish To Go, a restaurant"
+},
+{
+"to":"tauranga_b47_6",
 "index":0,
 "name":"Baywatch On Time, a watches shop"
 },
@@ -11074,7 +10300,7 @@
 }
 },
 {
-"id":"tauranga_b49",
+"id":"tauranga_b49_1",
 "name":"But First Dessert, First Avenue",
 "rows":[
 "###########",
@@ -11092,12 +10318,9 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga",
-"at":[
-24,
-18
-],
-"name":"the door out to First Avenue"
+"to":"tauranga_b49",
+"index":0,
+"name":"the door back to the hall on First Avenue"
 }
 ],
 "npcs":{
@@ -11138,6 +10361,178 @@
 ]
 }
 },
+"fixtures":{}
+},
+{
+"id":"tauranga_b49_2",
+"name":"Dam Da, First Avenue",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b49",
+"index":1,
+"name":"the door back to the hall on First Avenue"
+}
+],
+"npcs":{
+"1":{
+"name":"Raj",
+"what":"Raj, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Dam Da! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on First Avenue."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Charlotte",
+"what":"Charlotte, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b49_3",
+"name":"Eastern Ocean Restaurant, First Avenue",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b49",
+"index":2,
+"name":"the door back to the hall on First Avenue"
+}
+],
+"npcs":{
+"1":{
+"name":"Mei",
+"what":"Mei, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Eastern Ocean Restaurant! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on First Avenue."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Lucas",
+"what":"Lucas, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b49",
+"name":"Shops and offices on First Avenue: But First Dessert and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A shared entrance hall on First Avenue, with 3 doors. Walking away from the way out, the doors on your left are: But First Dessert, a restaurant and Eastern Ocean Restaurant, a restaurant. On your right: Dam Da, a restaurant. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tauranga_b49_1",
+"index":0,
+"name":"But First Dessert, a restaurant"
+},
+{
+"to":"tauranga_b49_2",
+"index":0,
+"name":"Dam Da, a restaurant"
+},
+{
+"to":"tauranga_b49_3",
+"index":0,
+"name":"Eastern Ocean Restaurant, a restaurant"
+},
+{
+"to":"tauranga",
+"at":[
+24,
+18
+],
+"name":"the door out to First Avenue"
+}
+],
+"npcs":{},
 "fixtures":{}
 },
 {
@@ -12068,7 +11463,7 @@
 },
 {
 "id":"tauranga_b60_1",
-"name":"The Cottage, Second Avenue",
+"name":"Rosscos Cafe and Bar, Cameron Road",
 "rows":[
 "###########",
 "#LK#..QQ..#",
@@ -12086,6 +11481,251 @@
 "warps":[
 {
 "to":"tauranga_b60",
+"index":0,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Rosscos Cafe and Bar! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Cameron Road."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{}
+},
+{
+"id":"tauranga_b60_2",
+"name":"Bay City Mitsubishi, Cameron Road",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..12.#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b60",
+"index":1,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Liam",
+"what":"Liam, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Bay City Mitsubishi! Have a look around."
+],
+[
+"say",
+"This is a car yard, right here on Cameron Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kahu",
+"what":"Kahu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"tauranga_b60_3",
+"name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, Cameron Road",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b60",
+"index":2,
+"name":"the door back to the hall on Cameron Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Sophie",
+"what":"Sophie, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Ebbett Tauranga - Hyundai, Isuzu & Holden! Have a look around."
+],
+[
+"say",
+"This is a car yard, right here on Cameron Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hemi",
+"what":"Hemi, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"tauranga_b60",
+"name":"Shops and offices on Cameron Road: Rosscos Cafe and Bar and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#...#",
+"D...#",
+"#...#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"A shared entrance hall on Cameron Road, with 3 doors. Walking away from the way out, the doors on your left are: Rosscos Cafe and Bar, a café and Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard. On your right: Bay City Mitsubishi, a car yard. The way out is at the end you came in.",
+"warps":[
+{
+"to":"tauranga_b60_1",
+"index":0,
+"name":"Rosscos Cafe and Bar, a café"
+},
+{
+"to":"tauranga_b60_2",
+"index":0,
+"name":"Bay City Mitsubishi, a car yard"
+},
+{
+"to":"tauranga_b60_3",
+"index":0,
+"name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard"
+},
+{
+"to":"tauranga",
+"at":[
+20,
+10
+],
+"name":"the door out to Cameron Road"
+}
+],
+"npcs":{},
+"fixtures":{}
+},
+{
+"id":"tauranga_b61_1",
+"name":"The Cottage, Second Avenue",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_bayofplenty",
+"amb":"amb_cafe",
+"town":"tauranga",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga_b61",
 "index":0,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12131,7 +11771,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b60_2",
+"id":"tauranga_b61_2",
 "name":"PB Tech, Second Avenue",
 "rows":[
 "#########",
@@ -12148,7 +11788,7 @@
 "intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b60",
+"to":"tauranga_b61",
 "index":1,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12185,7 +11825,7 @@
 }
 },
 {
-"id":"tauranga_b60_3",
+"id":"tauranga_b61_3",
 "name":"Tauranga Commercial Laundry, Second Avenue",
 "rows":[
 "#########",
@@ -12202,7 +11842,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b60",
+"to":"tauranga_b61",
 "index":2,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12253,7 +11893,7 @@
 }
 },
 {
-"id":"tauranga_b60",
+"id":"tauranga_b61",
 "name":"Shops and offices on Second Avenue: The Cottage and 2 more",
 "rows":[
 "#####",
@@ -12270,17 +11910,17 @@
 "intro":"A shared entrance hall on Second Avenue, with 3 doors. Walking away from the way out, the doors on your left are: The Cottage, a café and Tauranga Commercial Laundry, a laundromat. On your right: PB Tech, a computer shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b60_1",
+"to":"tauranga_b61_1",
 "index":0,
 "name":"The Cottage, a café"
 },
 {
-"to":"tauranga_b60_2",
+"to":"tauranga_b61_2",
 "index":0,
 "name":"PB Tech, a computer shop"
 },
 {
-"to":"tauranga_b60_3",
+"to":"tauranga_b61_3",
 "index":0,
 "name":"Tauranga Commercial Laundry, a laundromat"
 },
@@ -12297,7 +11937,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b61",
+"id":"tauranga_b62",
 "name":"Animates, Second Avenue",
 "rows":[
 "#########",
@@ -12356,180 +11996,6 @@
 "The counter, with a jar of dog treats."
 ]
 }
-},
-{
-"id":"tauranga_b62_1",
-"name":"Bay City Mitsubishi, Cameron Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b62",
-"index":0,
-"name":"the door back to the hall on Cameron Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Liam",
-"what":"Liam, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bay City Mitsubishi! Have a look around."
-],
-[
-"say",
-"This is a car yard, right here on Cameron Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Kahu",
-"what":"Kahu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tauranga_b62_2",
-"name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, Cameron Road",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tauranga_b62",
-"index":1,
-"name":"the door back to the hall on Cameron Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Sophie",
-"what":"Sophie, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Ebbett Tauranga - Hyundai, Isuzu & Holden! Have a look around."
-],
-[
-"say",
-"This is a car yard, right here on Cameron Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Hemi",
-"what":"Hemi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tauranga_b62",
-"name":"Shops and offices on Cameron Road: Bay City Mitsubishi and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_bayofplenty",
-"amb":"amb_indoor",
-"town":"tauranga",
-"intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: Bay City Mitsubishi, a car yard. On your right: Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard. The way out is at the end you came in.",
-"warps":[
-{
-"to":"tauranga_b62_1",
-"index":0,
-"name":"Bay City Mitsubishi, a car yard"
-},
-{
-"to":"tauranga_b62_2",
-"index":0,
-"name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard"
-},
-{
-"to":"tauranga",
-"at":[
-20,
-10
-],
-"name":"the door out to Cameron Road"
-}
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"tauranga_b63",

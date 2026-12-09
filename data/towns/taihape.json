@@ -33,7 +33,7 @@
   "hhhhhhhhrhhhhrhhhhrrhrrrrrYYhrrrrhhhhhhhh",
   "hhhhhhhhrhhhhrhhhrrrYrrYYrrrrrhhrhhhhhhhh",
   "hrrrrrrrrrhhhhrrrrhrhYrDYrrrYYhhrrhhhhhhh",
-  "hrrhhhhhrrrrhhrhhhhrYYrrrrrrYhrrrhhhhhhhh",
+  "hrrhhhhhrrrrhhrhhhhrYYrrrrrrYYrrrhhhhhhhh",
   "hrhhhrrrrhhrrrrhhhhrh3rrhYYrrrrhhhhhhhhhh",
   "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
   "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
@@ -501,7 +501,7 @@
    "x": 21,
    "y": 23,
    "name": "The Majestic",
-   "what": "The Majestic, a theatre, on Outback Road",
+   "what": "The Majestic, a theatre, on Robin Street",
    "enter": true
   },
   {
@@ -536,7 +536,7 @@
    "x": 28,
    "y": 23,
    "name": "Visitor Information Centre",
-   "what": "a building with 2 businesses: Visitor Information Centre and BP, on Kuku Street",
+   "what": "Visitor Information Centre, a visitor centre, on Kuku Street",
    "enter": true
   },
   {
@@ -720,6 +720,13 @@
    "enter": true
   },
   {
+   "x": 29,
+   "y": 24,
+   "name": "BP",
+   "what": "BP, a petrol station, on Weka Street",
+   "enter": true
+  },
+  {
    "x": 26,
    "y": 25,
    "name": "Gull",
@@ -822,57 +829,49 @@
    "x": 21,
    "y": 23,
    "name": "The Majestic",
-   "what": "The Majestic, a theatre, on Outback Road",
-   "enter": true
+   "what": "The Majestic, the old picture theatre, on Robin Street"
   },
   {
    "x": 25,
    "y": 18,
    "name": "New World",
-   "what": "New World, a supermarket, on Hautapu Street",
-   "enter": true
+   "what": "New World, a supermarket, on Hautapu Street"
   },
   {
    "x": 26,
    "y": 17,
    "name": "Museum",
-   "what": "Museum, a museum, on Huia Street",
-   "enter": true
+   "what": "Museum, a museum, on Huia Street"
   },
   {
    "x": 16,
    "y": 28,
    "name": "Taihape Health Centre",
-   "what": "Taihape Health Centre, a hospital, on Hospital Road",
-   "enter": true
+   "what": "Taihape Health Centre, a hospital, on Hospital Road"
   },
   {
    "x": 27,
    "y": 21,
    "name": "Town hall",
-   "what": "Town hall, a library, on Kuku Street",
-   "enter": true
+   "what": "Town hall, a library, on Kuku Street"
   },
   {
    "x": 28,
    "y": 23,
    "name": "Visitor Information Centre",
-   "what": "a building with 2 businesses: Visitor Information Centre and BP, on Kuku Street",
-   "enter": true
+   "what": "Visitor Information Centre, a visitor centre, on Kuku Street"
   },
   {
    "x": 20,
    "y": 22,
    "name": "Taihape Police Station",
-   "what": "Taihape Police Station, a police station, on Outback Road",
-   "enter": true
+   "what": "Taihape Police Station, a police station, on Outback Road"
   },
   {
    "x": 20,
    "y": 24,
    "name": "Taihape",
-   "what": "Taihape, a railway station, on Eagle Road",
-   "enter": true
+   "what": "Taihape, a railway station, on Eagle Road"
   },
   {
    "x": 13,
@@ -890,8 +889,7 @@
    "x": 30,
    "y": 20,
    "name": "Taihape Fire Station",
-   "what": "Taihape Fire Station, a fire station, on Kuku Street",
-   "enter": true
+   "what": "Taihape Fire Station, a fire station, on Kuku Street"
   }
  ],
  "baseNotes": []

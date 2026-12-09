@@ -431,9 +431,9 @@ class Town:
         self.o = json.load(open(self.path, encoding='utf-8'))
         o = self.o
         if 'baseRows' in o:
-            o['rows'] = list(o['baseRows']); o['places'] = list(o['basePlaces']); o['notes'] = list(o.get('baseNotes', o['notes']))
+            o['rows'] = list(o['baseRows']); o['places'] = [dict(p) for p in o['basePlaces']]; o['notes'] = list(o.get('baseNotes', o['notes']))
         else:
-            o['baseRows'] = list(o['rows']); o['basePlaces'] = list(o['places']); o['baseNotes'] = list(o['notes'])
+            o['baseRows'] = list(o['rows']); o['basePlaces'] = [dict(p) for p in o['places']]; o['baseNotes'] = list(o['notes'])
         self.rows = [list(r) for r in o['rows']]
         self.W, self.H = len(self.rows[0]), len(self.rows)
         self.streets = o['streets']
@@ -498,7 +498,7 @@ class Town:
                 return c
             fc = sorted(((cost(sq, f), sq, f) for sq, f in free.items()), key=lambda t: (t[0], t[1]))
             bc = sorted(((math.sqrt(d2((b['x'] + 0.5, b['y'] + 0.5), (px, py))) + (2.5 if st and b['front'][2] != st else 0), i)
-                         for i, b in enumerate(self.buildings) if len(b['units']) < GROUP_CAP and not b.get('special')), key=lambda t: t)
+                         for i, b in enumerate(self.buildings) if len(b['units']) < GROUP_CAP and not b.get('special') and not b.get('solo')), key=lambda t: t)
             f0 = fc[0] if fc else None
             b0 = bc[0] if bc else None
             if f0 and f0[0] <= 2.2 and (not b0 or f0[0] <= b0[0] + 1.0):
@@ -519,10 +519,12 @@ class Town:
             if self.rows[pl['y']][pl['x']] != 'Y': continue
             u = enterable(pl)
             if not u: continue
-            f = self.front_of(pl['x'], pl['y'])
+            prefer = next((st for st in self.streets if st in pl.get('what', '')), None)
+            f = self.front_of(pl['x'], pl['y'], prefer)
             if not f: continue
             b = self.new_building((pl['x'], pl['y']), f, u)
             b['place'] = pl
+            b['solo'] = True      # a named landmark keeps its own door and its own street
 
     def write(self, extra_maps):
         o = self.o

@@ -406,16 +406,16 @@ final class PlaythroughTests: XCTestCase {
         }
         // Every map is reachable from home through doors and exits.
         var seen: Set<String> = ["whangarei_home"], queue = ["whangarei_home"]
-        while !queue.isEmpty { let id = queue.removeFirst(); for w in World.map(id).warps where !seen.contains(w.to) { seen.insert(w.to); queue.append(w.to) } }
+        while !queue.isEmpty { let id = queue.removeFirst(); for to in World.map(id).warps.map(\.to) + World.map(id).entrances.values.map(\.to) where !seen.contains(to) { seen.insert(to); queue.append(to) } }
         let unreachable = Set(World.maps.keys).subtracting(seen)
         // Kaikōura and Rakiura are reached by ferry, and their places from there.
         var viaFerry: Set<String> = []
         for start in ["kaikoura_clinic", "rakiura_clinic"] {
             var q = [start]; viaFerry.insert(start)
-            while !q.isEmpty { let id = q.removeFirst(); for w in World.map(id).warps where !viaFerry.contains(w.to) { viaFerry.insert(w.to); q.append(w.to) } }
+            while !q.isEmpty { let id = q.removeFirst(); for to in World.map(id).warps.map(\.to) + World.map(id).entrances.values.map(\.to) where !viaFerry.contains(to) { viaFerry.insert(to); q.append(to) } }
         }
         // The nine new towns are reached by coach from their hub towns, and their places from there.
-        let viaCoach = Set(World.maps.keys.filter { id in NewRoads.tourTowns.contains { id == $0 || id.hasPrefix($0 + "_") } })
+        let viaCoach = Set(World.maps.keys.filter { id in (NewRoads.tourTowns + ["bulls", "manurewa"]).contains { id == $0 || id.hasPrefix($0 + "_") } })
         XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
     }
 

@@ -415,14 +415,14 @@
    "x": 30,
    "y": 11,
    "name": "Bulls Library",
-   "what": "a building with 2 businesses: Bulls Library and Bulls RSA, on Criterion Street",
+   "what": "Bulls Library, a library, on Criterion Street",
    "enter": true
   },
   {
    "x": 28,
    "y": 12,
    "name": "Bulls Museum",
-   "what": "a building with 2 businesses: Bulls Museum and Stables, on Criterion Street",
+   "what": "Bulls Museum, a museum, on Criterion Street",
    "enter": true
   },
   {
@@ -487,8 +487,8 @@
   {
    "x": 29,
    "y": 12,
-   "name": "Bulls Medical Centre",
-   "what": "Bulls Medical Centre, a medical centre, on Criterion Street",
+   "name": "Bulls Medical Centre and 2 more",
+   "what": "a building with 3 businesses: Bulls Medical Centre, Bulls RSA and Stables, on Criterion Street",
    "enter": true
   },
   {
@@ -706,14 +706,14 @@
    "x": 30,
    "y": 11,
    "name": "Bulls Library",
-   "what": "a building with 2 businesses: Bulls Library and Bulls RSA, on Criterion Street",
+   "what": "Bulls Library, a library, on Criterion Street",
    "enter": true
   },
   {
    "x": 28,
    "y": 12,
    "name": "Bulls Museum",
-   "what": "a building with 2 businesses: Bulls Museum and Stables, on Criterion Street",
+   "what": "Bulls Museum, a museum, on Criterion Street",
    "enter": true
   },
   {
