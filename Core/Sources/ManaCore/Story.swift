@@ -472,6 +472,7 @@ public enum World {
         buildNewRoads(&m)
         buildV12(&m)
         buildV13(&m)
+        Regional.addEncounters(&m)
         Interiors.build(&m)
         return m
     }

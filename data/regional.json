@@ -1,0 +1,348 @@
+{
+ "attribution": "Regional forms, labs and researchers are original to ManaMon 3: Aotearoa.",
+ "regions": [
+  {
+   "id": "northland",
+   "main": "whangarei",
+   "name": "Te Tai Tokerau, Northland",
+   "towns": [
+    "whangarei",
+    "whangarei_city",
+    "raumanga",
+    "whau_valley",
+    "tikipunga",
+    "r1"
+   ],
+   "lab": "Northland ManaMon Research Lab",
+   "professor": "Professor Rewi Pōtae",
+   "assistant": "Ana",
+   "forms": [
+    {
+     "species": "kiwi",
+     "form": "Northland",
+     "types": [
+      "earth",
+      "bush"
+     ],
+     "text": "Our Northland Kiwi forage among kauri roots. They've swapped the Night type for Bush, and they hum to the trees while they dig."
+    },
+    {
+     "species": "pupurangi",
+     "form": "Kauri",
+     "types": [
+      "critter",
+      "ancient"
+     ],
+     "text": "Kauri Pūpūrangi carry shells patterned like kauri bark. They're Ancient type here: they've been sliding through these forests since before the hills had names."
+    },
+    {
+     "species": "tuna",
+     "form": "Harbour",
+     "types": [
+      "water",
+      "plain"
+     ],
+     "text": "Harbour Tuna live in the Hātea and the harbour mouth. Plain and Water type, and very friendly if you bring them a snack."
+    }
+   ]
+  },
+  {
+   "id": "auckland",
+   "main": "auckland",
+   "name": "Tāmaki Makaurau, Auckland",
+   "towns": [
+    "auckland",
+    "manurewa"
+   ],
+   "lab": "Tāmaki ManaMon Research Lab",
+   "professor": "Professor Lily Chen",
+   "assistant": "Sefa",
+   "forms": [
+    {
+     "species": "pukeko",
+     "form": "Maunga",
+     "types": [
+      "plain",
+      "volcanic"
+     ],
+     "text": "Maunga Pūkeko strut about on Auckland's volcanic cones. Their feet are warm from the old lava, so they're part Volcanic type."
+    },
+    {
+     "species": "kotare",
+     "form": "Harbour Bridge",
+     "types": [
+      "sky",
+      "stone"
+     ],
+     "text": "Harbour Bridge Kōtare perch on steel and concrete. Sky and Stone type, and they dive like a dropped spanner."
+    },
+    {
+     "species": "weta",
+     "form": "Garden",
+     "types": [
+      "critter",
+      "plain"
+     ],
+     "text": "Garden Wētā live in Auckland's backyards and wētā motels. Plain and Critter type. Very good at hiding in gumboots."
+    }
+   ]
+  },
+  {
+   "id": "bay_of_plenty",
+   "main": "rotorua",
+   "name": "Te Moana-a-Toi, the Bay of Plenty and Rotorua",
+   "towns": [
+    "rotorua",
+    "tepuke",
+    "tauranga",
+    "r2"
+   ],
+   "lab": "Geothermal ManaMon Research Lab",
+   "professor": "Professor Huia Ranginui",
+   "assistant": "Josh",
+   "forms": [
+    {
+     "species": "weka",
+     "form": "Geothermal",
+     "types": [
+      "plain",
+      "steam"
+     ],
+     "text": "Geothermal Weka warm their eggs beside the steam vents. They're Steam type now, and they smell faintly of eggs themselves."
+    },
+    {
+     "species": "korimako",
+     "form": "Lakeside",
+     "types": [
+      "song",
+      "water"
+     ],
+     "text": "Lakeside Korimako sing across the Rotorua lakes. Song and Water type. Their song carries over the water for kilometres."
+    },
+    {
+     "species": "kereru",
+     "form": "Orchard",
+     "types": [
+      "bush",
+      "plain"
+     ],
+     "text": "Orchard Kererū live among the kiwifruit vines of Te Puke. Bush and Plain type, and very round. Very, very round."
+    }
+   ]
+  },
+  {
+   "id": "central_plateau",
+   "main": "tongariro",
+   "name": "the Central Plateau",
+   "towns": [
+    "tongariro",
+    "taupo",
+    "waitahanui",
+    "taupo_hilltop",
+    "taihape",
+    "mangaweka",
+    "r3"
+   ],
+   "lab": "Plateau ManaMon Research Station",
+   "professor": "Dr Ihaia Moana",
+   "assistant": "Grace",
+   "forms": [
+    {
+     "species": "whio",
+     "form": "Ruapehu",
+     "types": [
+      "water",
+      "frost"
+     ],
+     "text": "Ruapehu Whio ride the snow-melt rivers off the mountain. Water and Frost type, tough as old boots."
+    },
+    {
+     "species": "karearea",
+     "form": "Plateau",
+     "types": [
+      "sky",
+      "storm"
+     ],
+     "text": "Plateau Kārearea hunt in the wild winds over the Desert Road. They've traded Volcanic for Storm type."
+    },
+    {
+     "species": "weta",
+     "form": "Ash",
+     "types": [
+      "critter",
+      "volcanic"
+     ],
+     "text": "Ash Wētā burrow in volcanic pumice. Critter and Volcanic type, and they click like cooling rock."
+    }
+   ]
+  },
+  {
+   "id": "wellington",
+   "main": "wellington",
+   "name": "Te Whanganui-a-Tara, Wellington and the lower North Island",
+   "towns": [
+    "wellington",
+    "bulls",
+    "opunake",
+    "r4"
+   ],
+   "lab": "Capital ManaMon Research Lab",
+   "professor": "Professor Talia Brooks",
+   "assistant": "Manu",
+   "forms": [
+    {
+     "species": "piwakawaka",
+     "form": "Gale",
+     "types": [
+      "sky",
+      "storm"
+     ],
+     "text": "Gale Pīwakawaka are the only fantails that enjoy a Wellington southerly. Sky and Storm type. They fly sideways for fun."
+    },
+    {
+     "species": "korora",
+     "form": "Harbour",
+     "types": [
+      "water",
+      "storm"
+     ],
+     "text": "Harbour Kororā nest under the waterfront and swim through the roughest harbour chop. Water and Storm type."
+    },
+    {
+     "species": "kekeno",
+     "form": "South Coast",
+     "types": [
+      "water",
+      "stone"
+     ],
+     "text": "South Coast Kekeno haul out on the rocks at Pariwhero, Red Rocks,. Water and Stone type, and very good at napping on rocks."
+    }
+   ]
+  },
+  {
+   "id": "kaikoura",
+   "main": "kaikoura",
+   "name": "Kaikōura and the top of the South Island",
+   "towns": [
+    "kaikoura",
+    "nelson",
+    "christchurch",
+    "r5"
+   ],
+   "lab": "Coastal ManaMon Research Lab",
+   "professor": "Dr Mere Tainui",
+   "assistant": "Oliver",
+   "forms": [
+    {
+     "species": "tupoupou",
+     "form": "Canyon",
+     "types": [
+      "water",
+      "ancient"
+     ],
+     "text": "Canyon Tūpoupou dive into the deep sea canyon off Kaikōura. Water and Ancient type. They sing in very low notes."
+    },
+    {
+     "species": "koura",
+     "form": "Kaikōura",
+     "types": [
+      "water",
+      "critter"
+     ],
+     "text": "Kaikōura Kōura are the town's namesake: Kaikōura means a meal of crayfish. Water and Critter type, and they wave their feelers at you."
+    },
+    {
+     "species": "titi",
+     "form": "Seaward",
+     "types": [
+      "sky",
+      "frost"
+     ],
+     "text": "Seaward Tītī ride the cold winds up from the Southern Ocean. Sky and Frost type."
+    }
+   ]
+  },
+  {
+   "id": "fiordland",
+   "main": "fiordland",
+   "name": "Fiordland",
+   "towns": [
+    "fiordland",
+    "r6"
+   ],
+   "lab": "Fiordland ManaMon Field Station",
+   "professor": "Dr Callum Fraser",
+   "assistant": "Ruby",
+   "forms": [
+    {
+     "species": "takahe",
+     "form": "Murchison",
+     "types": [
+      "plain",
+      "frost"
+     ],
+     "text": "Murchison Takahē graze the tussock high in the Murchison Mountains. Plain and Frost type, with extra-thick feathers."
+    },
+    {
+     "species": "tawaki",
+     "form": "Milford",
+     "types": [
+      "water",
+      "storm"
+     ],
+     "text": "Milford Tawaki splash through the waterfalls when it rains, and it always rains. Water and Storm type."
+    },
+    {
+     "species": "pupurangi",
+     "form": "Fiordland",
+     "types": [
+      "critter",
+      "frost"
+     ],
+     "text": "Fiordland Pūpūrangi have frosted shells that sparkle in the mist. Critter and Frost type."
+    }
+   ]
+  },
+  {
+   "id": "rakiura",
+   "main": "rakiura",
+   "name": "Rakiura, Stewart Island",
+   "towns": [
+    "rakiura",
+    "r7"
+   ],
+   "lab": "Rakiura ManaMon Field Station",
+   "professor": "Dr Nikau Whaanga",
+   "assistant": "Isla",
+   "forms": [
+    {
+     "species": "kiwi",
+     "form": "Tokoeka",
+     "types": [
+      "earth",
+      "water"
+     ],
+     "text": "Rakiura Tokoeka Kiwi forage on the beaches in broad daylight. Earth and Water type. They're not shy at all."
+    },
+    {
+     "species": "hoiho",
+     "form": "Rakiura",
+     "types": [
+      "water",
+      "frost"
+     ],
+     "text": "Rakiura Hoiho shuffle up from the cold southern sea. Water and Frost type, with bright yellow eyes."
+    },
+    {
+     "species": "titi",
+     "form": "Moonlit",
+     "types": [
+      "sky",
+      "night"
+     ],
+     "text": "Moonlit Tītī come home to their burrows only after dark. Sky and Night type. You'll hear them before you see them."
+    }
+   ]
+  }
+ ]
+}

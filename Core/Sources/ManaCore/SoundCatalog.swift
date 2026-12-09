@@ -14,7 +14,7 @@ public struct SoundRow: Equatable {
 public enum SoundCatalog {
     public static let listName = "Sound list.txt"
     public static let exts = [".wav", ".m4a", ".mp3", ".aac", ".caf", ".aif", ".aiff", ".flac", ".ogg"]
-    public static let rows: [SoundRow] = SoundData.rows.map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
+    public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
     public static var keys: [String] { rows.map { $0.key } }
     public static let byKey: [String: SoundRow] = Dictionary(uniqueKeysWithValues: rows.map { ($0.key, $0) })
 

@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v13)],
     products: [.library(name: "ManaCore", targets: ["ManaCore"])],
     targets: [
-        .target(name: "ManaCore", resources: [.copy("InteriorFiles")]),
+        .target(name: "ManaCore", resources: [.copy("InteriorFiles"), .copy("GameData")]),
         .testTarget(name: "ManaCoreTests", dependencies: ["ManaCore"]),
     ]
 )

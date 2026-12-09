@@ -158,8 +158,9 @@ public final class Creature: Codable {
 
     public func evolve(into key: String) {
         let oldMax = maxHP
+        let region = sp.forms[min(form, sp.forms.count - 1)].region
         species = key
-        form = 0
+        form = Regional.formIndex(key, region: region) ?? 0   // 1.3.0: a regional ManaMon grows into the same region's form
         hp = max(1, hp + (maxHP - oldMax))
     }
 }

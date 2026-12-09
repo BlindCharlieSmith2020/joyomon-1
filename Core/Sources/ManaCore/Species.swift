@@ -36,6 +36,8 @@ public enum EvoPlaces {
 public struct Form {
     public let name: String
     public let types: [PType]
+    /// 1.3.0: the region a regional form lives in (RegionalData), nil for other forms.
+    public var region: String? = nil
 }
 
 public struct Species {
@@ -72,7 +74,9 @@ private func S(_ num: Int, _ key: String, _ name: String, _ english: String, _ t
 }
 
 public enum Dex {
-    public static let all: [Species] = [
+    /// Every species, with its 1.3.0 regional forms added after its other forms (so saved form numbers never change).
+    public static let all: [Species] = Regional.extend(base)
+    static let base: [Species] = [
         S(1, "kiwipi", "Kiwi Pī", "kiwi chick", [.earth], [45, 52, 48, 40, 45, 50], .ratio(0.5), 45, 62,
           "1 bump,1 stare_down,4 dust_kick,8 puff_up,11 mud_fling,15 shadow_nip,19 burrow_strike,24 night_hunt,29 rest_up",
           [.level(16, "kiwi")], [.worms, .insects], "A fluffy kiwi chick that leaves the nest after a few days and sniffs out worms with the nostrils at the tip of its beak."),

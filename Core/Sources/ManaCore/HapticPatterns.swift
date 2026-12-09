@@ -52,6 +52,13 @@ public enum HapticPatterns {
         return surface(s, n).map { HS(Double($0.t), Double($0.d), $0.lo * lw, $0.hi * hw) }
     }
 
+    /// 1.3.0: patterns made by tools/rides.py (every Rainbow's End ride, the zoo animals), bundled as GameData/haptics13.json.
+    public static let extra: [String: [HStep]] = {
+        guard let url = Bundle.module.url(forResource: "haptics13", withExtension: "json", subdirectory: "GameData") ?? Bundle.module.url(forResource: "haptics13", withExtension: "json"),
+              let data = try? Data(contentsOf: url), let o = try? JSONSerialization.jsonObject(with: data) as? [String: [[Double]]] else { return [:] }
+        return o.mapValues { $0.compactMap { $0.count == 4 ? HStep(t: Int($0[0]), d: Int($0[1]), lo: $0[2], hi: $0[3]) : nil } }
+    }()
+
     public static func named(_ name: String) -> [HStep] {
         switch name {
         case "bump": return [HS(0, 60, 0.7, 0.3)]
@@ -108,7 +115,7 @@ public enum HapticPatterns {
         case "bp_cuff": return ramp(0, 1500, 0.1, 0.7, 0.0, 0.0, 40) + [HS(1550, 400, 0.2, 0.0)]
         case "sensor_stick": return [HS(0, 30, 0.2, 0.4), HS(300, 30, 0.2, 0.4), HS(600, 30, 0.2, 0.4)]
         case "bladder_scan": return [HS(0, 600, 0.05, 0.25)]
-        default: return [HS(0, 40, 0.3, 0.3)]
+        default: return extra[name] ?? [HS(0, 40, 0.3, 0.3)]
         }
     }
 

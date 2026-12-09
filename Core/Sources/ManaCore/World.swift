@@ -57,6 +57,7 @@ public indirect enum Act {
     case trade                            // open the Trading Centre's trade list
     case need(String, Double)             // 1.3.0: change one of your needs (hunger, thirst, energy, hygiene, bladder, mood)
     case haptic(String)                   // 1.3.0: play a named haptic pattern
+    case cue(String)                      // 1.3.0: show the lines so far, then start a sound and the haptic pattern of the same name (rides, zoo animals)
     case custom(String)                   // 1.2.0: a named scene in Version12.swift (gift centre, nurses, sleep clinic...)
 }
 

@@ -25,6 +25,7 @@ enum Interiors {
         case "shop": return .shop(s(1))
         case "sound": return .sound(s(1))
         case "haptic": return .haptic(s(1))
+        case "cue": return .cue(s(1))
         case "need": return .need(s(1), n(2))
         case "custom": return .custom(s(1))
         case "activity": return .activity(s(1))

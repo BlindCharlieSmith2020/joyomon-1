@@ -640,7 +640,8 @@ extension GameApp {
         let rate = set.encounter_rate == "low" ? 0.05 : set.encounter_rate == "high" ? 0.15 : 0.09
         guard rng.chance(rate) else { return false }
         let e = pool[rng.weighted(pool.map { $0.weight })]
-        let c = Creature(species: e.species, level: rng.int(e.minL, e.maxL), rng: &rng, form: e.form, warmth: m.warmth)
+        let form = e.form == 0 ? (Regional.formIndex(e.species, region: Regional.region(of: m)) ?? 0) : e.form
+        let c = Creature(species: e.species, level: rng.int(e.minL, e.maxL), rng: &rng, form: form, warmth: m.warmth)
         c.metAt = m.name
         wildBattle(c, music: "mus_battle_wild") { _ in }
         return true
@@ -711,6 +712,9 @@ extension GameApp {
                     return
                 case .sound(let k): sfx(k)
                 case .haptic(let k): haptic(k)
+                case .cue(let k):
+                    flush { [unowned self] in self.sfx(k); self.haptic(k); next() }
+                    return
                 case .need(let n, let v): d.needs.add(n, v)
                 case .jingle(let k): sfx(k)
                 case .warp(let mapId, let idx):
