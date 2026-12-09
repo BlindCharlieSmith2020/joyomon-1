@@ -4,7 +4,7 @@
 import Foundation
 
 public let BADGE_NAMES = ["Kauri", "Cone", "Geyser", "Summit", "Gale", "Tide", "Fiord", "Aurora"]
-public let STARTERS = ["kiwipi", "tuataraegg", "hoihochick"]
+public let STARTERS = ExtrasData.starters.map { $0.key }   // seven choices since 1.2.0, listed in data/extras_1_2.json
 
 // MARK: - the overworld screen
 
@@ -812,10 +812,11 @@ extension GameApp {
     // MARK: getting ManaMon
 
     func chooseStarter(_ k: @escaping () -> Void) {
-        let m = menu("Choose your first ManaMon", [], intro: "Up and Down to listen, Enter to choose, I for more.", canGoBack: false)
+        let m = menu("Choose your first ManaMon", [], intro: "Seven to choose from. Up and Down to listen, Enter to choose, I for more.", canGoBack: false)
         m.items = STARTERS.map { key in
             let sp = Dex.get(key)
-            return MenuItem(label: { "\(sp.name), the \(sp.english). \(sp.forms[0].types.map { $0.name }.joined(separator: " and ")) type." }, { [unowned self] in
+            let blurb = ExtrasData.starters.first { $0.key == key }?.blurb ?? ""
+            return MenuItem(label: { "\(sp.name), the \(sp.english). \(sp.forms[0].types.map { $0.name }.joined(separator: " and ")) type. \(blurb)" }, { [unowned self] in
                 self.ask("Choose \(sp.name)?") { yes in
                     guard yes else { self.resumeTop(); return }
                     self.popQuiet()

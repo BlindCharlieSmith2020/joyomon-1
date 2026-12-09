@@ -213,7 +213,7 @@ public enum World {
             Talk(not: ["got_starter"], [
                 .say("Kia ora, {p}! Welcome to my lab. I study the ManaMon of Aotearoa, the creatures that share these islands with us."),
                 .say("Many of them are found nowhere else on Earth, and some are very rare. A good trainer is also a good kaitiaki, a guardian, who looks after them and the places they live."),
-                .say("I have three young ManaMon who each need a friend. Listen to them, then choose."),
+                .say("I have seven young ManaMon who each need a friend. Listen to them, then choose."),
                 .starter,
                 .say("A wonderful choice. Look after each other."),
                 .line("Tama", "Aunty! Sorry I'm late. Ooh, then this one's mine!"),

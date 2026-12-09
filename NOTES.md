@@ -33,3 +33,4 @@
 - Content: data/extras_1_2.json -> tools/extras.py -> ExtrasData.swift. Maps via tools/handmade_towns.py, town_extras.py, maps.py. Whau Valley OSM is in data/osm/whau_valley.json.
 - Existing map ids and warp indices are unchanged; new warps were added where door squares were added (city: whau_valley, nurses; trading_centre: gift_hallway; the Trading Centre's garage door index is now looked up, not hard-coded).
 - Not done: voices are Apple system voices chosen by language and gender, not recorded human voices; the CC0 sound pack was not ready at build time and is not included.
+- Starters: STARTERS is read from data/extras_1_2.json (7 entries, original three first). Rival partner per starter is `starterRival`; the original three keep their exact 1.0 lines, new ones follow their partner's evolution chain.

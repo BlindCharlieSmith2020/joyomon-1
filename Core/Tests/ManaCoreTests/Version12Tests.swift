@@ -183,4 +183,41 @@ final class Version12Tests: XCTestCase {
         for h in ["encourage", "gift_open", "touch_id", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "bladder_scan"] { XCTAssertFalse(HapticPatterns.named(h).isEmpty, h) }
         XCTAssertEqual(Settings().voice, "auto")
     }
+
+    func testSevenStartersAndTheRival() {
+        XCTAssertEqual(STARTERS.count, 7)
+        XCTAssertEqual(Set(STARTERS).count, 7)
+        XCTAssertEqual(Array(STARTERS.prefix(3)), ["kiwipi", "tuataraegg", "hoihochick"])
+        for k in STARTERS {
+            let sp = Dex.get(k)
+            XCTAssertFalse(sp.evo.isEmpty, "\(k) should grow up")
+            XCTAssertNotNil(SoundCatalog.byKey[sp.callKey])
+            // The rival never takes the player's own starter, and always has a real, evolving partner.
+            for lvl in [5, 16, 34] {
+                let r = Trainers.rivalSpecies(playerStarter: k, level: lvl)
+                XCTAssertNotEqual(r, k); XCTAssertNotNil(Dex.all.first { $0.key == r }, r)
+            }
+            XCTAssertEqual(ExtrasData.starters.first { $0.key == k }.map { !$0.blurb.isEmpty }, true)
+        }
+        // The original three rival lines are unchanged.
+        XCTAssertEqual(Trainers.rivalSpecies(playerStarter: "kiwipi", level: 40), "eldertuatara")
+        XCTAssertEqual(Trainers.rivalSpecies(playerStarter: "tuataraegg", level: 20), "hoiho")
+        XCTAssertEqual(Trainers.rivalSpecies(playerStarter: "hoihochick", level: 5), "kiwipi")
+        XCTAssertEqual(Trainers.rivalSpecies(playerStarter: "pipipichick", level: 20), "piwakawaka")
+        // The choice scene lists all seven and a new starter can be taken.
+        let d = Driver()
+        d.app.d.started = true
+        d.app.stack = []
+        d.app.chooseStarter {}
+        let m = d.app.stack.last as! MenuScreen
+        XCTAssertEqual(m.items.count, 7)
+        XCTAssertTrue(m.items[4].label().contains("Encouraging"))
+        m.i = 4
+        d.press(.enter)           // choose
+        d.press(.enter)           // Yes
+        d.settle()
+        XCTAssertEqual(d.app.d.starter, "pipipichick")
+        XCTAssertEqual(d.app.d.team.first?.species, "pipipichick")
+        XCTAssertTrue(d.app.d.flags.contains("got_starter"))
+    }
 }

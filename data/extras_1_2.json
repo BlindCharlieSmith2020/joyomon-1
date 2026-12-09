@@ -22,26 +22,140 @@
   "Kōrero Coffee Roasters. Flat whites that taste like home. Mōrena, Aotearoa!"
  ],
  "gifts": [
-  {"id": "money", "name": "Spending money", "desc": "Charlie gives you 5,000 dollars."},
-  {"id": "tonics", "name": "Growth tonics", "desc": "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your ManaMon."},
-  {"id": "pods", "name": "Nest Pods", "desc": "Ten Great Nest Pods and five Ultra Nest Pods."},
-  {"id": "medicine", "name": "Medicine bag", "desc": "Five Max Salves, five Revival Herbs and five bottles of Cool Spring Water."},
-  {"id": "kai", "name": "A bag of kai", "desc": "Pies, L and P, pavlova and a pack of ManaMon food."},
-  {"id": "manamon", "name": "A new ManaMon", "desc": "Choose one of the new Encouraging-type ManaMon."},
-  {"id": "ipad", "name": "An iPad Air", "desc": "A third-generation iPad Air with ASB banking, ManaMon Storage and detectors coming in iPadOS updates."}
+  {
+   "id": "money",
+   "name": "Spending money",
+   "desc": "Charlie gives you 5,000 dollars."
+  },
+  {
+   "id": "tonics",
+   "name": "Growth tonics",
+   "desc": "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your ManaMon."
+  },
+  {
+   "id": "pods",
+   "name": "Nest Pods",
+   "desc": "Ten Great Nest Pods and five Ultra Nest Pods."
+  },
+  {
+   "id": "medicine",
+   "name": "Medicine bag",
+   "desc": "Five Max Salves, five Revival Herbs and five bottles of Cool Spring Water."
+  },
+  {
+   "id": "kai",
+   "name": "A bag of kai",
+   "desc": "Pies, L and P, pavlova and a pack of ManaMon food."
+  },
+  {
+   "id": "manamon",
+   "name": "A new ManaMon",
+   "desc": "Choose one of the new Encouraging-type ManaMon."
+  },
+  {
+   "id": "ipad",
+   "name": "An iPad Air",
+   "desc": "A third-generation iPad Air with ASB banking, ManaMon Storage and detectors coming in iPadOS updates."
+  }
  ],
- "giftManaMon": ["pipipichick", "titipounamuchick", "pipipi", "titipounamu"],
+ "giftManaMon": [
+  "pipipichick",
+  "titipounamuchick",
+  "pipipi",
+  "titipounamu"
+ ],
  "ipadOS": [
-  {"version": "12.2", "feature": "", "notes": "The iPadOS your iPad Air came with."},
-  {"version": "13.1", "feature": "manamon_detector", "notes": "iPadOS 13.1 is the first iPadOS. It adds the ManaMon Detector app, which lists the wild ManaMon living wherever you are, and Dark Mode."},
-  {"version": "13.4", "feature": "item_detector", "notes": "iPadOS 13.4 adds the Item Detector app, which beeps towards lost items hidden outdoors, plus trackpad and mouse support."},
-  {"version": "14.0", "feature": "needs_widget", "notes": "iPadOS 14 adds widgets. The new How You're Feeling widget tells you your food, drink, energy, bathroom, hygiene and mood at a glance."},
-  {"version": "15.0", "feature": "dex_app", "notes": "iPadOS 15 adds Quick Note and a ManaDex app on the Home Screen."},
-  {"version": "16.0", "feature": "clinic_finder", "notes": "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest ManaMon Clinic or travel desk from a town's streets."},
-  {"version": "17.0", "feature": "detector_pro", "notes": "iPadOS 17 makes the detectors smarter: the ManaMon Detector shows levels and which ManaMon you have not caught yet, and the Item Detector gives the distance in metres."}
+  {
+   "version": "12.2",
+   "feature": "",
+   "notes": "The iPadOS your iPad Air came with."
+  },
+  {
+   "version": "13.1",
+   "feature": "manamon_detector",
+   "notes": "iPadOS 13.1 is the first iPadOS. It adds the ManaMon Detector app, which lists the wild ManaMon living wherever you are, and Dark Mode."
+  },
+  {
+   "version": "13.4",
+   "feature": "item_detector",
+   "notes": "iPadOS 13.4 adds the Item Detector app, which beeps towards lost items hidden outdoors, plus trackpad and mouse support."
+  },
+  {
+   "version": "14.0",
+   "feature": "needs_widget",
+   "notes": "iPadOS 14 adds widgets. The new How You're Feeling widget tells you your food, drink, energy, bathroom, hygiene and mood at a glance."
+  },
+  {
+   "version": "15.0",
+   "feature": "dex_app",
+   "notes": "iPadOS 15 adds Quick Note and a ManaDex app on the Home Screen."
+  },
+  {
+   "version": "16.0",
+   "feature": "clinic_finder",
+   "notes": "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest ManaMon Clinic or travel desk from a town's streets."
+  },
+  {
+   "version": "17.0",
+   "feature": "detector_pro",
+   "notes": "iPadOS 17 makes the detectors smarter: the ManaMon Detector shows levels and which ManaMon you have not caught yet, and the Item Detector gives the distance in metres."
+  }
  ],
  "updateEveryDays": 2,
- "wifiNetworks": ["Totara Place Trading Centre", "Kiwi Home WiFi 5G", "Neighbours WiFi", "Raumanga Library Free WiFi"],
+ "wifiNetworks": [
+  "Totara Place Trading Centre",
+  "Kiwi Home WiFi 5G",
+  "Neighbours WiFi",
+  "Raumanga Library Free WiFi"
+ ],
  "wifiPassword": "manamon7",
- "hiddenItems": ["great_pod", "super_salve", "revive_herb", "growth_tonic", "berry_mix", "nectar_pot", "ultra_pod", "spring_water"]
+ "hiddenItems": [
+  "great_pod",
+  "super_salve",
+  "revive_herb",
+  "growth_tonic",
+  "berry_mix",
+  "nectar_pot",
+  "ultra_pod",
+  "spring_water"
+ ],
+ "starters": [
+  {
+   "key": "kiwipi",
+   "blurb": "Sturdy and steady. A good first friend that hits hard and shrugs off knocks."
+  },
+  {
+   "key": "tuataraegg",
+   "blurb": "Calm and tough, with strong defence. Patient, and tricky to knock down."
+  },
+  {
+   "key": "hoihochick",
+   "blurb": "Balanced, with good health and a splash of water attacks. Easy to play."
+  },
+  {
+   "key": "tuifledge",
+   "blurb": "A singer with strong song attacks and good speed. Best for players who like special moves. Grows up when it trusts you."
+  },
+  {
+   "key": "pipipichick",
+   "blurb": "Encouraging type: speedy, with kind-hearted support moves that heal and boost itself, and it cheers on beaten foes."
+  },
+  {
+   "key": "mokobaby",
+   "blurb": "A quick little bush gecko that climbs, with plant attacks and a knack for blending in."
+  },
+  {
+   "key": "piwakawakachick",
+   "blurb": "The fastest of the seven, a fantail that darts about. Light and quick, so dodge and strike first."
+  }
+ ],
+ "starterRival": {
+  "kiwipi": "tuataraegg",
+  "tuataraegg": "hoihochick",
+  "hoihochick": "kiwipi",
+  "tuifledge": "mokobaby",
+  "mokobaby": "pipipichick",
+  "pipipichick": "piwakawakachick",
+  "piwakawakachick": "tuifledge"
+ }
 }

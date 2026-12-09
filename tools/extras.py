@@ -16,6 +16,8 @@ out.append(f'    public static let updateEveryDays = {int(o["updateEveryDays"])}
 out.append('    public static let wifiNetworks: [String] = [' + ', '.join(q(x) for x in o['wifiNetworks']) + ']')
 out.append(f'    public static let wifiPassword = {q(o["wifiPassword"])}')
 out.append('    public static let hiddenItems: [String] = [' + ', '.join(q(x) for x in o['hiddenItems']) + ']')
+out.append('    public static let starters: [(key: String, blurb: String)] = [\n' + ''.join(f'        ({q(g["key"])}, {q(g["blurb"])}),\n' for g in o['starters']) + '    ]')
+out.append('    public static let starterRival: [String: String] = [' + ', '.join(f'{q(k)}: {q(v)}' for k, v in o['starterRival'].items()) + ']')
 out += ['}', '']
 open(os.path.join(ROOT, 'Core/Sources/ManaCore/ExtrasData.swift'), 'w', encoding='utf-8').write('\n'.join(out))
 print('ExtrasData.swift written')

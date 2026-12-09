@@ -40,4 +40,14 @@ public enum ExtrasData {
     public static let wifiNetworks: [String] = ["Totara Place Trading Centre", "Kiwi Home WiFi 5G", "Neighbours WiFi", "Raumanga Library Free WiFi"]
     public static let wifiPassword = "manamon7"
     public static let hiddenItems: [String] = ["great_pod", "super_salve", "revive_herb", "growth_tonic", "berry_mix", "nectar_pot", "ultra_pod", "spring_water"]
+    public static let starters: [(key: String, blurb: String)] = [
+        ("kiwipi", "Sturdy and steady. A good first friend that hits hard and shrugs off knocks."),
+        ("tuataraegg", "Calm and tough, with strong defence. Patient, and tricky to knock down."),
+        ("hoihochick", "Balanced, with good health and a splash of water attacks. Easy to play."),
+        ("tuifledge", "A singer with strong song attacks and good speed. Best for players who like special moves. Grows up when it trusts you."),
+        ("pipipichick", "Encouraging type: speedy, with kind-hearted support moves that heal and boost itself, and it cheers on beaten foes."),
+        ("mokobaby", "A quick little bush gecko that climbs, with plant attacks and a knack for blending in."),
+        ("piwakawakachick", "The fastest of the seven, a fantail that darts about. Light and quick, so dodge and strike first."),
+    ]
+    public static let starterRival: [String: String] = ["kiwipi": "tuataraegg", "tuataraegg": "hoihochick", "hoihochick": "kiwipi", "tuifledge": "mokobaby", "mokobaby": "pipipichick", "pipipichick": "piwakawakachick", "piwakawakachick": "tuifledge"]
 }

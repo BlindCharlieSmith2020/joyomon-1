@@ -111,11 +111,18 @@ public enum Trainers {
 
     /// The rival's partner at a level: the starter the player did not take, evolved as it would be.
     public static func rivalSpecies(playerStarter: String, level: Int) -> String {
+        // The original three lines are kept exactly as in 1.0 and 1.1.
         let line: [String]
         switch playerStarter {
         case "kiwipi": line = ["tuataraegg", "tuatara", "eldertuatara"]
         case "tuataraegg": line = ["hoihochick", "hoiho", "tawaki"]
-        default: line = ["kiwipi", "kiwi", "roroa"]
+        case "hoihochick": line = ["kiwipi", "kiwi", "roroa"]
+        default:
+            // 1.2.0 starters: the rival takes the partner named in data/extras_1_2.json, evolved along its own line.
+            var chain = [ExtrasData.starterRival[playerStarter] ?? "kiwipi"]
+            while chain.count < 3, let next = Dex.get(chain.last!).evo.first.map({ Dex.evoTarget($0) }), next != chain.last! { chain.append(next) }
+            while chain.count < 3 { chain.append(chain.last!) }
+            line = chain
         }
         return level >= 34 ? line[2] : level >= 16 ? line[1] : line[0]
     }
