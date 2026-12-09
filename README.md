@@ -33,6 +33,10 @@ turns it into Swift.
 Street names and layouts: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0),
 https://www.openstreetmap.org/copyright.
 
+## Version 1.2.1: CC0 sounds
+
+Every built-in sound and music track (310 files, same names and formats) is now from the CC0 1.0 sound pack: recordings and effects from Freesound (CC0), Kenney.nl (CC0) and OpenGameArt (CC0). Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt. The source, author, licence and edits for each file are in `Resources/Sounds/credits.csv`, and the pack notes are in `Resources/CC0 sound pack README.txt`. The About screen and the end credits say so. You can still replace any sound with your own file of the same name (see Custom sounds).
+
 ## Version 1.2: gifts, an iPad and health services
 
 - **Gift Centre.** Down the hallway (east door) of the Trading Centre at 7 Totara Place. Charlie gives gifts with no limit: money, growth tonics that raise a ManaMon's level, pods, medicine, kai, a new Encouraging-type ManaMon, and an iPad Air.

@@ -50,7 +50,8 @@ extension GameApp {
 
     public func aboutLines() -> [String] {
         ["\(APP_TITLE), version \(APP_VERSION), build \(APP_BUILD).",
-         "A fan-inspired audio adventure for personal use, set in Aotearoa New Zealand. Every creature, character, map, story line, sound and piece of music is original and made by this game's own code.",
+         "A fan-inspired audio adventure for personal use, set in Aotearoa New Zealand. Every creature, character, map and story line is original and made for this game.",
+         "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt. Credits for every sound are in credits.csv.",
          "Inspired by the spirit of audio games like VGStorm's Manamon series, with thanks. Not affiliated with or endorsed by VGStorm.",
          "\(Dex.all.count) ManaMon, \(Story.chapters.count) chapters, \(Story.towns.count) towns and \(World.maps.count) places.",
          "Free software under the GNU General Public License, version 2 or later."]
@@ -498,7 +499,8 @@ extension GameApp {
     func showCredits(_ k: @escaping () -> Void) {
         music("mus_title")
         let lines = ["The end of the story, for now. Thank you for playing ManaMon 3: Aotearoa.",
-                     "Story, characters, ManaMon, maps, sounds and music: original, made for this game.",
+                     "Story, characters, ManaMon and maps: original, made for this game.",
+                     "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt.",
                      "With respect and thanks to the people, places and creatures of Aotearoa. Look after them.",
                      "Your adventure continues. Fill your ManaDex, fly anywhere you've been, and look for the moa in the hidden valley at the bottom of the Rakiura Track. "]
         dialog(lines.map { (nil, $0) }) { [unowned self] in self.enterMapAudio(); k() }

@@ -34,3 +34,8 @@
 - Existing map ids and warp indices are unchanged; new warps were added where door squares were added (city: whau_valley, nurses; trading_centre: gift_hallway; the Trading Centre's garage door index is now looked up, not hard-coded).
 - Not done: voices are Apple system voices chosen by language and gender, not recorded human voices; the CC0 sound pack was not ready at build time and is not included.
 - Starters: STARTERS is read from data/extras_1_2.json (7 entries, original three first). Rival partner per starter is `starterRival`; the original three keep their exact 1.0 lines, new ones follow their partner's evolution chain.
+
+## Version 1.2.1 (build 4), 9 Dec 2026
+- Replaced all 310 built-in sounds and music tracks in Resources/Sounds with the CC0 pack (253 WAV, 57 m4a, mono 22.05 kHz). Names, extensions and formats are unchanged.
+- Added Resources/Sounds/credits.csv and Resources/CC0 sound pack README.txt. About and end credits mention: "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt."
+- Credits.csv is inside the bundled Sounds folder. It is never loaded as a sound because the game only looks up known sound keys.

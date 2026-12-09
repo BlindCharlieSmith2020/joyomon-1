@@ -38,15 +38,15 @@ jobs:
         run: |
           mkdir -p ipa/Payload
           cp -R xcbuild/Build/Products/Release-iphoneos/ManaMon3.app ipa/Payload/
-          (cd ipa && zip -qry ../ManaMon3-Aotearoa-1.2.0-unsigned.ipa Payload)
-          shasum -a 256 ManaMon3-Aotearoa-1.2.0-unsigned.ipa | tee ManaMon3-Aotearoa-1.2.0-unsigned.ipa.sha256
-          ls -l ManaMon3-Aotearoa-1.2.0-unsigned.ipa
+          (cd ipa && zip -qry ../ManaMon3-Aotearoa-1.2.1-unsigned.ipa Payload)
+          shasum -a 256 ManaMon3-Aotearoa-1.2.1-unsigned.ipa | tee ManaMon3-Aotearoa-1.2.1-unsigned.ipa.sha256
+          ls -l ManaMon3-Aotearoa-1.2.1-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: ManaMon3-ipa
           path: |
-            ManaMon3-Aotearoa-1.2.0-unsigned.ipa
-            ManaMon3-Aotearoa-1.2.0-unsigned.ipa.sha256
+            ManaMon3-Aotearoa-1.2.1-unsigned.ipa
+            ManaMon3-Aotearoa-1.2.1-unsigned.ipa.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:
