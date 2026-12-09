@@ -3945,21 +3945,21 @@
 "notes":[
 {
 "x":2,
-"y":33,
+"y":18,
 "text":"Manuka hostel. The hallway stretches ahead of you, cold and tiled. Every footstep echoes off the walls.",
 "sound":"",
 "haptic":""
 },
 {
 "x":2,
-"y":17,
+"y":10,
 "text":"Halfway down the hallway. It's cold enough to see your breath. Someone's left the heater off again.",
 "sound":"",
 "haptic":""
 },
 {
 "x":2,
-"y":3,
+"y":1,
 "text":"The far end of the hallway. The echo is loudest here.",
 "sound":"",
 "haptic":""

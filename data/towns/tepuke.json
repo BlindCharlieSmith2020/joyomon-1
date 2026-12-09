@@ -17,7 +17,7 @@
   "hrrhhhhrhrhhhhhhhhhhhhhhhhrhhhhhhrrhhhhhhh",
   "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
   "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
-  "hhrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
+  "hYrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
   "hhhrrrhrYrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
   "hrrrhrrrrrhhhhYhhhhhhhhhrhhhhhhhhhrrhhhhhh",
   "hY\"rrrrrrrrrrYYYhhhhhhhhrhhhhhhhhhhhhhhhhh",
@@ -689,6 +689,13 @@
    "name": "Lawrence Oliver Park",
    "what": "Lawrence Oliver Park, a park with long grass",
    "walk": true
+  },
+  {
+   "x": 1,
+   "y": 8,
+   "name": "Kingdom Hall",
+   "what": "the Kingdom Hall of Jehovah's Witnesses (in real life it's a little further out; here it's at the edge of the map), on Bainbridge Avenue",
+   "enter": true
   },
   {
    "x": 26,

@@ -4,9 +4,21 @@
 "entrances":[
 {
 "map":"tauranga",
+"x":1,
+"y":33,
+"to":"tauranga_b1",
+"index":0,
+"front":[
+1,
+34
+],
+"name":"Kingdom Hall of Jehovah's Witnesses"
+},
+{
+"map":"tauranga",
 "x":13,
 "y":35,
-"to":"tauranga_b1",
+"to":"tauranga_b2",
 "index":2,
 "front":[
 13,
@@ -18,7 +30,7 @@
 "map":"tauranga",
 "x":25,
 "y":15,
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":5,
 "front":[
 25,
@@ -30,7 +42,7 @@
 "map":"tauranga",
 "x":27,
 "y":14,
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":6,
 "front":[
 27,
@@ -42,7 +54,7 @@
 "map":"tauranga",
 "x":22,
 "y":12,
-"to":"tauranga_b4",
+"to":"tauranga_b5",
 "index":0,
 "front":[
 23,
@@ -54,7 +66,7 @@
 "map":"tauranga",
 "x":25,
 "y":9,
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":10,
 "front":[
 25,
@@ -66,7 +78,7 @@
 "map":"tauranga",
 "x":23,
 "y":15,
-"to":"tauranga_b6",
+"to":"tauranga_b7",
 "index":4,
 "front":[
 23,
@@ -78,7 +90,7 @@
 "map":"tauranga",
 "x":24,
 "y":11,
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":5,
 "front":[
 24,
@@ -90,7 +102,7 @@
 "map":"tauranga",
 "x":24,
 "y":5,
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":10,
 "front":[
 24,
@@ -102,7 +114,7 @@
 "map":"tauranga",
 "x":16,
 "y":25,
-"to":"tauranga_b9",
+"to":"tauranga_b10",
 "index":2,
 "front":[
 16,
@@ -114,7 +126,7 @@
 "map":"tauranga",
 "x":24,
 "y":9,
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":10,
 "front":[
 24,
@@ -126,7 +138,7 @@
 "map":"tauranga",
 "x":18,
 "y":27,
-"to":"tauranga_b11",
+"to":"tauranga_b12",
 "index":2,
 "front":[
 18,
@@ -138,7 +150,7 @@
 "map":"tauranga",
 "x":18,
 "y":29,
-"to":"tauranga_b12",
+"to":"tauranga_b13",
 "index":2,
 "front":[
 18,
@@ -150,7 +162,7 @@
 "map":"tauranga",
 "x":21,
 "y":13,
-"to":"tauranga_b13",
+"to":"tauranga_b14",
 "index":0,
 "front":[
 20,
@@ -162,7 +174,7 @@
 "map":"tauranga",
 "x":21,
 "y":12,
-"to":"tauranga_b14",
+"to":"tauranga_b15",
 "index":0,
 "front":[
 21,
@@ -174,7 +186,7 @@
 "map":"tauranga",
 "x":23,
 "y":2,
-"to":"tauranga_b15",
+"to":"tauranga_b16",
 "index":0,
 "front":[
 23,
@@ -186,7 +198,7 @@
 "map":"tauranga",
 "x":22,
 "y":7,
-"to":"tauranga_b16",
+"to":"tauranga_b17",
 "index":3,
 "front":[
 22,
@@ -198,7 +210,7 @@
 "map":"tauranga",
 "x":17,
 "y":22,
-"to":"tauranga_b17",
+"to":"tauranga_b18",
 "index":0,
 "front":[
 17,
@@ -210,7 +222,7 @@
 "map":"tauranga",
 "x":7,
 "y":32,
-"to":"tauranga_b18",
+"to":"tauranga_b19",
 "index":0,
 "front":[
 8,
@@ -222,7 +234,7 @@
 "map":"tauranga",
 "x":18,
 "y":31,
-"to":"tauranga_b19",
+"to":"tauranga_b20",
 "index":2,
 "front":[
 18,
@@ -234,7 +246,7 @@
 "map":"tauranga",
 "x":23,
 "y":24,
-"to":"tauranga_b20",
+"to":"tauranga_b21",
 "index":0,
 "front":[
 23,
@@ -246,7 +258,7 @@
 "map":"tauranga",
 "x":22,
 "y":11,
-"to":"tauranga_b21",
+"to":"tauranga_b22",
 "index":2,
 "front":[
 22,
@@ -258,7 +270,7 @@
 "map":"tauranga",
 "x":22,
 "y":17,
-"to":"tauranga_b22",
+"to":"tauranga_b23",
 "index":2,
 "front":[
 22,
@@ -270,7 +282,7 @@
 "map":"tauranga",
 "x":16,
 "y":24,
-"to":"tauranga_b23",
+"to":"tauranga_b24",
 "index":0,
 "front":[
 16,
@@ -282,7 +294,7 @@
 "map":"tauranga",
 "x":24,
 "y":22,
-"to":"tauranga_b24",
+"to":"tauranga_b25",
 "index":0,
 "front":[
 24,
@@ -294,7 +306,7 @@
 "map":"tauranga",
 "x":16,
 "y":30,
-"to":"tauranga_b25",
+"to":"tauranga_b26",
 "index":2,
 "front":[
 16,
@@ -306,7 +318,7 @@
 "map":"tauranga",
 "x":26,
 "y":12,
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":10,
 "front":[
 26,
@@ -318,7 +330,7 @@
 "map":"tauranga",
 "x":21,
 "y":15,
-"to":"tauranga_b27",
+"to":"tauranga_b28",
 "index":3,
 "front":[
 21,
@@ -330,7 +342,7 @@
 "map":"tauranga",
 "x":17,
 "y":14,
-"to":"tauranga_b28",
+"to":"tauranga_b29",
 "index":0,
 "front":[
 17,
@@ -342,7 +354,7 @@
 "map":"tauranga",
 "x":23,
 "y":19,
-"to":"tauranga_b29",
+"to":"tauranga_b30",
 "index":3,
 "front":[
 23,
@@ -354,7 +366,7 @@
 "map":"tauranga",
 "x":17,
 "y":20,
-"to":"tauranga_b30",
+"to":"tauranga_b31",
 "index":0,
 "front":[
 17,
@@ -366,7 +378,7 @@
 "map":"tauranga",
 "x":22,
 "y":9,
-"to":"tauranga_b31",
+"to":"tauranga_b32",
 "index":0,
 "front":[
 22,
@@ -378,7 +390,7 @@
 "map":"tauranga",
 "x":24,
 "y":12,
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":5,
 "front":[
 24,
@@ -390,7 +402,7 @@
 "map":"tauranga",
 "x":18,
 "y":20,
-"to":"tauranga_b33",
+"to":"tauranga_b34",
 "index":0,
 "front":[
 18,
@@ -402,7 +414,7 @@
 "map":"tauranga",
 "x":21,
 "y":19,
-"to":"tauranga_b34",
+"to":"tauranga_b35",
 "index":0,
 "front":[
 21,
@@ -414,7 +426,7 @@
 "map":"tauranga",
 "x":27,
 "y":20,
-"to":"tauranga_b35",
+"to":"tauranga_b36",
 "index":0,
 "front":[
 27,
@@ -426,7 +438,7 @@
 "map":"tauranga",
 "x":24,
 "y":2,
-"to":"tauranga_b36",
+"to":"tauranga_b37",
 "index":0,
 "front":[
 24,
@@ -438,7 +450,7 @@
 "map":"tauranga",
 "x":23,
 "y":30,
-"to":"tauranga_b37",
+"to":"tauranga_b38",
 "index":0,
 "front":[
 22,
@@ -450,7 +462,7 @@
 "map":"tauranga",
 "x":11,
 "y":34,
-"to":"tauranga_b38",
+"to":"tauranga_b39",
 "index":2,
 "front":[
 11,
@@ -462,7 +474,7 @@
 "map":"tauranga",
 "x":25,
 "y":14,
-"to":"tauranga_b39",
+"to":"tauranga_b40",
 "index":4,
 "front":[
 25,
@@ -474,7 +486,7 @@
 "map":"tauranga",
 "x":27,
 "y":15,
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":5,
 "front":[
 28,
@@ -486,7 +498,7 @@
 "map":"tauranga",
 "x":30,
 "y":2,
-"to":"tauranga_b41",
+"to":"tauranga_b42",
 "index":2,
 "front":[
 29,
@@ -498,7 +510,7 @@
 "map":"tauranga",
 "x":26,
 "y":22,
-"to":"tauranga_b42",
+"to":"tauranga_b43",
 "index":0,
 "front":[
 26,
@@ -510,7 +522,7 @@
 "map":"tauranga",
 "x":22,
 "y":19,
-"to":"tauranga_b43",
+"to":"tauranga_b44",
 "index":2,
 "front":[
 22,
@@ -522,7 +534,7 @@
 "map":"tauranga",
 "x":20,
 "y":21,
-"to":"tauranga_b44",
+"to":"tauranga_b45",
 "index":0,
 "front":[
 20,
@@ -534,7 +546,7 @@
 "map":"tauranga",
 "x":14,
 "y":29,
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":5,
 "front":[
 14,
@@ -546,7 +558,7 @@
 "map":"tauranga",
 "x":25,
 "y":17,
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":5,
 "front":[
 25,
@@ -558,7 +570,7 @@
 "map":"tauranga",
 "x":9,
 "y":34,
-"to":"tauranga_b47",
+"to":"tauranga_b48",
 "index":0,
 "front":[
 9,
@@ -570,7 +582,7 @@
 "map":"tauranga",
 "x":24,
 "y":17,
-"to":"tauranga_b48",
+"to":"tauranga_b49",
 "index":0,
 "front":[
 24,
@@ -582,7 +594,7 @@
 "map":"tauranga",
 "x":19,
 "y":25,
-"to":"tauranga_b49",
+"to":"tauranga_b50",
 "index":3,
 "front":[
 19,
@@ -594,7 +606,7 @@
 "map":"tauranga",
 "x":20,
 "y":7,
-"to":"tauranga_b50",
+"to":"tauranga_b51",
 "index":0,
 "front":[
 20,
@@ -606,7 +618,7 @@
 "map":"tauranga",
 "x":27,
 "y":18,
-"to":"tauranga_b51",
+"to":"tauranga_b52",
 "index":0,
 "front":[
 27,
@@ -618,7 +630,7 @@
 "map":"tauranga",
 "x":18,
 "y":16,
-"to":"tauranga_b52",
+"to":"tauranga_b53",
 "index":2,
 "front":[
 18,
@@ -630,7 +642,7 @@
 "map":"tauranga",
 "x":21,
 "y":14,
-"to":"tauranga_b53",
+"to":"tauranga_b54",
 "index":0,
 "front":[
 22,
@@ -642,7 +654,7 @@
 "map":"tauranga",
 "x":22,
 "y":13,
-"to":"tauranga_b54",
+"to":"tauranga_b55",
 "index":0,
 "front":[
 22,
@@ -654,7 +666,7 @@
 "map":"tauranga",
 "x":26,
 "y":20,
-"to":"tauranga_b55",
+"to":"tauranga_b56",
 "index":0,
 "front":[
 26,
@@ -666,7 +678,7 @@
 "map":"tauranga",
 "x":20,
 "y":23,
-"to":"tauranga_b56",
+"to":"tauranga_b57",
 "index":0,
 "front":[
 20,
@@ -678,7 +690,7 @@
 "map":"tauranga",
 "x":21,
 "y":24,
-"to":"tauranga_b57",
+"to":"tauranga_b58",
 "index":0,
 "front":[
 21,
@@ -690,7 +702,7 @@
 "map":"tauranga",
 "x":28,
 "y":19,
-"to":"tauranga_b58",
+"to":"tauranga_b59",
 "index":0,
 "front":[
 27,
@@ -702,7 +714,7 @@
 "map":"tauranga",
 "x":22,
 "y":21,
-"to":"tauranga_b59",
+"to":"tauranga_b60",
 "index":3,
 "front":[
 22,
@@ -714,7 +726,7 @@
 "map":"tauranga",
 "x":18,
 "y":18,
-"to":"tauranga_b60",
+"to":"tauranga_b61",
 "index":0,
 "front":[
 18,
@@ -726,7 +738,7 @@
 "map":"tauranga",
 "x":20,
 "y":9,
-"to":"tauranga_b61",
+"to":"tauranga_b62",
 "index":2,
 "front":[
 20,
@@ -738,7 +750,7 @@
 "map":"tauranga",
 "x":14,
 "y":33,
-"to":"tauranga_b62",
+"to":"tauranga_b63",
 "index":0,
 "front":[
 14,
@@ -750,7 +762,7 @@
 "map":"tauranga",
 "x":21,
 "y":21,
-"to":"tauranga_b63",
+"to":"tauranga_b64",
 "index":0,
 "front":[
 21,
@@ -762,7 +774,7 @@
 "map":"tauranga",
 "x":17,
 "y":18,
-"to":"tauranga_b64",
+"to":"tauranga_b65",
 "index":0,
 "front":[
 17,
@@ -774,7 +786,7 @@
 "map":"tauranga",
 "x":22,
 "y":22,
-"to":"tauranga_b65",
+"to":"tauranga_b66",
 "index":0,
 "front":[
 22,
@@ -786,7 +798,7 @@
 "map":"tauranga",
 "x":14,
 "y":35,
-"to":"tauranga_b66",
+"to":"tauranga_b67",
 "index":0,
 "front":[
 14,
@@ -798,7 +810,7 @@
 "map":"tauranga",
 "x":16,
 "y":20,
-"to":"tauranga_b67",
+"to":"tauranga_b68",
 "index":0,
 "front":[
 16,
@@ -810,7 +822,7 @@
 "map":"tauranga",
 "x":16,
 "y":18,
-"to":"tauranga_b68",
+"to":"tauranga_b69",
 "index":0,
 "front":[
 16,
@@ -821,7 +833,90 @@
 ],
 "maps":[
 {
-"id":"tauranga_b1_1",
+"id":"tauranga_b1",
+"name":"Kingdom Hall of Jehovah's Witnesses",
+"rows":[
+"###########",
+"#...UUU...#",
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#.........#",
+"#OOO.2.OOO#",
+"#.Z.......#",
+"#####E#####"
+],
+"ground":"carpet",
+"music":"mus_bayofplenty",
+"amb":"amb_indoor",
+"town":"tauranga",
+"intro":"It's a calm, carpeted hall, with rows of padded chairs facing a platform at the front. The literature counter is on your left by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tauranga",
+"at":[
+1,
+34
+],
+"name":"the door out to Takitimu Drive"
+}
+],
+"npcs":{
+"1":{
+"name":"Noah",
+"what":"Noah, an attendant with a warm smile",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to the Kingdom Hall! I'm Noah. Everyone is welcome here, and there's never a collection."
+],
+[
+"say",
+"We meet in the middle of the week and again at the weekend. Have a seat anywhere you like."
+]
+]
+}
+]
+},
+"2":{
+"name":"Ben",
+"what":"Ben, one of the elders, chatting by the back row",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora! It's lovely to have you. The talk this week is about showing kindness to our neighbours."
+],
+[
+"say",
+"If you ever need a hand getting here, just ask. Someone can always give you a lift."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"O":[
+"a row of chairs",
+"You sit down on a padded chair. It feels calm and welcoming in here."
+],
+"U":[
+"the platform",
+"The platform at the front, with a lectern and a microphone."
+],
+"Z":[
+"the literature counter",
+"The literature counter, with Bibles in braille and large print you can borrow."
+]
+}
+},
+{
+"id":"tauranga_b2_1",
 "name":"PAK'nSAVE, Cameron Road",
 "rows":[
 "#############",
@@ -841,7 +936,7 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b1",
+"to":"tauranga_b2",
 "index":0,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -896,7 +991,7 @@
 }
 },
 {
-"id":"tauranga_b1_2",
+"id":"tauranga_b2_2",
 "name":"Tauranga Vets, Cameron Road",
 "rows":[
 "###########",
@@ -914,7 +1009,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b1",
+"to":"tauranga_b2",
 "index":1,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -965,7 +1060,7 @@
 }
 },
 {
-"id":"tauranga_b1",
+"id":"tauranga_b2",
 "name":"Shops and offices on Cameron Road: PAK'nSAVE and 1 more",
 "rows":[
 "#####",
@@ -980,12 +1075,12 @@
 "intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: PAK'nSAVE, a supermarket. On your right: Tauranga Vets, a vet clinic. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b1_1",
+"to":"tauranga_b2_1",
 "index":0,
 "name":"PAK'nSAVE, a supermarket"
 },
 {
-"to":"tauranga_b1_2",
+"to":"tauranga_b2_2",
 "index":0,
 "name":"Tauranga Vets, a vet clinic"
 },
@@ -1002,7 +1097,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b2_1",
+"id":"tauranga_b3_1",
 "name":"Farmers, Elizabeth Street",
 "rows":[
 "#############",
@@ -1022,7 +1117,7 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":0,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -1073,7 +1168,7 @@
 }
 },
 {
-"id":"tauranga_b2_2",
+"id":"tauranga_b3_2",
 "name":"Eastern Ocean Restaurant, Elizabeth Street",
 "rows":[
 "###########",
@@ -1091,7 +1186,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":1,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -1137,7 +1232,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b2_3",
+"id":"tauranga_b3_3",
 "name":"Midtown Minimart, Elizabeth Street",
 "rows":[
 "#########",
@@ -1154,7 +1249,7 @@
 "intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":2,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -1186,7 +1281,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b2_4",
+"id":"tauranga_b3_4",
 "name":"One Tree Bakery, Elizabeth Street",
 "rows":[
 "#########",
@@ -1203,7 +1298,7 @@
 "intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":3,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -1244,7 +1339,7 @@
 }
 },
 {
-"id":"tauranga_b2_5",
+"id":"tauranga_b3_5",
 "name":"Turkish To Go, Elizabeth Street",
 "rows":[
 "###########",
@@ -1262,7 +1357,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b2",
+"to":"tauranga_b3",
 "index":4,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -1308,7 +1403,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b2",
+"id":"tauranga_b3",
 "name":"Shops and offices on Elizabeth Street: Farmers and 4 more",
 "rows":[
 "#####",
@@ -1327,27 +1422,27 @@
 "intro":"A shared entrance hall on Elizabeth Street, with 5 doors. Walking away from the way out, the doors on your left are: Farmers, a department store, Midtown Minimart, a dairy and Turkish To Go, a restaurant. On your right: Eastern Ocean Restaurant, a restaurant and One Tree Bakery, a bakery. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b2_1",
+"to":"tauranga_b3_1",
 "index":0,
 "name":"Farmers, a department store"
 },
 {
-"to":"tauranga_b2_2",
+"to":"tauranga_b3_2",
 "index":0,
 "name":"Eastern Ocean Restaurant, a restaurant"
 },
 {
-"to":"tauranga_b2_3",
+"to":"tauranga_b3_3",
 "index":0,
 "name":"Midtown Minimart, a dairy"
 },
 {
-"to":"tauranga_b2_4",
+"to":"tauranga_b3_4",
 "index":0,
 "name":"One Tree Bakery, a bakery"
 },
 {
-"to":"tauranga_b2_5",
+"to":"tauranga_b3_5",
 "index":0,
 "name":"Turkish To Go, a restaurant"
 },
@@ -1364,7 +1459,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b3_1",
+"id":"tauranga_b4_1",
 "name":"Tauranga City Council, Devonport Road",
 "rows":[
 "#########",
@@ -1382,7 +1477,7 @@
 "intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":0,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1423,7 +1518,7 @@
 }
 },
 {
-"id":"tauranga_b3_2",
+"id":"tauranga_b4_2",
 "name":"Hotel on Devonport, Devonport Road",
 "rows":[
 "###########",
@@ -1440,7 +1535,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":1,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1495,7 +1590,7 @@
 }
 },
 {
-"id":"tauranga_b3_3",
+"id":"tauranga_b4_3",
 "name":"Quest Tauranga Central, Devonport Road",
 "rows":[
 "###########",
@@ -1512,7 +1607,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":2,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1567,7 +1662,7 @@
 }
 },
 {
-"id":"tauranga_b3_4",
+"id":"tauranga_b4_4",
 "name":"Mediterraneo Cafe, Devonport Road",
 "rows":[
 "###########",
@@ -1585,7 +1680,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":3,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1631,7 +1726,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b3_5",
+"id":"tauranga_b4_5",
 "name":"Yoku Japanese Cafe, Devonport Road",
 "rows":[
 "###########",
@@ -1649,7 +1744,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":4,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1695,7 +1790,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b3_6",
+"id":"tauranga_b4_6",
 "name":"Taking Shape, Devonport Road",
 "rows":[
 "###########",
@@ -1713,7 +1808,7 @@
 "intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b3",
+"to":"tauranga_b4",
 "index":5,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -1750,7 +1845,7 @@
 }
 },
 {
-"id":"tauranga_b3",
+"id":"tauranga_b4",
 "name":"Shops and offices on Devonport Road: Tauranga City Council and 5 more",
 "rows":[
 "#####",
@@ -1769,32 +1864,32 @@
 "intro":"A shared entrance hall on Devonport Road, with 6 doors. Walking away from the way out, the doors on your left are: Tauranga City Council, a council building, Quest Tauranga Central, a hotel and Yoku Japanese Cafe, a restaurant. On your right: Hotel on Devonport, a hotel, Mediterraneo Cafe, a café and Taking Shape, a clothing shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b3_1",
+"to":"tauranga_b4_1",
 "index":0,
 "name":"Tauranga City Council, a council building"
 },
 {
-"to":"tauranga_b3_2",
+"to":"tauranga_b4_2",
 "index":0,
 "name":"Hotel on Devonport, a hotel"
 },
 {
-"to":"tauranga_b3_3",
+"to":"tauranga_b4_3",
 "index":0,
 "name":"Quest Tauranga Central, a hotel"
 },
 {
-"to":"tauranga_b3_4",
+"to":"tauranga_b4_4",
 "index":0,
 "name":"Mediterraneo Cafe, a café"
 },
 {
-"to":"tauranga_b3_5",
+"to":"tauranga_b4_5",
 "index":0,
 "name":"Yoku Japanese Cafe, a restaurant"
 },
 {
-"to":"tauranga_b3_6",
+"to":"tauranga_b4_6",
 "index":0,
 "name":"Taking Shape, a clothing shop"
 },
@@ -1811,7 +1906,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b4",
+"id":"tauranga_b5",
 "name":"University of Waikato Tauranga Campus, Durham Street",
 "rows":[
 "###########",
@@ -1887,7 +1982,7 @@
 }
 },
 {
-"id":"tauranga_b5_1",
+"id":"tauranga_b6_1",
 "name":"i-Site Tauranga, Spring Street",
 "rows":[
 "#########",
@@ -1905,7 +2000,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":0,
 "name":"the door back to the hall on Spring Street"
 }
@@ -1946,7 +2041,7 @@
 }
 },
 {
-"id":"tauranga_b5_2",
+"id":"tauranga_b6_2",
 "name":"ASB Bank, Spring Street",
 "rows":[
 "#########",
@@ -1964,7 +2059,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":1,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2005,7 +2100,7 @@
 }
 },
 {
-"id":"tauranga_b5_3",
+"id":"tauranga_b6_3",
 "name":"TSB, Spring Street",
 "rows":[
 "#########",
@@ -2023,7 +2118,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":2,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2064,7 +2159,7 @@
 }
 },
 {
-"id":"tauranga_b5_4",
+"id":"tauranga_b6_4",
 "name":"Cobb & Co, Spring Street",
 "rows":[
 "###########",
@@ -2082,7 +2177,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":3,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2128,7 +2223,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_5",
+"id":"tauranga_b6_5",
 "name":"Cornerstone Pub, Spring Street",
 "rows":[
 "###########",
@@ -2146,7 +2241,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":4,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2192,7 +2287,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_6",
+"id":"tauranga_b6_6",
 "name":"Costantinopoli, Spring Street",
 "rows":[
 "###########",
@@ -2210,7 +2305,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":5,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2256,7 +2351,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_7",
+"id":"tauranga_b6_7",
 "name":"Crown & Badger, Spring Street",
 "rows":[
 "###########",
@@ -2274,7 +2369,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":6,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2320,7 +2415,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_8",
+"id":"tauranga_b6_8",
 "name":"Dry Dock Cafe, Spring Street",
 "rows":[
 "###########",
@@ -2338,7 +2433,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":7,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2384,7 +2479,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_9",
+"id":"tauranga_b6_9",
 "name":"India Today, Spring Street",
 "rows":[
 "###########",
@@ -2402,7 +2497,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":8,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2448,7 +2543,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5_10",
+"id":"tauranga_b6_10",
 "name":"La Mexicana restaurant, Spring Street",
 "rows":[
 "###########",
@@ -2466,7 +2561,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b5",
+"to":"tauranga_b6",
 "index":9,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2512,7 +2607,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b5",
+"id":"tauranga_b6",
 "name":"Shops and offices on Spring Street: i-Site Tauranga and 9 more",
 "rows":[
 "#####",
@@ -2535,52 +2630,52 @@
 "intro":"A shared entrance hall on Spring Street, with 10 doors. Walking away from the way out, the doors on your left are: i-Site Tauranga, a visitor centre, TSB, a bank, Cornerstone Pub, a bar, Crown & Badger, a bar and India Today, a restaurant. On your right: ASB Bank, a bank, Cobb & Co, a restaurant, Costantinopoli, a restaurant, Dry Dock Cafe, a café and La Mexicana restaurant, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b5_1",
+"to":"tauranga_b6_1",
 "index":0,
 "name":"i-Site Tauranga, a visitor centre"
 },
 {
-"to":"tauranga_b5_2",
+"to":"tauranga_b6_2",
 "index":0,
 "name":"ASB Bank, a bank"
 },
 {
-"to":"tauranga_b5_3",
+"to":"tauranga_b6_3",
 "index":0,
 "name":"TSB, a bank"
 },
 {
-"to":"tauranga_b5_4",
+"to":"tauranga_b6_4",
 "index":0,
 "name":"Cobb & Co, a restaurant"
 },
 {
-"to":"tauranga_b5_5",
+"to":"tauranga_b6_5",
 "index":0,
 "name":"Cornerstone Pub, a bar"
 },
 {
-"to":"tauranga_b5_6",
+"to":"tauranga_b6_6",
 "index":0,
 "name":"Costantinopoli, a restaurant"
 },
 {
-"to":"tauranga_b5_7",
+"to":"tauranga_b6_7",
 "index":0,
 "name":"Crown & Badger, a bar"
 },
 {
-"to":"tauranga_b5_8",
+"to":"tauranga_b6_8",
 "index":0,
 "name":"Dry Dock Cafe, a café"
 },
 {
-"to":"tauranga_b5_9",
+"to":"tauranga_b6_9",
 "index":0,
 "name":"India Today, a restaurant"
 },
 {
-"to":"tauranga_b5_10",
+"to":"tauranga_b6_10",
 "index":0,
 "name":"La Mexicana restaurant, a restaurant"
 },
@@ -2597,7 +2692,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b6_1",
+"id":"tauranga_b7_1",
 "name":"Event Cinemas Tauranga Central, Elizabeth Street",
 "rows":[
 "###########",
@@ -2617,7 +2712,7 @@
 "intro":"Rows of seats slope down towards the stage. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b6",
+"to":"tauranga_b7",
 "index":0,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -2654,7 +2749,7 @@
 }
 },
 {
-"id":"tauranga_b6_2",
+"id":"tauranga_b7_2",
 "name":"Dam Da, Elizabeth Street",
 "rows":[
 "###########",
@@ -2672,7 +2767,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b6",
+"to":"tauranga_b7",
 "index":1,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -2718,7 +2813,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b6_3",
+"id":"tauranga_b7_3",
 "name":"The Barrio Brothers, Elizabeth Street",
 "rows":[
 "###########",
@@ -2736,7 +2831,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b6",
+"to":"tauranga_b7",
 "index":2,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -2782,7 +2877,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b6_4",
+"id":"tauranga_b7_4",
 "name":"Kathmandu, Elizabeth Street",
 "rows":[
 "###########",
@@ -2800,7 +2895,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b6",
+"to":"tauranga_b7",
 "index":3,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -2851,7 +2946,7 @@
 }
 },
 {
-"id":"tauranga_b6",
+"id":"tauranga_b7",
 "name":"Shops and offices on Elizabeth Street: Event Cinemas Tauranga Central and 3 more",
 "rows":[
 "#####",
@@ -2868,22 +2963,22 @@
 "intro":"A shared entrance hall on Elizabeth Street, with 4 doors. Walking away from the way out, the doors on your left are: Event Cinemas Tauranga Central, a cinema and The Barrio Brothers, a restaurant. On your right: Dam Da, a restaurant and Kathmandu, an outdoor shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b6_1",
+"to":"tauranga_b7_1",
 "index":0,
 "name":"Event Cinemas Tauranga Central, a cinema"
 },
 {
-"to":"tauranga_b6_2",
+"to":"tauranga_b7_2",
 "index":0,
 "name":"Dam Da, a restaurant"
 },
 {
-"to":"tauranga_b6_3",
+"to":"tauranga_b7_3",
 "index":0,
 "name":"The Barrio Brothers, a restaurant"
 },
 {
-"to":"tauranga_b6_4",
+"to":"tauranga_b7_4",
 "index":0,
 "name":"Kathmandu, an outdoor shop"
 },
@@ -2900,7 +2995,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b7_1",
+"id":"tauranga_b8_1",
 "name":"Rialto Cinemas, Spring Street",
 "rows":[
 "###########",
@@ -2920,7 +3015,7 @@
 "intro":"Rows of seats slope down towards the stage. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":0,
 "name":"the door back to the hall on Spring Street"
 }
@@ -2957,7 +3052,7 @@
 }
 },
 {
-"id":"tauranga_b7_2",
+"id":"tauranga_b8_2",
 "name":"Bank of New Zealand, Spring Street",
 "rows":[
 "#########",
@@ -2975,7 +3070,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":1,
 "name":"the door back to the hall on Spring Street"
 }
@@ -3016,7 +3111,7 @@
 }
 },
 {
-"id":"tauranga_b7_3",
+"id":"tauranga_b8_3",
 "name":"KiwiPost, Spring Street",
 "rows":[
 "#########",
@@ -3034,7 +3129,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":2,
 "name":"the door back to the hall on Spring Street"
 }
@@ -3075,7 +3170,7 @@
 }
 },
 {
-"id":"tauranga_b7_4",
+"id":"tauranga_b8_4",
 "name":"Moxie Hair Studio, Spring Street",
 "rows":[
 "#########",
@@ -3092,7 +3187,7 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":3,
 "name":"the door back to the hall on Spring Street"
 }
@@ -3129,7 +3224,7 @@
 }
 },
 {
-"id":"tauranga_b7_5",
+"id":"tauranga_b8_5",
 "name":"Paper Plus, Spring Street",
 "rows":[
 "###########",
@@ -3147,7 +3242,7 @@
 "intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b7",
+"to":"tauranga_b8",
 "index":4,
 "name":"the door back to the hall on Spring Street"
 }
@@ -3184,7 +3279,7 @@
 }
 },
 {
-"id":"tauranga_b7",
+"id":"tauranga_b8",
 "name":"Shops and offices on Spring Street: Rialto Cinemas and 4 more",
 "rows":[
 "#####",
@@ -3203,27 +3298,27 @@
 "intro":"A shared entrance hall on Spring Street, with 5 doors. Walking away from the way out, the doors on your left are: Rialto Cinemas, a cinema, KiwiPost, a post shop and Paper Plus, a bookshop. On your right: Bank of New Zealand, a bank and Moxie Hair Studio, a hairdresser. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b7_1",
+"to":"tauranga_b8_1",
 "index":0,
 "name":"Rialto Cinemas, a cinema"
 },
 {
-"to":"tauranga_b7_2",
+"to":"tauranga_b8_2",
 "index":0,
 "name":"Bank of New Zealand, a bank"
 },
 {
-"to":"tauranga_b7_3",
+"to":"tauranga_b8_3",
 "index":0,
 "name":"KiwiPost, a post shop"
 },
 {
-"to":"tauranga_b7_4",
+"to":"tauranga_b8_4",
 "index":0,
 "name":"Moxie Hair Studio, a hairdresser"
 },
 {
-"to":"tauranga_b7_5",
+"to":"tauranga_b8_5",
 "index":0,
 "name":"Paper Plus, a bookshop"
 },
@@ -3240,7 +3335,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_1",
+"id":"tauranga_b9_1",
 "name":"Tauranga Art Gallery, Hamilton Street",
 "rows":[
 "###########",
@@ -3258,7 +3353,7 @@
 "intro":"Display cases stand in rows. Voices are hushed. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":0,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3309,7 +3404,7 @@
 }
 },
 {
-"id":"tauranga_b8_2",
+"id":"tauranga_b9_2",
 "name":"Kingsview Resort & Towers, Hamilton Street",
 "rows":[
 "###########",
@@ -3326,7 +3421,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":1,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3381,7 +3476,7 @@
 }
 },
 {
-"id":"tauranga_b8_3",
+"id":"tauranga_b9_3",
 "name":"Quest on Durham, Hamilton Street",
 "rows":[
 "###########",
@@ -3398,7 +3493,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":2,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3453,7 +3548,7 @@
 }
 },
 {
-"id":"tauranga_b8_4",
+"id":"tauranga_b9_4",
 "name":"Ajna Cafe, Hamilton Street",
 "rows":[
 "###########",
@@ -3471,7 +3566,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":3,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3517,7 +3612,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_5",
+"id":"tauranga_b9_5",
 "name":"Brooklyn Patio Eatery, Hamilton Street",
 "rows":[
 "###########",
@@ -3535,7 +3630,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":4,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3581,7 +3676,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_6",
+"id":"tauranga_b9_6",
 "name":"Cafe on The Strand, Hamilton Street",
 "rows":[
 "###########",
@@ -3599,7 +3694,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":5,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3645,7 +3740,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_7",
+"id":"tauranga_b9_7",
 "name":"Karma Sports Bar, Hamilton Street",
 "rows":[
 "###########",
@@ -3663,7 +3758,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":6,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3709,7 +3804,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_8",
+"id":"tauranga_b9_8",
 "name":"Lone Star Cafe, Hamilton Street",
 "rows":[
 "###########",
@@ -3727,7 +3822,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":7,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3773,7 +3868,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_9",
+"id":"tauranga_b9_9",
 "name":"Macau Lounge, Hamilton Street",
 "rows":[
 "###########",
@@ -3791,7 +3886,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":8,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3837,7 +3932,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8_10",
+"id":"tauranga_b9_10",
 "name":"Miss Gee’s Bar & Eatery, Hamilton Street",
 "rows":[
 "###########",
@@ -3855,7 +3950,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b8",
+"to":"tauranga_b9",
 "index":9,
 "name":"the door back to the hall on Hamilton Street"
 }
@@ -3901,7 +3996,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b8",
+"id":"tauranga_b9",
 "name":"Shops and offices on Hamilton Street: Tauranga Art Gallery and 9 more",
 "rows":[
 "#####",
@@ -3924,52 +4019,52 @@
 "intro":"A shared entrance hall on Hamilton Street, with 10 doors. Walking away from the way out, the doors on your left are: Tauranga Art Gallery, a gallery, Quest on Durham, a hotel, Brooklyn Patio Eatery, a café, Karma Sports Bar, a bar and Macau Lounge, a restaurant. On your right: Kingsview Resort & Towers, a hotel, Ajna Cafe, a café, Cafe on The Strand, a café, Lone Star Cafe, a café and Miss Gee’s Bar & Eatery, a bar. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b8_1",
+"to":"tauranga_b9_1",
 "index":0,
 "name":"Tauranga Art Gallery, a gallery"
 },
 {
-"to":"tauranga_b8_2",
+"to":"tauranga_b9_2",
 "index":0,
 "name":"Kingsview Resort & Towers, a hotel"
 },
 {
-"to":"tauranga_b8_3",
+"to":"tauranga_b9_3",
 "index":0,
 "name":"Quest on Durham, a hotel"
 },
 {
-"to":"tauranga_b8_4",
+"to":"tauranga_b9_4",
 "index":0,
 "name":"Ajna Cafe, a café"
 },
 {
-"to":"tauranga_b8_5",
+"to":"tauranga_b9_5",
 "index":0,
 "name":"Brooklyn Patio Eatery, a café"
 },
 {
-"to":"tauranga_b8_6",
+"to":"tauranga_b9_6",
 "index":0,
 "name":"Cafe on The Strand, a café"
 },
 {
-"to":"tauranga_b8_7",
+"to":"tauranga_b9_7",
 "index":0,
 "name":"Karma Sports Bar, a bar"
 },
 {
-"to":"tauranga_b8_8",
+"to":"tauranga_b9_8",
 "index":0,
 "name":"Lone Star Cafe, a café"
 },
 {
-"to":"tauranga_b8_9",
+"to":"tauranga_b9_9",
 "index":0,
 "name":"Macau Lounge, a restaurant"
 },
 {
-"to":"tauranga_b8_10",
+"to":"tauranga_b9_10",
 "index":0,
 "name":"Miss Gee’s Bar & Eatery, a bar"
 },
@@ -3986,7 +4081,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b9_1",
+"id":"tauranga_b10_1",
 "name":"Guthrie Bowron Tauranga, Cameron Road",
 "rows":[
 "#############",
@@ -4006,7 +4101,7 @@
 "intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b9",
+"to":"tauranga_b10",
 "index":0,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -4057,7 +4152,7 @@
 }
 },
 {
-"id":"tauranga_b9_2",
+"id":"tauranga_b10_2",
 "name":"Family Store, Cameron Road",
 "rows":[
 "###########",
@@ -4075,7 +4170,7 @@
 "intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b9",
+"to":"tauranga_b10",
 "index":1,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -4112,7 +4207,7 @@
 }
 },
 {
-"id":"tauranga_b9",
+"id":"tauranga_b10",
 "name":"Shops and offices on Cameron Road: Guthrie Bowron Tauranga and 1 more",
 "rows":[
 "#####",
@@ -4127,12 +4222,12 @@
 "intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: Guthrie Bowron Tauranga, a hardware store. On your right: Family Store, an op shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b9_1",
+"to":"tauranga_b10_1",
 "index":0,
 "name":"Guthrie Bowron Tauranga, a hardware store"
 },
 {
-"to":"tauranga_b9_2",
+"to":"tauranga_b10_2",
 "index":0,
 "name":"Family Store, an op shop"
 },
@@ -4149,7 +4244,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_1",
+"id":"tauranga_b11_1",
 "name":"Tauranga Library & Community Hub / He Puna Manawa, Spring Street",
 "rows":[
 "###########",
@@ -4167,7 +4262,7 @@
 "intro":"It's quiet. Bookcases stand in rows, and the issues desk is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":0,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4222,7 +4317,7 @@
 }
 },
 {
-"id":"tauranga_b10_2",
+"id":"tauranga_b11_2",
 "name":"Momo Teppan Yaki, Spring Street",
 "rows":[
 "###########",
@@ -4240,7 +4335,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":1,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4286,7 +4381,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_3",
+"id":"tauranga_b11_3",
 "name":"Robert Harris, Spring Street",
 "rows":[
 "###########",
@@ -4304,7 +4399,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":2,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4350,7 +4445,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_4",
+"id":"tauranga_b11_4",
 "name":"Rosscos Cafe and Bar, Spring Street",
 "rows":[
 "###########",
@@ -4368,7 +4463,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":3,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4414,7 +4509,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_5",
+"id":"tauranga_b11_5",
 "name":"Rye American Kitchen and Spirits, Spring Street",
 "rows":[
 "###########",
@@ -4432,7 +4527,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":4,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4478,7 +4573,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_6",
+"id":"tauranga_b11_6",
 "name":"Thai Thani 2, Spring Street",
 "rows":[
 "###########",
@@ -4496,7 +4591,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":5,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4542,7 +4637,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_7",
+"id":"tauranga_b11_7",
 "name":"The Grocer, Spring Street",
 "rows":[
 "###########",
@@ -4560,7 +4655,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":6,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4606,7 +4701,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_8",
+"id":"tauranga_b11_8",
 "name":"The Hop House, Spring Street",
 "rows":[
 "###########",
@@ -4624,7 +4719,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":7,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4670,7 +4765,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_9",
+"id":"tauranga_b11_9",
 "name":"The Nourished Eatery - Vitality Kitchen, Spring Street",
 "rows":[
 "###########",
@@ -4688,7 +4783,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":8,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4734,7 +4829,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10_10",
+"id":"tauranga_b11_10",
 "name":"The Phoenix, Spring Street",
 "rows":[
 "###########",
@@ -4752,7 +4847,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b10",
+"to":"tauranga_b11",
 "index":9,
 "name":"the door back to the hall on Spring Street"
 }
@@ -4798,7 +4893,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b10",
+"id":"tauranga_b11",
 "name":"Shops and offices on Spring Street: Tauranga Library & Community Hub / He Puna Manawa and 9 more",
 "rows":[
 "#####",
@@ -4821,52 +4916,52 @@
 "intro":"A shared entrance hall on Spring Street, with 10 doors. Walking away from the way out, the doors on your left are: Tauranga Library & Community Hub / He Puna Manawa, a library, Robert Harris, a café, Rye American Kitchen and Spirits, a restaurant, The Grocer, a restaurant and The Nourished Eatery - Vitality Kitchen, a restaurant. On your right: Momo Teppan Yaki, a restaurant, Rosscos Cafe and Bar, a café, Thai Thani 2, a restaurant, The Hop House, a bar and The Phoenix, a bar. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b10_1",
+"to":"tauranga_b11_1",
 "index":0,
 "name":"Tauranga Library & Community Hub / He Puna Manawa, a library"
 },
 {
-"to":"tauranga_b10_2",
+"to":"tauranga_b11_2",
 "index":0,
 "name":"Momo Teppan Yaki, a restaurant"
 },
 {
-"to":"tauranga_b10_3",
+"to":"tauranga_b11_3",
 "index":0,
 "name":"Robert Harris, a café"
 },
 {
-"to":"tauranga_b10_4",
+"to":"tauranga_b11_4",
 "index":0,
 "name":"Rosscos Cafe and Bar, a café"
 },
 {
-"to":"tauranga_b10_5",
+"to":"tauranga_b11_5",
 "index":0,
 "name":"Rye American Kitchen and Spirits, a restaurant"
 },
 {
-"to":"tauranga_b10_6",
+"to":"tauranga_b11_6",
 "index":0,
 "name":"Thai Thani 2, a restaurant"
 },
 {
-"to":"tauranga_b10_7",
+"to":"tauranga_b11_7",
 "index":0,
 "name":"The Grocer, a restaurant"
 },
 {
-"to":"tauranga_b10_8",
+"to":"tauranga_b11_8",
 "index":0,
 "name":"The Hop House, a bar"
 },
 {
-"to":"tauranga_b10_9",
+"to":"tauranga_b11_9",
 "index":0,
 "name":"The Nourished Eatery - Vitality Kitchen, a restaurant"
 },
 {
-"to":"tauranga_b10_10",
+"to":"tauranga_b11_10",
 "index":0,
 "name":"The Phoenix, a bar"
 },
@@ -4883,7 +4978,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b11_1",
+"id":"tauranga_b12_1",
 "name":"Tauranga Primary School, Fifth Avenue",
 "rows":[
 "###########",
@@ -4901,7 +4996,7 @@
 "intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b11",
+"to":"tauranga_b12",
 "index":0,
 "name":"the door back to the hall on Fifth Avenue"
 }
@@ -4956,7 +5051,7 @@
 }
 },
 {
-"id":"tauranga_b11_2",
+"id":"tauranga_b12_2",
 "name":"Fifth Avenue Family Practice, Fifth Avenue",
 "rows":[
 "###########",
@@ -4974,7 +5069,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b11",
+"to":"tauranga_b12",
 "index":1,
 "name":"the door back to the hall on Fifth Avenue"
 }
@@ -5025,7 +5120,7 @@
 }
 },
 {
-"id":"tauranga_b11",
+"id":"tauranga_b12",
 "name":"Shops and offices on Fifth Avenue: Tauranga Primary School and 1 more",
 "rows":[
 "#####",
@@ -5040,12 +5135,12 @@
 "intro":"A shared entrance hall on Fifth Avenue, with 2 doors. Walking away from the way out, the doors on your left are: Tauranga Primary School, a school. On your right: Fifth Avenue Family Practice, a medical centre. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b11_1",
+"to":"tauranga_b12_1",
 "index":0,
 "name":"Tauranga Primary School, a school"
 },
 {
-"to":"tauranga_b11_2",
+"to":"tauranga_b12_2",
 "index":0,
 "name":"Fifth Avenue Family Practice, a medical centre"
 },
@@ -5062,7 +5157,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b12_1",
+"id":"tauranga_b13_1",
 "name":"Tauranga Primary School (Junior Site), Sixth Avenue",
 "rows":[
 "###########",
@@ -5080,7 +5175,7 @@
 "intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b12",
+"to":"tauranga_b13",
 "index":0,
 "name":"the door back to the hall on Sixth Avenue"
 }
@@ -5135,7 +5230,7 @@
 }
 },
 {
-"id":"tauranga_b12_2",
+"id":"tauranga_b13_2",
 "name":"Burger King, Sixth Avenue",
 "rows":[
 "###########",
@@ -5153,7 +5248,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b12",
+"to":"tauranga_b13",
 "index":1,
 "name":"the door back to the hall on Sixth Avenue"
 }
@@ -5199,7 +5294,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b12",
+"id":"tauranga_b13",
 "name":"Shops and offices on Sixth Avenue: Tauranga Primary School (Junior Site) and 1 more",
 "rows":[
 "#####",
@@ -5214,12 +5309,12 @@
 "intro":"A shared entrance hall on Sixth Avenue, with 2 doors. Walking away from the way out, the doors on your left are: Tauranga Primary School (Junior Site), a school. On your right: Burger King, a takeaway shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b12_1",
+"to":"tauranga_b13_1",
 "index":0,
 "name":"Tauranga Primary School (Junior Site), a school"
 },
 {
-"to":"tauranga_b12_2",
+"to":"tauranga_b13_2",
 "index":0,
 "name":"Burger King, a takeaway shop"
 },
@@ -5236,7 +5331,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b13",
+"id":"tauranga_b14",
 "name":"Toi Ohomai Institute of Technology Bongard Centre, Cameron Road",
 "rows":[
 "###########",
@@ -5312,7 +5407,7 @@
 }
 },
 {
-"id":"tauranga_b14",
+"id":"tauranga_b15",
 "name":"Tauranga City Fire Station, Cameron Road",
 "rows":[
 "#########",
@@ -5374,7 +5469,7 @@
 }
 },
 {
-"id":"tauranga_b15",
+"id":"tauranga_b16",
 "name":"Tauranga District Court, McLean Street",
 "rows":[
 "#########",
@@ -5436,7 +5531,7 @@
 }
 },
 {
-"id":"tauranga_b16_1",
+"id":"tauranga_b17_1",
 "name":"Baycourt Community and Arts Centre, Wharf Street",
 "rows":[
 "###########",
@@ -5454,7 +5549,7 @@
 "intro":"It's a big hall with rows of chairs and a stage at the front. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b16",
+"to":"tauranga_b17",
 "index":0,
 "name":"the door back to the hall on Wharf Street"
 }
@@ -5491,7 +5586,7 @@
 }
 },
 {
-"id":"tauranga_b16_2",
+"id":"tauranga_b17_2",
 "name":"Durham Court Motor Inn, Wharf Street",
 "rows":[
 "###########",
@@ -5508,7 +5603,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b16",
+"to":"tauranga_b17",
 "index":1,
 "name":"the door back to the hall on Wharf Street"
 }
@@ -5563,7 +5658,7 @@
 }
 },
 {
-"id":"tauranga_b16_3",
+"id":"tauranga_b17_3",
 "name":"The Barrel Room, Wharf Street",
 "rows":[
 "###########",
@@ -5581,7 +5676,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b16",
+"to":"tauranga_b17",
 "index":2,
 "name":"the door back to the hall on Wharf Street"
 }
@@ -5627,7 +5722,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b16",
+"id":"tauranga_b17",
 "name":"Shops and offices on Wharf Street: Baycourt Community and Arts Centre and 2 more",
 "rows":[
 "#####",
@@ -5644,17 +5739,17 @@
 "intro":"A shared entrance hall on Wharf Street, with 3 doors. Walking away from the way out, the doors on your left are: Baycourt Community and Arts Centre, an arts centre and The Barrel Room, a pub. On your right: Durham Court Motor Inn, a hotel. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b16_1",
+"to":"tauranga_b17_1",
 "index":0,
 "name":"Baycourt Community and Arts Centre, an arts centre"
 },
 {
-"to":"tauranga_b16_2",
+"to":"tauranga_b17_2",
 "index":0,
 "name":"Durham Court Motor Inn, a hotel"
 },
 {
-"to":"tauranga_b16_3",
+"to":"tauranga_b17_3",
 "index":0,
 "name":"The Barrel Room, a pub"
 },
@@ -5671,7 +5766,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b17",
+"id":"tauranga_b18",
 "name":"Beyond Physiotherapy, Fourth Avenue",
 "rows":[
 "###########",
@@ -5743,7 +5838,7 @@
 }
 },
 {
-"id":"tauranga_b18",
+"id":"tauranga_b19",
 "name":"Ear Health Tauranga, Edgecumbe Road",
 "rows":[
 "###########",
@@ -5815,7 +5910,7 @@
 }
 },
 {
-"id":"tauranga_b19_1",
+"id":"tauranga_b20_1",
 "name":"Family Dentistry, Seventh Avenue",
 "rows":[
 "###########",
@@ -5833,7 +5928,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b19",
+"to":"tauranga_b20",
 "index":0,
 "name":"the door back to the hall on Seventh Avenue"
 }
@@ -5884,7 +5979,7 @@
 }
 },
 {
-"id":"tauranga_b19_2",
+"id":"tauranga_b20_2",
 "name":"Bupa Cedar Manor Retirement Village and Care Home, Seventh Avenue",
 "rows":[
 "#########",
@@ -5902,7 +5997,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b19",
+"to":"tauranga_b20",
 "index":1,
 "name":"the door back to the hall on Seventh Avenue"
 }
@@ -5943,7 +6038,7 @@
 }
 },
 {
-"id":"tauranga_b19",
+"id":"tauranga_b20",
 "name":"Shops and offices on Seventh Avenue: Family Dentistry and 1 more",
 "rows":[
 "#####",
@@ -5958,12 +6053,12 @@
 "intro":"A shared entrance hall on Seventh Avenue, with 2 doors. Walking away from the way out, the doors on your left are: Family Dentistry, a dental clinic. On your right: Bupa Cedar Manor Retirement Village and Care Home, a community service. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b19_1",
+"to":"tauranga_b20_1",
 "index":0,
 "name":"Family Dentistry, a dental clinic"
 },
 {
-"to":"tauranga_b19_2",
+"to":"tauranga_b20_2",
 "index":0,
 "name":"Bupa Cedar Manor Retirement Village and Care Home, a community service"
 },
@@ -5980,7 +6075,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b20",
+"id":"tauranga_b21",
 "name":"Holy Trinity Anglican Church, Devonport Road",
 "rows":[
 "###########",
@@ -6054,7 +6149,7 @@
 }
 },
 {
-"id":"tauranga_b21_1",
+"id":"tauranga_b22_1",
 "name":"New Zealand Blood Service Donor Centre, Spring Street",
 "rows":[
 "###########",
@@ -6072,7 +6167,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b21",
+"to":"tauranga_b22",
 "index":0,
 "name":"the door back to the hall on Spring Street"
 }
@@ -6123,7 +6218,7 @@
 }
 },
 {
-"id":"tauranga_b21_2",
+"id":"tauranga_b22_2",
 "name":"Saint Peters in the City, Spring Street",
 "rows":[
 "###########",
@@ -6143,7 +6238,7 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b21",
+"to":"tauranga_b22",
 "index":1,
 "name":"the door back to the hall on Spring Street"
 }
@@ -6194,7 +6289,7 @@
 }
 },
 {
-"id":"tauranga_b21",
+"id":"tauranga_b22",
 "name":"Shops and offices on Spring Street: New Zealand Blood Service Donor Centre and 1 more",
 "rows":[
 "#####",
@@ -6209,12 +6304,12 @@
 "intro":"A shared entrance hall on Spring Street, with 2 doors. Walking away from the way out, the doors on your left are: New Zealand Blood Service Donor Centre, a clinic. On your right: Saint Peters in the City, a church. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b21_1",
+"to":"tauranga_b22_1",
 "index":0,
 "name":"New Zealand Blood Service Donor Centre, a clinic"
 },
 {
-"to":"tauranga_b21_2",
+"to":"tauranga_b22_2",
 "index":0,
 "name":"Saint Peters in the City, a church"
 },
@@ -6231,7 +6326,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b22_1",
+"id":"tauranga_b23_1",
 "name":"Saint Mary Immaculate Catholic Church, First Avenue",
 "rows":[
 "###########",
@@ -6251,7 +6346,7 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b22",
+"to":"tauranga_b23",
 "index":0,
 "name":"the door back to the hall on First Avenue"
 }
@@ -6302,7 +6397,7 @@
 }
 },
 {
-"id":"tauranga_b22_2",
+"id":"tauranga_b23_2",
 "name":"mtf Finance, First Avenue",
 "rows":[
 "###########",
@@ -6320,7 +6415,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b22",
+"to":"tauranga_b23",
 "index":1,
 "name":"the door back to the hall on First Avenue"
 }
@@ -6371,7 +6466,7 @@
 }
 },
 {
-"id":"tauranga_b22",
+"id":"tauranga_b23",
 "name":"Shops and offices on First Avenue: Saint Mary Immaculate Catholic Church and 1 more",
 "rows":[
 "#####",
@@ -6386,12 +6481,12 @@
 "intro":"A shared entrance hall on First Avenue, with 2 doors. Walking away from the way out, the doors on your left are: Saint Mary Immaculate Catholic Church, a church. On your right: mtf Finance, a money lender shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b22_1",
+"to":"tauranga_b23_1",
 "index":0,
 "name":"Saint Mary Immaculate Catholic Church, a church"
 },
 {
-"to":"tauranga_b22_2",
+"to":"tauranga_b23_2",
 "index":0,
 "name":"mtf Finance, a money lender shop"
 },
@@ -6408,7 +6503,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b23",
+"id":"tauranga_b24",
 "name":"Salvation Army Tauranga Corps, Fourth Avenue",
 "rows":[
 "###########",
@@ -6482,7 +6577,7 @@
 }
 },
 {
-"id":"tauranga_b24",
+"id":"tauranga_b25",
 "name":"Second Avenue Health Centre, Devonport Road",
 "rows":[
 "###########",
@@ -6554,7 +6649,7 @@
 }
 },
 {
-"id":"tauranga_b25_1",
+"id":"tauranga_b26_1",
 "name":"South City Medical Centre, Seventh Avenue",
 "rows":[
 "###########",
@@ -6572,7 +6667,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b25",
+"to":"tauranga_b26",
 "index":0,
 "name":"the door back to the hall on Seventh Avenue"
 }
@@ -6623,7 +6718,7 @@
 }
 },
 {
-"id":"tauranga_b25_2",
+"id":"tauranga_b26_2",
 "name":"Ride Bikes, Seventh Avenue",
 "rows":[
 "#########",
@@ -6640,7 +6735,7 @@
 "intro":"It smells of oil and metal. A radio plays in the workshop, and the counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b25",
+"to":"tauranga_b26",
 "index":1,
 "name":"the door back to the hall on Seventh Avenue"
 }
@@ -6677,7 +6772,7 @@
 }
 },
 {
-"id":"tauranga_b25",
+"id":"tauranga_b26",
 "name":"Shops and offices on Seventh Avenue: South City Medical Centre and 1 more",
 "rows":[
 "#####",
@@ -6692,12 +6787,12 @@
 "intro":"A shared entrance hall on Seventh Avenue, with 2 doors. Walking away from the way out, the doors on your left are: South City Medical Centre, a medical centre. On your right: Ride Bikes, a bike shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b25_1",
+"to":"tauranga_b26_1",
 "index":0,
 "name":"South City Medical Centre, a medical centre"
 },
 {
-"to":"tauranga_b25_2",
+"to":"tauranga_b26_2",
 "index":0,
 "name":"Ride Bikes, a bike shop"
 },
@@ -6714,7 +6809,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_1",
+"id":"tauranga_b27_1",
 "name":"Specsavers, Devonport Road",
 "rows":[
 "###########",
@@ -6732,7 +6827,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":0,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -6783,7 +6878,7 @@
 }
 },
 {
-"id":"tauranga_b26_2",
+"id":"tauranga_b27_2",
 "name":"SBS Bank, Devonport Road",
 "rows":[
 "#########",
@@ -6801,7 +6896,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":1,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -6842,7 +6937,7 @@
 }
 },
 {
-"id":"tauranga_b26_3",
+"id":"tauranga_b27_3",
 "name":"CBK, Devonport Road",
 "rows":[
 "###########",
@@ -6860,7 +6955,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":2,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -6906,7 +7001,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_4",
+"id":"tauranga_b27_4",
 "name":"Falafel Metro, Devonport Road",
 "rows":[
 "###########",
@@ -6924,7 +7019,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":3,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -6970,7 +7065,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_5",
+"id":"tauranga_b27_5",
 "name":"Little India, Devonport Road",
 "rows":[
 "###########",
@@ -6988,7 +7083,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":4,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7034,7 +7129,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_6",
+"id":"tauranga_b27_6",
 "name":"Plute juice bar, Devonport Road",
 "rows":[
 "###########",
@@ -7052,7 +7147,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":5,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7098,7 +7193,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_7",
+"id":"tauranga_b27_7",
 "name":"Starbucks, Devonport Road",
 "rows":[
 "###########",
@@ -7116,7 +7211,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":6,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7162,7 +7257,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_8",
+"id":"tauranga_b27_8",
 "name":"The Terrace, Devonport Road",
 "rows":[
 "###########",
@@ -7180,7 +7275,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":7,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7226,7 +7321,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_9",
+"id":"tauranga_b27_9",
 "name":"Volare Italian restaurant, Devonport Road",
 "rows":[
 "###########",
@@ -7244,7 +7339,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":8,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7290,7 +7385,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b26_10",
+"id":"tauranga_b27_10",
 "name":"Sammies, Devonport Road",
 "rows":[
 "###########",
@@ -7308,7 +7403,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b26",
+"to":"tauranga_b27",
 "index":9,
 "name":"the door back to the hall on Devonport Road"
 }
@@ -7359,7 +7454,7 @@
 }
 },
 {
-"id":"tauranga_b26",
+"id":"tauranga_b27",
 "name":"Shops and offices on Devonport Road: Specsavers and 9 more",
 "rows":[
 "#####",
@@ -7382,52 +7477,52 @@
 "intro":"A shared entrance hall on Devonport Road, with 10 doors. Walking away from the way out, the doors on your left are: Specsavers, an optometrist, CBK, a bar, Little India, a restaurant, Starbucks, a café and Volare Italian restaurant, a restaurant. On your right: SBS Bank, a bank, Falafel Metro, a restaurant, Plute juice bar, a café, The Terrace, a café and Sammies, a coffee shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b26_1",
+"to":"tauranga_b27_1",
 "index":0,
 "name":"Specsavers, an optometrist"
 },
 {
-"to":"tauranga_b26_2",
+"to":"tauranga_b27_2",
 "index":0,
 "name":"SBS Bank, a bank"
 },
 {
-"to":"tauranga_b26_3",
+"to":"tauranga_b27_3",
 "index":0,
 "name":"CBK, a bar"
 },
 {
-"to":"tauranga_b26_4",
+"to":"tauranga_b27_4",
 "index":0,
 "name":"Falafel Metro, a restaurant"
 },
 {
-"to":"tauranga_b26_5",
+"to":"tauranga_b27_5",
 "index":0,
 "name":"Little India, a restaurant"
 },
 {
-"to":"tauranga_b26_6",
+"to":"tauranga_b27_6",
 "index":0,
 "name":"Plute juice bar, a café"
 },
 {
-"to":"tauranga_b26_7",
+"to":"tauranga_b27_7",
 "index":0,
 "name":"Starbucks, a café"
 },
 {
-"to":"tauranga_b26_8",
+"to":"tauranga_b27_8",
 "index":0,
 "name":"The Terrace, a café"
 },
 {
-"to":"tauranga_b26_9",
+"to":"tauranga_b27_9",
 "index":0,
 "name":"Volare Italian restaurant, a restaurant"
 },
 {
-"to":"tauranga_b26_10",
+"to":"tauranga_b27_10",
 "index":0,
 "name":"Sammies, a coffee shop"
 },
@@ -7444,7 +7539,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b27_1",
+"id":"tauranga_b28_1",
 "name":"St Thomas Aquinas Parish, Elizabeth Street",
 "rows":[
 "###########",
@@ -7464,7 +7559,7 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b27",
+"to":"tauranga_b28",
 "index":0,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -7515,7 +7610,7 @@
 }
 },
 {
-"id":"tauranga_b27_2",
+"id":"tauranga_b28_2",
 "name":"Number One Shoes, Elizabeth Street",
 "rows":[
 "###########",
@@ -7533,7 +7628,7 @@
 "intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b27",
+"to":"tauranga_b28",
 "index":1,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -7570,7 +7665,7 @@
 }
 },
 {
-"id":"tauranga_b27_3",
+"id":"tauranga_b28_3",
 "name":"Toyota, Elizabeth Street",
 "rows":[
 "###########",
@@ -7588,7 +7683,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b27",
+"to":"tauranga_b28",
 "index":2,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -7639,7 +7734,7 @@
 }
 },
 {
-"id":"tauranga_b27",
+"id":"tauranga_b28",
 "name":"Shops and offices on Elizabeth Street: St Thomas Aquinas Parish and 2 more",
 "rows":[
 "#####",
@@ -7656,17 +7751,17 @@
 "intro":"A shared entrance hall on Elizabeth Street, with 3 doors. Walking away from the way out, the doors on your left are: St Thomas Aquinas Parish, a church and Toyota, a car yard. On your right: Number One Shoes, a shoe shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b27_1",
+"to":"tauranga_b28_1",
 "index":0,
 "name":"St Thomas Aquinas Parish, a church"
 },
 {
-"to":"tauranga_b27_2",
+"to":"tauranga_b28_2",
 "index":0,
 "name":"Number One Shoes, a shoe shop"
 },
 {
-"to":"tauranga_b27_3",
+"to":"tauranga_b28_3",
 "index":0,
 "name":"Toyota, a car yard"
 },
@@ -7683,7 +7778,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b28",
+"id":"tauranga_b29",
 "name":"Tauranga Art and Craft Centre, Elizabeth Street",
 "rows":[
 "###########",
@@ -7741,7 +7836,7 @@
 }
 },
 {
-"id":"tauranga_b29_1",
+"id":"tauranga_b30_1",
 "name":"Team Dental, Second Avenue",
 "rows":[
 "###########",
@@ -7759,7 +7854,7 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b29",
+"to":"tauranga_b30",
 "index":0,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -7810,7 +7905,7 @@
 }
 },
 {
-"id":"tauranga_b29_2",
+"id":"tauranga_b30_2",
 "name":"Alimento, Second Avenue",
 "rows":[
 "###########",
@@ -7828,7 +7923,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b29",
+"to":"tauranga_b30",
 "index":1,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -7874,7 +7969,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b29_3",
+"id":"tauranga_b30_3",
 "name":"Grindz Cafe, Second Avenue",
 "rows":[
 "###########",
@@ -7892,7 +7987,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b29",
+"to":"tauranga_b30",
 "index":2,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -7938,7 +8033,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b29",
+"id":"tauranga_b30",
 "name":"Shops and offices on Second Avenue: Team Dental and 2 more",
 "rows":[
 "#####",
@@ -7955,17 +8050,17 @@
 "intro":"A shared entrance hall on Second Avenue, with 3 doors. Walking away from the way out, the doors on your left are: Team Dental, a dental clinic and Grindz Cafe, a café. On your right: Alimento, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b29_1",
+"to":"tauranga_b30_1",
 "index":0,
 "name":"Team Dental, a dental clinic"
 },
 {
-"to":"tauranga_b29_2",
+"to":"tauranga_b30_2",
 "index":0,
 "name":"Alimento, a restaurant"
 },
 {
-"to":"tauranga_b29_3",
+"to":"tauranga_b30_3",
 "index":0,
 "name":"Grindz Cafe, a café"
 },
@@ -7982,7 +8077,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b30",
+"id":"tauranga_b31",
 "name":"The Centre for Health, Third Avenue",
 "rows":[
 "###########",
@@ -8054,7 +8149,7 @@
 }
 },
 {
-"id":"tauranga_b31",
+"id":"tauranga_b32",
 "name":"Venue Finder, Spring Street",
 "rows":[
 "###########",
@@ -8112,7 +8207,7 @@
 }
 },
 {
-"id":"tauranga_b32_1",
+"id":"tauranga_b33_1",
 "name":"ANZ, Grey Street",
 "rows":[
 "#########",
@@ -8130,7 +8225,7 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":0,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8171,7 +8266,7 @@
 }
 },
 {
-"id":"tauranga_b32_2",
+"id":"tauranga_b33_2",
 "name":"Banana Blossom Cafe, Grey Street",
 "rows":[
 "###########",
@@ -8189,7 +8284,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":1,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8235,7 +8330,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b32_3",
+"id":"tauranga_b33_3",
 "name":"Carters photographics, Grey Street",
 "rows":[
 "###########",
@@ -8253,7 +8348,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":2,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8304,7 +8399,7 @@
 }
 },
 {
-"id":"tauranga_b32_4",
+"id":"tauranga_b33_4",
 "name":"Clever Kids NZ, Grey Street",
 "rows":[
 "###########",
@@ -8322,7 +8417,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":3,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8373,7 +8468,7 @@
 }
 },
 {
-"id":"tauranga_b32_5",
+"id":"tauranga_b33_5",
 "name":"The Sugaring Room, Grey Street",
 "rows":[
 "#########",
@@ -8390,7 +8485,7 @@
 "intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b32",
+"to":"tauranga_b33",
 "index":4,
 "name":"the door back to the hall on Grey Street"
 }
@@ -8427,7 +8522,7 @@
 }
 },
 {
-"id":"tauranga_b32",
+"id":"tauranga_b33",
 "name":"Shops and offices on Grey Street: ANZ and 4 more",
 "rows":[
 "#####",
@@ -8446,27 +8541,27 @@
 "intro":"A shared entrance hall on Grey Street, with 5 doors. Walking away from the way out, the doors on your left are: ANZ, a bank, Carters photographics, a photo shop and The Sugaring Room, a beauty salon. On your right: Banana Blossom Cafe, a café and Clever Kids NZ, a toy shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b32_1",
+"to":"tauranga_b33_1",
 "index":0,
 "name":"ANZ, a bank"
 },
 {
-"to":"tauranga_b32_2",
+"to":"tauranga_b33_2",
 "index":0,
 "name":"Banana Blossom Cafe, a café"
 },
 {
-"to":"tauranga_b32_3",
+"to":"tauranga_b33_3",
 "index":0,
 "name":"Carters photographics, a photo shop"
 },
 {
-"to":"tauranga_b32_4",
+"to":"tauranga_b33_4",
 "index":0,
 "name":"Clever Kids NZ, a toy shop"
 },
 {
-"to":"tauranga_b32_5",
+"to":"tauranga_b33_5",
 "index":0,
 "name":"The Sugaring Room, a beauty salon"
 },
@@ -8483,7 +8578,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b33",
+"id":"tauranga_b34",
 "name":"Beyond Fitness, Third Avenue",
 "rows":[
 "###########",
@@ -8554,7 +8649,7 @@
 }
 },
 {
-"id":"tauranga_b34",
+"id":"tauranga_b35",
 "name":"Chemist Warehouse, Second Avenue",
 "rows":[
 "###########",
@@ -8616,7 +8711,7 @@
 }
 },
 {
-"id":"tauranga_b35",
+"id":"tauranga_b36",
 "name":"CitySide Hotel, Second Avenue",
 "rows":[
 "###########",
@@ -8691,7 +8786,7 @@
 }
 },
 {
-"id":"tauranga_b36",
+"id":"tauranga_b37",
 "name":"Clarence Hotel, McLean Street",
 "rows":[
 "###########",
@@ -8766,7 +8861,7 @@
 }
 },
 {
-"id":"tauranga_b37",
+"id":"tauranga_b38",
 "name":"Harbour View Motel, Fifth Avenue East",
 "rows":[
 "###########",
@@ -8841,7 +8936,7 @@
 }
 },
 {
-"id":"tauranga_b38_1",
+"id":"tauranga_b39_1",
 "name":"Haumaru Sport and Recreation Centre, Cameron Road",
 "rows":[
 "###########",
@@ -8858,7 +8953,7 @@
 "intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b38",
+"to":"tauranga_b39",
 "index":0,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -8909,7 +9004,7 @@
 }
 },
 {
-"id":"tauranga_b38_2",
+"id":"tauranga_b39_2",
 "name":"KFC, Cameron Road",
 "rows":[
 "###########",
@@ -8927,7 +9022,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b38",
+"to":"tauranga_b39",
 "index":1,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -8973,7 +9068,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b38",
+"id":"tauranga_b39",
 "name":"Shops and offices on Cameron Road: Haumaru Sport and Recreation Centre and 1 more",
 "rows":[
 "#####",
@@ -8988,12 +9083,12 @@
 "intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: Haumaru Sport and Recreation Centre, a sports centre. On your right: KFC, a takeaway shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b38_1",
+"to":"tauranga_b39_1",
 "index":0,
 "name":"Haumaru Sport and Recreation Centre, a sports centre"
 },
 {
-"to":"tauranga_b38_2",
+"to":"tauranga_b39_2",
 "index":0,
 "name":"KFC, a takeaway shop"
 },
@@ -9010,7 +9105,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b39_1",
+"id":"tauranga_b40_1",
 "name":"Life Pharmacy, Grey Street",
 "rows":[
 "###########",
@@ -9028,7 +9123,7 @@
 "intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b39",
+"to":"tauranga_b40",
 "index":0,
 "name":"the door back to the hall on Grey Street"
 }
@@ -9069,7 +9164,7 @@
 }
 },
 {
-"id":"tauranga_b39_2",
+"id":"tauranga_b40_2",
 "name":"Mudan Tearoom And Eatery, Grey Street",
 "rows":[
 "###########",
@@ -9087,7 +9182,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b39",
+"to":"tauranga_b40",
 "index":1,
 "name":"the door back to the hall on Grey Street"
 }
@@ -9133,7 +9228,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b39_3",
+"id":"tauranga_b40_3",
 "name":"Books a Plenty, Grey Street",
 "rows":[
 "###########",
@@ -9151,7 +9246,7 @@
 "intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b39",
+"to":"tauranga_b40",
 "index":2,
 "name":"the door back to the hall on Grey Street"
 }
@@ -9188,7 +9283,7 @@
 }
 },
 {
-"id":"tauranga_b39_4",
+"id":"tauranga_b40_4",
 "name":"Macpac, Grey Street",
 "rows":[
 "###########",
@@ -9206,7 +9301,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b39",
+"to":"tauranga_b40",
 "index":3,
 "name":"the door back to the hall on Grey Street"
 }
@@ -9257,7 +9352,7 @@
 }
 },
 {
-"id":"tauranga_b39",
+"id":"tauranga_b40",
 "name":"Shops and offices on Grey Street: Life Pharmacy and 3 more",
 "rows":[
 "#####",
@@ -9274,22 +9369,22 @@
 "intro":"A shared entrance hall on Grey Street, with 4 doors. Walking away from the way out, the doors on your left are: Life Pharmacy, a pharmacy and Books a Plenty, a bookshop. On your right: Mudan Tearoom And Eatery, a restaurant and Macpac, an outdoor shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b39_1",
+"to":"tauranga_b40_1",
 "index":0,
 "name":"Life Pharmacy, a pharmacy"
 },
 {
-"to":"tauranga_b39_2",
+"to":"tauranga_b40_2",
 "index":0,
 "name":"Mudan Tearoom And Eatery, a restaurant"
 },
 {
-"to":"tauranga_b39_3",
+"to":"tauranga_b40_3",
 "index":0,
 "name":"Books a Plenty, a bookshop"
 },
 {
-"to":"tauranga_b39_4",
+"to":"tauranga_b40_4",
 "index":0,
 "name":"Macpac, an outdoor shop"
 },
@@ -9306,7 +9401,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40_1",
+"id":"tauranga_b41_1",
 "name":"Loft 109 Backpackers Hostel, The Strand",
 "rows":[
 "###########",
@@ -9323,7 +9418,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":0,
 "name":"the door back to the hall on The Strand"
 }
@@ -9378,7 +9473,7 @@
 }
 },
 {
-"id":"tauranga_b40_2",
+"id":"tauranga_b41_2",
 "name":"Golden Rice Thai Cuisine, The Strand",
 "rows":[
 "###########",
@@ -9396,7 +9491,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":1,
 "name":"the door back to the hall on The Strand"
 }
@@ -9442,7 +9537,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40_3",
+"id":"tauranga_b41_3",
 "name":"H2O Gaming and Sports Bar, The Strand",
 "rows":[
 "###########",
@@ -9460,7 +9555,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":2,
 "name":"the door back to the hall on The Strand"
 }
@@ -9506,7 +9601,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40_4",
+"id":"tauranga_b41_4",
 "name":"Harbourside Restaurant, The Strand",
 "rows":[
 "###########",
@@ -9524,7 +9619,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":3,
 "name":"the door back to the hall on The Strand"
 }
@@ -9570,7 +9665,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40_5",
+"id":"tauranga_b41_5",
 "name":"Martys Bar, The Strand",
 "rows":[
 "###########",
@@ -9588,7 +9683,7 @@
 "intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b40",
+"to":"tauranga_b41",
 "index":4,
 "name":"the door back to the hall on The Strand"
 }
@@ -9634,7 +9729,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b40",
+"id":"tauranga_b41",
 "name":"Shops and offices on The Strand: Loft 109 Backpackers Hostel and 4 more",
 "rows":[
 "#####",
@@ -9653,27 +9748,27 @@
 "intro":"A shared entrance hall on The Strand, with 5 doors. Walking away from the way out, the doors on your left are: Loft 109 Backpackers Hostel, a hotel, H2O Gaming and Sports Bar, a bar and Martys Bar, a bar. On your right: Golden Rice Thai Cuisine, a restaurant and Harbourside Restaurant, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b40_1",
+"to":"tauranga_b41_1",
 "index":0,
 "name":"Loft 109 Backpackers Hostel, a hotel"
 },
 {
-"to":"tauranga_b40_2",
+"to":"tauranga_b41_2",
 "index":0,
 "name":"Golden Rice Thai Cuisine, a restaurant"
 },
 {
-"to":"tauranga_b40_3",
+"to":"tauranga_b41_3",
 "index":0,
 "name":"H2O Gaming and Sports Bar, a bar"
 },
 {
-"to":"tauranga_b40_4",
+"to":"tauranga_b41_4",
 "index":0,
 "name":"Harbourside Restaurant, a restaurant"
 },
 {
-"to":"tauranga_b40_5",
+"to":"tauranga_b41_5",
 "index":0,
 "name":"Martys Bar, a bar"
 },
@@ -9690,7 +9785,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b41_1",
+"id":"tauranga_b42_1",
 "name":"Strand Motel, Dive Crescent",
 "rows":[
 "###########",
@@ -9707,7 +9802,7 @@
 "intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b41",
+"to":"tauranga_b42",
 "index":0,
 "name":"the door back to the hall on Dive Crescent"
 }
@@ -9762,7 +9857,7 @@
 }
 },
 {
-"id":"tauranga_b41_2",
+"id":"tauranga_b42_2",
 "name":"Bobby's Fresh Fish Market, Dive Crescent",
 "rows":[
 "#########",
@@ -9779,7 +9874,7 @@
 "intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b41",
+"to":"tauranga_b42",
 "index":1,
 "name":"the door back to the hall on Dive Crescent"
 }
@@ -9820,7 +9915,7 @@
 }
 },
 {
-"id":"tauranga_b41",
+"id":"tauranga_b42",
 "name":"Shops and offices on Dive Crescent: Strand Motel and 1 more",
 "rows":[
 "#####",
@@ -9835,12 +9930,12 @@
 "intro":"A shared entrance hall on Dive Crescent, with 2 doors. Walking away from the way out, the doors on your left are: Strand Motel, a motel. On your right: Bobby's Fresh Fish Market, a fish shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b41_1",
+"to":"tauranga_b42_1",
 "index":0,
 "name":"Strand Motel, a motel"
 },
 {
-"to":"tauranga_b41_2",
+"to":"tauranga_b42_2",
 "index":0,
 "name":"Bobby's Fresh Fish Market, a fish shop"
 },
@@ -9857,7 +9952,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b42",
+"id":"tauranga_b43",
 "name":"Tauranga on the Waterfront, Second Avenue",
 "rows":[
 "###########",
@@ -9932,7 +10027,7 @@
 }
 },
 {
-"id":"tauranga_b43_1",
+"id":"tauranga_b44_1",
 "name":"The Gym, Second Avenue",
 "rows":[
 "###########",
@@ -9949,7 +10044,7 @@
 "intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b43",
+"to":"tauranga_b44",
 "index":0,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -10000,7 +10095,7 @@
 }
 },
 {
-"id":"tauranga_b43_2",
+"id":"tauranga_b44_2",
 "name":"Repco, Second Avenue",
 "rows":[
 "###########",
@@ -10018,7 +10113,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b43",
+"to":"tauranga_b44",
 "index":1,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -10069,7 +10164,7 @@
 }
 },
 {
-"id":"tauranga_b43",
+"id":"tauranga_b44",
 "name":"Shops and offices on Second Avenue: The Gym and 1 more",
 "rows":[
 "#####",
@@ -10084,12 +10179,12 @@
 "intro":"A shared entrance hall on Second Avenue, with 2 doors. Walking away from the way out, the doors on your left are: The Gym, a sports hall. On your right: Repco, a car parts shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b43_1",
+"to":"tauranga_b44_1",
 "index":0,
 "name":"The Gym, a sports hall"
 },
 {
-"to":"tauranga_b43_2",
+"to":"tauranga_b44_2",
 "index":0,
 "name":"Repco, a car parts shop"
 },
@@ -10106,7 +10201,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b44",
+"id":"tauranga_b45",
 "name":"Unichem, Third Avenue",
 "rows":[
 "#########",
@@ -10167,7 +10262,7 @@
 }
 },
 {
-"id":"tauranga_b45_1",
+"id":"tauranga_b46_1",
 "name":"Unichem, Cameron Road",
 "rows":[
 "#########",
@@ -10184,7 +10279,7 @@
 "intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":0,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -10225,7 +10320,7 @@
 }
 },
 {
-"id":"tauranga_b45_2",
+"id":"tauranga_b46_2",
 "name":"Sand Bakery and Café, Cameron Road",
 "rows":[
 "###########",
@@ -10243,7 +10338,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":1,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -10289,7 +10384,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b45_3",
+"id":"tauranga_b46_3",
 "name":"Carpet Court, Cameron Road",
 "rows":[
 "###########",
@@ -10307,7 +10402,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":2,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -10358,7 +10453,7 @@
 }
 },
 {
-"id":"tauranga_b45_4",
+"id":"tauranga_b46_4",
 "name":"Liquorland, Cameron Road",
 "rows":[
 "###########",
@@ -10376,7 +10471,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":3,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -10427,7 +10522,7 @@
 }
 },
 {
-"id":"tauranga_b45_5",
+"id":"tauranga_b46_5",
 "name":"Warehouse Stationery, Cameron Road",
 "rows":[
 "###########",
@@ -10445,7 +10540,7 @@
 "intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b45",
+"to":"tauranga_b46",
 "index":4,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -10482,7 +10577,7 @@
 }
 },
 {
-"id":"tauranga_b45",
+"id":"tauranga_b46",
 "name":"Shops and offices on Cameron Road: Unichem and 4 more",
 "rows":[
 "#####",
@@ -10501,27 +10596,27 @@
 "intro":"A shared entrance hall on Cameron Road, with 5 doors. Walking away from the way out, the doors on your left are: Unichem, a pharmacy, Carpet Court, a carpet shop and Warehouse Stationery, a stationery shop. On your right: Sand Bakery and Café, a café and Liquorland, a bottle store. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b45_1",
+"to":"tauranga_b46_1",
 "index":0,
 "name":"Unichem, a pharmacy"
 },
 {
-"to":"tauranga_b45_2",
+"to":"tauranga_b46_2",
 "index":0,
 "name":"Sand Bakery and Café, a café"
 },
 {
-"to":"tauranga_b45_3",
+"to":"tauranga_b46_3",
 "index":0,
 "name":"Carpet Court, a carpet shop"
 },
 {
-"to":"tauranga_b45_4",
+"to":"tauranga_b46_4",
 "index":0,
 "name":"Liquorland, a bottle store"
 },
 {
-"to":"tauranga_b45_5",
+"to":"tauranga_b46_5",
 "index":0,
 "name":"Warehouse Stationery, a stationery shop"
 },
@@ -10538,7 +10633,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b46_1",
+"id":"tauranga_b47_1",
 "name":"Abrakebabra, Elizabeth Street",
 "rows":[
 "###########",
@@ -10556,7 +10651,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":0,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -10602,7 +10697,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b46_2",
+"id":"tauranga_b47_2",
 "name":"Picnicka Bar & Grill, Elizabeth Street",
 "rows":[
 "###########",
@@ -10620,7 +10715,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":1,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -10666,7 +10761,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b46_3",
+"id":"tauranga_b47_3",
 "name":"Subway, Elizabeth Street",
 "rows":[
 "###########",
@@ -10684,7 +10779,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":2,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -10730,7 +10825,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b46_4",
+"id":"tauranga_b47_4",
 "name":"Sushi Queen, Elizabeth Street",
 "rows":[
 "###########",
@@ -10748,7 +10843,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":3,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -10794,7 +10889,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b46_5",
+"id":"tauranga_b47_5",
 "name":"Baywatch On Time, Elizabeth Street",
 "rows":[
 "#########",
@@ -10811,7 +10906,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b46",
+"to":"tauranga_b47",
 "index":4,
 "name":"the door back to the hall on Elizabeth Street"
 }
@@ -10862,7 +10957,7 @@
 }
 },
 {
-"id":"tauranga_b46",
+"id":"tauranga_b47",
 "name":"Shops and offices on Elizabeth Street: Abrakebabra and 4 more",
 "rows":[
 "#####",
@@ -10881,27 +10976,27 @@
 "intro":"A shared entrance hall on Elizabeth Street, with 5 doors. Walking away from the way out, the doors on your left are: Abrakebabra, a takeaway shop, Subway, a takeaway shop and Baywatch On Time, a watches shop. On your right: Picnicka Bar & Grill, a restaurant and Sushi Queen, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b46_1",
+"to":"tauranga_b47_1",
 "index":0,
 "name":"Abrakebabra, a takeaway shop"
 },
 {
-"to":"tauranga_b46_2",
+"to":"tauranga_b47_2",
 "index":0,
 "name":"Picnicka Bar & Grill, a restaurant"
 },
 {
-"to":"tauranga_b46_3",
+"to":"tauranga_b47_3",
 "index":0,
 "name":"Subway, a takeaway shop"
 },
 {
-"to":"tauranga_b46_4",
+"to":"tauranga_b47_4",
 "index":0,
 "name":"Sushi Queen, a restaurant"
 },
 {
-"to":"tauranga_b46_5",
+"to":"tauranga_b47_5",
 "index":0,
 "name":"Baywatch On Time, a watches shop"
 },
@@ -10918,7 +11013,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b47",
+"id":"tauranga_b48",
 "name":"Breadhead, St John Street",
 "rows":[
 "#########",
@@ -10979,7 +11074,7 @@
 }
 },
 {
-"id":"tauranga_b48",
+"id":"tauranga_b49",
 "name":"But First Dessert, First Avenue",
 "rows":[
 "###########",
@@ -11046,7 +11141,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b49_1",
+"id":"tauranga_b50_1",
 "name":"Cafe 359, Arundel Street",
 "rows":[
 "###########",
@@ -11064,7 +11159,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b49",
+"to":"tauranga_b50",
 "index":0,
 "name":"the door back to the hall on Arundel Street"
 }
@@ -11110,7 +11205,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b49_2",
+"id":"tauranga_b50_2",
 "name":"Rexxa Bakehouse Cafe, Arundel Street",
 "rows":[
 "###########",
@@ -11128,7 +11223,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b49",
+"to":"tauranga_b50",
 "index":1,
 "name":"the door back to the hall on Arundel Street"
 }
@@ -11174,7 +11269,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b49_3",
+"id":"tauranga_b50_3",
 "name":"Talk of India, Arundel Street",
 "rows":[
 "###########",
@@ -11192,7 +11287,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b49",
+"to":"tauranga_b50",
 "index":2,
 "name":"the door back to the hall on Arundel Street"
 }
@@ -11238,7 +11333,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b49",
+"id":"tauranga_b50",
 "name":"Shops and offices on Arundel Street: Cafe 359 and 2 more",
 "rows":[
 "#####",
@@ -11255,17 +11350,17 @@
 "intro":"A shared entrance hall on Arundel Street, with 3 doors. Walking away from the way out, the doors on your left are: Cafe 359, a café and Talk of India, a restaurant. On your right: Rexxa Bakehouse Cafe, a café. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b49_1",
+"to":"tauranga_b50_1",
 "index":0,
 "name":"Cafe 359, a café"
 },
 {
-"to":"tauranga_b49_2",
+"to":"tauranga_b50_2",
 "index":0,
 "name":"Rexxa Bakehouse Cafe, a café"
 },
 {
-"to":"tauranga_b49_3",
+"to":"tauranga_b50_3",
 "index":0,
 "name":"Talk of India, a restaurant"
 },
@@ -11282,7 +11377,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b50",
+"id":"tauranga_b51",
 "name":"Cafe Alfresco, Wharf Street",
 "rows":[
 "###########",
@@ -11349,7 +11444,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b51",
+"id":"tauranga_b52",
 "name":"Chicken Fryday, First Avenue",
 "rows":[
 "###########",
@@ -11416,7 +11511,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b52_1",
+"id":"tauranga_b53_1",
 "name":"Elizabeth Street Café and Eatery, First Avenue",
 "rows":[
 "###########",
@@ -11434,7 +11529,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b52",
+"to":"tauranga_b53",
 "index":0,
 "name":"the door back to the hall on First Avenue"
 }
@@ -11480,7 +11575,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b52_2",
+"id":"tauranga_b53_2",
 "name":"Brain-Watkins House, First Avenue",
 "rows":[
 "#########",
@@ -11498,7 +11593,7 @@
 "intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b52",
+"to":"tauranga_b53",
 "index":1,
 "name":"the door back to the hall on First Avenue"
 }
@@ -11539,7 +11634,7 @@
 }
 },
 {
-"id":"tauranga_b52",
+"id":"tauranga_b53",
 "name":"Shops and offices on First Avenue: Elizabeth Street Café and Eatery and 1 more",
 "rows":[
 "#####",
@@ -11554,12 +11649,12 @@
 "intro":"A shared entrance hall on First Avenue, with 2 doors. Walking away from the way out, the doors on your left are: Elizabeth Street Café and Eatery, a café. On your right: Brain-Watkins House, a building. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b52_1",
+"to":"tauranga_b53_1",
 "index":0,
 "name":"Elizabeth Street Café and Eatery, a café"
 },
 {
-"to":"tauranga_b52_2",
+"to":"tauranga_b53_2",
 "index":0,
 "name":"Brain-Watkins House, a building"
 },
@@ -11576,7 +11671,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b53",
+"id":"tauranga_b54",
 "name":"Gengy's Restaurant, Durham Street",
 "rows":[
 "###########",
@@ -11643,7 +11738,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b54",
+"id":"tauranga_b55",
 "name":"Good Vibes Cafe and Lunch Bar, Durham Street",
 "rows":[
 "#########",
@@ -11704,7 +11799,7 @@
 }
 },
 {
-"id":"tauranga_b55",
+"id":"tauranga_b56",
 "name":"Me & You, Second Avenue",
 "rows":[
 "###########",
@@ -11771,7 +11866,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b56",
+"id":"tauranga_b57",
 "name":"Novelty Indian, Fourth Avenue",
 "rows":[
 "###########",
@@ -11838,7 +11933,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b57",
+"id":"tauranga_b58",
 "name":"Pizza Hut, Fourth Avenue",
 "rows":[
 "###########",
@@ -11905,7 +12000,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b58",
+"id":"tauranga_b59",
 "name":"Ramen Chidori - Japanese Noodle Restaurant, First Avenue",
 "rows":[
 "###########",
@@ -11972,7 +12067,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b59_1",
+"id":"tauranga_b60_1",
 "name":"The Cottage, Second Avenue",
 "rows":[
 "###########",
@@ -11990,7 +12085,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b59",
+"to":"tauranga_b60",
 "index":0,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12036,7 +12131,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b59_2",
+"id":"tauranga_b60_2",
 "name":"PB Tech, Second Avenue",
 "rows":[
 "#########",
@@ -12053,7 +12148,7 @@
 "intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b59",
+"to":"tauranga_b60",
 "index":1,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12090,7 +12185,7 @@
 }
 },
 {
-"id":"tauranga_b59_3",
+"id":"tauranga_b60_3",
 "name":"Tauranga Commercial Laundry, Second Avenue",
 "rows":[
 "#########",
@@ -12107,7 +12202,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b59",
+"to":"tauranga_b60",
 "index":2,
 "name":"the door back to the hall on Second Avenue"
 }
@@ -12158,7 +12253,7 @@
 }
 },
 {
-"id":"tauranga_b59",
+"id":"tauranga_b60",
 "name":"Shops and offices on Second Avenue: The Cottage and 2 more",
 "rows":[
 "#####",
@@ -12175,17 +12270,17 @@
 "intro":"A shared entrance hall on Second Avenue, with 3 doors. Walking away from the way out, the doors on your left are: The Cottage, a café and Tauranga Commercial Laundry, a laundromat. On your right: PB Tech, a computer shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b59_1",
+"to":"tauranga_b60_1",
 "index":0,
 "name":"The Cottage, a café"
 },
 {
-"to":"tauranga_b59_2",
+"to":"tauranga_b60_2",
 "index":0,
 "name":"PB Tech, a computer shop"
 },
 {
-"to":"tauranga_b59_3",
+"to":"tauranga_b60_3",
 "index":0,
 "name":"Tauranga Commercial Laundry, a laundromat"
 },
@@ -12202,7 +12297,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b60",
+"id":"tauranga_b61",
 "name":"Animates, Second Avenue",
 "rows":[
 "#########",
@@ -12263,7 +12358,7 @@
 }
 },
 {
-"id":"tauranga_b61_1",
+"id":"tauranga_b62_1",
 "name":"Bay City Mitsubishi, Cameron Road",
 "rows":[
 "#########",
@@ -12280,7 +12375,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b61",
+"to":"tauranga_b62",
 "index":0,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -12331,7 +12426,7 @@
 }
 },
 {
-"id":"tauranga_b61_2",
+"id":"tauranga_b62_2",
 "name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, Cameron Road",
 "rows":[
 "###########",
@@ -12349,7 +12444,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"tauranga_b61",
+"to":"tauranga_b62",
 "index":1,
 "name":"the door back to the hall on Cameron Road"
 }
@@ -12400,7 +12495,7 @@
 }
 },
 {
-"id":"tauranga_b61",
+"id":"tauranga_b62",
 "name":"Shops and offices on Cameron Road: Bay City Mitsubishi and 1 more",
 "rows":[
 "#####",
@@ -12415,12 +12510,12 @@
 "intro":"A shared entrance hall on Cameron Road, with 2 doors. Walking away from the way out, the doors on your left are: Bay City Mitsubishi, a car yard. On your right: Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tauranga_b61_1",
+"to":"tauranga_b62_1",
 "index":0,
 "name":"Bay City Mitsubishi, a car yard"
 },
 {
-"to":"tauranga_b61_2",
+"to":"tauranga_b62_2",
 "index":0,
 "name":"Ebbett Tauranga - Hyundai, Isuzu & Holden, a car yard"
 },
@@ -12437,7 +12532,7 @@
 "fixtures":{}
 },
 {
-"id":"tauranga_b62",
+"id":"tauranga_b63",
 "name":"Elliots Funeral Services, Ninth Avenue",
 "rows":[
 "###########",
@@ -12509,7 +12604,7 @@
 }
 },
 {
-"id":"tauranga_b63",
+"id":"tauranga_b64",
 "name":"Honda, Third Avenue",
 "rows":[
 "###########",
@@ -12581,7 +12676,7 @@
 }
 },
 {
-"id":"tauranga_b64",
+"id":"tauranga_b65",
 "name":"Kitchen Studio, Second Avenue West",
 "rows":[
 "###########",
@@ -12653,7 +12748,7 @@
 }
 },
 {
-"id":"tauranga_b65",
+"id":"tauranga_b66",
 "name":"Noel Leeming, Third Avenue",
 "rows":[
 "#########",
@@ -12710,7 +12805,7 @@
 }
 },
 {
-"id":"tauranga_b66",
+"id":"tauranga_b67",
 "name":"PAK'nSAVE Fuel, Ninth Avenue",
 "rows":[
 "#########",
@@ -12785,7 +12880,7 @@
 }
 },
 {
-"id":"tauranga_b67",
+"id":"tauranga_b68",
 "name":"Pristine Drycleaners & Laundry, Third Avenue",
 "rows":[
 "###########",
@@ -12857,7 +12952,7 @@
 }
 },
 {
-"id":"tauranga_b68",
+"id":"tauranga_b69",
 "name":"Bathurst Panel & Paint, Second Avenue West",
 "rows":[
 "#########",

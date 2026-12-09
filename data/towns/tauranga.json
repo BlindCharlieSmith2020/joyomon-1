@@ -42,7 +42,7 @@
   "hhhhrrrrrrrrhrrrYrrrhrrYhhhhhhhhhhhhhhhhhh",
   "hhhhr,rhrrhrrrrrrrYrrrhhhhhhhhhhhhhhhhhhhh",
   "hhhrr\"hYrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhrr\"\",hrhrrrrYrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hYrr\"\",hrhrrrrYrrrhrrrhhhhhhhhhhhhhhhhhhhh",
   "hrrr\",\"rrYrYrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
   "hrr\",\"rrrrrrrYYrrrrhhhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
@@ -901,6 +901,13 @@
    "name": "Wharepai Domain",
    "what": "Wharepai Domain, a park with long grass",
    "walk": true
+  },
+  {
+   "x": 1,
+   "y": 33,
+   "name": "Kingdom Hall",
+   "what": "the Kingdom Hall of Jehovah's Witnesses (in real life it's a little further out; here it's at the edge of the map), on Takitimu Drive",
+   "enter": true
   },
   {
    "x": 16,

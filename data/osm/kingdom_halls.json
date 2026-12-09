@@ -36,5 +36,17 @@
    "suburb": ""
   }
  ],
- "nelson": []
+ "nelson": [],
+ "christchurch": [],
+ "tikipunga": [],
+ "taupo_hilltop": [
+  {
+   "lat": -38.6975476,
+   "lon": 176.102185,
+   "name": "Kingdom Hall of Jehovas Witnesses",
+   "number": "",
+   "street": "",
+   "suburb": ""
+  }
+ ]
 }

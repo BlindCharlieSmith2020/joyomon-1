@@ -14,7 +14,7 @@ Positions come from OpenStreetMap (ODbL 1.0). Room layouts, people and every lin
 text is taken from any organisation's website.
 """
 import json, math, os
-from buildings import (ROOT, MUSIC, town_of, nm, h, check_rows, arcade, finish_arcade, a_an, join_and, LAYOUTS, FIXTURES)
+from buildings import (ROOT, MUSIC, corridor, town_of, nm, h, check_rows, arcade, finish_arcade, a_an, join_and, LAYOUTS, FIXTURES)
 
 def say(*lines): return [['say', l] for l in lines]
 
@@ -320,9 +320,10 @@ def blennz_build(bid, tid, out_warp, street):
     def hostel(mid, back):
         hall = mid
         labels = [f"Bedroom {n}" for n in range(1, 16)] + ["the lounge and kitchen", "the bathroom"]
-        notes = [dict(x=2, y=33, text="Manuka hostel. The hallway stretches ahead of you, cold and tiled. Every footstep echoes off the walls.", sound='', haptic=''),
-                 dict(x=2, y=17, text="Halfway down the hallway. It's cold enough to see your breath. Someone's left the heater off again.", sound='', haptic=''),
-                 dict(x=2, y=3, text="The far end of the hallway. The echo is loudest here.", sound='', haptic='')]
+        HN = len(corridor(len(labels), 5))   # rows in the hallway (buildings.corridor)
+        notes = [dict(x=2, y=HN - 2, text="Manuka hostel. The hallway stretches ahead of you, cold and tiled. Every footstep echoes off the walls.", sound='', haptic=''),
+                 dict(x=2, y=HN // 2, text="Halfway down the hallway. It's cold enough to see your breath. Someone's left the heater off again.", sound='', haptic=''),
+                 dict(x=2, y=1, text="The far end of the hallway. The echo is loudest here.", sound='', haptic='')]
         m = arcade(hall, "Manuka hostel hallway, BLENNZ Homai", "Manuka hostel: a long, cold, echoey hallway with tiled floors and 15 bedrooms.", labels, back, tid,
                    ground='tile', echo=True, warmth=0.25, notes=notes)
         maps, targets = [], []

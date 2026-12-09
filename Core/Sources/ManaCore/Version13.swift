@@ -56,7 +56,7 @@ extension World {
             "Kia ora! Manurewa High's right here. C block's the two-storey one. The VRC is in C3.",
             "BLENNZ is the other way, west along Browns Road, over the railway bridge. You can feel the trains rumble underneath."])
         mr.npcs["2"] = person("Bus driver", "a bus driver on a break on Great South Road", ["Great South Road runs all the way into the city. The intercity coach stops at the clinic."])
-        mr.npcs["3"] = person("O and M learner", "a young man practising with a long cane on McVilly Road", [
+        mr.npcs["3"] = person("O and M learner", "a young man practising with a long cane on Browns Road", [
             "I'm staying at Manuka hostel this week. The hallway is so echoey you can hear a pin drop. And so cold!",
             "Fifteen bedrooms all down one hallway. Mine's number nine."])
         smallInteriors(&m, "manurewa", town: "manurewa", name: "Manurewa", music: "mus_auckland")
