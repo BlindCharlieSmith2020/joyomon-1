@@ -33,6 +33,17 @@ turns it into Swift.
 Street names and layouts: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0),
 https://www.openstreetmap.org/copyright.
 
+## Version 1.2: gifts, an iPad and health services
+
+- **Gift Centre.** Down the hallway (east door) of the Trading Centre at 7 Totara Place. Charlie gives gifts with no limit: money, growth tonics that raise a ManaMon's level, pods, medicine, kai, a new Encouraging-type ManaMon, and an iPad Air.
+- **Encouraging type.** A new type with seven moves and four new ManaMon (Pīpipi and Tītitipounamu lines). An Encouraging ManaMon cheers on a foe even after it faints, and a cheered-up wild ManaMon may get up and join you.
+- **In-game iPad Air (3rd generation).** Open it from the game menu. It has a realistic first-time setup (language, region, Wi-Fi with a password, Touch ID, passcode, Apple ID, terms, Screen Time, naming), ASB banking (PIN, Streamline and Savings Plus transfers), ManaMon Storage, Settings with Software Update, and iPadOS updates every two in-game days that add the ManaMon Detector, Item Detector (hidden items outdoors), a needs widget, a ManaDex app and Clinic Finder.
+- **Commerce Street** (Whangārei city) has the district nurses and the sleep clinic. **Percy Street** (new Whau Valley map, north up Hatea Drive) has the urology centre. Both use real street names from OpenStreetMap.
+- **Shops** play a radio advert (made-up brands) and a jingle when you open them.
+- **Voices.** Settings, Built-in voice: NZ English or te reo Māori, female or male. The game picks the best installed Apple voice for the choice (premium and enhanced first). It cannot supply voices Apple has not installed; download more in Settings, Accessibility, Spoken Content, Voices.
+- Saves from 1.0 and 1.1 still load. New content data is in `data/extras_1_2.json` and `data/towns/*.json` for the Android port. 28 new synthesised sounds were added; no existing sound was renamed.
+- Map data: (c) OpenStreetMap contributors, ODbL 1.0.
+
 ## Layout
 
 - `Core/`: the `ManaCore` Swift package. It holds the creatures, types, moves, battles, world maps, story,

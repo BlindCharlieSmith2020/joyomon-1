@@ -26,3 +26,10 @@
 - Android: copy data/towns/*.json, the new sounds (282 total) and the new haptic names (speed_bump, metal_step, ramp, corner, driveway, street, trade).
 - Release: CI run 47281440008 from commit bdfa0ed; IPA 18,304,758 bytes, SHA-256 2cf20f80a8db904ccd13e97c2bdb07232be0a79311eb1eec69777feb06301b80. Uploaded to the Drive "ManaMon 3 Aotearoa" folder; the player's guide Doc was updated in place.
 - Untested on hardware: the new haptics (speed bump, metal step, ramp, corner), ramp trigger resistance, and the audio for the 27 new sounds.
+
+## Version 1.2.0 (build 3), 9 Dec 2026
+- Added: Gift Centre (gift_hallway), Encouraging type + 7 moves + species 72-75, iPad Air 3 (IPad.swift), ASB, detectors and updates, nurses/sleep clinic (whangarei_city_nurses), Whau Valley with Percy Street urology, shop adverts, voice setting.
+- SaveData and Settings now decode every field optionally, so older saves load; new state: savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, settings.voice. Flags used: ipad_setup, ipad_touchid, asb_setup, asb_pin_NNNN, hidden_<map>_<day>, met_charlie.
+- Content: data/extras_1_2.json -> tools/extras.py -> ExtrasData.swift. Maps via tools/handmade_towns.py, town_extras.py, maps.py. Whau Valley OSM is in data/osm/whau_valley.json.
+- Existing map ids and warp indices are unchanged; new warps were added where door squares were added (city: whau_valley, nurses; trading_centre: gift_hallway; the Trading Centre's garage door index is now looked up, not hard-coded).
+- Not done: voices are Apple system voices chosen by language and gender, not recorded human voices; the CC0 sound pack was not ready at build time and is not included.
