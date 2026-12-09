@@ -45,3 +45,9 @@
 - Fix: on launch, exact copies of the pre-CC0 built-in sounds (SHA-256 list in OldSoundHashes.swift) in Sounds, Sounds/Default and sound packs are moved to "Sounds/Old built-in sounds (before CC0)". Done once per built-in sound version (marker .builtin-sounds-version). Your own sounds are untouched. The backup folder is not offered as a sound pack.
 - Settings > Preview sounds now says where each sound comes from (built-in CC0, Sounds folder, Default export, or a named pack).
 - CI checks the built app's Sounds against tools/cc0_sounds.sha256.
+
+## Version 1.3.0 (build 6), 10 Dec 2026
+- Added: interiors for every OSM building (data/interiors/*.json -> Core/Sources/ManaCore/InteriorFiles, bundle resources), Entrance squares (Y), Warp.at, new tiles G O R J Z U b, echo rooms, towns tikipunga, taupo_hilltop, bulls, manurewa, Orbit Reader 40, Act.cue/haptic/need, Rainbow's End (27 rides), Auckland Zoo (20 animals), Sylvia Park (216 shops), 55 Kingdom Halls, regional forms (RegionalData.swift, regional.json) and 8 labs.
+- Sounds: 49 new synthesised m4a (359 total), GameData/haptics13.json for ride and zoo patterns. SoundMigration marker stays cc0-1.2.1; the 49 new sounds are not in tools/cc0_sounds.sha256.
+- Memory: build with ulimit -v and -j 2 (an unlimited build froze the box). StreetData has one function per town.
+- OSM data: data/osm/kingdom_halls_nz.json, sylvia_park.json and the town files. (c) OpenStreetMap contributors, ODbL 1.0.

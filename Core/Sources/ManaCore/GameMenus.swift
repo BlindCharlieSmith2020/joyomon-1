@@ -54,6 +54,8 @@ extension GameApp {
          "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt. Credits for every sound are in credits.csv.",
          "Inspired by the spirit of audio games like VGStorm's Manamon series, with thanks. Not affiliated with or endorsed by VGStorm.",
          "\(Dex.all.count) ManaMon, \(Story.chapters.count) chapters, \(Story.towns.count) towns and \(World.maps.count) places.",
+         "Buildings, shops, Kingdom Halls and street names of the real places: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0), openstreetmap.org/copyright. The insides of buildings, the people in them and the lines they say are invented for the game.",
+         "Ride, zoo and park sounds and their vibration patterns are synthesised for the game by tools/rides.py and are free software under the GNU General Public License, version 2 or later.",
          "Free software under the GNU General Public License, version 2 or later."]
     }
 

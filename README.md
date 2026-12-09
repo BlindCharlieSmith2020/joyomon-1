@@ -33,6 +33,19 @@ turns it into Swift.
 Street names and layouts: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0),
 https://www.openstreetmap.org/copyright.
 
+## Version 1.3.0: every shop and building
+
+- **Every building is a door.** Where OpenStreetMap shows a shop, office, school or church in one of the real-street towns, there is a building square you can walk into (it is named when you are next to it, and the place list can take you there). Each has a small invented interior. The towns have about 4,000 interiors between them; shops follow a few generic layouts by type (dairy, cafe, chemist, hardware and so on).
+- **New towns:** Tikipunga (Kamo Road and Boundary Road), Hilltop in Taupō (Arthur Crescent and Crown Road), Bulls and Manurewa (Great South Road and Browns Road). Bulls is a coach stop from Tongariro, Manurewa from Auckland.
+- **Places you asked for:** Blind Low Vision NZ at 277 Kamo Road (with a surprise gift, an Orbit Reader 40 braille display, worth about NZ$6000 new), Forget Me Not day centre at 119 Boundary Road over a spoken, felt speed bump (morning tea, indoor bowls, lunch, swing dancing), the Rātana office, Tahara Primary (every class), Clifton School in Bulls, Manurewa High (the visual resource centre in C3, a two-storey C block), BLENNZ on Browns Road over a railway bridge and Manuka hostel (fifteen bedrooms down a cold, echoey tiled hallway).
+- **Kingdom Halls:** all 54 found in OpenStreetMap across New Zealand, plus 1 Armstrong Avenue in Whangārei, each in its nearest game town with a generic invented interior. Halls far from any street map are in a hallway for their region and say how far away they really are. Nothing is copied from any official site.
+- **Rainbow's End** (south Auckland): 27 rides, each with its own synthesised sound, spoken description and its own vibration pattern (iPhone and iPad Taptic Engine and DualSense on iOS; phone vibrator and controller rumble on Android). Zones: Thrill, Exciting, Fun, Kidz, and food stalls. Ride names are the park's; every description is original. Motion Master is included as a classic from earlier years.
+- **Auckland Zoo:** 5 areas and 20 animals with synthesised calls and haptics (the animal list is an approximation).
+- **Sylvia Park:** 216 shops from OpenStreetMap, grouped into wings of up to 12 by category, each with a generic interior.
+- **Regional ManaMon:** 8 regions, 3 original regional forms each (24 in all). Wild ManaMon in a region appear in its form, and evolve keeping it. Each region's main town has a research lab with a professor. Old saves keep their form numbers.
+- **Credits:** Building, shop, hall and street names and positions: (c) OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. Nearest-town lookups used Nominatim. Interiors, people, lines, ride sounds and vibration patterns are original (synthesised by tools/rides.py).
+- **Data pipeline:** tools/buildings.py, specials.py, attractions.py, regional.py, gen_sounds13.py then maps.py (see the top of each file).
+
 ## Version 1.2.1: CC0 sounds
 
 Every built-in sound and music track (310 files, same names and formats) is now from the CC0 1.0 sound pack: recordings and effects from Freesound (CC0), Kenney.nl (CC0) and OpenGameArt (CC0). Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt. The source, author, licence and edits for each file are in `Resources/Sounds/credits.csv`, and the pack notes are in `Resources/CC0 sound pack README.txt`. The About screen and the end credits say so. You can still replace any sound with your own file of the same name (see Custom sounds).
