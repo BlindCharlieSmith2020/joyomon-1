@@ -119,7 +119,7 @@ extension World {
                             route: ["whangarei_city": ("whangarei_city", doorIndex("whangarei_city", "raumanga")), "totara7_garage": ("totara7_garage", doorIndex("totara7_garage", "raumanga"))])
         _ = rau
         let gar = streetMap(&m, "totara7_garage", town: "whangarei", music: "mus_trading", amb: "amb_garage", ground: "concrete", indoor: true,
-                            route: ["raumanga": ("raumanga", doorIndex("raumanga", "totara7_garage")), "trading_centre": ("trading_centre", 0)])
+                            route: ["raumanga": ("raumanga", doorIndex("raumanga", "totara7_garage")), "trading_centre": ("trading_centre", doorIndex("trading_centre", "totara7_garage"))])
         _ = gar
         let tc = streetMap(&m, "trading_centre", town: "whangarei", music: "mus_trading", amb: "amb_indoor", ground: "carpet", indoor: true,
                            route: ["totara7_garage": ("totara7_garage", doorIndex("totara7_garage", "trading_centre"))])

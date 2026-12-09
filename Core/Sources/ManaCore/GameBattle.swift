@@ -230,7 +230,7 @@ public final class BattleScreen: Screen {
                     a.haptic("caught")
                     c.status = nil
                     c.metAt = a.currentMap.name
-                    a.say("Gotcha! \(c.sp.name) was caught! " + (a.d.caught.contains(c.species) ? "" : "New ManaDex entry: \(c.sp.name), the \(c.sp.english)."), true)
+                    a.say((self.battle.recruited ? "\(c.sp.name) joined you! " : "Gotcha! \(c.sp.name) was caught! ") + (a.d.caught.contains(c.species) ? "" : "New ManaDex entry: \(c.sp.name), the \(c.sp.english)."), true)
                     a.after(2.5) { a.receiveCreature(c, gift: false, k) }
                 }
             }

@@ -237,6 +237,27 @@ for t in ['whangarei_city', 'taupo', 'waitahanui', 'taihape', 'mangaweka', 'opun
 for t in ['tauranga', 'christchurch']:
     MAPS[t + '_gym'] = GYM
 
+# 1.2.0: health services and Whau Valley.
+MAPS['whangarei_city_nurses'] = [   # district nurses (east) and the sleep clinic's bedrooms (west), Commerce Street
+    "###############",
+    "#B.B.#..C..LK.#",
+    "#....#........#",
+    "#.2.......1.3.#",
+    "#....#........#",
+    "#A...#....A...#",
+    "#######E#######",
+]
+MAPS['whau_valley_urology'] = [     # the urology centre, Percy Street
+    "#############",
+    "#LK#..C..A..#",
+    "#tt#........#",
+    "##.#..1...2.#",
+    "#...........#",
+    "#.A.....3...#",
+    "######E######",
+]
+MAPS['whau_valley_dairy'] = DAIRY
+
 
 def check():
     ok = True

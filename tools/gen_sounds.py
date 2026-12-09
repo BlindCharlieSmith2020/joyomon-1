@@ -324,9 +324,61 @@ reg('happy_chirp', 'A happy ManaMon', lambda: norm(np.concatenate([whistle(2000,
 reg('shop_bell', 'The shop door bell', lambda: norm(fm_bell(2637, 0.6, 3.2, 1.5, 6) + place(silence(0.6), fm_bell(3136, 0.5, 3.2, 1.5, 6), 0.12), 0.5))
 reg('buy', 'Buying something', lambda: norm(np.concatenate([click(240, 2000, 0.02), fm_bell(1760, 0.3, 4, 1, 10)]), 0.55))
 
+# ---------------------------------------------------------------- 1.2.0: Gift Centre, iPad, ASB, health services, adverts
+def _chime(fs, gap=0.1, d=0.35, ratio=2.0, idx=0.6, dec=8):
+    x = silence(gap * len(fs) + d)
+    for i, f in enumerate(fs): place(x, fm_bell(f, d, ratio, idx, dec), gap * i)
+    return x
+reg('encourage', 'An Encouraging ManaMon cheers on a fainted foe', lambda: norm(mix(_chime([784, 988, 1175, 1568], 0.09, 0.4), place(silence(0.8), highpass(noise(0.5, 1201), 1500) * env(int(RATE * 0.5), 0.1, 0.3) * 0.2, 0.2)), 0.6))
+reg('gift_rustle', 'Wrapping paper rustling at the Gift Centre', lambda: norm(bandpass(noise(0.9, 1202), 3500, 1.2) * env(int(RATE * 0.9), 0.05, 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * T(0.9))), 0.4))
+reg('gift_open', 'Unwrapping a present', lambda: norm(np.concatenate([bandpass(noise(0.4, 1203), 2500, 1) * env(int(RATE * 0.4), 0.01, 0.1), _chime([1047, 1319, 1568, 2093], 0.07, 0.5)]), 0.6))
+reg('ipad_boot', 'An iPad starting up', lambda: norm(np.concatenate([silence(0.3), tone(196, 1.2, (1, 0.4, 0.2)) * env(int(RATE * 1.2), 0.1, 0.8)]), 0.4))
+reg('ipad_hello', 'The iPad Hello screen', lambda: norm(reverb(_chime([523, 659, 784, 1047, 1319], 0.18, 0.9, 1.5, 0.4, 3), 0.4), 0.5))
+reg('ipad_click', 'Tapping a button on the iPad', lambda: norm(click(1204, 4500, 0.008), 0.35))
+reg('ipad_wrong', 'The iPad shakes no: wrong passcode or password', lambda: norm(np.concatenate([tone(330, 0.08) * env(int(RATE * 0.08), 0.005, 0.03), silence(0.04), tone(262, 0.12) * env(int(RATE * 0.12), 0.005, 0.05)]), 0.45))
+reg('ipad_wifi', 'Joining a Wi-Fi network', lambda: norm(_chime([1175, 1760], 0.08, 0.3), 0.45))
+reg('ipad_welcome', 'Setup is finished: welcome to iPad', lambda: norm(reverb(_chime([659, 784, 988, 1319], 0.12, 0.8, 2.0, 0.5, 4), 0.35), 0.55))
+reg('ipad_unlock_press', 'Pressing the iPad Home button', lambda: norm(mix(click(1205, 1500, 0.015), lowpass(noise(0.03, 1206), 800) * 0.4), 0.4))
+reg('ipad_unlock', 'The iPad unlocks', lambda: norm(np.concatenate([click(1207, 3000, 0.01), silence(0.03), click(1208, 3800, 0.01)]), 0.4))
+reg('ipad_lock', 'The iPad locks', lambda: norm(mix(click(1209, 1800, 0.02), lowpass(noise(0.05, 1210), 600) * 0.5), 0.4))
+reg('touch_id_tick', 'Touch ID reads your fingerprint', lambda: norm(fm_bell(2200, 0.08, 2, 0.3, 40), 0.3))
+reg('touch_id_done', 'Touch ID is set up', lambda: norm(_chime([1319, 1760], 0.1, 0.4), 0.5))
+reg('ipad_download', 'Downloading an iPadOS update', lambda: norm(sweep(400, 900, 1.2) * env(int(RATE * 1.2), 0.2, 0.3) * 0.3 + tone(60, 1.2) * 0.05, 0.35))
+reg('update_done', 'An iPadOS update has installed', lambda: norm(reverb(_chime([784, 1047, 1319, 1568, 2093], 0.1, 0.6, 2.0, 0.5, 5), 0.3), 0.55))
+reg('asb_open', 'Opening the ASB banking app', lambda: norm(_chime([880, 1320], 0.06, 0.25, 3.0, 0.4, 12), 0.4))
+reg('asb_transfer', 'Money moves between ASB accounts', lambda: norm(np.concatenate([sweep(600, 1400, 0.25) * env(int(RATE * 0.25), 0.02, 0.1) * 0.5, _chime([1568, 2093], 0.08, 0.4)]), 0.5))
+reg('detector_ping', 'A detector ping on the iPad', lambda: norm(reverb(np.concatenate([fm_bell(1760, 0.25, 1.0, 0.2, 10), silence(0.1), fm_bell(1760, 0.25, 1.0, 0.2, 10) * 0.5]), 0.5), 0.45))
+reg('item_found', 'Finding a hidden item with the Item Detector', lambda: norm(_chime([1047, 1319, 1568, 2093, 2637], 0.06, 0.5), 0.6))
+def _bp_cuff():
+    d = 2.2; x = silence(d)
+    for k in range(10): place(x, lowpass(noise(0.08, 1300 + k), 700) * env(int(RATE * 0.08), 0.01, 0.04) * 0.6, 0.12 * k)   # bulb pumping
+    place(x, highpass(noise(0.9, 1311), 1500) * env(int(RATE * 0.9), 0.05, 0.6) * 0.2, 1.3)                                   # hiss of release
+    return x
+reg('bp_cuff', 'A blood pressure cuff squeezing and hissing', lambda: norm(_bp_cuff(), 0.45))
+reg('sensor_stick', 'Sleep study sensors sticking on', lambda: norm(np.concatenate([np.concatenate([bandpass(noise(0.06, 1320 + k), 2000, 2) * env(int(RATE * 0.06), 0.005, 0.03), silence(0.25)]) for k in range(3)]), 0.4))
+reg('bladder_scan', 'A bladder scanner beeping', lambda: norm(np.concatenate([lowpass(noise(0.4, 1330), 400) * 0.2, silence(0.2), tone(1000, 0.15) * env(int(RATE * 0.15), 0.005, 0.03), silence(0.1), tone(1000, 0.15) * env(int(RATE * 0.15), 0.005, 0.03)]), 0.4))
+reg('advert_jingle', 'The jingle before an advert on the shop radio', lambda: norm(reverb(mix(_chime([523, 659, 784, 659, 1047], 0.13, 0.45, 2.0, 0.7, 6), place(silence(1.0), tone(131, 0.7, (1, 0.5)) * env(int(RATE * 0.7), 0.02, 0.4) * 0.3, 0.0)), 0.25), 0.5))
+
 # ---------------------------------------------------------------- creature calls
 def call_base(key):
     r = np.random.default_rng(zlib.crc32(key.encode()))
+    if key == 'pipipi':   # 1.2.0: a cheery canary-like chatter of rising whistles and trills
+        x = silence(1.6)
+        at = 0.0
+        for k in range(6):
+            f = r.uniform(2600, 3400)
+            place(x, whistle(f, f * r.uniform(1.15, 1.35), r.uniform(0.07, 0.12)) * 0.7, at)
+            at += r.uniform(0.11, 0.18)
+        for k in range(8):
+            place(x, fm_bell(3800 + 120 * (k % 2), 0.05, 2.0, 0.6, 40) * 0.5, at + 0.04 * k)
+        return x
+    if key == 'titipounamu':   # 1.2.0: the rifleman's tiny, very high zipt-zipt
+        x = silence(1.0)
+        for k in range(4):
+            place(x, whistle(6800, 7600, 0.035) * 0.8, 0.12 + 0.16 * k)
+            place(x, click(700 + k, 6000, 0.01) * 0.6, 0.12 + 0.16 * k)
+        place(x, wings(0.2, 14, 701) * 0.25, 0.75)
+        return x
     if key in ('tui', 'tuifledge'):
         young = key == 'tuifledge'
         x = silence(1.8 if not young else 1.2)
@@ -596,7 +648,8 @@ YOUNG = {'piwakawakachick': 'piwakawaka', 'korimakofledge': 'korimako', 'hihifle
          'kakapochick': 'kakapo', 'kererusquab': 'kereru', 'wekachick': 'weka', 'ruruowlet': 'ruru', 'pekapekapup': 'pekapeka',
          'katipoling': 'katipo', 'pupurangihatch': 'pupurangi', 'mokobaby': 'mokokakariki', 'tunaelver': 'tuna', 'kourajuv': 'koura',
          'whioduckling': 'whio', 'kororachick': 'korora', 'kekenopup': 'kekeno', 'tupoupoucalf': 'tupoupou', 'toroachick': 'toroa',
-         'titichick': 'titi', 'karereaeyas': 'karearea', 'kotukuchick': 'kotuku', 'piwauwauchick': 'piwauwau', 'kotarechick': 'kotare'}
+         'titichick': 'titi', 'karereaeyas': 'karearea', 'kotukuchick': 'kotuku', 'piwauwauchick': 'piwauwau', 'kotarechick': 'kotare',
+         'pipipichick': 'pipipi', 'titipounamuchick': 'titipounamu'}
 
 
 def _repitch(x, factor):

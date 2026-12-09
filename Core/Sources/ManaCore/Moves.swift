@@ -67,6 +67,14 @@ public enum Moves {
         M("rest_up", "Rest Up", .plain, .status, 0, 0, 10, .rest, "Falls asleep to restore all health and clear problems."),
         M("mimic_call", "Mimic Call", .plain, .status, 0, 0, 15, .selfType(nil), "Copies the foe so well that it takes on the foe's type."),
         M("big_heart", "Big Heart", .plain, .special, 70, 100, 15, "Pours its friendship into a warm blast."),
+        // Encouraging (1.2.0)
+        M("kind_words", "Kind Words", .encouraging, .special, 40, 100, 30, "Gentle, kind words that land surprisingly hard."),
+        M("high_five", "High Five", .encouraging, .physical, 60, 100, 25, "An enthusiastic high five with a wing."),
+        M("cheer_on", "Cheer On", .encouraging, .status, 0, 0, 20, .selfStat(.atk, 1), "Cheers itself on to raise its attack."),
+        M("pep_talk", "Pep Talk", .encouraging, .status, 0, 0, 10, .heal, "A quick pep talk that restores half its health."),
+        M("never_give_up", "Never Give Up", .encouraging, .status, 0, 0, 10, .selfStat(.spe, 2), "Refuses to give up, sharply raising its speed."),
+        M("you_got_this", "You Got This", .encouraging, .special, 90, 100, 10, .selfStat(.spa, 1), 30, "A rousing speech. May raise its song power."),
+        M("standing_ovation", "Standing Ovation", .encouraging, .special, 110, 90, 5, "A roaring ovation that lifts everyone, then hits hard."),
         // Bush
         M("leaf_flick", "Leaf Flick", .bush, .special, 40, 100, 30, "Flicks sharp leaves."),
         M("vine_lash", "Vine Lash", .bush, .physical, 55, 100, 25, "Lashes out with a supple vine."),

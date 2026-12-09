@@ -175,7 +175,7 @@ public enum World {
                     Warp("whangarei_clinic", 0, "the ManaMon Clinic"), Warp("whangarei_dairy", 0, "the dairy"),
                     Warp("whangarei_gym", 0, "the gym", need: "got_starter", blocked: "The gym door has a sign: Challengers need a ManaMon partner. See Professor Kingi first."),
                     Warp("r1", 0, "the south exit to the Brynderwyn Bush Track", need: "badge1", blocked: "A Department of Conservation ranger smiles. The track south is for trainers with the Kauri Badge. Try the gym first."),
-                    Warp("whangarei_city", 0, "the road to the city centre: Bank Street, the Town Basin, and Raumanga beyond")]
+                    Warp("whangarei_city", doorIndex("whangarei_city", "whangarei"), "the road to the city centre: Bank Street, the Town Basin, and Raumanga beyond")]
         wh.signs = ["Whangārei. Where the falls sing and the kauri stand tall.", "South: Brynderwyn Bush Track, to Auckland. South-east: the city centre, Bank Street and Raumanga."]
         wh.npcs["1"] = NPC("Aunty Huia", "a friendly neighbour", [
             Talk(not: ["got_starter"], [.say("Mōrena, {p}! Big day today. Professor Kingi's lab is the building at the top, on the east side.")]),
@@ -469,6 +469,7 @@ public enum World {
                                          ["The Aurora Badge. All eight! Victor Thorne is on the Rakiura Track, south of town. Go carefully.", "The night is yours."]),
                           gymA: "g8a", gymB: "g8b", guide: ["Kahurangi uses Night types. Song and Critter moves are super effective."], warmth: 0.25))
         buildNewRoads(&m)
+        buildV12(&m)
         return m
     }
 }

@@ -410,6 +410,7 @@ extension GameApp {
             }
         }
         if t == "\"" { sfx("step_tallgrass_\(d.steps % 3)", vol: 0.4) }
+        checkHiddenItem()
         if runTriggers() { return }
         if trainerSpots() { return }
         if checkEncounter(t) { return }
@@ -721,6 +722,9 @@ extension GameApp {
                     return
                 case .trade:
                     flush { [unowned self] in self.openTrades(then: next) }
+                    return
+                case .custom(let name):
+                    flush { [unowned self] in self.runCustom(name, next) }
                     return
                 case .credits:
                     flush { [unowned self] in self.showCredits(next) }

@@ -1,0 +1,51 @@
+{
+ "id": "gift_hallway",
+ "name": "The Gift Centre, in the Trading Centre hallway",
+ "width": 14,
+ "height": 5,
+ "metresPerSquare": 1.5,
+ "indoor": true,
+ "rows": [
+  "##############",
+  "#..Y.##.1..2.#",
+  "D............#",
+  "#....##..3...#",
+  "##############"
+ ],
+ "streets": [],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  ".............."
+ ],
+ "corners": [],
+ "places": [
+  {
+   "x": 3,
+   "y": 1,
+   "name": "the gift posters",
+   "what": "a row of gift posters along the hallway wall"
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 2,
+   "to": "trading_centre",
+   "name": "the hallway door, back to the Trading Centre"
+  }
+ ],
+ "notes": [
+  {
+   "x": 6,
+   "y": 2,
+   "text": "The hallway opens out into the Gift Centre. Wrapping paper rustles somewhere ahead.",
+   "sound": "",
+   "haptic": ""
+  }
+ ],
+ "attribution": ""
+}

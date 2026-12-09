@@ -107,7 +107,7 @@ extension GameApp {
     // MARK: pause menu
 
     public func openPauseMenu() {
-        let items = [
+        var items = [
             MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "ManaMon"))" }, { [unowned self] in self.openTeam() }),
             MenuItem("Bag", { [unowned self] in self.openBag() }),
             MenuItem(label: { [unowned self] in "ManaDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
@@ -121,6 +121,7 @@ extension GameApp {
             MenuItem("Controls and help", { [unowned self] in self.showHelp() }),
             MenuItem("Save and go to the title screen", { [unowned self] in self.save(); self.stack = []; self.push(self.titleMenu()) }),
         ]
+        if hasIPad { items.insert(MenuItem(label: { [unowned self] in self.d.flags.contains("ipad_setup") ? "iPad" + (self.updateAvailable ? ", software update available" : "") : "iPad, not set up yet" }, { [unowned self] in self.openIPad() }), at: 2) }
         push(menu("Game menu", items, intro: "It's \(d.timeText)."))
     }
 
@@ -271,7 +272,14 @@ extension GameApp {
         }
         switch it.kind {
         case .pod: say("Nest Pods are for wild ManaMon. Use them in a battle.", true)
-        case .key: say(it.desc, true)
+        case .key:
+            if it.id == Extras.ipadID { openIPad() } else { say(it.desc, true) }
+        case .levelUp(let n):
+            withTarget { [unowned self] c in
+                guard c.level < 100 else { self.say("\(c.name) is already level 100.", true); return }
+                self.d.add(it.id, -1)
+                self.growCreature(c, n) { self.resumeQuiet() }
+            }
         case .meal(let hunger, let thirst, let mood, let drink):
             d.add(it.id, -1)
             if drink { sfx(it.id == "lp" ? "fizz_open" : "sip"); sfx("gulp", vol: 0.8) } else { sfx("wrapper"); sfx("chew", vol: 0.8) }
@@ -388,7 +396,8 @@ extension GameApp {
         sfx("shop_bell")
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
         let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : "Clinic shop"
-        let m = MenuScreen(self, title, [], intro: "You have $\(d.money). Enter buys one. I describes an item.")
+        sfx("advert_jingle")
+        let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have $\(d.money). Enter buys one. I describes an item.")
         m.builder = { [unowned self] in
             stock.map { id in
                 let it = Items.get(id)
@@ -509,6 +518,8 @@ extension GameApp {
         var items: [MenuItem] = [
             MenuItem(label: { [unowned self] in "Speech: \(self.set.speech == "auto" ? "VoiceOver when it's on, otherwise the built-in voice" : self.set.speech == "voice" ? "always the built-in voice" : "VoiceOver"). Now using \(self.host?.speechBackendName() ?? "none")." },
                      adjust: cyc({ [unowned self] in self.set.speech }, { [unowned self] in self.set.speech = $0; apply() }, ["auto", "voice", "voiceover"])),
+            MenuItem(label: { [unowned self] in "Built-in voice: \(ExtrasData.voiceNames[self.set.voice] ?? self.set.voice). \(self.host?.voiceDescription() ?? "")" },
+                     adjust: cyc({ [unowned self] in self.set.voice }, { [unowned self] in self.set.voice = $0; apply(); self.host?.speak("Kia ora, I'm your new voice. Ka pai!", interrupt: false) }, ["auto", "nz_female", "nz_male", "mi_female", "mi_male"])),
             MenuItem(label: { [unowned self] in "Built-in voice speed: \(self.set.speech_rate)" }, adjust: { [unowned self] dd in self.set.speech_rate = clampInt(self.set.speech_rate + dd, -10, 10); apply() }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),

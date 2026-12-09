@@ -13,7 +13,8 @@ def PEOPLE(*streets):
 
 EXTRAS = {
     'whangarei_city': dict(
-        doors=STD('Cameron Street', 'Vine Street', 'Quality Street'),
+        doors=STD('Cameron Street', 'Vine Street', 'Quality Street') + [
+            dict(to='nurses', name='the district nurses and the sleep clinic', street='Commerce Street')],
         people=PEOPLE('Bank Street', 'Dent Street', 'Port Road'),
         places=[
             dict(match="PAK'nSAVE", name="PAK'nSAVE", what="PAK'nSAVE, the big yellow supermarket", street='Bank Street'),
@@ -23,8 +24,16 @@ EXTRAS = {
             dict(match='Central Library', name='Whangārei Central Library', what='Whangārei Central Library', street='Rust Avenue'),
         ],
         exits=[dict(side='N', street='Bank Street', to='whangarei', name='north up Bank Street, home to your neighbourhood'),
+               dict(side='N', street='Hatea Drive', to='whau_valley', name='north up Hatea Drive and Kamo Road to Whau Valley and Percy Street'),
                dict(side='S', street='Western Hills Drive', to='raumanga', name='south on State Highway 1 to Otaika Road and Raumanga')],
         max_places=16),
+    'whau_valley': dict(
+        doors=[dict(to='urology', name='the urology centre', street='Percy Street'),
+               dict(to='dairy', name='the dairy', street='Kamo Road')],
+        people=PEOPLE('Percy Street', 'Kamo Road'),
+        places=[dict(match='Charlies Bakery', name="Charlie's Bakery", what="Charlie's Bakery, a bakery", street='Kamo Road')],
+        exits=[dict(side='S', street='Kamo Road', to='whangarei_city', name='south down Kamo Road and Hatea Drive to the city centre')],
+        max_places=10),
     'taupo': dict(
         doors=STD('Te Heuheu Street', 'Ruapehu Street', 'Tongariro Street'),
         people=PEOPLE('Tongariro Street', 'Lake Terrace', 'Spa Road'),

@@ -20,6 +20,7 @@ final class MockHost: GameHost {
     func haptic(_ name: String, _ steps: [HStep]) { haptics.append(name) }
     func triggerProfile(_ kind: String?) {}
     func applySettings(_ s: Settings) {}
+    func voiceDescription() -> String { "test voice" }
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
         if useFallbackText { return false }
         done(textAnswers.isEmpty ? "" : textAnswers.removeFirst())

@@ -1,0 +1,353 @@
+{
+ "id": "whau_valley",
+ "name": "Whau Valley and Percy Street",
+ "width": 41,
+ "height": 34,
+ "metresPerSquare": 28,
+ "center": [
+  -35.703,
+  174.3125
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrrrrhhrrrrrrhhhrhhhhrrrrh",
+  "hhhhhhhhhhhhhhhrrhhhhhrrrrhrrrrrhhhhhhhrh",
+  "hhhhhhhhhhhhhhrrhhhhhhhrrhhhrrhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhrhhhhhhhhrrrrrrhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhrrrrrrrrhhrrrrhhhhhhhhrhhrrh",
+  "hhhhhhhhhhhhhrhhhhhhrrhrhhrrhhhhhYrrhhrhh",
+  "hhhhhhhhhhhhhrrrrhhhhhhrhhhrhhhhhhrhhrrhh",
+  "hhhhhhhhhhhhrrhhhhhhhhhrhhhrrhhhhhrrrrhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhhrhhhhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrhhhhhrhhhhrrhhhhhh",
+  "hhhhhhhhhhhhrrrhhhhhhhrhhhhDrrhhhrhhhhhhh",
+  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhhrhhhrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrrrrrrrh2rrhhrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhDr1hhhrrrrrhYrYhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhYhhrrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhrrrhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhrrhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrhhh",
+  "hhhhhhhhhhhhhhhrrrhrrhhhhhhhhhhrrrhhhrrhh",
+  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhhrrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrrhhhhhhrh",
+  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhrrhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhrrrrhhrh",
+  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhrh",
+  "hhhhhhhhhhrrrrrrrrrhhhhhhhhhhhhhhhhhrrrrh",
+  "hhhhhhhhhrrrhhhhhrrhhhhhhhhhhhhhhhhrrrhrh",
+  "hhhhhhhhhrhrhhhhhrhhhhhhhhhhhhhhhhhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEh"
+ ],
+ "streets": [
+  "Western Hills Drive",
+  "Te Rauponga",
+  "Kamo Road",
+  "Park Avenue",
+  "Percy Street",
+  "Bedlington Street",
+  "Weaver Street",
+  "Moody Avenue",
+  "McClintock Street",
+  "John McGill Place",
+  "Douglas Street",
+  "Corns Street",
+  "Titoki Place",
+  "Killen Street",
+  "Rupert Clark Road",
+  "Beauzami Place",
+  "Russell Road",
+  "Steadman Street",
+  "Arthur Street"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  ".........................................",
+  "................5555..2h10ee...8....6666.",
+  "...............55.....2200.ee888.......6.",
+  "..............55.......20...88.........6.",
+  "..............5........102888..........6.",
+  "..............59.......1028............6.",
+  ".............55999999..0022........7..66.",
+  ".............5......99.0..22......77..6..",
+  ".............5fff......0...2......7..66..",
+  "............55.........0...22.....6666...",
+  "............5.........00....2.....7......",
+  "............5.........0.....2....77......",
+  "............444.......0.....22...7.......",
+  "..............4444444.0......2...7.......",
+  "....................4004444..22..7.......",
+  ".....................0....44442..7.......",
+  ".....................0........2277.......",
+  ".....................0.........222.......",
+  "....................00..........322......",
+  "....................0...........3.22.....",
+  "....................0...........3..22....",
+  "....................0..........33...22...",
+  "...............ccc.00..........3bb...22..",
+  ".................cc0...........3.bb...22.",
+  "...................0...........3..bb...2.",
+  "...................0...........3...b...2.",
+  "...................0...........33......2.",
+  "..................00............33.3...2.",
+  "..................0..............3333..2.",
+  "..................0.................3..2.",
+  "..........aaaaaaaa0.................3dd2.",
+  ".........ggi.....00................33d.2.",
+  ".........g.i.....0.................3...2.",
+  "........................................."
+ ],
+ "corners": [
+  [
+   24,
+   1,
+   1,
+   17
+  ],
+  [
+   25,
+   1,
+   0,
+   1
+  ],
+  [
+   22,
+   2,
+   2,
+   17
+  ],
+  [
+   23,
+   2,
+   2,
+   17
+  ],
+  [
+   24,
+   2,
+   0,
+   1
+  ],
+  [
+   24,
+   3,
+   0,
+   1
+  ],
+  [
+   28,
+   3,
+   8,
+   14
+  ],
+  [
+   24,
+   4,
+   0,
+   1
+  ],
+  [
+   14,
+   5,
+   5,
+   9
+  ],
+  [
+   24,
+   5,
+   0,
+   2
+  ],
+  [
+   25,
+   5,
+   2,
+   8
+  ],
+  [
+   23,
+   6,
+   0,
+   1
+  ],
+  [
+   26,
+   6,
+   2,
+   8
+  ],
+  [
+   23,
+   7,
+   0,
+   1
+  ],
+  [
+   13,
+   8,
+   5,
+   15
+  ],
+  [
+   23,
+   8,
+   0,
+   1
+  ],
+  [
+   23,
+   9,
+   0,
+   1
+  ],
+  [
+   34,
+   9,
+   6,
+   7
+  ],
+  [
+   12,
+   12,
+   4,
+   5
+  ],
+  [
+   21,
+   14,
+   0,
+   4
+  ],
+  [
+   22,
+   14,
+   0,
+   4
+  ],
+  [
+   30,
+   15,
+   2,
+   4
+  ],
+  [
+   32,
+   17,
+   2,
+   7
+  ],
+  [
+   33,
+   18,
+   2,
+   3
+  ],
+  [
+   31,
+   22,
+   3,
+   11
+  ],
+  [
+   19,
+   23,
+   0,
+   12
+  ],
+  [
+   10,
+   30,
+   10,
+   16
+  ],
+  [
+   11,
+   30,
+   10,
+   18
+  ],
+  [
+   18,
+   30,
+   0,
+   10
+  ],
+  [
+   36,
+   30,
+   3,
+   13
+  ],
+  [
+   36,
+   31,
+   3,
+   13
+  ]
+ ],
+ "places": [
+  {
+   "x": 39,
+   "y": 25,
+   "name": "Charlie's Bakery",
+   "what": "Charlie's Bakery, a bakery, on Kamo Road"
+  },
+  {
+   "x": 34,
+   "y": 15,
+   "name": "People Potential Kensington Campus",
+   "what": "People Potential Kensington Campus, a campus, on Moody Avenue"
+  },
+  {
+   "x": 27,
+   "y": 16,
+   "name": "Saint Francis Xavier Catholic School",
+   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street"
+  },
+  {
+   "x": 30,
+   "y": 17,
+   "name": "St. Francis Xavier Catholic Church",
+   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road"
+  },
+  {
+   "x": 33,
+   "y": 7,
+   "name": "Whau Valley School",
+   "what": "Whau Valley School, a school, on Moody Avenue"
+  },
+  {
+   "x": 32,
+   "y": 15,
+   "name": "Askew Denture Services",
+   "what": "Askew Denture Services, a health service, on Moody Avenue"
+  }
+ ],
+ "doors": [
+  {
+   "x": 27,
+   "y": 12,
+   "to": "dairy",
+   "name": "the dairy, Kamo Road"
+  },
+  {
+   "x": 20,
+   "y": 15,
+   "to": "urology",
+   "name": "the urology centre, Percy Street"
+  },
+  {
+   "x": 39,
+   "y": 33,
+   "to": "whangarei_city",
+   "name": "south down Kamo Road and Hatea Drive to the city centre"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+}

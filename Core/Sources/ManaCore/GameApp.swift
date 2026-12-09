@@ -28,6 +28,8 @@ public protocol GameHost: AnyObject {
     func haptic(_ name: String, _ steps: [HStep])
     func triggerProfile(_ kind: String?)
     func applySettings(_ s: Settings)
+    /// Which installed voice the built-in voice setting picked, for the settings menu.
+    func voiceDescription() -> String
     /// Ask for typed text with an accessible text field. Return false if there is no way to show one.
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
     func speechBackendName() -> String

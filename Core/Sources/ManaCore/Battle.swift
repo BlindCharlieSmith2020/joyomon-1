@@ -400,6 +400,7 @@ public final class Battle {
         if foe.cur.fainted && result == nil {
             say("\(label(foe)) fainted!", "faint", "faint_foe")
             awardXP()
+            if encourageFallen() { return }
             if let next = foe.party.firstIndex(where: { !$0.fainted }) {
                 foe.active = next
                 foe.resetVolatile()
@@ -421,6 +422,25 @@ public final class Battle {
                 say("You have no ManaMon left who can battle.")
             }
         }
+    }
+
+    /// The Encouraging type cheers on a foe even after it faints. A cheered-up wild ManaMon may get up and ask to join you.
+    public var recruited = false
+    func encourageFallen() -> Bool {
+        guard me.types.contains(.encouraging), !me.cur.fainted else { return false }
+        let f = foe.cur
+        let cheers = ["You did so well! Never give up!", "What a great battle! You'll be even stronger next time!", "Kia kaha! You were awesome out there!", "Ka pai! That was brave!"]
+        say("\(me.cur.name) cheers on the fainted \(f.name): \(rng.pick(cheers))", "encourage", "encourage")
+        if trainer == nil && caught == nil && rng.chance(0.3) {
+            f.hp = max(1, f.maxHP / 2)
+            say("Encouraged, \(label(foe)) gets back up, chirps happily and decides to join you!", "pod_click", "caught")
+            caught = f
+            recruited = true
+            result = .caught
+            return true
+        }
+        say("\(f.name) looks encouraged.\(trainer != nil ? " Even its trainer smiles." : "")")
+        return false
     }
 
     func awardXP() {

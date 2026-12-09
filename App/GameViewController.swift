@@ -277,10 +277,12 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     func haptic(_ name: String, _ steps: [HStep]) { haptics.play(name, steps) }
     func triggerProfile(_ kind: String?) { haptics.trigger(kind) }
 
+    func voiceDescription() -> String { speaker.voiceDescription }
     func applySettings(_ s: Settings) {
         audio.volumes = s.volumes
         audio.refreshVolumes()
         speaker.mode = s.speech
+        speaker.voiceChoice = s.voice
         speaker.rate = s.speech_rate
         haptics.enabled = s.haptics
         haptics.deviceEnabled = s.device_haptics

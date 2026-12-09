@@ -29,7 +29,28 @@ public struct Settings: Codable, Equatable {
     public var announce_health = true
     public var encounter_rate = "normal"  // low, normal, high
     public var sound_pack = "default"
+    /// 1.2.0: the built-in voice: auto, nz_female, nz_male, mi_female, mi_male.
+    public var voice = "auto"
     public init() {}
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, needs, care, narration, wall_sounds, announce_health, encounter_rate, sound_pack, voice }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
+        if let v = try c.decodeIfPresent(type(of: speech), forKey: .speech) { speech = v }
+        if let v = try c.decodeIfPresent(type(of: speech_rate), forKey: .speech_rate) { speech_rate = v }
+        if let v = try c.decodeIfPresent(type(of: haptics), forKey: .haptics) { haptics = v }
+        if let v = try c.decodeIfPresent(type(of: device_haptics), forKey: .device_haptics) { device_haptics = v }
+        if let v = try c.decodeIfPresent(type(of: haptic_strength), forKey: .haptic_strength) { haptic_strength = v }
+        if let v = try c.decodeIfPresent(type(of: haptic_triggers), forKey: .haptic_triggers) { haptic_triggers = v }
+        if let v = try c.decodeIfPresent(type(of: needs), forKey: .needs) { needs = v }
+        if let v = try c.decodeIfPresent(type(of: care), forKey: .care) { care = v }
+        if let v = try c.decodeIfPresent(type(of: narration), forKey: .narration) { narration = v }
+        if let v = try c.decodeIfPresent(type(of: wall_sounds), forKey: .wall_sounds) { wall_sounds = v }
+        if let v = try c.decodeIfPresent(type(of: announce_health), forKey: .announce_health) { announce_health = v }
+        if let v = try c.decodeIfPresent(type(of: encounter_rate), forKey: .encounter_rate) { encounter_rate = v }
+        if let v = try c.decodeIfPresent(type(of: sound_pack), forKey: .sound_pack) { sound_pack = v }
+        if let v = try c.decodeIfPresent(type(of: voice), forKey: .voice) { voice = v }
+    }
 
     public var needsRate: Double { needs == "off" ? 0 : needs == "slow" ? 0.4 : 1 }
     public var careRate: Double { care == "off" ? 0 : care == "slow" ? 0.4 : 1 }
@@ -63,7 +84,50 @@ public struct SaveData: Codable {
     public var playSeconds = 0.0
     public var started = false
     public var rngSeed: UInt64 = 1
+    // 1.2.0: the in-game iPad Air 3 and ASB banking. Older saves load with these defaults.
+    public var savings = 0                 // the ASB savings account, in dollars
+    public var ipadName = ""
+    public var ipadPasscode = ""
+    public var ipadOS = 0                  // index into ExtrasData.ipadOS of the installed iPadOS version
+    public var ipadCheckedDay = 0          // the in-game day the last update was installed (or the iPad set up)
     public init() {}
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay }
+    /// Every field is optional when loading, so saves from older versions still open.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        if let v = try c.decodeIfPresent(type(of: version), forKey: .version) { version = v }
+        if let v = try c.decodeIfPresent(type(of: name), forKey: .name) { name = v }
+        if let v = try c.decodeIfPresent(type(of: gender), forKey: .gender) { gender = v }
+        if let v = try c.decodeIfPresent(type(of: map), forKey: .map) { map = v }
+        if let v = try c.decodeIfPresent(type(of: x), forKey: .x) { x = v }
+        if let v = try c.decodeIfPresent(type(of: y), forKey: .y) { y = v }
+        if let v = try c.decodeIfPresent(type(of: facing), forKey: .facing) { facing = v }
+        if let v = try c.decodeIfPresent(type(of: money), forKey: .money) { money = v }
+        if let v = try c.decodeIfPresent(type(of: team), forKey: .team) { team = v }
+        if let v = try c.decodeIfPresent(type(of: box), forKey: .box) { box = v }
+        if let v = try c.decodeIfPresent(type(of: bag), forKey: .bag) { bag = v }
+        if let v = try c.decodeIfPresent(type(of: flags), forKey: .flags) { flags = v }
+        if let v = try c.decodeIfPresent(type(of: beaten), forKey: .beaten) { beaten = v }
+        if let v = try c.decodeIfPresent(type(of: seen), forKey: .seen) { seen = v }
+        if let v = try c.decodeIfPresent(type(of: caught), forKey: .caught) { caught = v }
+        if let v = try c.decodeIfPresent(type(of: visited), forKey: .visited) { visited = v }
+        if let v = try c.decodeIfPresent(type(of: unlocked), forKey: .unlocked) { unlocked = v }
+        if let v = try c.decodeIfPresent(type(of: minutes), forKey: .minutes) { minutes = v }
+        if let v = try c.decodeIfPresent(type(of: day), forKey: .day) { day = v }
+        if let v = try c.decodeIfPresent(type(of: needs), forKey: .needs) { needs = v }
+        if let v = try c.decodeIfPresent(type(of: steps), forKey: .steps) { steps = v }
+        if let v = try c.decodeIfPresent(type(of: lastClinic), forKey: .lastClinic) { lastClinic = v }
+        if let v = try c.decodeIfPresent(type(of: starter), forKey: .starter) { starter = v }
+        if let v = try c.decodeIfPresent(type(of: settings), forKey: .settings) { settings = v }
+        if let v = try c.decodeIfPresent(type(of: playSeconds), forKey: .playSeconds) { playSeconds = v }
+        if let v = try c.decodeIfPresent(type(of: started), forKey: .started) { started = v }
+        if let v = try c.decodeIfPresent(type(of: rngSeed), forKey: .rngSeed) { rngSeed = v }
+        if let v = try c.decodeIfPresent(type(of: savings), forKey: .savings) { savings = v }
+        if let v = try c.decodeIfPresent(type(of: ipadName), forKey: .ipadName) { ipadName = v }
+        if let v = try c.decodeIfPresent(type(of: ipadPasscode), forKey: .ipadPasscode) { ipadPasscode = v }
+        if let v = try c.decodeIfPresent(type(of: ipadOS), forKey: .ipadOS) { ipadOS = v }
+        if let v = try c.decodeIfPresent(type(of: ipadCheckedDay), forKey: .ipadCheckedDay) { ipadCheckedDay = v }
+    }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }
     public var night: Bool { let h = minutes / 60; return h >= 20 || h < 6 }

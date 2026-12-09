@@ -53,6 +53,7 @@ public indirect enum Act {
     case choice(String, [(String, [Act])])
     case stamp(String)                    // stamp the Tour Card for a town
     case trade                            // open the Trading Centre's trade list
+    case custom(String)                   // 1.2.0: a named scene in Version12.swift (gift centre, nurses, sleep clinic...)
 }
 
 public struct Talk {

@@ -121,12 +121,30 @@ def trading():
     # the back door is at the bottom left; a toilet and basin off the hallway
     rows[5] = '#D#####LK####'
     rows[4] = '#.......t.###'.replace('###', '..#')[:13]
+    rows[2] = '#...........D'   # the hallway door, east wall
     return dict(id='trading_centre', name='Whangārei Trading Centre, 7 Totara Place', width=13, height=7, metresPerSquare=1.5, indoor=True,
                 rows=rows, streets=[], streetChars=STREET_CHARS, streetRows=['.' * 13] * 7, corners=[], places=[],
-                doors=[dict(x=1, y=5, to='totara7_garage', name='the back door, out to the ramp and the garage')], notes=[], attribution='')
+                doors=sorted([dict(x=1, y=5, to='totara7_garage', name='the back door, out to the ramp and the garage'),
+                              dict(x=12, y=2, to='gift_hallway', name='the hallway door, to the Gift Centre')], key=lambda d: (d['y'], d['x'])),
+                notes=[], attribution='')
+
+def hallway():
+    rows = [
+        '##############',
+        '#....##.1..2.#',
+        'D............#',
+        '#....##..3...#',
+        '##############',
+    ]
+    places = [dict(x=3, y=1, name='the gift posters', what='a row of gift posters along the hallway wall')]
+    rows[1] = rows[1][:3] + 'Y' + rows[1][4:]
+    notes = [dict(x=6, y=2, text='The hallway opens out into the Gift Centre. Wrapping paper rustles somewhere ahead.', sound='', haptic='')]
+    return dict(id='gift_hallway', name='The Gift Centre, in the Trading Centre hallway', width=14, height=5, metresPerSquare=1.5, indoor=True,
+                rows=rows, streets=[], streetChars=STREET_CHARS, streetRows=['.' * 14] * 5, corners=[], places=places,
+                doors=[dict(x=0, y=2, to='trading_centre', name='the hallway door, back to the Trading Centre')], notes=notes, attribution='')
 
 if __name__ == '__main__':
-    for o in (raumanga(), garage(), trading()):
+    for o in (raumanga(), garage(), trading(), hallway()):
         for r in o['rows']: assert len(r) == o['width'], (o['id'], r)
         assert len(o['rows']) == o['height']
         json.dump(o, open(os.path.join(ROOT, 'data/towns', o['id'] + '.json'), 'w'), ensure_ascii=False, indent=1)

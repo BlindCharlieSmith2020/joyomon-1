@@ -97,13 +97,25 @@ public enum HapticPatterns {
         case "driveway": return [HS(0, 40, 0.25, 0.4), HS(120, 40, 0.25, 0.4)]
         case "street": return [HS(0, 25, 0.0, 0.35), HS(60, 25, 0.0, 0.25)]
         case "trade": return [HS(0, 200, 0.3, 0.6), HS(250, 200, 0.6, 0.3), HS(500, 300, 0.8, 0.8)]
+        // 1.2.0
+        case "encourage": return [HS(0, 60, 0.2, 0.6), HS(120, 60, 0.2, 0.7), HS(240, 160, 0.4, 0.9)]
+        case "gift_open": return [HS(0, 30, 0.1, 0.5), HS(60, 30, 0.1, 0.5), HS(140, 200, 0.5, 0.7)]
+        case "touch_id": return [HS(0, 25, 0.0, 0.8)]
+        case "ipad_wrong": return [HS(0, 50, 0.6, 0.2), HS(90, 50, 0.6, 0.2), HS(180, 50, 0.6, 0.2)]
+        case "asb_transfer": return [HS(0, 40, 0.2, 0.6), HS(110, 80, 0.3, 0.8)]
+        case "detector_ping": return [HS(0, 40, 0.1, 0.9), HS(300, 40, 0.1, 0.6)]
+        case "item_found": return [HS(0, 60, 0.4, 0.8), HS(120, 60, 0.4, 0.9), HS(240, 220, 0.6, 1.0)]
+        case "bp_cuff": return ramp(0, 1500, 0.1, 0.7, 0.0, 0.0, 40) + [HS(1550, 400, 0.2, 0.0)]
+        case "sensor_stick": return [HS(0, 30, 0.2, 0.4), HS(300, 30, 0.2, 0.4), HS(600, 30, 0.2, 0.4)]
+        case "bladder_scan": return [HS(0, 600, 0.05, 0.25)]
         default: return [HS(0, 40, 0.3, 0.3)]
         }
     }
 
     public static let patternNames = ["bump", "door", "encounter", "legend", "hit_foe", "hit_foe_big", "hit_me", "hit_me_big", "faint_foe", "faint_me",
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
-                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "trade"]
+                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "trade",
+                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan"]
 }
 
 public enum TriggerProfile {

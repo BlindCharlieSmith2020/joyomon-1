@@ -12,6 +12,7 @@ public enum ItemKind: Equatable {
     case formStone
     case evoStone
     case key
+    case levelUp(Int)         // 1.2.0: growth tonics
 }
 
 public struct Item {
@@ -63,6 +64,9 @@ public enum Items {
         Item(id: "frost_crystal", name: "Frost Crystal", price: 2000, kind: .evoStone, desc: "Never melts. Evolves a Kekeno Pup."),
         Item(id: "paua_shell", name: "Pāua Shell", price: 2000, kind: .evoStone, desc: "Shimmers blue and green. Evolves a Kōtuku Chick."),
         Item(id: "aurora_shard", name: "Aurora Shard", price: 5000, kind: .formStone, desc: "Glows like the southern lights. Switches a legendary ManaMon between its normal and ascended forms."),
+        Item(id: "growth_tonic", name: "Kawakawa Growth Tonic", price: 3000, kind: .levelUp(1), desc: "A bitter-sweet tonic brewed from kawakawa leaves. Raises a ManaMon by one level."),
+        Item(id: "big_growth_tonic", name: "Big Growth Tonic", price: 12000, kind: .levelUp(5), desc: "A big bottle of growth tonic. Raises a ManaMon by five levels."),
+        Item(id: "ipad_air3", name: "iPad Air", price: 0, kind: .key, desc: "Your iPad Air, third generation, a gift from Charlie. Open it from the game menu."),
         Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your ManaMon."),
         Item(id: "bus_pass", name: "Coach pass", price: 0, kind: .key, desc: "Lets you take the coach between towns you have visited."),
         Item(id: "ferry_ticket", name: "Ferry pass", price: 0, kind: .key, desc: "Lets you sail across Cook Strait and Foveaux Strait."),

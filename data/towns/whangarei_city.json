@@ -9,7 +9,7 @@
   174.3255
  ],
  "rows": [
-  "hhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhEhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhr\",hhhhhh\"hhhhrhrrhhhhrrhhhhhrhhrrrhhrhhhhhhhhhhhhhhhh",
   "hhhhhhr,\"h,\"hhh\"hhhrrhrhhhhhrhhhhhrrhrrrhhhrhhhhhhhhhhhhhhhh",
   "hhhhhhr\"\"hhhhhh,rrhrhhrhhhhrrhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhh",
@@ -36,7 +36,7 @@
   "hrrhhrhhrrrrrrrrrhrrhrrhrrrrrhhrhrhhhhrrrrr\"hhhhhrrrhrrhhrhh",
   "hrhhrrhhrhhhhhrrrrhrrhrrhrrDrrhrrrrhhhhhrrrr,hhhhhhrrrrrhrrh",
   "hrhrrhhrrhhhhhrhhrhhrrrrrrrrrrrr3hrrrrrrhrrr\"hhhhhhhhrrrrrrh",
-  "hrrrh\"rrhhhrhhrhhrrhhrhhhhhhrrrrhhhhhhhrrrrh\",hhhhhhh\",rrrhh",
+  "hrrrh\"rrhhhrhhrhhrrhhrhDhhhhrrrrhhhhhhhrrrrh\",hhhhhhh\",rrrhh",
   "hrhh\"rrrrhrrhrrhhhrrhrrrhhhhhrhrrhhhhhhhhhh\",\"\"hhhhh\",\"\",rrh",
   "hr\"hrrhhrrrhrrhhhhhrrrhrrhhhhhhhrhhhhhhhhhhh\"\",hhhh\",\"\",\"\",h",
   "hrhrrrrhhrrrrhhhhhhhrrhhrrhhhhhhrrrrrrYhhhhhh,\"\"hhh,\"\",\"\",\"h",
@@ -1097,6 +1097,12 @@
    "name": "north up Bank Street, home to your neighbourhood"
   },
   {
+   "x": 28,
+   "y": 0,
+   "to": "whau_valley",
+   "name": "north up Hatea Drive and Kamo Road to Whau Valley and Percy Street"
+  },
+  {
    "x": 18,
    "y": 19,
    "to": "cafe",
@@ -1113,6 +1119,12 @@
    "y": 25,
    "to": "clinic",
    "name": "the ManaMon Clinic, Cameron Street"
+  },
+  {
+   "x": 23,
+   "y": 27,
+   "to": "nurses",
+   "name": "the district nurses and the sleep clinic, Commerce Street"
   },
   {
    "x": 1,

@@ -3,7 +3,7 @@
 import Foundation
 
 public enum PType: String, Codable, CaseIterable {
-    case plain, bush, water, volcanic, stone, earth, sky, song, night, frost, critter, storm, ancient, steam
+    case plain, bush, water, volcanic, stone, earth, sky, song, night, frost, critter, storm, ancient, steam, encouraging
     public var name: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
 }
 
@@ -24,6 +24,8 @@ public enum TypeChart {
         .storm: ([.water, .sky, .steam], [.storm, .stone, .bush], [.earth]),
         .ancient: ([.ancient, .stone, .plain], [.song, .frost], []),
         .steam: ([.frost, .stone, .bush, .ancient], [.water, .steam, .volcanic], []),
+        // 1.2.0: kind words cut through gloom, old grudges and bad moods, but can't shift a stubborn rock or another cheerleader.
+        .encouraging: ([.night, .ancient, .storm], [.stone, .encouraging], []),
     ]
 
     public static func single(_ atk: PType, _ def: PType) -> Double {
