@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // ManaMon 3: Aotearoa 1.3.0: every shop and building. tools/buildings.py and tools/specials.py write the interiors
-// and entrances to data/interiors/*.json (shared with the Android port); tools/maps.py embeds them in InteriorData.
+// and entrances to data/interiors/*.json (shared with the Android port); tools/maps.py copies them into InteriorFiles (bundled resources).
 // Building names and positions: (c) OpenStreetMap contributors, ODbL 1.0. Layouts, people and lines are invented.
 import Foundation
 
@@ -49,7 +49,7 @@ enum Interiors {
     /// Adds every interior map and every building entrance to the world.
     static func build(_ m: inout [String: GameMap]) {
         var entrances: [[String: Any]] = []
-        for text in InteriorData.files {
+        for text in InteriorData.files() {
             guard let data = text.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { continue }
             for mo in (o["maps"] as? [[String: Any]]) ?? [] {
                 guard let id = mo["id"] as? String, let rows = mo["rows"] as? [String] else { continue }
@@ -86,5 +86,19 @@ enum Interiors {
             map.entrances[P(x, y)] = Entrance(p: P(x, y), to: to, index: (e["index"] as? NSNumber)?.intValue ?? 0, front: front,
                                               name: (e["what"] as? String) ?? (e["name"] as? String ?? "a building"))
         }
+    }
+}
+
+
+/// The interiors JSON files bundled with ManaCore (Core/Sources/ManaCore/InteriorFiles, written by tools/maps.py).
+enum InteriorData {
+    static func files() -> [String] {
+        let fm = FileManager.default
+        var urls: [URL] = []
+        if let dir = Bundle.module.url(forResource: "InteriorFiles", withExtension: nil),
+           let list = try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) {
+            urls = list.filter { $0.pathExtension == "json" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
+        }
+        return urls.compactMap { try? String(contentsOf: $0, encoding: .utf8) }
     }
 }
