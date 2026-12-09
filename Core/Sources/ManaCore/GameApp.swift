@@ -6,7 +6,7 @@ import Foundation
 
 public let APP_TITLE = "ManaMon 3: Aotearoa"
 public let APP_VERSION = "1.2.1"
-public let APP_BUILD = 4
+public let APP_BUILD = 5
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {

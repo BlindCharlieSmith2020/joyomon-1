@@ -29,8 +29,13 @@ final class SoundManager {
     }
 
     /// Load all sounds. Returns what to say if something went wrong (nil when all is well).
+    /// Old copies of the built-in sounds left in the Sounds folder by an earlier version (sideloading keeps it).
+    private(set) var movedOldCopies = 0
+
     func load() -> String? {
         prepareFolder()
+        let moved = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
+        if moved.ran { movedOldCopies = moved.moved.count }
         let idx = SoundCatalog.index(folders: SoundCatalog.packDirs(root: root, pack: pack))
         var urls = [String: URL]()
         overridden = 0
@@ -62,8 +67,11 @@ final class SoundManager {
     }
 
     func describe(_ key: String) -> String {
-        if let u = custom[key] { return "Your sound: \(u.lastPathComponent)." }
-        return "Built-in sound."
+        guard let u = custom[key] else { return "Built-in sound: the CC0 sound pack that came with the game." }
+        let folder = u.deletingLastPathComponent()
+        if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
+        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent). Delete it from Sounds, Default to hear the built-in CC0 sound." }
+        return "From the sound pack \(folder.lastPathComponent): \(u.lastPathComponent)."
     }
 
     func packs() -> [String] { SoundCatalog.listPacks(root: root) }

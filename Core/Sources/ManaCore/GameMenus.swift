@@ -558,7 +558,7 @@ extension GameApp {
         let items = SoundCatalog.rows.map { row in
             MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
         }
-        return menu("Preview sounds", items, intro: "Enter plays a sound and says whether it's yours or built-in.")
+        return menu("Preview sounds", items, intro: "Enter plays a sound and says where it comes from: the built-in CC0 sound pack, your Sounds folder, the Default export, or a sound pack.")
     }
 }
 

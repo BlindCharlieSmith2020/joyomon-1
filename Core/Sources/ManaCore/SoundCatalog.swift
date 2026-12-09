@@ -37,7 +37,7 @@ public enum SoundCatalog {
         var seen: Set<String> = ["default"]
         let entries = (try? fm.contentsOfDirectory(atPath: root.path)) ?? []
         for name in entries.sorted(by: { $0.lowercased() < $1.lowercased() }) {
-            if name.hasPrefix(".") || name.lowercased() == "default" { continue }
+            if name.hasPrefix(".") || name.lowercased() == "default" || name == SoundMigration.backupFolderName { continue }
             var isDir: ObjCBool = false
             if fm.fileExists(atPath: root.appendingPathComponent(name).path, isDirectory: &isDir), isDir.boolValue, !seen.contains(name.lowercased()) {
                 seen.insert(name.lowercased())

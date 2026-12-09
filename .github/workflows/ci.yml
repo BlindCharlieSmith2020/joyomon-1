@@ -34,19 +34,26 @@ jobs:
           test -f "$APP/Sounds/call_tui.wav"
           test -f "$APP/Sounds/mus_title.m4a"
           plutil -p "$APP/Info.plist" | grep -E "UIFileSharingEnabled|LSSupportsOpeningDocumentsInPlace|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion|UIDeviceFamily"
+      - name: Check the bundled sounds are the CC0 pack
+        run: |
+          APP=xcbuild/Build/Products/Release-iphoneos/ManaMon3.app
+          (cd "$APP/Sounds" && shasum -a 256 -c "$GITHUB_WORKSPACE/tools/cc0_sounds.sha256" | grep -vc ': OK$' || true) > /tmp/bad.txt
+          (cd "$APP/Sounds" && shasum -a 256 -c "$GITHUB_WORKSPACE/tools/cc0_sounds.sha256") | grep -c ': OK$'
+          test "$(cat /tmp/bad.txt)" = "0"
+          plutil -p "$APP/Info.plist" | grep CFBundleVersion
       - name: Package IPA
         run: |
           mkdir -p ipa/Payload
           cp -R xcbuild/Build/Products/Release-iphoneos/ManaMon3.app ipa/Payload/
-          (cd ipa && zip -qry ../ManaMon3-Aotearoa-1.2.1-unsigned.ipa Payload)
-          shasum -a 256 ManaMon3-Aotearoa-1.2.1-unsigned.ipa | tee ManaMon3-Aotearoa-1.2.1-unsigned.ipa.sha256
-          ls -l ManaMon3-Aotearoa-1.2.1-unsigned.ipa
+          (cd ipa && zip -qry ../ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa Payload)
+          shasum -a 256 ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa | tee ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa.sha256
+          ls -l ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: ManaMon3-ipa
           path: |
-            ManaMon3-Aotearoa-1.2.1-unsigned.ipa
-            ManaMon3-Aotearoa-1.2.1-unsigned.ipa.sha256
+            ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa
+            ManaMon3-Aotearoa-1.2.1-build5-unsigned.ipa.sha256
       - uses: actions/upload-artifact@v4
         if: always()
         with:

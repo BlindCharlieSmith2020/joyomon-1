@@ -39,3 +39,9 @@
 - Replaced all 310 built-in sounds and music tracks in Resources/Sounds with the CC0 pack (253 WAV, 57 m4a, mono 22.05 kHz). Names, extensions and formats are unchanged.
 - Added Resources/Sounds/credits.csv and Resources/CC0 sound pack README.txt. About and end credits mention: "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt."
 - Credits.csv is inside the bundled Sounds folder. It is never loaded as a sound because the game only looks up known sound keys.
+
+## Version 1.2.1 (build 5), 9 Dec 2026
+- Cause of "old audio after installing 1.2.1": the app itself was fine (the IPA's Sounds are the CC0 pack). Files in the iPad's own Sounds folder (Documents, kept when installing over an older version), including the Default subfolder made by "Export default sounds", replace the built-in sounds. Old exported copies therefore kept playing.
+- Fix: on launch, exact copies of the pre-CC0 built-in sounds (SHA-256 list in OldSoundHashes.swift) in Sounds, Sounds/Default and sound packs are moved to "Sounds/Old built-in sounds (before CC0)". Done once per built-in sound version (marker .builtin-sounds-version). Your own sounds are untouched. The backup folder is not offered as a sound pack.
+- Settings > Preview sounds now says where each sound comes from (built-in CC0, Sounds folder, Default export, or a named pack).
+- CI checks the built app's Sounds against tools/cc0_sounds.sha256.

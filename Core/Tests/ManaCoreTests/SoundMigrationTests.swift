@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// 1.2.1 build 5: old exported copies of the built-in sounds must not hide the CC0 pack.
+import XCTest
+@testable import ManaCore
+
+final class SoundMigrationTests: XCTestCase {
+    func tempDir() -> URL {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("mm3-snd-\(UUID().uuidString)", isDirectory: true)
+        try! FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
+        return u
+    }
+
+    func oldFile(_ name: String) -> Data {
+        // Any bytes are fine for the test if we put the matching hash in... we can't, so use the real old files from git? Use repository backup if present.
+        let backup = URL(fileURLWithPath: "/workspace/manamon3-work/sounds-before-cc0/\(name)")
+        return (try? Data(contentsOf: backup)) ?? Data()
+    }
+
+    func testSHA256MatchesKnownAnswers() {
+        XCTAssertEqual(SHA256Hex.of(Data("abc".utf8)), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        XCTAssertEqual(SHA256Hex.of(Data()), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        #if canImport(CryptoKit)
+        // nothing extra
+        #endif
+        XCTAssertEqual(PureSHA256.hex(Array("abc".utf8)), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    func testOldCopiesAreMovedAndOwnSoundsKept() throws {
+        let root = tempDir()
+        let fm = FileManager.default
+        let def = root.appendingPathComponent("Default", isDirectory: true)
+        let pack = root.appendingPathComponent("My pack", isDirectory: true)
+        try fm.createDirectory(at: def, withIntermediateDirectories: true)
+        try fm.createDirectory(at: pack, withIntermediateDirectories: true)
+        let old = oldFile("menu_select.wav")
+        try XCTSkipIf(old.isEmpty, "old sound backup not on this machine")
+        XCTAssertEqual(SHA256Hex.of(old), OldSoundHashes.byFile["menu_select.wav"])
+        // old copies: in Sounds, in Default, in a pack
+        try old.write(to: root.appendingPathComponent("menu_select.wav"))
+        try old.write(to: def.appendingPathComponent("menu_select.wav"))
+        try oldFile("mus_title.m4a").write(to: pack.appendingPathComponent("mus_title.m4a"))
+        // Charlie's own sound with the same name in another slot, and a changed file
+        try Data("my own sound".utf8).write(to: root.appendingPathComponent("menu_move.wav"))
+        let r = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
+        XCTAssertTrue(r.ran)
+        XCTAssertEqual(Set(r.moved), ["menu_select.wav", "Default/menu_select.wav", "My pack/mus_title.m4a"])
+        XCTAssertFalse(fm.fileExists(atPath: root.appendingPathComponent("menu_select.wav").path))
+        XCTAssertFalse(fm.fileExists(atPath: def.appendingPathComponent("menu_select.wav").path))
+        XCTAssertTrue(fm.fileExists(atPath: root.appendingPathComponent("menu_move.wav").path))
+        let backup = root.appendingPathComponent(SoundMigration.backupFolderName)
+        XCTAssertTrue(fm.fileExists(atPath: backup.appendingPathComponent("menu_select.wav").path))
+        XCTAssertTrue(fm.fileExists(atPath: backup.appendingPathComponent("Default/menu_select.wav").path))
+        // Runs once: a second run does nothing, even if an old copy is put back on purpose.
+        try old.write(to: root.appendingPathComponent("menu_select.wav"))
+        let again = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
+        XCTAssertFalse(again.ran)
+        XCTAssertTrue(fm.fileExists(atPath: root.appendingPathComponent("menu_select.wav").path))
+    }
+
+    func testBundledSoundsAreTheCC0Pack() throws {
+        // Every bundled sound in the repo differs from the old built-in one.
+        let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Sounds")
+        var checked = 0
+        for (name, oldHash) in OldSoundHashes.byFile {
+            guard let data = try? Data(contentsOf: dir.appendingPathComponent(name)) else { XCTFail("missing \(name)"); continue }
+            XCTAssertNotEqual(SHA256Hex.of(data), oldHash, "\(name) is still the old built-in sound")
+            checked += 1
+        }
+        XCTAssertEqual(checked, 310)
+    }
+}
