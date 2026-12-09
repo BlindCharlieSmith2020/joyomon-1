@@ -1,0 +1,1024 @@
+{
+ "id": "tikipunga",
+ "name": "Kamo Road and Tikipunga",
+ "width": 64,
+ "height": 37,
+ "metresPerSquare": 40,
+ "center": [
+  -35.6905,
+  174.3225
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrrhhhhhrrhhhhhrrYhhrrrrYrhhrrrYhhh",
+  "hhhhhhhhh\",hhhhhhhhhhhhhhhhrrrhhhhhhhhrrhhhhhrrrrrhhrrrrhrrrhhhh",
+  "hhhhhhhhh,\"hhhhhhhhhhhhhhhhrrrrhhhhhhhhrhhhhrrrhhhhrrrhrrrrrYhhh",
+  "hrhhhhhhhhhhhhhhhhhhhhhhhhhYhhrhhhhhhhhrrhhrrhrrhhrrhrrhrrrrhhhh",
+  "hrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhhYhhhrrrrrrhrrhhrhhrhrrrYhhhh",
+  "hhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhrhhYYrrhhrhhrrhrrhrrhrrhhhhh",
+  "hhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhrhrrhrrrrYhrrhhrrhhhhrhYrYhhhh",
+  "hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrrYYrhhhrhhhrrhhhrrhrhhhhh",
+  "hhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhrrhhYrhhhrrrhhrrh,hrrrhhhhh",
+  "hhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrh\"hYrhhhrhrrhhrrh\"hrhhhhhh",
+  "h,\"hhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhh\"\"hhrhhhrhhrhhhrrhhrhhhhhh",
+  "h\"hhhhhrhhhhhhhhhhhhhhhhhhhYhhhhhrrrhhrrhhrhhrrhhrhhhhrrhrhhhhhh",
+  "hhhhhhhrrhhhhhhhhhhhhhrrrrrrhhhrrrrrrrrhhhrrrrrhhrhhrhhrrrrhhhhh",
+  "hhhhhhhhrhhhhhhhhhhhhrrhhhhrrrrrhrrrrrhhhhrYhhrhhrhhrrhrrrrrhhhh",
+  "hhhhhhhhrhhhhhhhhhhhrrhhhhhhhhhhhhhrhrrrhhrYhhrrhrhhhrrrrhhhhrrh",
+  "hhhhhhhhrhhhhhhhhhhrrhhhhhhhhhhhhhhrhrrhhhrhhrrrhrhhhrhhrrhhrrhh",
+  "hhhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhhrrhhrhhhhrhrhhhrhhhrrrrhhh",
+  "hhhhhhhrrhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhrh2rrhhhhhhhhhh",
+  "hhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhrhhhhhrhhhrrrrrrrrhhhhhhhhhh",
+  "hhhrrhhrrhhhhhhhhrhrrrrrrrrrhhhhhhhhrrhhhYrrrrrhhrhhhrhhhhhhhhhh",
+  "hhrrhhhhrhhhhhhhrrrrhrhhrhhrrrrrhhhhhrrhhhrh\"hrhhrhhhrhhhhhhhhhh",
+  "hrrhhhhhrhhhhhhhrhrhhrhhrhhhhhhrhhrhhhrrhhrh,hrhhrhhhrrhhhhhhhhh",
+  "hhrrrhhhrrhhhhhrrrrhhrhhrhhrrrrrhhrrhrrrhhrh\"hrhhrrrhhrhhhhhhhhh",
+  "hhrrrrYhrrhhhhrrrrhhrrrrrhhrhhhrhhhrrr\"rrrrrhhrhhrhrhhrhhhhhhhhh",
+  "hhrrhrr1hrhhrrrhrhhhhhhhrhhrhhhrhhhhhr,hrrhrrrrhhrhrrhrrhhhhhhhh",
+  "hhrhhhrhhrrrrhhrrrrhhhhhY,\"rrrrrrhhhhrrhrrhhrrhhhrhhrhhrhhhhhhhh",
+  "hhhhhhrhhhrhrrrrhhrrrrr\",\"\"hhhhhrhhhhhhhrhhhhrhhhrhhrhhrhhhhhhhh",
+  "hhhhhhrhhhrrrhhrhhrhhhrh\"\"hhhhhhrrhhhhhrrhhhhrrhhrhhrrhrhhhhhhhh",
+  "hhhhhhrrYhhrrhhrhhrhhhrhhhhhhhhrrrhhhhhrhhhhhhrhhh\"\"hrhrhhhhhhhh",
+  "hhhhhhhrhhhrrhhrrhhhhhrrrhhYhhhhhrhhhhhrhhhrhrrrh\"\",hrrrhhhhhhhh",
+  "hhhhhhhrhhhrrrhhrhhhrrrhrrrrrhhhrrhhhhhrhhhrrrhrrhhYrrhhhhhhhhhh",
+  "hhhhhhYrrhhhrrrhhhhrrrrhhrhhrrrrrhhhhhhrhhhhhrhhrhhrrhhhhhhhhhhh",
+  "hhhhhhhhrhhhhrrhYhhhhhrhhrhhrhhrrhhhhhhrhhhhhrrhrrrrhhhhhhhhhhhh",
+  "hhhhhhhhrrrrhrrrrhhhhhrhhrhhrhhhhhhhhhhrrhhhhrrhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhrhhrrrhhrrrrhhhhhrhhhhhhhhhhhhhhrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Te Rauponga",
+  "Kiripaka Road",
+  "Puna Rere Drive",
+  "Kamo Road",
+  "Spedding Road",
+  "Corks Road",
+  "Paramount Parade",
+  "William Jones Drive",
+  "Boundary Road",
+  "Denby Crescent",
+  "Heretaunga Street",
+  "Takahe Street",
+  "Hinau Street",
+  "Beazley Crescent",
+  "Otuhiwai Crescent",
+  "Jack Street",
+  "Tapper Crescent",
+  "Meadow Park Crescent",
+  "Taraire Crescent",
+  "Awa Glade Lane",
+  "Briden Drive",
+  "Korau Road",
+  "Matai Street",
+  "McKinnon Crescent",
+  "Erin Street",
+  "Maire Street",
+  "Amy Kate Street",
+  "Houhere Place",
+  "Abba Lane",
+  "Kentia Lane",
+  "Avon Street",
+  "Cobham Place",
+  "Holmes Avenue",
+  "Miro Street",
+  "Rerewai Place",
+  "Tania Place",
+  "Walker Crescent",
+  "Adams Place",
+  "Aratiatia Place",
+  "Belmont Avenue",
+  "Brake Avenue",
+  "Garden Place",
+  "Haruru Place",
+  "Wanaka Street",
+  "Eileen Stephens Place",
+  "Jeeves Place",
+  "Okere Place",
+  "Rata Place",
+  "Raupo Place",
+  "Rimu Place",
+  "Rolling Stone Rise",
+  "Te Hononga Street",
+  "Wessex Street",
+  "Maryland Place",
+  "Mathew Place",
+  "Par Lane",
+  "Pompallier Place",
+  "Rishworth Place",
+  "Tawa Place",
+  "Thompson Place",
+  "Papa Totara Loop"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "................................................................",
+  "..........................YYHHHH.....66.....55...1111.C..K88....",
+  "...........................YT9........66.....51111..hhCC.KK8....",
+  "...........................TT99........6....111....DDh.CCGG8....",
+  ".0............................9........66..11.aa..DD.hh.yG88....",
+  ".00...........................99R.......6611ee.aa..F..h.yy8.....",
+  "..00...........................9R...z....11..e..aa.FF.hh.y8.....",
+  "...00..........................99.V.zz.4411..ee..aa....h..8.....",
+  "....00..........................99V..z44..1...e...aa...hh.8.....",
+  ".....00..........................9...44...1...egg..aa...h88.....",
+  "......00.........................99444....1...e.gg..aa...8......",
+  ".......0..........................24......1...e..g...aa..8......",
+  ".......0.........................229..vv..1..ee..g....aa.8......",
+  ".......00.............222222...222s99vv...1eeeo..g..Q..aa8J.....",
+  "........0............22....22222.Oss99....1...o..g..QQ.888JJ....",
+  "........0...........22.............s.9SS..1...oo.g...888j....jj.",
+  "........0..........22..............s.99...1..XXo.g...8..jj..jj..",
+  "........0.........22..................99..1....o.g...8...jjjj...",
+  ".......00.........2....................9991....o.g..88..........",
+  ".......0.........22.................k.....1...llldll88..........",
+  "...BB..00........2.777777777........kk....1llll..d...8..........",
+  "..BB....0.......2277.i..i..77777.....kk...1...p..d...8..........",
+  ".33.....0.......2.7..i..i......7..q...kk..1...p..d...88.........",
+  "..333...00.....2277..i..i..nnnn7..qq.qqk..1...p..ddd..8.........",
+  "..tt33..00....2277..iiiii..n...7...qqq.kk11c..p..u.d..8.........",
+  "..tt.33..0..222.7.......i..n...7.....I..k1.ccpp..u.dd.8b........",
+  "..t...3..0022..77mm........nnnn77....II.11..cc...u..d..b........",
+  "......3...0.xxx7..mmmmm.........7.......1....c...u..d..b........",
+  "......3...00f..7..U...m.........77.....11....cc..u..dd.b........",
+  "......33...0f..7..U...m........NN7.....1......c......d.b........",
+  ".......3...00..77.....777........7.....1...M.rcc.....bbb........",
+  ".......3...00f..7...777.77777...77.....1...MMr.cc...bb..........",
+  ".......33...00f....77EE..w..77777......1.....r..c..bb...........",
+  "........3....0f.......E..w..L..WW......1.....rr.cbbb............",
+  "........3AAA.0fff.....E..w..L..........11....rr.bb..............",
+  "........3..AA0..ffff.....w..............1.......b...............",
+  "................................................................"
+ ],
+ "corners": [
+  [
+   28,
+   1,
+   43,
+   60
+  ],
+  [
+   52,
+   1,
+   1,
+   17
+  ],
+  [
+   58,
+   1,
+   8,
+   46
+  ],
+  [
+   29,
+   2,
+   9,
+   43
+  ],
+  [
+   45,
+   3,
+   1,
+   5
+  ],
+  [
+   46,
+   3,
+   1,
+   10
+  ],
+  [
+   53,
+   3,
+   17,
+   39
+  ],
+  [
+   43,
+   4,
+   1,
+   14
+  ],
+  [
+   44,
+   4,
+   1,
+   14
+  ],
+  [
+   50,
+   4,
+   39,
+   41
+  ],
+  [
+   51,
+   4,
+   39,
+   41
+  ],
+  [
+   58,
+   4,
+   8,
+   42
+  ],
+  [
+   59,
+   4,
+   8,
+   42
+  ],
+  [
+   31,
+   6,
+   9,
+   53
+  ],
+  [
+   41,
+   6,
+   1,
+   4
+  ],
+  [
+   58,
+   6,
+   8,
+   34
+  ],
+  [
+   41,
+   7,
+   1,
+   4
+  ],
+  [
+   58,
+   7,
+   8,
+   34
+  ],
+  [
+   33,
+   8,
+   9,
+   57
+  ],
+  [
+   38,
+   8,
+   4,
+   35
+  ],
+  [
+   38,
+   9,
+   4,
+   35
+  ],
+  [
+   46,
+   9,
+   14,
+   16
+  ],
+  [
+   57,
+   9,
+   8,
+   17
+  ],
+  [
+   46,
+   10,
+   14,
+   16
+  ],
+  [
+   34,
+   11,
+   2,
+   9
+  ],
+  [
+   35,
+   11,
+   4,
+   9
+  ],
+  [
+   33,
+   12,
+   2,
+   28
+  ],
+  [
+   34,
+   12,
+   2,
+   28
+  ],
+  [
+   45,
+   12,
+   14,
+   24
+  ],
+  [
+   32,
+   13,
+   2,
+   50
+  ],
+  [
+   33,
+   13,
+   2,
+   50
+  ],
+  [
+   42,
+   13,
+   1,
+   14
+  ],
+  [
+   45,
+   13,
+   14,
+   24
+  ],
+  [
+   57,
+   13,
+   8,
+   10
+  ],
+  [
+   34,
+   14,
+   28,
+   50
+  ],
+  [
+   36,
+   14,
+   9,
+   31
+  ],
+  [
+   37,
+   14,
+   9,
+   31
+  ],
+  [
+   56,
+   14,
+   8,
+   19
+  ],
+  [
+   57,
+   14,
+   8,
+   10
+  ],
+  [
+   53,
+   15,
+   8,
+   52
+  ],
+  [
+   38,
+   16,
+   9,
+   54
+  ],
+  [
+   47,
+   16,
+   24,
+   59
+  ],
+  [
+   42,
+   18,
+   1,
+   9
+  ],
+  [
+   46,
+   19,
+   21,
+   25
+  ],
+  [
+   47,
+   19,
+   21,
+   24
+  ],
+  [
+   49,
+   19,
+   13,
+   16
+  ],
+  [
+   52,
+   19,
+   8,
+   21
+  ],
+  [
+   17,
+   20,
+   2,
+   51
+  ],
+  [
+   21,
+   20,
+   7,
+   18
+  ],
+  [
+   24,
+   20,
+   7,
+   18
+  ],
+  [
+   42,
+   20,
+   1,
+   21
+  ],
+  [
+   46,
+   20,
+   21,
+   25
+  ],
+  [
+   17,
+   21,
+   2,
+   51
+  ],
+  [
+   18,
+   21,
+   7,
+   51
+  ],
+  [
+   19,
+   21,
+   7,
+   51
+  ],
+  [
+   2,
+   22,
+   3,
+   37
+  ],
+  [
+   3,
+   23,
+   3,
+   29
+  ],
+  [
+   4,
+   23,
+   3,
+   29
+  ],
+  [
+   31,
+   23,
+   7,
+   23
+  ],
+  [
+   39,
+   23,
+   20,
+   26
+  ],
+  [
+   49,
+   23,
+   13,
+   30
+  ],
+  [
+   37,
+   24,
+   26,
+   44
+  ],
+  [
+   42,
+   24,
+   1,
+   12
+  ],
+  [
+   16,
+   25,
+   7,
+   22
+  ],
+  [
+   41,
+   25,
+   1,
+   20
+  ],
+  [
+   54,
+   25,
+   8,
+   11
+  ],
+  [
+   10,
+   26,
+   0,
+   2
+  ],
+  [
+   16,
+   26,
+   7,
+   22
+  ],
+  [
+   31,
+   26,
+   7,
+   23
+  ],
+  [
+   44,
+   26,
+   12,
+   25
+  ],
+  [
+   45,
+   26,
+   12,
+   25
+  ],
+  [
+   10,
+   27,
+   0,
+   2
+  ],
+  [
+   15,
+   27,
+   7,
+   33
+  ],
+  [
+   18,
+   27,
+   22,
+   56
+  ],
+  [
+   11,
+   28,
+   0,
+   15
+  ],
+  [
+   12,
+   28,
+   15,
+   33
+  ],
+  [
+   33,
+   28,
+   7,
+   49
+  ],
+  [
+   33,
+   29,
+   7,
+   49
+  ],
+  [
+   46,
+   29,
+   12,
+   27
+  ],
+  [
+   12,
+   30,
+   0,
+   15
+  ],
+  [
+   22,
+   30,
+   7,
+   22
+  ],
+  [
+   46,
+   30,
+   12,
+   27
+  ],
+  [
+   53,
+   30,
+   11,
+   13
+  ],
+  [
+   54,
+   30,
+   11,
+   13
+  ],
+  [
+   12,
+   31,
+   0,
+   15
+  ],
+  [
+   21,
+   31,
+   7,
+   40
+  ],
+  [
+   25,
+   31,
+   7,
+   32
+  ],
+  [
+   26,
+   31,
+   7,
+   32
+  ],
+  [
+   45,
+   31,
+   27,
+   48
+  ],
+  [
+   13,
+   32,
+   0,
+   15
+  ],
+  [
+   28,
+   32,
+   7,
+   47
+  ],
+  [
+   29,
+   32,
+   7,
+   47
+  ],
+  [
+   31,
+   32,
+   7,
+   58
+  ],
+  [
+   49,
+   33,
+   11,
+   12
+  ],
+  [
+   8,
+   34,
+   3,
+   36
+  ],
+  [
+   49,
+   34,
+   11,
+   12
+  ]
+ ],
+ "places": [
+  {
+   "x": 8,
+   "y": 29,
+   "name": "Puriri Court Rest Home and Hospital",
+   "what": "Puriri Court Rest Home and Hospital, a hospital, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 60,
+   "y": 1,
+   "name": "Hatea River Walk",
+   "what": "Hatea River Walk, a visitor centre, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 60,
+   "y": 3,
+   "name": "Hātea - journey of our awa",
+   "what": "Hātea - journey of our awa, a visitor centre, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 51,
+   "y": 31,
+   "name": "Beazley Park",
+   "what": "Beazley Park, a park, on Takahe Street"
+  },
+  {
+   "x": 59,
+   "y": 5,
+   "name": "Nikkalas John Morgan",
+   "what": "Nikkalas John Morgan, a historic place, on Boundary Road"
+  },
+  {
+   "x": 24,
+   "y": 26,
+   "name": "Otangarei Central Reserve",
+   "what": "Otangarei Central Reserve, a park, on Taraire Crescent"
+  },
+  {
+   "x": 27,
+   "y": 4,
+   "name": "Summmerset Mount Denby",
+   "what": "Summmerset Mount Denby, a community service, on Par Lane",
+   "enter": true
+  },
+  {
+   "x": 59,
+   "y": 7,
+   "name": "The Falls Estate",
+   "what": "The Falls Estate, a community service, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 6,
+   "y": 32,
+   "name": "Blind Low Vision NZ, 277 Kamo Road",
+   "what": "Blind Low Vision NZ, the Whangārei office at 277 Kamo Road, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 57,
+   "y": 7,
+   "name": "Forget Me Not Adult Day Centre, 119 Boundary Road",
+   "what": "Forget Me Not Adult Day Centre, 119 Boundary Road. Up the driveway and over the speed bump, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 30,
+   "name": "Te Kura o Otangarei",
+   "what": "Te Kura o Otangarei, a school, on William Jones Drive",
+   "enter": true
+  },
+  {
+   "x": 36,
+   "y": 5,
+   "name": "Tikipunga Primary School",
+   "what": "Tikipunga Primary School, a school, on Tania Place",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 14,
+   "name": "Seventh-Day Adventist Church Tikipunga Company",
+   "what": "Seventh-Day Adventist Church Tikipunga Company, a church, on Otuhiwai Crescent",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 9,
+   "name": "Te Whareora o Tikipunga and 1 more",
+   "what": "a building with 2 businesses: Te Whareora o Tikipunga and The Bottle-O, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 15,
+   "name": "Trinity Church / Whangarei Uniting Trinity",
+   "what": "Trinity Church / Whangarei Uniting Trinity, a church, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 6,
+   "y": 24,
+   "name": "Kingswood Manor Motel",
+   "what": "Kingswood Manor Motel, a motel, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 10,
+   "name": "Unichem",
+   "what": "Unichem, a pharmacy, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 8,
+   "name": "Banh Mi House and 6 more",
+   "what": "a building with 7 businesses: Banh Mi House, The Baker's Crust Tikipunga, TikiSushi and 4 more, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 40,
+   "y": 8,
+   "name": "De Bauchery",
+   "what": "De Bauchery, a butcher, on Spedding Road",
+   "enter": true
+  },
+  {
+   "x": 40,
+   "y": 6,
+   "name": "Denby Dairy",
+   "what": "Denby Dairy, a dairy, on Spedding Road",
+   "enter": true
+  },
+  {
+   "x": 39,
+   "y": 6,
+   "name": "Diamond Takeaways",
+   "what": "Diamond Takeaways, a takeaway shop, on Spedding Road",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 20,
+   "name": "Educare Tikipunga",
+   "what": "Educare Tikipunga, a kindergarten, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 53,
+   "y": 1,
+   "name": "Meadowpark Store",
+   "what": "Meadowpark Store, a dairy, on Meadow Park Crescent",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 7,
+   "name": "Black Scissor Barber",
+   "what": "Black Scissor Barber, a hairdresser, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 1,
+   "name": "Mobil",
+   "what": "Mobil, a petrol station, on Kiripaka Road",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 33,
+   "name": "Cairnfield House",
+   "what": "Cairnfield House, a building, on Jack Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "name": "Summmerset Mount Denby",
+   "what": "Summmerset Mount Denby, a community service, on Puna Rere Drive",
+   "enter": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 36,
+   "to": "whau_valley",
+   "name": "south down Kamo Road to Whau Valley and the city"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrrhhhhhrrhhhhhrrhhhrrrrhrhhrrrYhhh",
+  "hhhhhhhhh\",hhhhhhhhhhhhhhhhrrrhhhhhhhhrrhhhhhrrrrrhhrrrrhrrrhhhh",
+  "hhhhhhhhh,\"hhhhhhhhhhhhhhhhrrrrhhhhhhhhrhhhhrrrhhhhrrrhrrrrrYhhh",
+  "hrhhhhhhhhhhhhhhhhhhhhhhhhhYhhrhhhhhhhhrrhhrrhrrhhrrhrrhrrrrhhhh",
+  "hrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhhhhhhrrrrrrhrrhhrhhrhrrrYhhhh",
+  "hhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhrhhhhrrhhrhhrrhrrhrrhrrhhhhh",
+  "hhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhrhrrhrrrrhhrrhhrrhhhhrhhrYhhhh",
+  "hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrrhhrhhhrhhhrrhhhrrhrhhhhh",
+  "hhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhrrhhhrhhhrrrhhrrh,hrrrhhhhh",
+  "hhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrh\"hhrhhhrhrrhhrrh\"hrhhhhhh",
+  "h,\"hhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhh\"\"hhrhhhrhhrhhhrrhhrhhhhhh",
+  "h\"hhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrhhrhhrrhhrhhhhrrhrhhhhhh",
+  "hhhhhhhrrhhhhhhhhhhhhhrrrrrrhhhrrrrrrrrhhhrrrrrhhrhhrhhrrrrhhhhh",
+  "hhhhhhhhrhhhhhhhhhhhhrrhhhhrrrrrhrrrrrhhhhrhhhrhhrhhrrhrrrrrhhhh",
+  "hhhhhhhhrhhhhhhhhhhhrrhhhhhhhhhhhhhrhrrrhhrhhhrrhrhhhrrrrhhhhrrh",
+  "hhhhhhhhrhhhhhhhhhhrrhhhhhhhhhhhhhhrhrrhhhrhhrrrhrhhhrhhrrhhrrhh",
+  "hhhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhhrrhhrhhhhrhrhhhrhhhrrrrhhh",
+  "hhhhhhhrrhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhrh2rrhhhhhhhhhh",
+  "hhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhrhhhhhrhhhrrrrrrrrhhhhhhhhhh",
+  "hhhrrhhrrhhhhhhhhrhrrrrrrrrrhhhhhhhhrrhhhhrrrrrhhrhhhrhhhhhhhhhh",
+  "hhrrhhhhrhhhhhhhrrrrhrhhrhhrrrrrhhhhhrrhhhrh\"hrhhrhhhrhhhhhhhhhh",
+  "hrrhhhhhrhhhhhhhrhrhhrhhrhhhhhhrhhrhhhrrhhrh,hrhhrhhhrrhhhhhhhhh",
+  "hhrrrhhhrrhhhhhrrrrhhrhhrhhrrrrrhhrrhrrrhhrh\"hrhhrrrhhrhhhhhhhhh",
+  "hhrrrrhhrrhhhhrrrrhhrrrrrhhrhhhrhhhrrr\"rrrrrhhrhhrhrhhrhhhhhhhhh",
+  "hhrrhrr1hrhhrrrhrhhhhhhhrhhrhhhrhhhhhr,hrrhrrrrhhrhrrhrrhhhhhhhh",
+  "hhrhhhrhhrrrrhhrrrrhhhhhY,\"rrrrrrhhhhrrhrrhhrrhhhrhhrhhrhhhhhhhh",
+  "hhhhhhrhhhrhrrrrhhrrrrr\",\"\"hhhhhrhhhhhhhrhhhhrhhhrhhrhhrhhhhhhhh",
+  "hhhhhhrhhhrrrhhrhhrhhhrh\"\"hhhhhhrrhhhhhrrhhhhrrhhrhhrrhrhhhhhhhh",
+  "hhhhhhrrYhhrrhhrhhrhhhrhhhhhhhhrrrhhhhhrhhhhhhrhhh\"\"hrhrhhhhhhhh",
+  "hhhhhhhrhhhrrhhrrhhhhhrrrhhhhhhhhrhhhhhrhhhrhrrrh\"\",hrrrhhhhhhhh",
+  "hhhhhhhrhhhrrrhhrhhhrrrhrrrrrhhhrrhhhhhrhhhrrrhrrhhYrrhhhhhhhhhh",
+  "hhhhhhhrrhhhrrrhhhhrrrrhhrhhrrrrrhhhhhhrhhhhhrhhrhhrrhhhhhhhhhhh",
+  "hhhhhhhhrhhhhrrhhhhhhhrhhrhhrhhrrhhhhhhrhhhhhrrhrrrrhhhhhhhhhhhh",
+  "hhhhhhhhrrrrhrrrrhhhhhrhhrhhrhhhhhhhhhhrrhhhhrrhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhrhhrrrhhrrrrhhhhhrhhhhhhhhhhhhhhrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 8,
+   "y": 29,
+   "name": "Puriri Court Rest Home and Hospital",
+   "what": "Puriri Court Rest Home and Hospital, a hospital, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 60,
+   "y": 1,
+   "name": "Hatea River Walk",
+   "what": "Hatea River Walk, a visitor centre, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 60,
+   "y": 3,
+   "name": "Hātea - journey of our awa",
+   "what": "Hātea - journey of our awa, a visitor centre, on Boundary Road",
+   "enter": true
+  },
+  {
+   "x": 51,
+   "y": 31,
+   "name": "Beazley Park",
+   "what": "Beazley Park, a park, on Takahe Street"
+  },
+  {
+   "x": 59,
+   "y": 5,
+   "name": "Nikkalas John Morgan",
+   "what": "Nikkalas John Morgan, a historic place, on Boundary Road"
+  },
+  {
+   "x": 24,
+   "y": 26,
+   "name": "Otangarei Central Reserve",
+   "what": "Otangarei Central Reserve, a park, on Taraire Crescent"
+  },
+  {
+   "x": 27,
+   "y": 4,
+   "name": "Summmerset Mount Denby",
+   "what": "Summmerset Mount Denby, a community service, on Par Lane",
+   "enter": true
+  },
+  {
+   "x": 59,
+   "y": 7,
+   "name": "The Falls Estate",
+   "what": "The Falls Estate, a community service, on Boundary Road",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
+}

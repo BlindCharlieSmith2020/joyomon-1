@@ -1,0 +1,1758 @@
+{
+ "id": "manurewa",
+ "name": "Manurewa and Homai",
+ "width": 60,
+ "height": 40,
+ "metresPerSquare": 40,
+ "center": [
+  -37.0145,
+  174.883
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrrrrrhhhhrrrrrhh",
+  "hhhhhhhhhhrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhrrrrrhrrh",
+  "hhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrYYhrrrhhhrhhrh",
+  "hhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrhhhhhrrhhh",
+  "hhhhhhhhhhhrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYYrrrYhhhrhhhhrhhh",
+  "hhhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhYhhrrrYrrYhhrhhhrrrhh",
+  "hhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrhYhYrhhhrhrrrhrhh",
+  "hhhhhhhhhhhhrrYhhhhhhhhhhhhhhhhhhhhYhrrrhhrhhhhrrhhrrrhhhrhh",
+  "hhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhYYYrrrhhhhrhhhhhrhhhrhhhhrrh",
+  "hhhhhhhhhhhhhrrhhhhhhhhhhhhhhhYYrrrrhhhhh,rhhhhYrhhhrhhhhhrh",
+  "hhhhhhhhhhhhhhrhhhhhhhhhhhhhYYrrrhhhhhhh,Yrrhhhhrhhhrrhhrrrh",
+  "hhhhhhhhhhhhhYrhhhhhhhhhhYYYrrrhrYrrrrrrhhhrhhhDrrhrrrhhrhhh",
+  "hhhhhhhhhhhhhYrrhhhhhhhYhrrrrY\"hrrrYhrrhhhhrhhhhhrhrhrrhhhhh",
+  "hhhhhhhhhhhhhhYrhhhhhhhrrrhh1\"\",rrrrrhrhhhhrhhhhDrhh,hrhhhrh",
+  "hhhhhhhhhhhhhhhrrhhhhrrrhh\",\"\",\"hrrhhhhhhrrrrhhhhr\",rrrrrrrh",
+  "hhhhhhhhhhh,hhhhrhrrrrhh\"\",\"\",\"\"hrrhhrrrrrhYrhhhDrrrrhhhhhrh",
+  "hhhhhhhhhhh\"h,h\"rrrhhrhh\",\"\",\"\",\"hrrrrhhhhhYrh,hhYrhhhhhhhrh",
+  "hhhhhhhhhhhY,bbbrYrhhrrhh\"\",\"\",\"\"hrhhhhhhhrrrYhhhYrhhhhhhhrh",
+  "hhhhh,hhhYYrrrYhhhrrhhrrrhh\"\",\"YhhrrhhrrrrrhrrYhh2rhhhhhhhhh",
+  "hhhhhhYhhrrrrrrYhhhrrhhhrrhh,\"3rrhhrrrrhhhhhhrhhrrrhhhhhhhhh",
+  "hhhhhhrrrrYrrYrrhhhhrrrhhrrrhYhhrrhrrhhhhhhrrrrrrhrrhhh\"\"hhh",
+  "hhhhrrrhhhhYrYhrrrhhhhrrhhhrrrhhhrhhrYhrrrrrhrhhhhhrhh\"\",\"\"h",
+  "hYrrrhrhhhhhrYhhhrrrhhhrrrhhhrrhrrhhrrrrhhhhYrhhhhhrhhh,\"\"hh",
+  "hrrhh\"rhhhrhrrhhhhhrrhhhhrrrhhrrrYhrrYYhhhhhhrrhhhhrhhh\"\"hhh",
+  "hhhhhhrhhhrhhrrrrhhrrrrYhhhrrrrhrrrrhhhhhhhhrrrhhhhrrYhhhhhh",
+  "hhhhhhrrhhrhhrrrrhrrhhrrrhhhhhh,\"\"rrrhhrrrrrrhrhhhhhrYhhhhhh",
+  "hrYhhhhrhhrrrrrhhrrYhrrhrrrhhh,\"\",\"\"rrhhhrrhhhrhhhhhrhhhhrrh",
+  "hrhhhhhrhrrrrhrrhrhhhrhhhrrrrhhh,\"\",\"rrrhrhhhhrrhhhhrhhrrrhh",
+  "hrrhhhhrrrhhhhrrrrhhrrhhrrhhrrr,hh,\"\"hhrrrhhhhhrhhhhrrrrhhhh",
+  "hhrhrrhhhhhhrhrhhrrrrhhrrhhrrhrrrhYhhhhhhrrYhhhrrhrrrrrhhhhh",
+  "hhrrrhhhrrrhrrrhhhrrrhrrhhhrhhrrrrrhhhhhhYrrrhhhrrrhhrrYhhhh",
+  "hhhrhhrrrhrrhrhhhhhhrrrhhhrrhhrhhhrrrhhhhYrrrrhrrrYhhYrhhhhh",
+  "hhYrrrrhhrhrhhrrhrrrhrrrhrrhhrrhhrrhrhhhhrrYYrrrYrrYhhrrYhhh",
+  "hrhrrhrrrrhrrrrhhhhrrhrrrrhhrrhhhrhhrhhhhrhhhhrhhYrrYhhrrYhh",
+  "hrhhrhhhhhhhrhhhhhhhrrrhrrrYrhhhrrhrrrrhhrhhhYrrhhYrrrrrrYhh",
+  "hrrrrr,\"\"YrrrrhrrrrhrrhrhhrrrhhhhhhrhhrrrrhhhhYrrrhhrrYYrrYh",
+  "hrhhhr\"\",hhhhrrrrhrrrhrrhhYrrrhhhhrrrhhhrhhh,\"\"hhrrrrrrYYrrh",
+  "hrrhhrr,hhhhrrrhrhhrrrrhhhhYhrrhhhrhrrhrrhh,\"\",\"hhhrrrrrYYrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "Great South Road",
+  "Browns Road",
+  "Russell Road",
+  "Dalgety Drive",
+  "Orams Road",
+  "Maich Road",
+  "Jellicoe Road",
+  "Beatty Avenue",
+  "Rowandale Avenue",
+  "Jutland Road",
+  "Grande Vue Road",
+  "Swallow Drive",
+  "Burbank Avenue",
+  "Gloucester Road",
+  "Marr Road",
+  "Addington Avenue",
+  "Halsey Road",
+  "Sturdee Road",
+  "Rothery Road",
+  "Martin Road",
+  "Sunlands Drive",
+  "Clark Street",
+  "Deveron Road",
+  "Kent Road",
+  "Ruth Street",
+  "Tampin Road",
+  "Berkeley Road",
+  "Cambridge Road",
+  "Oxford Road",
+  "Adams Road",
+  "Arbor Close",
+  "Healy Road",
+  "Kelvyn Grove",
+  "Northcrest Way",
+  "Corin Avenue",
+  "Gibbs Road",
+  "Tomlinson Street",
+  "Hywell Place",
+  "Kerrydale Road",
+  "Maida Vale",
+  "Romney Place",
+  "Watts Road",
+  "Primrose Place",
+  "Surrey Street",
+  "White Road",
+  "Bettina Place",
+  "Brouder Place",
+  "Lomas Place",
+  "Scenic Drive",
+  "Balfour Road",
+  "Collie Street",
+  "Costar Place",
+  "Dagenham Street",
+  "Harrow Place",
+  "Lyndon Place",
+  "Lynmore Drive",
+  "Sime Road",
+  "Brent Place",
+  "Carbery Place",
+  "Marumaru Lane",
+  "Maungarua Lane",
+  "Matukutūreia Lane",
+  "Divine Lane"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............................................................",
+  ".........33.................................00PPP....4444T..",
+  "..........3..................................0.....444ii.TT.",
+  "..........33.................................0...444...i..T.",
+  "...........3.................................00444.....ii...",
+  "...........3................................110....K....i...",
+  "...........33.............................111.00...K...Aii..",
+  "............3..........................1111....0...K.AAA.i..",
+  "............33.......................111..5....00..ppA...i..",
+  ".............3.....................111....5.....0...p....ii.",
+  ".............33.................1111......5.....0...p.....i.",
+  "..............3...............111.........55....0...pp..OOi.",
+  "..............3.............111.h.tttttt...5....00.UUp..O...",
+  "..............33.........1111...htt..SS....5.....0.U.pp.....",
+  "...............3.......111......hhYYY.S....5.....0....p...a.",
+  "...............33....111.........hY......jj55....0..aaaaaaa.",
+  "................3.1111...........hh..jjjjj..5....00aa.....M.",
+  "................111..6............hjjj......5.....0.......M.",
+  ".............1111.e..66...........h.......ll5.....0.......M.",
+  "...........111....ee..666.........hh..lllll.55....0.........",
+  ".........111ddd....ee...66.....zz..hlll......5..gg0.........",
+  "......1111.22.dd....eee..666....zz.hh......gg5ggg.00........",
+  "....111.....2..ddd....ee...666...z..h..ggggg.5.....0........",
+  "..111.Z.....2....ddd...eee...66.zz..gggg.....5.....0........",
+  ".11...Z...I.22.....dd....eee..666..gg........55....0........",
+  "......F...I..2!XX..qddd....eeee.666g........oo5....00.......",
+  "......FF..I..22XX.qq..ddd.........666..LLLooo.5.....0.......",
+  ".8.....F..IIvv2..qq..ss.ddd.........66...oo...5.....0....ww.",
+  ".8.....F.vvvv.22.q...s...rddd........666.o....55....0..www..",
+  ".88....Fvv....u222..ss..rr..ddd........666.....5....00ww....",
+  "..8.JJ......u.u..22ss..rr..nn.ddd........66....55.yyy0w.....",
+  "..88J...fff.uuu...222.rr...n..mmddd.......666...55y..00.....",
+  "...8..fff.ff.u......22r...nn..m...ddd.....9966.775....0.....",
+  "...8fff..E.f..GG.DDD.222.nn..mm..HH.d....99..667.55...00....",
+  ".Q.88.EEEE.ffGG....DD.b22n..mm...H..d....9....7...55...00...",
+  ".Q..8.......f.......Dbb.222.m...HH.Cddd..9....77...55xxx0...",
+  ".ccc88....RRff.kkkk.bb.B..22m......C..dd99.....777..55..00..",
+  ".c...8.......fkkV.kkb.BB...222....CCN...9........777x55..00.",
+  ".WW..88.....kff.V..bbBB......22...C.NN.99..........77755..0.",
+  "............................................................"
+ ],
+ "corners": [
+  [
+   45,
+   1,
+   0,
+   51
+  ],
+  [
+   54,
+   1,
+   4,
+   18
+  ],
+  [
+   46,
+   4,
+   0,
+   4
+  ],
+  [
+   46,
+   5,
+   0,
+   1
+  ],
+  [
+   56,
+   6,
+   18,
+   36
+  ],
+  [
+   41,
+   7,
+   1,
+   5
+  ],
+  [
+   42,
+   7,
+   1,
+   5
+  ],
+  [
+   51,
+   8,
+   25,
+   36
+  ],
+  [
+   52,
+   8,
+   25,
+   36
+  ],
+  [
+   31,
+   11,
+   1,
+   17
+  ],
+  [
+   32,
+   11,
+   1,
+   17
+  ],
+  [
+   58,
+   11,
+   18,
+   50
+  ],
+  [
+   37,
+   12,
+   29,
+   54
+  ],
+  [
+   53,
+   12,
+   25,
+   56
+  ],
+  [
+   32,
+   13,
+   17,
+   29
+  ],
+  [
+   58,
+   14,
+   10,
+   48
+  ],
+  [
+   33,
+   15,
+   17,
+   60
+  ],
+  [
+   43,
+   15,
+   5,
+   19
+  ],
+  [
+   54,
+   15,
+   10,
+   25
+  ],
+  [
+   58,
+   15,
+   10,
+   48
+  ],
+  [
+   20,
+   16,
+   1,
+   6
+  ],
+  [
+   21,
+   16,
+   1,
+   6
+  ],
+  [
+   50,
+   16,
+   0,
+   10
+  ],
+  [
+   16,
+   17,
+   1,
+   3
+  ],
+  [
+   17,
+   17,
+   1,
+   3
+  ],
+  [
+   18,
+   17,
+   1,
+   14
+  ],
+  [
+   34,
+   17,
+   17,
+   19
+  ],
+  [
+   34,
+   18,
+   17,
+   19
+  ],
+  [
+   44,
+   18,
+   5,
+   21
+  ],
+  [
+   12,
+   19,
+   1,
+   13
+  ],
+  [
+   11,
+   20,
+   1,
+   2
+  ],
+  [
+   35,
+   20,
+   17,
+   21
+  ],
+  [
+   50,
+   20,
+   0,
+   16
+  ],
+  [
+   45,
+   21,
+   5,
+   16
+  ],
+  [
+   5,
+   22,
+   1,
+   61
+  ],
+  [
+   6,
+   22,
+   1,
+   61
+  ],
+  [
+   30,
+   23,
+   6,
+   14
+  ],
+  [
+   36,
+   23,
+   16,
+   17
+  ],
+  [
+   19,
+   24,
+   13,
+   26
+  ],
+  [
+   20,
+   24,
+   13,
+   26
+  ],
+  [
+   30,
+   24,
+   6,
+   14
+  ],
+  [
+   32,
+   24,
+   6,
+   35
+  ],
+  [
+   13,
+   25,
+   2,
+   62
+  ],
+  [
+   15,
+   25,
+   59,
+   62
+  ],
+  [
+   46,
+   25,
+   5,
+   24
+  ],
+  [
+   14,
+   26,
+   2,
+   59
+  ],
+  [
+   22,
+   26,
+   13,
+   28
+  ],
+  [
+   23,
+   26,
+   13,
+   28
+  ],
+  [
+   35,
+   26,
+   6,
+   16
+  ],
+  [
+   14,
+   27,
+   2,
+   31
+  ],
+  [
+   25,
+   27,
+   13,
+   27
+  ],
+  [
+   41,
+   27,
+   24,
+   47
+  ],
+  [
+   42,
+   27,
+   24,
+   47
+  ],
+  [
+   11,
+   28,
+   31,
+   44
+  ],
+  [
+   15,
+   28,
+   2,
+   30
+  ],
+  [
+   8,
+   29,
+   31,
+   41
+  ],
+  [
+   15,
+   29,
+   2,
+   30
+  ],
+  [
+   16,
+   29,
+   2,
+   26
+  ],
+  [
+   17,
+   29,
+   2,
+   26
+  ],
+  [
+   28,
+   29,
+   13,
+   23
+  ],
+  [
+   29,
+   29,
+   13,
+   23
+  ],
+  [
+   40,
+   29,
+   6,
+   24
+  ],
+  [
+   41,
+   29,
+   6,
+   24
+  ],
+  [
+   52,
+   29,
+   0,
+   34
+  ],
+  [
+   53,
+   29,
+   0,
+   34
+  ],
+  [
+   31,
+   30,
+   13,
+   22
+  ],
+  [
+   53,
+   30,
+   0,
+   32
+  ],
+  [
+   2,
+   31,
+   8,
+   45
+  ],
+  [
+   3,
+   31,
+   8,
+   45
+  ],
+  [
+   19,
+   31,
+   2,
+   28
+  ],
+  [
+   43,
+   31,
+   6,
+   9
+  ],
+  [
+   48,
+   31,
+   5,
+   7
+  ],
+  [
+   49,
+   31,
+   5,
+   34
+  ],
+  [
+   34,
+   32,
+   13,
+   43
+  ],
+  [
+   49,
+   32,
+   5,
+   34
+  ],
+  [
+   5,
+   33,
+   15,
+   40
+  ],
+  [
+   6,
+   33,
+   15,
+   40
+  ],
+  [
+   22,
+   33,
+   2,
+   11
+  ],
+  [
+   46,
+   33,
+   6,
+   7
+  ],
+  [
+   3,
+   34,
+   8,
+   15
+  ],
+  [
+   4,
+   34,
+   8,
+   15
+  ],
+  [
+   12,
+   34,
+   15,
+   42
+  ],
+  [
+   36,
+   34,
+   13,
+   38
+  ],
+  [
+   55,
+   34,
+   0,
+   33
+  ],
+  [
+   4,
+   35,
+   8,
+   12
+  ],
+  [
+   12,
+   35,
+   15,
+   42
+  ],
+  [
+   21,
+   35,
+   11,
+   39
+  ],
+  [
+   25,
+   35,
+   2,
+   23
+  ],
+  [
+   36,
+   35,
+   13,
+   38
+  ],
+  [
+   1,
+   36,
+   12,
+   52
+  ],
+  [
+   2,
+   36,
+   12,
+   52
+  ],
+  [
+   4,
+   36,
+   8,
+   12
+  ],
+  [
+   12,
+   36,
+   15,
+   53
+  ],
+  [
+   27,
+   36,
+   2,
+   22
+  ],
+  [
+   40,
+   36,
+   9,
+   13
+  ],
+  [
+   52,
+   36,
+   5,
+   33
+  ],
+  [
+   53,
+   36,
+   5,
+   33
+  ],
+  [
+   1,
+   37,
+   12,
+   58
+  ],
+  [
+   15,
+   37,
+   20,
+   57
+  ],
+  [
+   35,
+   37,
+   38,
+   49
+  ],
+  [
+   40,
+   37,
+   9,
+   13
+  ],
+  [
+   51,
+   37,
+   7,
+   33
+  ],
+  [
+   13,
+   38,
+   15,
+   20
+  ],
+  [
+   14,
+   38,
+   15,
+   20
+  ],
+  [
+   19,
+   38,
+   11,
+   20
+  ],
+  [
+   20,
+   38,
+   11,
+   20
+  ],
+  [
+   51,
+   38,
+   7,
+   33
+  ]
+ ],
+ "places": [
+  {
+   "x": 57,
+   "y": 38,
+   "name": "Apna Spice Grocery Store",
+   "what": "a building with 7 businesses: Apna Spice Grocery Store, Apana Spice G Grocery Store, Hair & Beauty and 4 more, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 44,
+   "y": 33,
+   "name": "Jays Supermarket",
+   "what": "Jays Supermarket, a supermarket, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 42,
+   "y": 5,
+   "name": "Manukau Health Park",
+   "what": "Manukau Health Park, a hospital, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "name": "Ignite Colleges",
+   "what": "Ignite Colleges, a campus, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 11,
+   "name": "Adams Park",
+   "what": "Adams Park, a park, on Maich Road"
+  },
+  {
+   "x": 47,
+   "y": 10,
+   "name": "Alden Manurewa Care Home",
+   "what": "Alden Manurewa Care Home, a community service, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 18,
+   "name": "Alex Maich Park",
+   "what": "Alex Maich Park, a park, on Maich Road"
+  },
+  {
+   "x": 9,
+   "y": 19,
+   "name": "Blind, low-vision NZ",
+   "what": "Blind, low-vision NZ, a community service, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 18,
+   "name": "Homai",
+   "what": "a building with 2 businesses: Homai and Manurewa Table Tennis Club, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 58,
+   "y": 36,
+   "name": "Manurewa First World War memorial",
+   "what": "Manurewa First World War memorial, a historic place, on Great South Road"
+  },
+  {
+   "x": 33,
+   "y": 27,
+   "name": "Jellicoe Park",
+   "what": "Jellicoe Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 7,
+   "y": 37,
+   "name": "Rowandale Reserve",
+   "what": "Rowandale Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 51,
+   "y": 15,
+   "name": "Anderson Park",
+   "what": "Anderson Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 28,
+   "y": 17,
+   "name": "Te Pae Maumahara / Manurewa War Memorial Park",
+   "what": "Te Pae Maumahara / Manurewa War Memorial Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 45,
+   "y": 38,
+   "name": "Manurewa Recreation Centre",
+   "what": "Manurewa Recreation Centre, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 13,
+   "y": 17,
+   "name": "Pākau / Dalgety Drive Corner",
+   "what": "Pākau / Dalgety Drive Corner, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 31,
+   "y": 29,
+   "name": "Gloucester Road Reserve",
+   "what": "Gloucester Road Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 24,
+   "name": "Pumphouse Park",
+   "what": "Pumphouse Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 56,
+   "y": 22,
+   "name": "Walpole Avenue Reserve",
+   "what": "Walpole Avenue Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 28,
+   "y": 11,
+   "name": "Manurewa High School",
+   "what": "Manurewa High School, 67 Browns Road. C block has two storeys; the visual resource centre is in C3, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 6,
+   "y": 20,
+   "name": "BLENNZ Homai campus",
+   "what": "the Blind and Low Vision Education Network New Zealand, Homai campus, with Manuka hostel. West along Browns Road, over the railway bridge, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 2,
+   "y": 27,
+   "name": "Clendon Park School",
+   "what": "Clendon Park School, a school, on Rowandale Avenue",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "name": "Homai School",
+   "what": "Homai School, a school, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 57,
+   "y": 34,
+   "name": "Manurewa Central Primary School",
+   "what": "Manurewa Central Primary School, a school, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 38,
+   "name": "Saint Anne's Catholic School",
+   "what": "Saint Anne's Catholic School, a school, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 1,
+   "y": 23,
+   "name": "Te Wharekura o Manurewa",
+   "what": "Te Wharekura o Manurewa, a school, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 36,
+   "name": "Community Probation Services",
+   "what": "Community Probation Services, a public building, on Beatty Avenue",
+   "enter": true
+  },
+  {
+   "x": 50,
+   "y": 35,
+   "name": "Assyrian Church and 1 more",
+   "what": "a building with 2 businesses: Assyrian Church and Life Church, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 56,
+   "y": 37,
+   "name": "Audika hearing clinic and 9 more",
+   "what": "a building with 10 businesses: Audika hearing clinic, Awanui Labs, Frith & Laird Visique and 7 more, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "name": "Baitul Muqeet Mosque",
+   "what": "Baitul Muqeet Mosque, a church, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 5,
+   "name": "Browns Road Dental",
+   "what": "Browns Road Dental, a dental clinic, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 24,
+   "name": "Congregational Christian Church of Samoa",
+   "what": "Congregational Christian Church of Samoa, a church, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 57,
+   "y": 35,
+   "name": "Edens Dental Clinic and 5 more",
+   "what": "a building with 6 businesses: Edens Dental Clinic, Backyard Bar, Manurewa Discount Dairy and 3 more, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 55,
+   "y": 37,
+   "name": "Greenstone Family Clinic",
+   "what": "Greenstone Family Clinic, a clinic, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 1,
+   "name": "Manukau SuperClinic",
+   "what": "Manukau SuperClinic, a health service, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 19,
+   "name": "Manurewa Bible Church",
+   "what": "Manurewa Bible Church, a church, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 31,
+   "name": "Manurewa New Life Church",
+   "what": "Manurewa New Life Church, a church, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 16,
+   "name": "Masjid Ayesha",
+   "what": "Masjid Ayesha, a church, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 53,
+   "y": 26,
+   "name": "Nanaksar Sikh Temple",
+   "what": "Nanaksar Sikh Temple, a church, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 55,
+   "y": 31,
+   "name": "Pet Doctors",
+   "what": "Pet Doctors, a vet clinic, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 56,
+   "y": 33,
+   "name": "Saint Andrews Church",
+   "what": "Saint Andrews Church, a church, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 37,
+   "name": "Saint Anne's Catholic Church",
+   "what": "Saint Anne's Catholic Church, a church, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 52,
+   "y": 34,
+   "name": "Saint Marys Assyrian Church of the East",
+   "what": "Saint Marys Assyrian Church of the East, a church, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 39,
+   "y": 6,
+   "name": "University of Otago Faculty of Dentistry",
+   "what": "University of Otago Faculty of Dentistry, a dental clinic, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 2,
+   "y": 33,
+   "name": "Aliiz Kitchen",
+   "what": "Aliiz Kitchen, a takeaway shop, on Rowandale Avenue",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 9,
+   "name": "All About Children - Browns",
+   "what": "All About Children - Browns, a kindergarten, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 44,
+   "y": 23,
+   "name": "BestStart Maich Road",
+   "what": "BestStart Maich Road, a kindergarten, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 35,
+   "name": "BestStart Manurewa Central",
+   "what": "BestStart Manurewa Central, a kindergarten, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 18,
+   "name": "Browns Road Superette",
+   "what": "Browns Road Superette, a dairy, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 14,
+   "name": "Daigety Lunch Bar",
+   "what": "Daigety Lunch Bar, a café, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 12,
+   "name": "Dalgety Lunch Bar",
+   "what": "Dalgety Lunch Bar, a bakery, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 21,
+   "name": "Flying Eagle Takeaway and 3 more",
+   "what": "a building with 4 businesses: Flying Eagle Takeaway, Homai Superette, Raja Barbershop and 1 more, on Gloucester Road",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 6,
+   "name": "Food Pantry and 2 more",
+   "what": "a building with 3 businesses: Food Pantry, Spice Star Indian Takeaway and Liquor Spot, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 19,
+   "name": "Food to Go and 2 more",
+   "what": "a building with 3 businesses: Food to Go, Munch Shop and Saturday's Burger & Chicken, on Gloucester Road",
+   "enter": true
+  },
+  {
+   "x": 49,
+   "y": 17,
+   "name": "Grande Vue Dairy",
+   "what": "Grande Vue Dairy, a dairy, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 24,
+   "name": "Halsey Road Foodmarket",
+   "what": "Halsey Road Foodmarket, a dairy, on Halsey Road",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 19,
+   "name": "Homai Bakery and 1 more",
+   "what": "a building with 2 businesses: Homai Bakery and The Clipper Kingz, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 12,
+   "name": "Little Bunny Childcare",
+   "what": "Little Bunny Childcare, a kindergarten, on Adams Road",
+   "enter": true
+  },
+  {
+   "x": 47,
+   "y": 3,
+   "name": "Mobil Mart",
+   "what": "Mobil Mart, a dairy, on Orams Road",
+   "enter": true
+  },
+  {
+   "x": 49,
+   "y": 18,
+   "name": "Nanaksar Educare Centre",
+   "what": "Nanaksar Educare Centre, a kindergarten, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 53,
+   "y": 25,
+   "name": "Nanaksar Education Phulwari",
+   "what": "Nanaksar Education Phulwari, a kindergarten, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 7,
+   "name": "Northside Bakehouse",
+   "what": "Northside Bakehouse, a bakery, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "name": "Palm Court Bakery Cafe and 1 more",
+   "what": "a building with 2 businesses: Palm Court Bakery Cafe and Phnom Penh Restaurant & Cafe, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 20,
+   "name": "Pizza Club",
+   "what": "Pizza Club, a takeaway shop, on Gloucester Road",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 30,
+   "name": "Pukeko Preschool Manurewa",
+   "what": "Pukeko Preschool Manurewa, a kindergarten, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 47,
+   "y": 5,
+   "name": "Rata Vine Takeaway",
+   "what": "Rata Vine Takeaway, a takeaway shop, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 55,
+   "y": 36,
+   "name": "Shum Island Fruit and Veges",
+   "what": "Shum Island Fruit and Veges, a fruit and vegetable shop, on Northcrest Way",
+   "enter": true
+  },
+  {
+   "x": 51,
+   "y": 33,
+   "name": "Small Oaks Early Learning Centre",
+   "what": "Small Oaks Early Learning Centre, a kindergarten, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 27,
+   "name": "Te Kōhanga Reo o Te Tīmatatanga",
+   "what": "Te Kōhanga Reo o Te Tīmatatanga, a kindergarten, on Berkeley Road",
+   "enter": true
+  },
+  {
+   "x": 9,
+   "y": 36,
+   "name": "Te Tuareka O Manurewa Punanga Reo",
+   "what": "Te Tuareka O Manurewa Punanga Reo, a kindergarten, on Harrow Place",
+   "enter": true
+  },
+  {
+   "x": 48,
+   "y": 6,
+   "name": "The King Meat and Spices",
+   "what": "The King Meat and Spices, a butcher, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 23,
+   "name": "The Treasure Cove Early Learning Centre",
+   "what": "The Treasure Cove Early Learning Centre, a kindergarten, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 44,
+   "y": 7,
+   "name": "Tuitui Educare",
+   "what": "Tuitui Educare, a kindergarten, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 32,
+   "name": "White Heron Learning Centre - Manurewa",
+   "what": "White Heron Learning Centre - Manurewa, a kindergarten, on Jutland Road",
+   "enter": true
+  },
+  {
+   "x": 38,
+   "y": 24,
+   "name": "Danny's Barber Shop",
+   "what": "Danny's Barber Shop, a hairdresser, on Halsey Road",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 33,
+   "name": "Dobi Express Laundry",
+   "what": "Dobi Express Laundry, a laundromat, on Jutland Road",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 22,
+   "name": "Halsey Vape Centre",
+   "what": "Halsey Vape Centre, a vape shop, on Halsey Road",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 22,
+   "name": "Homai Laundrette",
+   "what": "Homai Laundrette, a laundromat, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 22,
+   "name": "Kevins Laundromat",
+   "what": "Kevins Laundromat, a laundromat, on Russell Road",
+   "enter": true
+  },
+  {
+   "x": 54,
+   "y": 36,
+   "name": "Laundry Services",
+   "what": "Laundry Services, a laundromat, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 56,
+   "y": 38,
+   "name": "Linsa Finance L8 and 1 more",
+   "what": "a building with 2 businesses: Linsa Finance L8 and All Property Maintenance Ltd, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 50,
+   "y": 32,
+   "name": "Manukau City Funeral Services",
+   "what": "Manukau City Funeral Services, a funeral home shop, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 3,
+   "name": "Mobil",
+   "what": "Mobil, a petrol station, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "name": "Peter Hay",
+   "what": "Peter Hay, a kitchen shop, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 10,
+   "name": "A Block and 3 more",
+   "what": "a building with 4 businesses: A Block, F Block, L Block and 1 more, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "name": "Americold",
+   "what": "Americold, a building, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 43,
+   "y": 17,
+   "name": "Ayesha Halal Certification Ltd",
+   "what": "Ayesha Halal Certification Ltd, a company office, on Clark Street",
+   "enter": true
+  },
+  {
+   "x": 49,
+   "y": 34,
+   "name": "Baz Auto Services",
+   "what": "Baz Auto Services, a car repair workshop, on Maich Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 25,
+   "name": "Dutch Prefabricated House",
+   "what": "Dutch Prefabricated House, a building, on Gloucester Road",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 11,
+   "name": "E Block",
+   "what": "E Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 48,
+   "y": 33,
+   "name": "Fountains Funerals",
+   "what": "Fountains Funerals, a building, on Beatty Avenue",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 10,
+   "name": "H Block",
+   "what": "H Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "name": "Hall",
+   "what": "Hall, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 9,
+   "name": "I Block",
+   "what": "I Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 2,
+   "name": "JJ Richards and Sons NZ",
+   "what": "JJ Richards and Sons NZ, an office, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "name": "M Block",
+   "what": "M Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 34,
+   "y": 30,
+   "name": "Manurewa Amateur Athletic & Harrier Club",
+   "what": "Manurewa Amateur Athletic & Harrier Club, a building, on Gloucester Road",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 21,
+   "name": "Manurewa Cricket Club",
+   "what": "Manurewa Cricket Club, a building, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 19,
+   "name": "Manurewa War Memorial Park Grandstand",
+   "what": "Manurewa War Memorial Park Grandstand, a building, on Gibbs Road",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 13,
+   "name": "McEwan House Rest Home",
+   "what": "McEwan House Rest Home, a community service, on Maungarua Lane",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "name": "Office",
+   "what": "Office, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 34,
+   "y": 9,
+   "name": "S Block",
+   "what": "S Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 8,
+   "name": "T Block",
+   "what": "T Block, a building, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 35,
+   "name": "Te Kotahitanga Ki Manurewa Kokiri Centre",
+   "what": "Te Kotahitanga Ki Manurewa Kokiri Centre, a building, on Beatty Avenue",
+   "enter": true
+  },
+  {
+   "x": 53,
+   "y": 32,
+   "name": "Unique Cars (NZ ) Ltd",
+   "what": "Unique Cars (NZ ) Ltd, a building, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 13,
+   "name": "Whare",
+   "what": "Whare, a building, on Browns Road",
+   "enter": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 47,
+   "y": 12,
+   "to": "dairy",
+   "name": "the dairy, Great South Road"
+  },
+  {
+   "x": 48,
+   "y": 14,
+   "to": "cafe",
+   "name": "the café, Great South Road"
+  },
+  {
+   "x": 48,
+   "y": 16,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, Great South Road"
+  }
+ ],
+ "notes": [
+  {
+   "x": 13,
+   "y": 18,
+   "text": "The railway bridge on Browns Road. Your footsteps ring hollow, and you can feel a faint hum: the railway line runs underneath.",
+   "sound": "step_metal_1",
+   "haptic": "ramp"
+  },
+  {
+   "x": 15,
+   "y": 18,
+   "text": "The railway bridge on Browns Road. Below you, the tracks run north to Manurewa and south to Papakura.",
+   "sound": "step_metal_1",
+   "haptic": "ramp"
+  }
+ ],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrYhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrhhhhrrrrrhh",
+  "hhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhrrrrrhrrh",
+  "hhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhrrrhhhrhhrh",
+  "hhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrhhhhhrrhhh",
+  "hhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYhrrrhhhhrhhhhrhhh",
+  "hhhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhrrhhhrhhhrrrhh",
+  "hhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhhhrhrrrhrhh",
+  "hhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhrrrhhrhhhhrrhhrrrhhhrhh",
+  "hhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhrrrhhhhrhhhhhrhhhrhhhhrrh",
+  "hhhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhrrrrhhhhh,rhhhhYrhhhrhhhhhrh",
+  "hhhhhhhhhhhhhhrhhhhhhhhhhhhhhhrrrhhhhhhh,Yrrhhhhrhhhrrhhrrrh",
+  "hhhhhhhhhhhhhhrhhhhhhhhhhhhhrrrhrhrrrrrrhhhrhhhDrrhrrrhhrhhh",
+  "hhhhhhhhhhhhhhrrhhhhhhhhhrrrrh\"hrrrhhrrhhhhrhhhhhrhrhrrhhhhh",
+  "hhhhhhhhhhhhhhhrhhhhhhhrrrhh1\"\",rrrrrhrhhhhrhhhhDrhh,hrhhhrh",
+  "hhhhhhhhhhhhhhhrrhhhhrrrhh\",\"\",\"hrrhhhhhhrrrrhhhhr\",rrrrrrrh",
+  "hhhhhhhhhhh,hhhhrhrrrrhh\"\",\"\",\"\"hrrhhrrrrrhhrhhhDrrrrhhhhhrh",
+  "hhhhhhhhhhh\"h,h\"rrrhhrhh\",\"\",\"\",\"hrrrrhhhhhhrh,hhhrhhhhhhhrh",
+  "hhhhhhhhhhhY,rrrrhrhhrrhh\"\",\"\",\"\"hrhhhhhhhrrrYhhhhrhhhhhhhrh",
+  "hhhhh,hhhYhrrrhhhhrrhhrrrhh\"\",\"hhhrrhhrrrrrhrrhhh2rhhhhhhhhh",
+  "hhhhhhhhhrrrrrrhhhhrrhhhrrhh,\"3rrhhrrrrhhhhhhrhhrrrhhhhhhhhh",
+  "hhhhhhrrrrhrrhrrhhhhrrrhhrrrhhhhrrhrrhhhhhhrrrrrrhrrhhh\"\"hhh",
+  "hhhhrrrhhhhhrhhrrrhhhhrrhhhrrrhhhrhhrhhrrrrrhrhhhhhrhh\"\",\"\"h",
+  "hhrrrhrhhhhhrhhhhrrrhhhrrrhhhrrhrrhhrrrrhhhhhrhhhhhrhhh,\"\"hh",
+  "hrrhh\"rhhhrhrrhhhhhrrhhhhrrrhhrrrhhrrhhhhhhhhrrhhhhrhhh\"\"hhh",
+  "hhhhhhrhhhrhhrrrrhhrrrrhhhhrrrrhrrrrhhhhhhhhrrrhhhhrrhhhhhhh",
+  "hhhhhhrrhhrhhrrrrhrrhhrrrhhhhhh,\"\"rrrhhrrrrrrhrhhhhhrhhhhhhh",
+  "hrhhhhhrhhrrrrrhhrrhhrrhrrrhhh,\"\",\"\"rrhhhrrhhhrhhhhhrhhhhrrh",
+  "hrhhhhhrhrrrrhrrhrhhhrhhhrrrrhhh,\"\",\"rrrhrhhhhrrhhhhrhhrrrhh",
+  "hrrhhhhrrrhhhhrrrrhhrrhhrrhhrrr,hh,\"\"hhrrrhhhhhrhhhhrrrrhhhh",
+  "hhrhrrhhhhhhrhrhhrrrrhhrrhhrrhrrrhhhhhhhhrrhhhhrrhrrrrrhhhhh",
+  "hhrrrhhhrrrhrrrhhhrrrhrrhhhrhhrrrrrhhhhhhhrrrhhhrrrhhrrhhhhh",
+  "hhhrhhrrrhrrhrhhhhhhrrrhhhrrhhrhhhrrrhhhhhrrrrhrrrhhhhrhhhhh",
+  "hhhrrrrhhrhrhhrrhrrrhrrrhrrhhrrhhrrhrhhhhrrhYrrrhrrhhhrrhhhh",
+  "hrhrrhrrrrhrrrrhhhhrrhrrrrhhrrhhhrhhrhhhhrhhhhrhhhrrhhhrrhhh",
+  "hrhhrhhhhhhhrhhhhhhhrrrhrrrhrhhhrrhrrrrhhrhhhhrrhhhrrrrrrhhh",
+  "hrrrrr,\"\"hrrrrhrrrrhrrhrhhrrrhhhhhhrhhrrrrhhhhhrrrhhrrhhrrYh",
+  "hrhhhr\"\",hhhhrrrrhrrrhrrhhhrrrhhhhrrrhhhrhhh,\"\"hhrrrrrrhhrrh",
+  "hrrhhrr,hhhhrrrhrhhrrrrhhhhhhrrhhhrhrrhrrhh,\"\",\"hhhrrrrrhYrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 57,
+   "y": 38,
+   "name": "Apna Spice Grocery Store",
+   "what": "a building with 7 businesses: Apna Spice Grocery Store, Apana Spice G Grocery Store, Hair & Beauty and 4 more, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 44,
+   "y": 33,
+   "name": "Jays Supermarket",
+   "what": "Jays Supermarket, a supermarket, on Jellicoe Road",
+   "enter": true
+  },
+  {
+   "x": 42,
+   "y": 5,
+   "name": "Manukau Health Park",
+   "what": "Manukau Health Park, a hospital, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "name": "Ignite Colleges",
+   "what": "Ignite Colleges, a campus, on Dalgety Drive",
+   "enter": true
+  },
+  {
+   "x": 41,
+   "y": 11,
+   "name": "Adams Park",
+   "what": "Adams Park, a park, on Maich Road"
+  },
+  {
+   "x": 47,
+   "y": 10,
+   "name": "Alden Manurewa Care Home",
+   "what": "Alden Manurewa Care Home, a community service, on Great South Road",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 18,
+   "name": "Alex Maich Park",
+   "what": "Alex Maich Park, a park, on Maich Road"
+  },
+  {
+   "x": 9,
+   "y": 19,
+   "name": "Blind, low-vision NZ",
+   "what": "Blind, low-vision NZ, a community service, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 18,
+   "name": "Homai",
+   "what": "a building with 2 businesses: Homai and Manurewa Table Tennis Club, on Browns Road",
+   "enter": true
+  },
+  {
+   "x": 58,
+   "y": 36,
+   "name": "Manurewa First World War memorial",
+   "what": "Manurewa First World War memorial, a historic place, on Great South Road"
+  },
+  {
+   "x": 33,
+   "y": 27,
+   "name": "Jellicoe Park",
+   "what": "Jellicoe Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 7,
+   "y": 37,
+   "name": "Rowandale Reserve",
+   "what": "Rowandale Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 51,
+   "y": 15,
+   "name": "Anderson Park",
+   "what": "Anderson Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 28,
+   "y": 17,
+   "name": "Te Pae Maumahara / Manurewa War Memorial Park",
+   "what": "Te Pae Maumahara / Manurewa War Memorial Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 45,
+   "y": 38,
+   "name": "Manurewa Recreation Centre",
+   "what": "Manurewa Recreation Centre, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 13,
+   "y": 17,
+   "name": "Pākau / Dalgety Drive Corner",
+   "what": "Pākau / Dalgety Drive Corner, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 31,
+   "y": 29,
+   "name": "Gloucester Road Reserve",
+   "what": "Gloucester Road Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 24,
+   "name": "Pumphouse Park",
+   "what": "Pumphouse Park, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 56,
+   "y": 22,
+   "name": "Walpole Avenue Reserve",
+   "what": "Walpole Avenue Reserve, a park with long grass",
+   "walk": true
+  }
+ ],
+ "baseNotes": []
+}

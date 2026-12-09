@@ -11,40 +11,40 @@
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhr\"\",rrrrrrrrrYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\",\"rrhhrrr=rhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\",\"rrYYrrr=rYhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhr,\"\"rrrrrrrrrYhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhr\"\",rrrrrrr=~~~~~~~~~~~~h",
   "hhhhhhhhhhhhhhhhhr\",\"rrrYrYr=~~~~~~~~~~~~h",
   "hhhhhhhhhhhhhhhhrrrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrrrhhrhrYrrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrrrhYrYrYrrYr=~~~~~~~~~~~h",
   "hhhhhhhhhhhhhhhhrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrhhrhrhrhYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrhhrYrYrYYrYr=~~~~~~~~~~~h",
   "hhhhhhhhhhhhhhhrrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrrhrhrrhrYrDrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrhrrrrhYrhrhrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrhrrrhhrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrhrYrhrrrhrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrrrrrhrYrYrhr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrhhrrrrrrrrDr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrrrrrrrrDh3hhrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrhrhhhrrrrrr1rh2hhhhhhhhhhhhh",
-  "hhhhhhhhhhhrrhrrrrrrrhhhrrrrhhhhhhhhhhhhhh",
-  "hhhhhhhhhhrrrrrrhhhrrrrrDrhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhrrrhhhrrrrrhhhrrrrrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrrrrrhhhhrrrrhhhrhrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrhhhrrrrrrrhrrrrrhhhhhhhhhhhhhhhh",
-  "hhhhhhhrr,hrrrhrhrrrrhhhrhhhhhhhhhhhhhhhhh",
-  "hhhhhhhr,\"hhrrrrhrrhrrrrrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhrrhrhrrYrYrDrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrhrrrrYYrYrYrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrhrrrYYrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrYrYrYrrrYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrrrrrYrYrYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrhYrrrrrrrrDr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrrrrrrrrDY3YYrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrhrYYYrrrrrr1rY2hhhhhhhhhhhhh",
+  "hhhhhhhhhhhrrhrrrrrrrYYYrrrrYhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrrrrrYYYrrrrrDrYYhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrrhhhrrrrrYYYrrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrrrrrhhhYrrrrYhYrYrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhrrrrrrrYrrrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhrr,hrrrhrYrrrrYhYrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhr,\"hhrrrrYrrYrrrrrhhhhhhhhhhhhhhhhh",
   "hhhhhhrrrhrrrhrrrrrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hhhhhhr\"rrrrrrhrrrhhrrrrhhhhhhhhhhhhhhhhhh",
+  "hhhhhhr\"rrrrrrhrrrYhrrrrhhhhhhhhhhhhhhhhhh",
   "hhhhhrrrrhrrrrrrrrrrhhrhhhhhhhhhhhhhhhhhhh",
-  "hhhhhr\"hrrrhrrhrrrhrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhhhrrrrrrrrhrrrhrrrhrrhhhhhhhhhhhhhhhhhhh",
-  "hhhhr,rhrrhrrrrrrrhrrrhhhhhhhhhhhhhhhhhhhh",
-  "hhhrr\"hhrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhrr\"\",hrhrrrrhrrrhrrrhhhhhhhhhhhhhhhhhhhh",
-  "hrrr\",\"rrhrhrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
-  "hrr\",\"rrrrrrrYhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhr\"hrrrhrrYrrrYrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhrrrrrrrrhrrrYrrrhrrYhhhhhhhhhhhhhhhhhh",
+  "hhhhr,rhrrhrrrrrrrYrrrhhhhhhhhhhhhhhhhhhhh",
+  "hhhrr\"hYrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhrr\"\",hrhrrrrYrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hrrr\",\"rrYrYrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
+  "hrr\",\"rrrrrrrYYrrrrhhhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -817,31 +817,36 @@
    "x": 13,
    "y": 35,
    "name": "PAK'nSAVE",
-   "what": "PAK'nSAVE, a supermarket, on Cameron Road"
+   "what": "a building with 2 businesses: PAK'nSAVE and Tauranga Vets, on Cameron Road",
+   "enter": true
   },
   {
    "x": 25,
    "y": 15,
    "name": "Farmers",
-   "what": "Farmers, a department store, on Elizabeth Street"
+   "what": "a building with 5 businesses: Farmers, Eastern Ocean Restaurant, Midtown Minimart and 2 more, on Elizabeth Street",
+   "enter": true
   },
   {
    "x": 27,
    "y": 14,
    "name": "Tauranga City Council",
-   "what": "Tauranga City Council, a council building, on The Strand"
+   "what": "a building with 6 businesses: Tauranga City Council, Hotel on Devonport, Quest Tauranga Central and 3 more, on Devonport Road",
+   "enter": true
   },
   {
    "x": 22,
    "y": 12,
    "name": "University of Waikato Tauranga Campus",
-   "what": "University of Waikato Tauranga Campus, an university, on Durham Street"
+   "what": "University of Waikato Tauranga Campus, an university campus, on Durham Street",
+   "enter": true
   },
   {
    "x": 25,
    "y": 9,
    "name": "i-Site Tauranga",
-   "what": "i-Site Tauranga, a visitor centre, on Willow Street"
+   "what": "a building with 10 businesses: i-Site Tauranga, ASB Bank, TSB and 7 more, on Spring Street",
+   "enter": true
   },
   {
    "x": 27,
@@ -853,19 +858,22 @@
    "x": 23,
    "y": 15,
    "name": "Event Cinemas Tauranga Central",
-   "what": "Event Cinemas Tauranga Central, a cinema, on Elizabeth Street"
+   "what": "a building with 4 businesses: Event Cinemas Tauranga Central, Dam Da, The Barrio Brothers and 1 more, on Elizabeth Street",
+   "enter": true
   },
   {
    "x": 24,
    "y": 11,
    "name": "Rialto Cinemas",
-   "what": "Rialto Cinemas, a cinema, on Grey Street"
+   "what": "a building with 5 businesses: Rialto Cinemas, Bank of New Zealand, KiwiPost and 2 more, on Spring Street",
+   "enter": true
   },
   {
    "x": 24,
    "y": 5,
    "name": "Tauranga Art Gallery",
-   "what": "Tauranga Art Gallery, a gallery, on Willow Street"
+   "what": "a building with 10 businesses: Tauranga Art Gallery, Kingsview Resort & Towers, Quest on Durham and 7 more, on Hamilton Street",
+   "enter": true
   },
   {
    "x": 30,
@@ -893,6 +901,426 @@
    "name": "Wharepai Domain",
    "what": "Wharepai Domain, a park with long grass",
    "walk": true
+  },
+  {
+   "x": 16,
+   "y": 25,
+   "name": "Guthrie Bowron Tauranga and 1 more",
+   "what": "a building with 2 businesses: Guthrie Bowron Tauranga and Family Store, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 9,
+   "name": "Tauranga Library & Community Hub / He Puna Manawa and 9 more",
+   "what": "a building with 10 businesses: Tauranga Library & Community Hub / He Puna Manawa, Momo Teppan Yaki, Robert Harris and 7 more, on Spring Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 27,
+   "name": "Tauranga Primary School and 1 more",
+   "what": "a building with 2 businesses: Tauranga Primary School and Fifth Avenue Family Practice, on Fifth Avenue",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 29,
+   "name": "Tauranga Primary School (Junior Site) and 1 more",
+   "what": "a building with 2 businesses: Tauranga Primary School (Junior Site) and Burger King, on Sixth Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "name": "Toi Ohomai Institute of Technology Bongard Centre",
+   "what": "Toi Ohomai Institute of Technology Bongard Centre, a campus, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 12,
+   "name": "Tauranga City Fire Station",
+   "what": "Tauranga City Fire Station, a fire station, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 2,
+   "name": "Tauranga District Court",
+   "what": "Tauranga District Court, a courthouse, on McLean Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 7,
+   "name": "Baycourt Community and Arts Centre and 2 more",
+   "what": "a building with 3 businesses: Baycourt Community and Arts Centre, Durham Court Motor Inn and The Barrel Room, on Wharf Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 22,
+   "name": "Beyond Physiotherapy",
+   "what": "Beyond Physiotherapy, a physiotherapy clinic, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 32,
+   "name": "Ear Health Tauranga",
+   "what": "Ear Health Tauranga, a clinic, on Edgecumbe Road",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 31,
+   "name": "Family Dentistry and 1 more",
+   "what": "a building with 2 businesses: Family Dentistry and Bupa Cedar Manor Retirement Village and Care Home, on Seventh Avenue",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 24,
+   "name": "Holy Trinity Anglican Church",
+   "what": "Holy Trinity Anglican Church, a church, on Devonport Road",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "name": "New Zealand Blood Service Donor Centre and 1 more",
+   "what": "a building with 2 businesses: New Zealand Blood Service Donor Centre and Saint Peters in the City, on Spring Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 17,
+   "name": "Saint Mary Immaculate Catholic Church and 1 more",
+   "what": "a building with 2 businesses: Saint Mary Immaculate Catholic Church and mtf Finance, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 24,
+   "name": "Salvation Army Tauranga Corps",
+   "what": "Salvation Army Tauranga Corps, a church, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 22,
+   "name": "Second Avenue Health Centre",
+   "what": "Second Avenue Health Centre, a medical centre, on Devonport Road",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 30,
+   "name": "South City Medical Centre and 1 more",
+   "what": "a building with 2 businesses: South City Medical Centre and Ride Bikes, on Seventh Avenue",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "name": "Specsavers and 9 more",
+   "what": "a building with 10 businesses: Specsavers, SBS Bank, CBK and 7 more, on Devonport Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 15,
+   "name": "St Thomas Aquinas Parish and 2 more",
+   "what": "a building with 3 businesses: St Thomas Aquinas Parish, Number One Shoes and Toyota, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 14,
+   "name": "Tauranga Art and Craft Centre",
+   "what": "Tauranga Art and Craft Centre, a community centre, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 19,
+   "name": "Team Dental and 2 more",
+   "what": "a building with 3 businesses: Team Dental, Alimento and Grindz Cafe, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 20,
+   "name": "The Centre for Health",
+   "what": "The Centre for Health, a clinic, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "name": "Venue Finder",
+   "what": "Venue Finder, an events venue, on Spring Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "name": "ANZ and 4 more",
+   "what": "a building with 5 businesses: ANZ, Banana Blossom Cafe, Carters photographics and 2 more, on Grey Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 20,
+   "name": "Beyond Fitness",
+   "what": "Beyond Fitness, a gym, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 19,
+   "name": "Chemist Warehouse",
+   "what": "Chemist Warehouse, a pharmacy, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 20,
+   "name": "CitySide Hotel",
+   "what": "CitySide Hotel, a hotel, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "name": "Clarence Hotel",
+   "what": "Clarence Hotel, a hotel, on McLean Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 30,
+   "name": "Harbour View Motel",
+   "what": "Harbour View Motel, a motel, on Fifth Avenue East",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 34,
+   "name": "Haumaru Sport and Recreation Centre and 1 more",
+   "what": "a building with 2 businesses: Haumaru Sport and Recreation Centre and KFC, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 14,
+   "name": "Life Pharmacy and 3 more",
+   "what": "a building with 4 businesses: Life Pharmacy, Mudan Tearoom And Eatery, Books a Plenty and 1 more, on Grey Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 15,
+   "name": "Loft 109 Backpackers Hostel and 4 more",
+   "what": "a building with 5 businesses: Loft 109 Backpackers Hostel, Golden Rice Thai Cuisine, H2O Gaming and Sports Bar and 2 more, on The Strand",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "name": "Strand Motel and 1 more",
+   "what": "a building with 2 businesses: Strand Motel and Bobby's Fresh Fish Market, on Dive Crescent",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 22,
+   "name": "Tauranga on the Waterfront",
+   "what": "Tauranga on the Waterfront, a motel, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 19,
+   "name": "The Gym and 1 more",
+   "what": "a building with 2 businesses: The Gym and Repco, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 21,
+   "name": "Unichem",
+   "what": "Unichem, a pharmacy, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 29,
+   "name": "Unichem and 4 more",
+   "what": "a building with 5 businesses: Unichem, Sand Bakery and Café, Carpet Court and 2 more, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 17,
+   "name": "Abrakebabra and 4 more",
+   "what": "a building with 5 businesses: Abrakebabra, Picnicka Bar & Grill, Subway and 2 more, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 9,
+   "y": 34,
+   "name": "Breadhead",
+   "what": "Breadhead, a bakery, on St John Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 17,
+   "name": "But First Dessert",
+   "what": "But First Dessert, a restaurant, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 25,
+   "name": "Cafe 359 and 2 more",
+   "what": "a building with 3 businesses: Cafe 359, Rexxa Bakehouse Cafe and Talk of India, on Arundel Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 7,
+   "name": "Cafe Alfresco",
+   "what": "Cafe Alfresco, a café, on Wharf Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 18,
+   "name": "Chicken Fryday",
+   "what": "Chicken Fryday, a restaurant, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "name": "Elizabeth Street Café and Eatery and 1 more",
+   "what": "a building with 2 businesses: Elizabeth Street Café and Eatery and Brain-Watkins House, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 14,
+   "name": "Gengy's Restaurant",
+   "what": "Gengy's Restaurant, a restaurant, on Durham Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "name": "Good Vibes Cafe and Lunch Bar",
+   "what": "Good Vibes Cafe and Lunch Bar, a bakery, on Durham Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 20,
+   "name": "Me & You",
+   "what": "Me & You, a café, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 23,
+   "name": "Novelty Indian",
+   "what": "Novelty Indian, a restaurant, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 24,
+   "name": "Pizza Hut",
+   "what": "Pizza Hut, a restaurant, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 19,
+   "name": "Ramen Chidori - Japanese Noodle Restaurant",
+   "what": "Ramen Chidori - Japanese Noodle Restaurant, a restaurant, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 21,
+   "name": "The Cottage and 2 more",
+   "what": "a building with 3 businesses: The Cottage, PB Tech and Tauranga Commercial Laundry, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 18,
+   "name": "Animates",
+   "what": "Animates, a pet shop, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "name": "Bay City Mitsubishi and 1 more",
+   "what": "a building with 2 businesses: Bay City Mitsubishi and Ebbett Tauranga - Hyundai, Isuzu & Holden, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 33,
+   "name": "Elliots Funeral Services",
+   "what": "Elliots Funeral Services, a funeral directors shop, on Ninth Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 21,
+   "name": "Honda",
+   "what": "Honda, a car yard, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 18,
+   "name": "Kitchen Studio",
+   "what": "Kitchen Studio, a kitchen shop, on Second Avenue West",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 22,
+   "name": "Noel Leeming",
+   "what": "Noel Leeming, an electronics shop, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 35,
+   "name": "PAK'nSAVE Fuel",
+   "what": "PAK'nSAVE Fuel, a petrol station, on Ninth Avenue",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "name": "Pristine Drycleaners & Laundry",
+   "what": "Pristine Drycleaners & Laundry, a dry cleaner, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 18,
+   "name": "Bathurst Panel & Paint",
+   "what": "Bathurst Panel & Paint, a car repair workshop, on Second Avenue West",
+   "enter": true
   }
  ],
  "doors": [
@@ -922,5 +1350,166 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrrrrYhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\",\"rrhhrrr=rhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr,\"\"rrrrrrrrrYhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhhr\",\"rrrYrYr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrrrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrrrhhrhrYrrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrhrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhrhhrhrhrhYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrrhrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrrhrhrrhrYrDrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhrhrrrrhYrhrhrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrhrrrhhrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhrrrhrYrhrrrhrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrrrrrhrYrYrhr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhrrrrhhrrrrrrrrDr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrrrrrrrrDh3hhrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhrrhrhhhrrrrrr1rh2hhhhhhhhhhhhh",
+  "hhhhhhhhhhhrrhrrrrrrrhhhrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrrrrrhhhrrrrrDrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrrhhhrrrrrhhhrrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrrrrrhhhhrrrrhhhrhrhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhrrrrrrrhrrrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhrr,hrrrhrhrrrrhhhrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhr,\"hhrrrrhrrhrrrrrhhhhhhhhhhhhhhhhh",
+  "hhhhhhrrrhrrrhrrrrrrrhhrhhhhhhhhhhhhhhhhhh",
+  "hhhhhhr\"rrrrrrhrrrhhrrrrhhhhhhhhhhhhhhhhhh",
+  "hhhhhrrrrhrrrrrrrrrrhhrhhhhhhhhhhhhhhhhhhh",
+  "hhhhhr\"hrrrhrrhrrrhrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhrrrrrrrrhrrrhrrrhrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhr,rhrrhrrrrrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hhhrr\"hhrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhrr\"\",hrhrrrrhrrrhrrrhhhhhhhhhhhhhhhhhhhh",
+  "hrrr\",\"rrhrhrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
+  "hrr\",\"rrrrrrrYhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 27,
+   "y": 7,
+   "name": "the harbour view to Mauao",
+   "what": "a view across Tauranga Harbour to Mauao, the mountain at the harbour entrance, on The Strand"
+  },
+  {
+   "x": 30,
+   "y": 1,
+   "name": "Monmouth Redoubt",
+   "what": "Monmouth Redoubt, a historic hilltop site, on Dive Crescent"
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "name": "Baycourt",
+   "what": "Baycourt Community and Arts Centre, on Willow Street"
+  },
+  {
+   "x": 26,
+   "y": 5,
+   "name": "the Hairy Maclary sculptures",
+   "what": "bronze sculptures of Hairy Maclary and friends, from the much-loved picture books, on The Strand"
+  },
+  {
+   "x": 19,
+   "y": 14,
+   "name": "a giant street mural",
+   "what": "a giant street mural by Owen Dippie, on Cameron Road"
+  },
+  {
+   "x": 13,
+   "y": 35,
+   "name": "PAK'nSAVE",
+   "what": "a building with 2 businesses: PAK'nSAVE and Tauranga Vets, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "name": "Farmers",
+   "what": "a building with 5 businesses: Farmers, Eastern Ocean Restaurant, Midtown Minimart and 2 more, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 14,
+   "name": "Tauranga City Council",
+   "what": "a building with 6 businesses: Tauranga City Council, Hotel on Devonport, Quest Tauranga Central and 3 more, on Devonport Road",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "name": "University of Waikato Tauranga Campus",
+   "what": "University of Waikato Tauranga Campus, an university campus, on Durham Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 9,
+   "name": "i-Site Tauranga",
+   "what": "a building with 10 businesses: i-Site Tauranga, ASB Bank, TSB and 7 more, on Spring Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 9,
+   "name": "Bay Explorer",
+   "what": "Bay Explorer, an attraction, on The Strand"
+  },
+  {
+   "x": 23,
+   "y": 15,
+   "name": "Event Cinemas Tauranga Central",
+   "what": "a building with 4 businesses: Event Cinemas Tauranga Central, Dam Da, The Barrio Brothers and 1 more, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "name": "Rialto Cinemas",
+   "what": "a building with 5 businesses: Rialto Cinemas, Bank of New Zealand, KiwiPost and 2 more, on Spring Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 5,
+   "name": "Tauranga Art Gallery",
+   "what": "a building with 10 businesses: Tauranga Art Gallery, Kingsview Resort & Towers, Quest on Durham and 7 more, on Hamilton Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 3,
+   "name": "Te Awanui",
+   "what": "Te Awanui, an attraction, on Dive Crescent"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "name": "Tauranga Domain",
+   "what": "Tauranga Domain, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 31,
+   "name": "Jordan Street Reserve",
+   "what": "Jordan Street Reserve, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "name": "Wharepai Domain",
+   "what": "Wharepai Domain, a park with long grass",
+   "walk": true
+  }
+ ],
+ "baseNotes": []
 }

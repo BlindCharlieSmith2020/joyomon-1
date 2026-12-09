@@ -21,7 +21,7 @@
   "h~~~~~~~~~=rhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
-  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rYhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rhYhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rrrrrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
@@ -31,7 +31,7 @@
   "h~~~~~~~~~=rhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rDhhhhhrhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~~=rrrrhhhr3hhhhhhhhhhhhhhhhhhhhhhh",
-  "h~~~~~~~~=rrDhrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrDYrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~=r1hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
   "h~~~~~~~~=rrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
@@ -184,7 +184,22 @@
    "x": 13,
    "y": 13,
    "name": "Te Kura o Waitahanui",
-   "what": "Te Kura o Waitahanui, the village school, on School Lane"
+   "what": "Te Kura o Waitahanui, a school, on School Lane",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "name": "Lake Front Accommodation",
+   "what": "Lake Front Accommodation, a guest house, on State Highway 1",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 22,
+   "name": "Windsor Lodge",
+   "what": "Windsor Lodge, a backpackers, on Hurae Road",
+   "enter": true
   }
  ],
  "doors": [
@@ -208,5 +223,72 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rrrYhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhrrhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhhrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~~=rhhhhhhrrhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrhhhhhhhrrrrhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhYhhhhhhhhhrrhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrrrrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rDhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rDhhhhhrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~~=rrrrhhhr3hhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrDhrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=r1hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhrrrrrhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~~=rhhrrrh2hhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrhhhhrrrhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rYhhhhhhrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhrr=rhhhrrrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhrrrhhhhhhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhh\"h\"\"rrrrhhhhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhhh,\"\",\"hhrrrrhhhhhhhhhhhhhhhhh",
+  "h~~~~~~~=rhhhh,\"\",\"\"hhhhhrrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhh\"\",\"\",hhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 10,
+   "y": 32,
+   "name": "the Waitahanui River mouth",
+   "what": "the Waitahanui River mouth, where anglers stand in a long line called the picket fence, on State Highway 1"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "name": "Tutetawhā Marae",
+   "what": "Tutetawhā Marae. Please be respectful: a marae is visited by invitation, on Awhi Road"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "name": "Te Kura o Waitahanui",
+   "what": "Te Kura o Waitahanui, a school, on School Lane",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
 }

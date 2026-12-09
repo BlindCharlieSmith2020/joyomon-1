@@ -9,36 +9,36 @@
   174.3125
  ],
  "rows": [
-  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhrrrrhhrrrrrrhhhrhhhhrrrrh",
   "hhhhhhhhhhhhhhhrrhhhhhrrrrhrrrrrhhhhhhhrh",
   "hhhhhhhhhhhhhhrrhhhhhhhrrhhhrrhhhhhhhhhrh",
   "hhhhhhhhhhhhhhrhhhhhhhhrrrrrrhhhhhhhhhhrh",
-  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhYhhhrh",
   "hhhhhhhhhhhhhrrrrrrrrhhrrrrhhhhhhhhrhhrrh",
   "hhhhhhhhhhhhhrhhhhhhrrhrhhrrhhhhhYrrhhrhh",
-  "hhhhhhhhhhhhhrrrrhhhhhhrhhhrhhhhhhrhhrrhh",
+  "hhhhhhhhhhhhhrrrrhhhhYhrhhhrhhhhhhrhhrrhh",
   "hhhhhhhhhhhhrrhhhhhhhhhrhhhrrhhhhhrrrrhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhhrhhhhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrhhhhhrhhhhrrhhhhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhYrhhhhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrhhhhYrhhhhrrhhhhhh",
   "hhhhhhhhhhhhrrrhhhhhhhrhhhhDrrhhhrhhhhhhh",
-  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhhrhhhrhhhhhhh",
+  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhYrhhhrhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhrrrrrrrh2rrhhrhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhDr1hhhrrrrrhYrYhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhrhhhhhYhhrrrrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrYhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhrrrhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhrrhhhhh",
   "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrYhh",
   "hhhhhhhhhhhhhhhrrrhrrhhhhhhhhhhrrrhhhrrhh",
-  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhhrrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhrh",
+  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhYrrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhYrh",
   "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhhrhhhrh",
   "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrrhhhhhhrh",
   "hhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhrrhrhhhrh",
   "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhrrrrhhrh",
-  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhrh",
+  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhYrhhrh",
   "hhhhhhhhhhrrrrrrrrrhhhhhhhhhhhhhhhhhrrrrh",
   "hhhhhhhhhrrrhhhhhrrhhhhhhhhhhhhhhhhrrrhrh",
   "hhhhhhhhhrhrhhhhhrhhhhhhhhhhhhhhhhhrhhhrh",
@@ -301,34 +301,115 @@
    "x": 34,
    "y": 15,
    "name": "People Potential Kensington Campus",
-   "what": "People Potential Kensington Campus, a campus, on Moody Avenue"
+   "what": "People Potential Kensington Campus, a campus, on Moody Avenue",
+   "enter": true
   },
   {
    "x": 27,
    "y": 16,
    "name": "Saint Francis Xavier Catholic School",
-   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street"
+   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street",
+   "enter": true
   },
   {
    "x": 30,
    "y": 17,
    "name": "St. Francis Xavier Catholic Church",
-   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road"
+   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road",
+   "enter": true
   },
   {
    "x": 33,
    "y": 7,
    "name": "Whau Valley School",
-   "what": "Whau Valley School, a school, on Moody Avenue"
+   "what": "Whau Valley School, a school, on Moody Avenue",
+   "enter": true
   },
   {
    "x": 32,
    "y": 15,
    "name": "Askew Denture Services",
-   "what": "Askew Denture Services, a health service, on Moody Avenue"
+   "what": "Askew Denture Services, a dental clinic, on Moody Avenue",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 29,
+   "name": "Trigg Arena",
+   "what": "Trigg Arena, an events venue, on Park Avenue",
+   "enter": true
+  },
+  {
+   "x": 38,
+   "y": 21,
+   "name": "Burgundy Rose Motel",
+   "what": "Burgundy Rose Motel, a motel, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 8,
+   "name": "Motel Sierra",
+   "what": "Motel Sierra, a motel, on John McGill Place",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 5,
+   "name": "Busy Bees Whau Valley",
+   "what": "Busy Bees Whau Valley, a kindergarten, on Moody Avenue",
+   "enter": true
+  },
+  {
+   "x": 38,
+   "y": 24,
+   "name": "Charlies Bakery",
+   "what": "Charlies Bakery, a bakery, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 23,
+   "name": "Patel Foodmarket",
+   "what": "Patel Foodmarket, a dairy, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 10,
+   "name": "Seed Sprouts Childcare",
+   "what": "Seed Sprouts Childcare, a kindergarten, on Moody Avenue",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 13,
+   "name": "The Vegie Twins",
+   "what": "The Vegie Twins, a fruit and vegetable shop, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 11,
+   "name": "Morris & Morris Funerals",
+   "what": "Morris & Morris Funerals, a funeral directors shop, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 34,
+   "y": 17,
+   "name": "Newberrys Funeral Home",
+   "what": "Newberrys Funeral Home, a funeral directors shop, on Kamo Road",
+   "enter": true
   }
  ],
  "doors": [
+  {
+   "x": 22,
+   "y": 0,
+   "to": "tikipunga",
+   "name": "north up Kamo Road to Blind Low Vision NZ and Tikipunga"
+  },
   {
    "x": 27,
    "y": 12,
@@ -349,5 +430,85 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrrrrhhrrrrrrhhhrhhhhrrrrh",
+  "hhhhhhhhhhhhhhhrrhhhhhrrrrhrrrrrhhhhhhhrh",
+  "hhhhhhhhhhhhhhrrhhhhhhhrrhhhrrhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhrhhhhhhhhrrrrrrhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhrrrrrrrrhhrrrrhhhhhhhhrhhrrh",
+  "hhhhhhhhhhhhhrhhhhhhrrhrhhrrhhhhhYrrhhrhh",
+  "hhhhhhhhhhhhhrrrrhhhhhhrhhhrhhhhhhrhhrrhh",
+  "hhhhhhhhhhhhrrhhhhhhhhhrhhhrrhhhhhrrrrhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhhrhhhhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhrhhhhhrhhhhrrhhhhhh",
+  "hhhhhhhhhhhhrrrhhhhhhhrhhhhDrrhhhrhhhhhhh",
+  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhhrhhhrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrrrrrrrh2rrhhrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhDr1hhhrrrrrhYrYhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhYhhrrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhrrrhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhrrhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrhhh",
+  "hhhhhhhhhhhhhhhrrrhrrhhhhhhhhhhrrrhhhrrhh",
+  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhhrrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrrhhhhhhrh",
+  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhrrhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhrrrrhhrh",
+  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhrh",
+  "hhhhhhhhhhrrrrrrrrrhhhhhhhhhhhhhhhhhrrrrh",
+  "hhhhhhhhhrrrhhhhhrrhhhhhhhhhhhhhhhhrrrhrh",
+  "hhhhhhhhhrhrhhhhhrhhhhhhhhhhhhhhhhhrhhhrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEh"
+ ],
+ "basePlaces": [
+  {
+   "x": 39,
+   "y": 25,
+   "name": "Charlie's Bakery",
+   "what": "Charlie's Bakery, a bakery, on Kamo Road"
+  },
+  {
+   "x": 34,
+   "y": 15,
+   "name": "People Potential Kensington Campus",
+   "what": "People Potential Kensington Campus, a campus, on Moody Avenue",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 16,
+   "name": "Saint Francis Xavier Catholic School",
+   "what": "Saint Francis Xavier Catholic School, a school, on Percy Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 17,
+   "name": "St. Francis Xavier Catholic Church",
+   "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 7,
+   "name": "Whau Valley School",
+   "what": "Whau Valley School, a school, on Moody Avenue",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 15,
+   "name": "Askew Denture Services",
+   "what": "Askew Denture Services, a dental clinic, on Moody Avenue",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
 }

@@ -18,22 +18,22 @@
   "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
   "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
   "hhrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
-  "hhhrrrhrhrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
-  "hrrrhrrrrrhhhhhhhhhhhhhhrhhhhhhhhhrrhhhhhh",
-  "hY\"rrrrrrrrrrhhhhhhhhhhhrhhhhhhhhhhhhhhhhh",
-  "h\"\",rrhhrhhrrrrrrhhrhhhhrY\",\"hhrrrrhhhhhhh",
-  "h\",hrhhhrhhrhrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
-  "h,\"rrhhhrhhrhrhhhhrrrYhYrD\"\",\"\"hhrhhhhhhhh",
+  "hhhrrrhrYrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
+  "hrrrhrrrrrhhhhYhhhhhhhhhrhhhhhhhhhrrhhhhhh",
+  "hY\"rrrrrrrrrrYYYhhhhhhhhrhhhhhhhhhhhhhhhhh",
+  "h\"\",rrhYrYhrrrrrrhYrhhhhrY\",\"hhrrrrhhhhhhh",
+  "h\",hrhhhrhhrYrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
+  "h,\"rrhhYrhhrYrhhhhrrrYYYrD\"\",\"\"hhrhhhhhhhh",
   "h\"hrhhhhrhhrhrrrhhhrrrrrrrY,\"\",hhrhhhhhhhh",
   "hrrrhhhhrhhrhrrhrrrrDrrrrrrrhhhhhrhhhhhhhh",
-  "hhhrhhhYrhhrhrrhhh3rhDrrrrhrrrhhrrhhhrhhhh",
-  "hhhrrrrrrrrrrrrrrrrrrrr1hrrrhrrrrhhhrrhhhh",
-  "hrrr\",\"Yrhhhhhhhhhhr2rrrhhrrrrrhrhhhr\",hhh",
-  "hhhr,\"\",rhhhrhhhhhhrhrrrrrhrYrrrrrrhr,\"hhh",
-  "hhhr\"\",\"rhhrrhhhhhhrrrhhrrrrhhhhhhrrr\"\"hhh",
+  "hhhrhhhYrhhrhrrhhh3rYDrrrrYrrrYhrrhhhrhhhh",
+  "hhhrrrrrrrrrrrrrrrrrrrr1YrrrYrrrrhhhrrhhhh",
+  "hrrr\",\"Yrhhhhhhhhhhr2rrrYYrrrrrYrhhhr\",hhh",
+  "hhhr,\"\",rhhhrhhhhhhrYrrrrrYrYrrrrrrYr,\"hhh",
+  "hhhr\"\",\"rhhrrhhhhhhrrrYYrrrrYYYYYhrrr\"\"hhh",
   "hhhr\",\"\"rrrrhhhhhhYrrrrhhrrhhhhhhhhhrrrrhh",
   "hhhrhhhhrrrhhhrrrrrrrhrrrrhhhhhhhhhhhrrrrh",
-  "hhhrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
+  "hhYrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
   "hhhrhhhhrhhhhhhhhhhrrrrhrhhhhhhhhhhhhhhrYh",
   "hhYrhhhhrhhhhrrrrrrrhhrrrhhhhhhhhhhhhhhrrh",
   "hrrrhhYhrhhhhhhrhhhrhhhrrhhhhhhhhhhhhhhhrh",
@@ -593,7 +593,8 @@
    "x": 23,
    "y": 14,
    "name": "Capitol Cinema",
-   "what": "the Capitol Cinema, on Jocelyn Street"
+   "what": "a building with 2 businesses: Capitol Cinema and Super Liquor, on Jocelyn Street",
+   "enter": true
   },
   {
    "x": 40,
@@ -605,13 +606,15 @@
    "x": 25,
    "y": 12,
    "name": "New World",
-   "what": "New World, a supermarket, on Jocelyn Street"
+   "what": "New World, a supermarket, on Jocelyn Street",
+   "enter": true
   },
   {
    "x": 28,
    "y": 20,
    "name": "Super Clearance",
-   "what": "Super Clearance, a supermarket, on Jellicoe Street"
+   "what": "a building with 4 businesses: Super Clearance, Ella 's Cafe, Subway and 1 more, on Jellicoe Street",
+   "enter": true
   },
   {
    "x": 32,
@@ -629,7 +632,8 @@
    "x": 7,
    "y": 17,
    "name": "Saint Patricks Hall",
-   "what": "Saint Patricks Hall, a community centre, on Beatty Avenue"
+   "what": "Saint Patricks Hall, a community centre, on Queen Street",
+   "enter": true
   },
   {
    "x": 2,
@@ -641,25 +645,29 @@
    "x": 18,
    "y": 22,
    "name": "Te Puke Fire Station",
-   "what": "Te Puke Fire Station, a fire station, on Boucher Avenue"
+   "what": "Te Puke Fire Station, a fire station, on Gilmore Street",
+   "enter": true
   },
   {
    "x": 26,
    "y": 15,
    "name": "Harvest Church",
-   "what": "Harvest Church, a church, on Commerce Lane"
+   "what": "Harvest Church, a church, on Commerce Lane",
+   "enter": true
   },
   {
    "x": 7,
    "y": 19,
    "name": "Saint Patricks Catholic Church",
-   "what": "Saint Patricks Catholic Church, a church, on Queen Street"
+   "what": "Saint Patricks Catholic Church, a church, on Queen Street",
+   "enter": true
   },
   {
    "x": 6,
    "y": 27,
    "name": "Te Puke High School",
-   "what": "Te Puke High School, a school, on Tui Street"
+   "what": "Te Puke High School, a school, on Tui Street",
+   "enter": true
   },
   {
    "x": 28,
@@ -681,6 +689,223 @@
    "name": "Lawrence Oliver Park",
    "what": "Lawrence Oliver Park, a park with long grass",
    "walk": true
+  },
+  {
+   "x": 26,
+   "y": 20,
+   "name": "Mitre 10 and 1 more",
+   "what": "a building with 2 businesses: Mitre 10 and Life Pharmacy Te Puke, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 17,
+   "name": "Woolworths and 7 more",
+   "what": "a building with 8 businesses: Woolworths, Te Puke Physiotherapy, ANZ and 5 more, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 2,
+   "y": 24,
+   "name": "Te Puke Primary School",
+   "what": "Te Puke Primary School, a school, on Cameron Road",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 14,
+   "name": "Western Bay of Plenty District Council and Library and 1 more",
+   "what": "a building with 2 businesses: Western Bay of Plenty District Council and Library and Te Puke War Memorial Hall, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 18,
+   "name": "Bay Audiology Te Puke and 3 more",
+   "what": "a building with 4 businesses: Bay Audiology Te Puke, Waitaha Health Centre, Indian Roots and 1 more, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 19,
+   "name": "Lumino The Dentists and 1 more",
+   "what": "a building with 2 businesses: Lumino The Dentists and Phil Booth100%, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 20,
+   "name": "Te Puke Anglican Church",
+   "what": "Te Puke Anglican Church, a church, on Jocelyn Street",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 9,
+   "name": "Te Puke Baptist Church",
+   "what": "Te Puke Baptist Church, a church, on Station Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 21,
+   "name": "Te Puke Medical Centre and 2 more",
+   "what": "a building with 3 businesses: Te Puke Medical Centre, Bennetts Proactive and Ricado, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "name": "Te Puke Methodist Church",
+   "what": "Te Puke Methodist Church, a church, on Oroua Street",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 20,
+   "name": "Te Puke Vet Centre",
+   "what": "Te Puke Vet Centre, a vet clinic, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 18,
+   "name": "Bank of New Zealand and 3 more",
+   "what": "a building with 4 businesses: Bank of New Zealand, Te Puke Hotel, Jellicoe Street restaurant and Bar and 1 more, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "name": "Beacon Motel",
+   "what": "Beacon Motel, a motel, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 17,
+   "name": "My Pharmacy and 1 more",
+   "what": "a building with 2 businesses: My Pharmacy and Kebab Kitchen, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 21,
+   "name": "Unichem",
+   "what": "Unichem, a pharmacy, on Stewart Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 21,
+   "name": "Westpac",
+   "what": "Westpac, a bank, on Oxford Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 19,
+   "name": "A4 Bakery and Cafe and 3 more",
+   "what": "a building with 4 businesses: A4 Bakery and Cafe, Noodle and Fish, Te Puke Roast and 1 more, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 17,
+   "name": "Bar",
+   "what": "Bar, a bar, on Commerce Lane",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 21,
+   "name": "Chinese Smorgasbord and 2 more",
+   "what": "a building with 3 businesses: Chinese Smorgasbord, The Orchard Thieves and United Video, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 21,
+   "name": "Indian Food Shop",
+   "what": "Indian Food Shop, a dairy, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "name": "KFC",
+   "what": "KFC, a takeaway shop, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "name": "Kebabs and Pizza",
+   "what": "Kebabs and Pizza, a takeaway shop, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 14,
+   "name": "Learning Adventures",
+   "what": "Learning Adventures, a kindergarten, on Beatty Avenue",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 12,
+   "name": "McDonald's",
+   "what": "McDonald's, a takeaway shop, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "name": "Pizza Hut",
+   "what": "Pizza Hut, a restaurant, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 19,
+   "name": "Preets Sweets and Takeaway",
+   "what": "Preets Sweets and Takeaway, a takeaway shop, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "name": "Te Puke Burgers & Fries",
+   "what": "Te Puke Burgers & Fries, a takeaway shop, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "name": "Te Puke Senior Citizens Club Restaurant",
+   "what": "Te Puke Senior Citizens Club Restaurant, a restaurant, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 21,
+   "name": "BP Te Puke",
+   "what": "BP Te Puke, a petrol station, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 21,
+   "name": "Liquid Laundromat",
+   "what": "Liquid Laundromat, a laundromat, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "name": "Te Puke Self Service Laundromat",
+   "what": "Te Puke Self Service Laundromat, a laundromat, on Station Road",
+   "enter": true
   }
  ],
  "doors": [
@@ -704,5 +929,152 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrhrrrrrhrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhrrhrhhYrrrhhhhhh",
+  "hhrhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhrhhhhhhh",
+  "hrrhhhhrhrhhhhhhhhhhhhhhhhrhhhhhhrrhhhhhhh",
+  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
+  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
+  "hhrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
+  "hhhrrrhrhrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
+  "hrrrhrrrrrhhhhhhhhhhhhhhrhhhhhhhhhrrhhhhhh",
+  "hY\"rrrrrrrrrrhhhhhhhhhhhrhhhhhhhhhhhhhhhhh",
+  "h\"\",rrhhrhhrrrrrrhhrhhhhrY\",\"hhrrrrhhhhhhh",
+  "h\",hrhhhrhhrhrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
+  "h,\"rrhhhrhhrhrhhhhrrrYhYrD\"\",\"\"hhrhhhhhhhh",
+  "h\"hrhhhhrhhrhrrrhhhrrrrrrrY,\"\",hhrhhhhhhhh",
+  "hrrrhhhhrhhrhrrhrrrrDrrrrrrrhhhhhrhhhhhhhh",
+  "hhhrhhhYrhhrhrrhhh3rhDrrrrhrrrhhrrhhhrhhhh",
+  "hhhrrrrrrrrrrrrrrrrrrrr1hrrrhrrrrhhhrrhhhh",
+  "hrrr\",\"Yrhhhhhhhhhhr2rrrhhrrrrrhrhhhr\",hhh",
+  "hhhr,\"\",rhhhrhhhhhhrhrrrrrhrYrrrrrrhr,\"hhh",
+  "hhhr\"\",\"rhhrrhhhhhhrrrhhrrrrhhhhhhrrr\"\"hhh",
+  "hhhr\",\"\"rrrrhhhhhhYrrrrhhrrhhhhhhhhhrrrrhh",
+  "hhhrhhhhrrrhhhrrrrrrrhrrrrhhhhhhhhhhhrrrrh",
+  "hhhrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
+  "hhhrhhhhrhhhhhhhhhhrrrrhrhhhhhhhhhhhhhhrYh",
+  "hhYrhhhhrhhhhrrrrrrrhhrrrhhhhhhhhhhhhhhrrh",
+  "hrrrhhYhrhhhhhhrhhhrhhhrrhhhhhhhhhhhhhhhrh",
+  "hhhrrrrrrrrrrrrrhhhrrrhrrhhhhhhhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrhrrrrrrhhhhhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrhhrhhhrrrrhhhhhhhhhhhh",
+  "hrrrhhhhhhhhhhhrhhhrhrrhhhhhrrrhhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrrrhhhhhrrhrrhhhhhhhhhh",
+  "hhhrhhhhhhhhhhhrhhhrrhhhhhhrhrrrhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 21,
+   "y": 14,
+   "name": "the Kiwifruit Capital sign",
+   "what": "a sign: Te Puke, Kiwifruit Capital of the World, on Jellicoe Street"
+  },
+  {
+   "x": 23,
+   "y": 14,
+   "name": "Capitol Cinema",
+   "what": "a building with 2 businesses: Capitol Cinema and Super Liquor, on Jocelyn Street",
+   "enter": true
+  },
+  {
+   "x": 40,
+   "y": 25,
+   "name": "the road to the orchards",
+   "what": "the road east to the kiwifruit orchards and Kiwi360, on Te Puke Highway"
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "name": "New World",
+   "what": "New World, a supermarket, on Jocelyn Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 20,
+   "name": "Super Clearance",
+   "what": "a building with 4 businesses: Super Clearance, Ella 's Cafe, Subway and 1 more, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 3,
+   "name": "Ben Keys Reserve",
+   "what": "Ben Keys Reserve, a park, on Ben Keys Street"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "name": "Donovan Park",
+   "what": "Donovan Park, a park, on Jellicoe Street"
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "name": "Saint Patricks Hall",
+   "what": "Saint Patricks Hall, a community centre, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 2,
+   "y": 26,
+   "name": "Te Puke war memorial",
+   "what": "Te Puke war memorial, a historic place, on Cameron Road"
+  },
+  {
+   "x": 18,
+   "y": 22,
+   "name": "Te Puke Fire Station",
+   "what": "Te Puke Fire Station, a fire station, on Gilmore Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 15,
+   "name": "Harvest Church",
+   "what": "Harvest Church, a church, on Commerce Lane",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 19,
+   "name": "Saint Patricks Catholic Church",
+   "what": "Saint Patricks Catholic Church, a church, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 6,
+   "y": 27,
+   "name": "Te Puke High School",
+   "what": "Te Puke High School, a school, on Tui Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 14,
+   "name": "Jamieson Oval",
+   "what": "Jamieson Oval, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 5,
+   "y": 20,
+   "name": "Te Puke Domain",
+   "what": "Te Puke Domain, a park with long grass",
+   "walk": true
+  },
+  {
+   "x": 37,
+   "y": 20,
+   "name": "Lawrence Oliver Park",
+   "what": "Lawrence Oliver Park, a park with long grass",
+   "walk": true
+  }
+ ],
+ "baseNotes": []
 }

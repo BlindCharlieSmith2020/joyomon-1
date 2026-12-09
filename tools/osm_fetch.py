@@ -27,7 +27,11 @@ way["highway"~"^({HW})$"]["name"]{b};out geom;
  nwr["historic"]["name"]{b};
  nwr["healthcare"]["name"]{b};
  nwr["railway"="station"]["name"]{b};
+ nwr["office"]["name"]{b};
+ nwr["craft"]["name"]{b};
+ nwr["building"]["name"]{b};
 );out tags center;
+way["railway"="rail"]{b};out geom;
 way["leisure"~"park|recreation_ground|garden|nature_reserve"]{b};out geom;
 """
 
@@ -37,7 +41,7 @@ def main(ids):
         out = os.path.join(ROOT, 'data/osm', tid + '.json')
         if os.path.exists(out): continue
         data = urllib.parse.urlencode({'data': query(t)}).encode()
-        servers = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter',
+        servers = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter',
                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
         for attempt in range(10):
             try:

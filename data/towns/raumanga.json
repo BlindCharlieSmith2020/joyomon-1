@@ -114,49 +114,57 @@
    "x": 63,
    "y": 7,
    "name": "Whangārei i-SITE",
-   "what": "Whangārei i-SITE Visitor Information Centre, 92 Otaika Road"
+   "what": "Whangārei i-SITE, a visitor centre, on Otaika Road",
+   "enter": true
   },
   {
    "x": 63,
    "y": 6,
    "name": "The Press café",
-   "what": "The Press, the café in the park beside the i-SITE, on Otaika Road"
+   "what": "The Press café, a café, on Otaika Road",
+   "enter": true
   },
   {
    "x": 63,
    "y": 18,
    "name": "Four Square",
-   "what": "Four Square Otaika, the local grocery, on Otaika Road"
+   "what": "Four Square, a supermarket, on Otaika Road",
+   "enter": true
   },
   {
    "x": 63,
    "y": 19,
    "name": "Otaika Dairy",
-   "what": "Otaika Dairy, on Otaika Road"
+   "what": "Otaika Dairy, a dairy, on Otaika Road",
+   "enter": true
   },
   {
    "x": 61,
    "y": 19,
    "name": "Otaika Pharmacy",
-   "what": "Otaika Pharmacy Care, on Otaika Road"
+   "what": "Otaika Pharmacy, a pharmacy, on Otaika Road",
+   "enter": true
   },
   {
    "x": 61,
    "y": 21,
    "name": "Raumanga Medical Centre",
-   "what": "Raumanga Medical Centre, on Otaika Road"
+   "what": "Raumanga Medical Centre, a medical centre, on Otaika Road",
+   "enter": true
   },
   {
    "x": 46,
    "y": 11,
    "name": "Church in Whangarei",
-   "what": "Church in Whangarei, 50 Raumanga Valley Road"
+   "what": "Church in Whangarei, a church, on Raumanga Valley Road",
+   "enter": true
   },
   {
    "x": 45,
    "y": 13,
    "name": "NorthTec Raumanga Campus",
-   "what": "NorthTec, the polytechnic campus, on Raumanga Valley Road"
+   "what": "NorthTec Raumanga Campus, a campus, on Raumanga Valley Road",
+   "enter": true
   },
   {
    "x": 49,
@@ -285,5 +293,201 @@
    "haptic": ""
   }
  ],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhTTTTTThhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh,\"\",\"\"hhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\"\",\"\",hhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\",\"\",\"hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh,\"\",\"\"hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\"\",\"\",hhhhhhhhhhhhhhrhhhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhh\",:\",\"hhhhhhhhhhhhhhrhYhhhhhhhhhhrhhhhrhhh",
+  "hhhhhhhhhhrrrrrrrrrrrurrrrrurrrrrrrurrrrrurrrrrrurrrrurrrrrurrrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhYhhhYhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhrhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhDvvvvvvvrhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrYhh",
+  "hhhhhhhhhhhhrYhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrYhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhYrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 63,
+   "y": 7,
+   "name": "Whangārei i-SITE",
+   "what": "Whangārei i-SITE, a visitor centre, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 63,
+   "y": 6,
+   "name": "The Press café",
+   "what": "The Press café, a café, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 63,
+   "y": 18,
+   "name": "Four Square",
+   "what": "Four Square, a supermarket, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 63,
+   "y": 19,
+   "name": "Otaika Dairy",
+   "what": "Otaika Dairy, a dairy, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 61,
+   "y": 19,
+   "name": "Otaika Pharmacy",
+   "what": "Otaika Pharmacy, a pharmacy, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 61,
+   "y": 21,
+   "name": "Raumanga Medical Centre",
+   "what": "Raumanga Medical Centre, a medical centre, on Otaika Road",
+   "enter": true
+  },
+  {
+   "x": 46,
+   "y": 11,
+   "name": "Church in Whangarei",
+   "what": "Church in Whangarei, a church, on Raumanga Valley Road",
+   "enter": true
+  },
+  {
+   "x": 45,
+   "y": 13,
+   "name": "NorthTec Raumanga Campus",
+   "what": "NorthTec Raumanga Campus, a campus, on Raumanga Valley Road",
+   "enter": true
+  },
+  {
+   "x": 49,
+   "y": 13,
+   "name": "Te Puna o Te Mātauranga Marae",
+   "what": "Te Puna o Te Mātauranga Marae. Please be respectful: a marae is visited by invitation"
+  },
+  {
+   "x": 27,
+   "y": 8,
+   "name": "Raumanga Scenic Reserve",
+   "what": "Raumanga Scenic Reserve, bush and long grass",
+   "walk": true
+  },
+  {
+   "x": 13,
+   "y": 19,
+   "name": "Totara Place cul-de-sac",
+   "what": "the end of Totara Place, a quiet cul-de-sac"
+  }
+ ],
+ "baseNotes": [
+  {
+   "x": 59,
+   "y": 12,
+   "text": "Speed bump 1 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 53,
+   "y": 12,
+   "text": "Speed bump 2 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 48,
+   "y": 12,
+   "text": "Speed bump 3 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 41,
+   "y": 12,
+   "text": "Speed bump 4 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 35,
+   "y": 12,
+   "text": "Speed bump 5 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "text": "Speed bump 6 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 21,
+   "y": 12,
+   "text": "Speed bump 7 of 7.",
+   "sound": "speed_bump",
+   "haptic": "speed_bump"
+  },
+  {
+   "x": 61,
+   "y": 12,
+   "text": "Raumanga Valley Road. It climbs west up the valley, with seven speed bumps before Totara Place.",
+   "sound": "street_name",
+   "haptic": ""
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "text": "Limestone Place is on your left. Totara Place is the next one, the last street on the left.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "text": "Totara Place. Number 7 is down a long driveway on your right.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 12,
+   "y": 18,
+   "text": "The driveway to number 7 Totara Place is on your right, to the west.",
+   "sound": "",
+   "haptic": ""
+  },
+  {
+   "x": 11,
+   "y": 18,
+   "text": "The long driveway of 7 Totara Place. Keep going west to the garage.",
+   "sound": "",
+   "haptic": "driveway"
+  },
+  {
+   "x": 5,
+   "y": 18,
+   "text": "The garage door is just ahead.",
+   "sound": "",
+   "haptic": ""
+  }
+ ]
 }

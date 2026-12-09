@@ -13,4 +13,9 @@ TOWNS = {
     'tauranga':       dict(name='Tauranga', center=(-37.6880, 176.1660), size=(2100, 1800), cell=52),
     'nelson':         dict(name='Nelson', center=(-41.2735, 173.2850), size=(2100, 1650), cell=50),
     'christchurch':   dict(name='Christchurch', center=(-43.5310, 172.6370), size=(2500, 1900), cell=60),
+    # 1.3.0
+    'tikipunga':      dict(name='Kamo Road and Tikipunga', center=(-35.6905, 174.3225), size=(2500, 1400), cell=40),
+    'taupo_hilltop':  dict(name='Hilltop and Tauhara, Taupō', center=(-38.6945, 176.0960), size=(2300, 1500), cell=45),
+    'bulls':          dict(name='Bulls', center=(-40.1765, 175.3830), size=(1500, 1300), cell=36),
+    'manurewa':       dict(name='Manurewa and Homai', center=(-37.0145, 174.8830), size=(2300, 1500), cell=40),
 }

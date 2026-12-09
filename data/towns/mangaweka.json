@@ -31,7 +31,7 @@
   "hhhhhhhhhhhhhhhhhrrDrrrrhhhhhhrrrhhhhhhh",
   "hhhhhhhhhhhhhhhhhrrrr3hrhhhhhhhhrrrhhhhh",
   "hhhhhhhhhhhhhhhhrrrhhhrrYhhhhhhhhhrrhhhh",
-  "hhhhhhhhhhhhhrrrrrhhYrrhhhhhhhhhhhhrrrhh",
+  "hhhhhhhhhhhhhrrrrrYhYrrhhhhhhhhhhhhrrrhh",
   "hhhhhhhhhhhhhhrrrhhhhrhhhhhhhhhhhhhhhrrh",
   "hhhhhhhhhhhhh2rrrrhhrrhhhhhhhhhhhhhhhhrh",
   "hhhhhhhhhhhhhrrDhrrrrhhhhhhhhhhhhhhhhhhh",
@@ -227,7 +227,8 @@
    "x": 24,
    "y": 21,
    "name": "Mangaweka Hall",
-   "what": "Mangaweka Hall, the village hall, on Koraenui Street"
+   "what": "Mangaweka Hall, a community centre, on Koraenui Street",
+   "enter": true
   },
   {
    "x": 27,
@@ -239,25 +240,36 @@
    "x": 23,
    "y": 13,
    "name": "Mangaweka Fire Station",
-   "what": "Mangaweka Fire Station, a fire station, on Broadway"
+   "what": "Mangaweka Fire Station, a fire station, on Broadway",
+   "enter": true
   },
   {
    "x": 28,
    "y": 12,
    "name": "Mangaweka School",
-   "what": "Mangaweka School, a school, on Raumaewa Road"
+   "what": "Mangaweka School, a school, on Raumaewa Road",
+   "enter": true
   },
   {
    "x": 30,
    "y": 16,
    "name": "St. Patricks Church",
-   "what": "St. Patricks Church, a church, on Raumaewa Road"
+   "what": "St. Patricks Church, a church, on Mangawharariki Road",
+   "enter": true
   },
   {
    "x": 20,
    "y": 22,
    "name": "The Dukes Roadhouse",
-   "what": "The Dukes Roadhouse, a café, on Koraenui Street"
+   "what": "The Dukes Roadhouse, a café, on Koraenui Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 22,
+   "name": "Mangaweka Retro Gasoline Station",
+   "what": "Mangaweka Retro Gasoline Station, a petrol station, on Mangawharariki Road",
+   "enter": true
   }
  ],
  "doors": [
@@ -281,5 +293,103 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhhhhhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhrrhrrrhhhhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhrhhhhrrhhhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhrrhhhhhrrrhrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhrrrhhhhhhhrrrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhrhrrYhhhhhhhhhrrh",
+  "hhhhhhhhhhhhhhhhhhhhhhrrhhrrYhhhhhhrrrhh",
+  "hhhhhhhhhhhhhhhhhhhhhrrYhhhrrhhhhrrrhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhrhrrrrhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhrrhhhhhhrrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhrrrhhhhhrrrrYhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhh1rrhhhrrrhhrhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhDrrrrrrrhhhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrDrrrrhhhhhhrrrhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrrr3hrhhhhhhhhrrrhhhhh",
+  "hhhhhhhhhhhhhhhhrrrhhhrrYhhhhhhhhhrrhhhh",
+  "hhhhhhhhhhhhhrrrrrhhYrrhhhhhhhhhhhhrrrhh",
+  "hhhhhhhhhhhhhhrrrhhhhrhhhhhhhhhhhhhhhrrh",
+  "hhhhhhhhhhhhh2rrrrhhrrhhhhhhhhhhhhhhhhrh",
+  "hhhhhhhhhhhhhrrDhrrrrhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhrYhhhhrhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hrhhhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hrrhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhrrhYrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhrrrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 14,
+   "y": 26,
+   "name": "the old DC-3 by the highway",
+   "what": "an old DC-3 aeroplane beside State Highway 1, a famous Mangaweka landmark, on State Highway 1"
+  },
+  {
+   "x": 5,
+   "y": 35,
+   "name": "the papa cliffs lookout",
+   "what": "a lookout over the white papa cliffs of the Rangitīkei River, on Te Kapua Road"
+  },
+  {
+   "x": 24,
+   "y": 21,
+   "name": "Mangaweka Hall",
+   "what": "Mangaweka Hall, a community centre, on Koraenui Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 11,
+   "name": "Mangaweka War Memorial",
+   "what": "Mangaweka War Memorial, a historic place, on Raumaewa Road"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "name": "Mangaweka Fire Station",
+   "what": "Mangaweka Fire Station, a fire station, on Broadway",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 12,
+   "name": "Mangaweka School",
+   "what": "Mangaweka School, a school, on Raumaewa Road",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 16,
+   "name": "St. Patricks Church",
+   "what": "St. Patricks Church, a church, on Mangawharariki Road",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "name": "The Dukes Roadhouse",
+   "what": "The Dukes Roadhouse, a café, on Koraenui Street",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
 }

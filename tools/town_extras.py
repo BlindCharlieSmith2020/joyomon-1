@@ -32,7 +32,8 @@ EXTRAS = {
                dict(to='dairy', name='the dairy', street='Kamo Road')],
         people=PEOPLE('Percy Street', 'Kamo Road'),
         places=[dict(match='Charlies Bakery', name="Charlie's Bakery", what="Charlie's Bakery, a bakery", street='Kamo Road')],
-        exits=[dict(side='S', street='Kamo Road', to='whangarei_city', name='south down Kamo Road and Hatea Drive to the city centre')],
+        exits=[dict(side='S', street='Kamo Road', to='whangarei_city', name='south down Kamo Road and Hatea Drive to the city centre'),
+               dict(side='N', street='Kamo Road', to='tikipunga', name='north up Kamo Road to Blind Low Vision NZ and Tikipunga')],
         max_places=10),
     'taupo': dict(
         doors=STD('Te Heuheu Street', 'Ruapehu Street', 'Tongariro Street'),
@@ -43,7 +44,8 @@ EXTRAS = {
             dict(match='Great Lake Centre', name='Great Lake Centre', what='the Great Lake Centre, the town’s theatre and events centre'),
             dict(match='Lake Taupo Marina', name='Lake Taupō Marina', what='Lake Taupō Marina, the boat harbour'),
         ],
-        water=[('Lake Terrace', 'S')], max_places=14),
+        water=[('Lake Terrace', 'S')], max_places=14,
+        exits=[dict(side='E', street='Rifle Range Road', to='taupo_hilltop', name='east up Rifle Range Road to Hilltop and Tauhara')]),
     'taihape': dict(
         doors=STD('Hautapu Street', 'Kuku Street', 'Hautapu Street'),
         people=PEOPLE('Hautapu Street', 'Mataroa Road', 'Kuku Street'),
@@ -115,4 +117,21 @@ EXTRAS = {
             dict(match='Antigua Boat Sheds', name='Antigua Boat Sheds', what='the Antigua Boat Sheds, where you can hire a punt or canoe on the Avon River, Ōtākaro'),
             dict(name='the Cardboard Cathedral', what='the Cardboard Cathedral, by Latimer Square', street='Hereford Street', at=(-43.5331, 172.6431)),
         ], max_places=16),
+    # 1.3.0
+    'tikipunga': dict(
+        doors=[], people=PEOPLE('Kamo Road', 'Boundary Road'),
+        places=[], max_places=8,
+        exits=[dict(side='S', street='Kamo Road', to='whau_valley', name='south down Kamo Road to Whau Valley and the city')]),
+    'taupo_hilltop': dict(
+        doors=[], people=PEOPLE('Arthur Crescent', 'Crown Road'),
+        places=[], max_places=8, water=[('Lake Terrace', 'S')],
+        exits=[dict(side='W', street='Rifle Range Road', to='taupo', name='west down Rifle Range Road to the Taupō town centre')]),
+    'bulls': dict(
+        doors=STD('High Street', 'Bridge Street', 'High Street'),
+        people=PEOPLE('High Street', 'Bridge Street', 'Clifton Street'),
+        places=[], max_places=10),
+    'manurewa': dict(
+        doors=STD('Great South Road', 'Great South Road', 'Great South Road'),
+        people=PEOPLE('Browns Road', 'Great South Road', 'McVilly Road'),
+        places=[], max_places=10),
 }

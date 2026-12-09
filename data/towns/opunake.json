@@ -10,28 +10,28 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hrrrrhhhhrrhrrrhhhhhrhhrrrhhhhhhrrhrrhhhh",
+  "hrrrrhhhYrrhrrrYhhhhrYhrrrYhhhhhrrhrrhhhh",
   "hhrrrhhhrrrhhhrrhhhrrhhhhrrrhhhhrhhrhhhhh",
   "hhr,rrrhrhrrhrrrrrrrhhhhhhhrrrhrrhrrhhhhh",
   "hrr\"\",rrrhhrrrhhhrrrhhhhhhhhrrrrhhrhhhrhh",
-  "hr\"\",\"\"rrrhhrrrrhrrrrrhhhhhhrhrrrrrhhhrhh",
+  "hr\"\",\"\"rrrYhrrrrhrrrrrhhhhhhrhrrrrrhhhrhh",
   "hr\",\"\"rrhrrrrhhrrrhhhrrrhhhhhhrhrrrhhrrhh",
   "h\",\"\",rrhhhrrrhhrrrrhhrrrrhhhhhhrrrrrrhhh",
   "h,\"\"Yrrrrrrrhrrrrhhrrrrhhrrrhhhhrhhhhhhhh",
   "h\"\",\"rhhhrrrhhhrrrYhYrrrYhrrrhhrrhhhhhhhh",
   "h\",\"rrrrhrrrrrhrhrrrrrhrrrrhrrrrhhhhhhhhh",
-  "h,\"\"rhhrrrhhhrrrhhhrrhYhrrrhhhrrrhrrrhhhh",
+  "h,\"\"rhhrrrhhhrrrhYYrrYYYrrrhhhrrrhrrrhhhh",
   "hr\"rrrhhrrrrhrrrrhhrrrr1rrrrrrrhrrrhhhhhh",
-  "hrrrhrrrrhhrrrhhrrrrDhrrrh3hrrrhhhhhhhhhh",
-  "hhrrhhhrrrhhrrrhhhrrrhDrrrrYrrrrrhhhhhhhh",
-  "hrrrrrhrhrrrrhrrrrrYrrrrDhrrrhhhrhhhhhhhh",
-  "hrhhhrrrhhhrrhhhrrrhhhrrrYhrrrrhrrhhhhhhh",
+  "hrrrhrrrrhhrrrhhrrrrDYrrrY3Yrrrhhhhhhhhhh",
+  "hhrrhhhrrrhhrrrhhYrrrYDrrrrYrrrrrhhhhhhhh",
+  "hrrrrrhrhrrrrhrrrrrYrrrrDYrrrhhhrhhhhhhhh",
+  "hrhhhrrrhhhrrhhYrrrhhhrrrYYrrrrhrrhhhhhhh",
   "hrrrhhrrrrhrrrrrrrrrrrrhrrrrhhrrrhhhhhhhh",
   "hhhrrrrhhrrrhrrrrr,2rrrhhhrrrhhrrrrrrrrrh",
   "hhhhhrrhhhrrrrhhYrrr,rrrrhrhrrrrhhhhhhhrh",
   "hhhhhhrrhhhY\"hhhhhhrrrrhrrrhhhrrhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhrhhrrrhrrhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhYrrh,rrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhYrrY,rrrrhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhYrrYr,rrhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhrrr\"rhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhh\"rrhhhhhhhhhhhhhhhhh",
@@ -606,7 +606,8 @@
    "x": 22,
    "y": 11,
    "name": "Everybody's Theatre",
-   "what": "Everybody's Theatre, the town's cinema, on Tasman Street"
+   "what": "Everybody's Theatre, a cinema, on Tasman Street",
+   "enter": true
   },
   {
    "x": 25,
@@ -618,25 +619,29 @@
    "x": 27,
    "y": 14,
    "name": "Ōpunake LibraryPlus",
-   "what": "Ōpunake LibraryPlus, on Ihaia Road"
+   "what": "Ōpunake LibraryPlus, a library, on Tasman Street",
+   "enter": true
   },
   {
    "x": 20,
    "y": 9,
    "name": "Four Square",
-   "what": "Four Square, a supermarket, on King Street"
+   "what": "Four Square, a supermarket, on Havelock Street",
+   "enter": true
   },
   {
    "x": 19,
    "y": 15,
    "name": "Town Hall",
-   "what": "Town Hall, a council building, on Domett Street"
+   "what": "Town Hall, a council building, on Domett Street",
+   "enter": true
   },
   {
    "x": 18,
    "y": 9,
    "name": "Opunake police station",
-   "what": "Opunake police station, a police station, on Tasman Street"
+   "what": "Opunake police station, a police station, on Tasman Street",
+   "enter": true
   },
   {
    "x": 17,
@@ -666,13 +671,141 @@
    "x": 24,
    "y": 9,
    "name": "Opunake Fire Station",
-   "what": "Opunake Fire Station, a fire station, on King Street"
+   "what": "Opunake Fire Station, a fire station, on King Street",
+   "enter": true
   },
   {
    "x": 16,
    "y": 22,
    "name": "Opunake Surf Life Saving Club",
-   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road"
+   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "name": "Colour plus and 4 more",
+   "what": "a building with 5 businesses: Colour plus, Guthrie Bowron Opunake, First National and 2 more, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "name": "Opunake School",
+   "what": "Opunake School, a school, on Gisborne Terrace",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "name": "Saint Josephs School",
+   "what": "Saint Josephs School, a school, on Allison Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "name": "Costal Vets and 1 more",
+   "what": "a building with 2 businesses: Costal Vets and Black Bull, on King Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 14,
+   "name": "Opunake Health Centre",
+   "what": "Opunake Health Centre, a medical centre, on Havelock Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "name": "Opunake Medical Centre and 2 more",
+   "what": "a building with 3 businesses: Opunake Medical Centre, 59 Tasman Street and Surf Highway Laundromat, on King Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 1,
+   "name": "Our Lady Star of the Sea",
+   "what": "Our Lady Star of the Sea, a church, on Whitcombe Road",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "name": "St. Barnabas Anglican Church",
+   "what": "St. Barnabas Anglican Church, a church, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 16,
+   "name": "Headlands Hotel and Restaurant Opunake",
+   "what": "Headlands Hotel and Restaurant Opunake, a hotel, on Bowen Crescent",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "name": "Opunake Pharmacy and 6 more",
+   "what": "a building with 7 businesses: Opunake Pharmacy, TSB, Sugar Juice Café and 4 more, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "name": "Ōpunake Baths",
+   "what": "Ōpunake Baths, a sports centre, on Longfellow Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "name": "Arty Tarts Café and 5 more",
+   "what": "a building with 6 businesses: Arty Tarts Café, Farm Source, Hairazor and 3 more, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "name": "Allied Petroleum",
+   "what": "Allied Petroleum, a petrol station, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 11,
+   "name": "Citizen Leather",
+   "what": "Citizen Leather, a bag shop, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 14,
+   "name": "Country Connections",
+   "what": "Country Connections, a homeware shop, on Domett Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "name": "Dreamtime Surf Shop",
+   "what": "Dreamtime Surf Shop, a water sports shop, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 16,
+   "name": "Sinclair",
+   "what": "Sinclair, an electronics shop, on Domett Street",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 22,
+   "name": "Taranaki Iwi History Opunake Beach",
+   "what": "Taranaki Iwi History Opunake Beach, a visitor centre, on Beach Road",
+   "enter": true
   }
  ],
  "doors": [
@@ -696,5 +829,130 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hrrrrhhhhrrhrrrhhhhhrhhrrrhhhhhhrrhrrhhhh",
+  "hhrrrhhhrrrhhhrrhhhrrhhhhrrrhhhhrhhrhhhhh",
+  "hhr,rrrhrhrrhrrrrrrrhhhhhhhrrrhrrhrrhhhhh",
+  "hrr\"\",rrrhhrrrhhhrrrhhhhhhhhrrrrhhrhhhrhh",
+  "hr\"\",\"\"rrrhhrrrrhrrrrrhhhhhhrhrrrrrhhhrhh",
+  "hr\",\"\"rrhrrrrhhrrrhhhrrrhhhhhhrhrrrhhrrhh",
+  "h\",\"\",rrhhhrrrhhrrrrhhrrrrhhhhhhrrrrrrhhh",
+  "h,\"\"Yrrrrrrrhrrrrhhrrrrhhrrrhhhhrhhhhhhhh",
+  "h\"\",\"rhhhrrrhhhrrrYhYrrrYhrrrhhrrhhhhhhhh",
+  "h\",\"rrrrhrrrrrhrhrrrrrhrrrrhrrrrhhhhhhhhh",
+  "h,\"\"rhhrrrhhhrrrhhhrrhYhrrrhhhrrrhrrrhhhh",
+  "hr\"rrrhhrrrrhrrrrhhrrrr1rrrrrrrhrrrhhhhhh",
+  "hrrrhrrrrhhrrrhhrrrrDhrrrh3hrrrhhhhhhhhhh",
+  "hhrrhhhrrrhhrrrhhhrrrhDrrrrYrrrrrhhhhhhhh",
+  "hrrrrrhrhrrrrhrrrrrYrrrrDhrrrhhhrhhhhhhhh",
+  "hrhhhrrrhhhrrhhhrrrhhhrrrYhrrrrhrrhhhhhhh",
+  "hrrrhhrrrrhrrrrrrrrrrrrhrrrrhhrrrhhhhhhhh",
+  "hhhrrrrhhrrrhrrrrr,2rrrhhhrrrhhrrrrrrrrrh",
+  "hhhhhrrhhhrrrrhhYrrr,rrrrhrhrrrrhhhhhhhrh",
+  "hhhhhhrrhhhY\"hhhhhhrrrrhrrrhhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrhhrrrhrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhYrrh,rrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhYrrYr,rrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhrrr\"rhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh\"rrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh\"rrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhh,hhrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 20,
+   "y": 23,
+   "name": "Ōpunake Beach",
+   "what": "Ōpunake Beach, a sheltered surf beach. On a clear day Taranaki Maunga stands tall behind the town, on Beach Road"
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "name": "Everybody's Theatre",
+   "what": "Everybody's Theatre, a cinema, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "name": "the Peter Snell statue",
+   "what": "a statue of the Olympic runner Peter Snell, who was born in Ōpunake, on Domett Street"
+  },
+  {
+   "x": 27,
+   "y": 14,
+   "name": "Ōpunake LibraryPlus",
+   "what": "Ōpunake LibraryPlus, a library, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "name": "Four Square",
+   "what": "Four Square, a supermarket, on Havelock Street",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "name": "Town Hall",
+   "what": "Town Hall, a council building, on Domett Street",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "name": "Opunake police station",
+   "what": "Opunake police station, a police station, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 23,
+   "name": "Opunake Beach",
+   "what": "Opunake Beach, a beach, on Beach Road"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "name": "Opunake Recreation Ground",
+   "what": "Opunake Recreation Ground, a park, on Longfellow Road"
+  },
+  {
+   "x": 11,
+   "y": 20,
+   "name": "Secret Garden on the Clifftop",
+   "what": "Secret Garden on the Clifftop, a garden, on Dieffenbach Street"
+  },
+  {
+   "x": 16,
+   "y": 19,
+   "name": "World War II Memorial",
+   "what": "World War II Memorial, a historic place, on Beach Road"
+  },
+  {
+   "x": 24,
+   "y": 9,
+   "name": "Opunake Fire Station",
+   "what": "Opunake Fire Station, a fire station, on King Street",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 22,
+   "name": "Opunake Surf Life Saving Club",
+   "what": "Opunake Surf Life Saving Club, a sports centre, on Beach Road",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
 }

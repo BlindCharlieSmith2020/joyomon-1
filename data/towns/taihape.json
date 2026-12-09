@@ -11,30 +11,30 @@
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhrhhhhhhhhhhhhhhhrhrrhhhrrhhhhhhhh",
-  "hhhhhhhhrrhhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
+  "hhhhhhhhrrYhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
   "hhhhhhhhhrhhhhhhhhhhhhhrhhrhhhrrrhrrhhhhh",
   "hhhhhhhhhrrhhhhhhhhhhhhrhhrrhhrrhhrrhhhhh",
-  "hhhhhhhhhhrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
+  "hhhhhhhhhYrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
   "hhhhhhhhhhhrhhhhhhhhhhhrrhhhrrhhhrrhhhhhh",
-  "hhhhhhhhhhhrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
-  "hhhhhhhhhhhhrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
-  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhhrhhhhhhhhhh",
-  "hhhhhhhhhhhhhrrhhhrrrrrhhrrrhhrrhhhhhhhhh",
-  "hhhhhhhhhhhhhhrrrhrhhrrhhrrhhhhrhhhhhhhhh",
+  "hhhhhhhhhhYrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
+  "hhhhhhhhhhhYrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
+  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhYrhhhhhhhhhh",
+  "hhhhhhhhhhhhhrrYhhrrrrrhhrrrhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhrrrYrhhrrhhrrhhhhrhhhhhhhhh",
   "hrrrrrrrrrrhhhhhrrrhhrhhrrhhhhhrhhhhhhhhh",
   "hrhhhhhhhhrhrrhhhrrrrrhhrhhhhrrrhhhhhhhhh",
-  "hrrhhhhhhhrrrrrhhh2rrrhhrhhrrrhhhhhhhhhhh",
-  "hhrrhhhhhhhrrrrrrrrrrrrrrhrrrrhhhhhhhhhhh",
+  "hrrhhhhhhhrrrrrhhh2rrrYYrYhrrrhYhhhhhhhhh",
+  "hhrrhhhhhhhrrrrrrrrrrrrrrYrrrrhhhhhhhhhhh",
   "hhhrrrrrhhhrhhhhhhhrrr1rrrrhhrhhhhhhhhhhh",
-  "hhhrrhhrrrrrhhrhhhrrhrrrrhYhhrrhhhhhhhhhh",
-  "hhhrhhhhhhhrhhrhhhrrhrDrrYhhrrrhhhhhhhhhh",
-  "hhrrhhhhhhhrhhrhhhrrhrrDrhrrrhrrhhhhhhhhh",
-  "hrrhhhhhrrrrrrrrrhrrhrrhrrrhhhYrhhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhhrrhrrrrrhYhrrrrhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhrrrYrrhYrrrrrhhrhhhhhhhh",
-  "hrrrrrrrrrhhhhrrrrhrhYrDhrrrYhhhrrhhhhhhh",
-  "hrrhhhhhrrrrhhrhhhhrYhrrrrrrhhrrrhhhhhhhh",
-  "hrhhhrrrrhhrrrrhhhhrh3rrhhhrrrrhhhhhhhhhh",
+  "hhhrrhhrrrrrhhrhhhrrhrrrrYYhhrrhhhhhhhhhh",
+  "hhhrhhhhhhhrhhrhhhrrhrDrrYYhrrrhhhhhhhhhh",
+  "hhrrhhhhhhhrhhrhhhrrhrrDrYrrrhrrhhhhhhhhh",
+  "hrrhhhhhrrrrrrrrrhrrhrrYrrrYhhYrhhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhhrrhrrrrrYYhrrrrhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhrrrYrrYYrrrrrhhrhhhhhhhh",
+  "hrrrrrrrrrhhhhrrrrhrhYrDYrrrYYhhrrhhhhhhh",
+  "hrrhhhhhrrrrhhrhhhhrYYrrrrrrYhrrrhhhhhhhh",
+  "hrhhhrrrrhhrrrrhhhhrh3rrhYYrrrrhhhhhhhhhh",
   "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
   "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
   "hrhhhhhhrrhhrrhhYrhrrhrhhrhhrhhhhhhhhhhhh",
@@ -501,49 +501,57 @@
    "x": 21,
    "y": 23,
    "name": "The Majestic",
-   "what": "The Majestic, the old picture theatre, on Robin Street"
+   "what": "The Majestic, a theatre, on Outback Road",
+   "enter": true
   },
   {
    "x": 25,
    "y": 18,
    "name": "New World",
-   "what": "New World, a supermarket, on Hautapu Street"
+   "what": "New World, a supermarket, on Hautapu Street",
+   "enter": true
   },
   {
    "x": 26,
    "y": 17,
    "name": "Museum",
-   "what": "Museum, a museum, on Huia Street"
+   "what": "Museum, a museum, on Huia Street",
+   "enter": true
   },
   {
    "x": 16,
    "y": 28,
    "name": "Taihape Health Centre",
-   "what": "Taihape Health Centre, a hospital, on Hospital Road"
+   "what": "Taihape Health Centre, a hospital, on Hospital Road",
+   "enter": true
   },
   {
    "x": 27,
    "y": 21,
    "name": "Town hall",
-   "what": "Town hall, a library, on Kuku Street"
+   "what": "Town hall, a library, on Kuku Street",
+   "enter": true
   },
   {
    "x": 28,
    "y": 23,
    "name": "Visitor Information Centre",
-   "what": "Visitor Information Centre, a visitor centre, on Kuku Street"
+   "what": "a building with 2 businesses: Visitor Information Centre and BP, on Kuku Street",
+   "enter": true
   },
   {
    "x": 20,
    "y": 22,
    "name": "Taihape Police Station",
-   "what": "Taihape Police Station, a police station, on Outback Road"
+   "what": "Taihape Police Station, a police station, on Outback Road",
+   "enter": true
   },
   {
    "x": 20,
    "y": 24,
    "name": "Taihape",
-   "what": "Taihape, a railway station, on Eagle Road"
+   "what": "Taihape, a railway station, on Eagle Road",
+   "enter": true
   },
   {
    "x": 13,
@@ -561,7 +569,183 @@
    "x": 30,
    "y": 20,
    "name": "Taihape Fire Station",
-   "what": "Taihape Fire Station, a fire station, on Kuku Street"
+   "what": "Taihape Fire Station, a fire station, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 14,
+   "name": "Taihape Area School",
+   "what": "Taihape Area School, a school, on Huia Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 22,
+   "name": "Community Probation",
+   "what": "Community Probation, a courthouse, on Tui Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "name": "Saint Marys Church",
+   "what": "Saint Marys Church, a church, on Huia Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 23,
+   "name": "Taihape Christian Fellowship",
+   "what": "Taihape Christian Fellowship, a church, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 20,
+   "name": "Taihape Islamic Centre and 2 more",
+   "what": "a building with 3 businesses: Taihape Islamic Centre, Crystal Bar and Bakery and Blush Florist, on Tui Street",
+   "enter": true
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "name": "Aspen Court Motel",
+   "what": "Aspen Court Motel, a motel, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 19,
+   "name": "Bank of New Zealand",
+   "what": "Bank of New Zealand, a bank, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 14,
+   "name": "Gretna Hotel",
+   "what": "Gretna Hotel, a hotel, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 23,
+   "name": "Motel and 1 more",
+   "what": "a building with 2 businesses: Motel and Straits Kitchen, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "name": "Sarafi Motel",
+   "what": "Sarafi Motel, a motel, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 24,
+   "name": "Taihape Fitness Club",
+   "what": "Taihape Fitness Club, a gym, on Robin Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 21,
+   "name": "Westpac and 2 more",
+   "what": "a building with 3 businesses: Westpac, New Win Wah Restaurant and Soul Cafe, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 17,
+   "name": "Brown Sugar Café",
+   "what": "Brown Sugar Café, a café, on Huia Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 18,
+   "name": "Countryman Restaurant",
+   "what": "Countryman Restaurant, a restaurant, on Tui Street",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 14,
+   "name": "Four Square",
+   "what": "Four Square, a dairy, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "name": "Gumboot Manor",
+   "what": "Gumboot Manor, a restaurant, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "name": "Le Cafe Telephonique and 1 more",
+   "what": "a building with 2 businesses: Le Cafe Telephonique and Liquorland, on Huia Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 24,
+   "name": "McDonald's",
+   "what": "McDonald's, a takeaway shop, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 20,
+   "name": "Oki Sushi",
+   "what": "Oki Sushi, a restaurant, on Tui Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 25,
+   "name": "Subway",
+   "what": "Subway, a takeaway shop, on Achilles Drive",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "name": "Taihape Kindergarten",
+   "what": "Taihape Kindergarten, a kindergarten, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 25,
+   "name": "Gull",
+   "what": "Gull, a petrol station, on Achilles Drive",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 14,
+   "name": "High Country Clothing",
+   "what": "High Country Clothing, a clothing shop, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "name": "Mobil",
+   "what": "Mobil, a petrol station, on Mataroa Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "name": "The Bottle-O",
+   "what": "The Bottle-O, a bottle store, on Mataroa Road",
+   "enter": true
   }
  ],
  "doors": [
@@ -585,5 +769,130 @@
   }
  ],
  "notes": [],
- "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0."
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhrhhhhhhhhhhhhhhhrhrrhhhrrhhhhhhhh",
+  "hhhhhhhhrrhhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
+  "hhhhhhhhhrhhhhhhhhhhhhhrhhrhhhrrrhrrhhhhh",
+  "hhhhhhhhhrrhhhhhhhhhhhhrhhrrhhrrhhrrhhhhh",
+  "hhhhhhhhhhrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
+  "hhhhhhhhhhhrhhhhhhhhhhhrrhhhrrhhhrrhhhhhh",
+  "hhhhhhhhhhhrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
+  "hhhhhhhhhhhhrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
+  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhhrhhhhhhhhhh",
+  "hhhhhhhhhhhhhrrhhhrrrrrhhrrrhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhhhrrrhrhhrrhhrrhhhhrhhhhhhhhh",
+  "hrrrrrrrrrrhhhhhrrrhhrhhrrhhhhhrhhhhhhhhh",
+  "hrhhhhhhhhrhrrhhhrrrrrhhrhhhhrrrhhhhhhhhh",
+  "hrrhhhhhhhrrrrrhhh2rrrhhrhhrrrhhhhhhhhhhh",
+  "hhrrhhhhhhhrrrrrrrrrrrrrrhrrrrhhhhhhhhhhh",
+  "hhhrrrrrhhhrhhhhhhhrrr1rrrrhhrhhhhhhhhhhh",
+  "hhhrrhhrrrrrhhrhhhrrhrrrrhYhhrrhhhhhhhhhh",
+  "hhhrhhhhhhhrhhrhhhrrhrDrrYhhrrrhhhhhhhhhh",
+  "hhrrhhhhhhhrhhrhhhrrhrrDrhrrrhrrhhhhhhhhh",
+  "hrrhhhhhrrrrrrrrrhrrhrrhrrrhhhYrhhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhhrrhrrrrrhYhrrrrhhhhhhhh",
+  "hhhhhhhhrhhhhrhhhrrrYrrhYrrrrrhhrhhhhhhhh",
+  "hrrrrrrrrrhhhhrrrrhrhYrDhrrrYhhhrrhhhhhhh",
+  "hrrhhhhhrrrrhhrhhhhrYhrrrrrrhhrrrhhhhhhhh",
+  "hrhhhrrrrhhrrrrhhhhrh3rrhhhrrrrhhhhhhhhhh",
+  "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
+  "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
+  "hrhhhhhhrrhhrrhhYrhrrhrhhrhhrhhhhhhhhhhhh",
+  "hrhhrrrhhrhhhhhhhrhhrrrhrrhhrhhhhhhhhhhhh",
+  "hrrrrhrhhrhhhhhhhrhrrhhhrrrhrrhhhhhhhhhhh",
+  "hhrhhhrhhrhhhhhhhrrrhhhhhhhhhrhhhhrrh\"hhh",
+  "hhrrhrrrrrrrrrrrrrrhhhhhhhhhhrhhhrr\"\",\"hh",
+  "hhhrrrhhhhhrhhhhhhhhhhhhhhhhhrhhrr\"\",\"\",h",
+  "hhrrrhhhhhhrhhhhhhhhhhhhhhhhhrhrr\"\",\"\",\"h",
+  "hhrrhhhhhhhrrrrrrrhhhhhhhhhhhrrr\"\",\"\",\"\"h",
+  "hhrrhhhhhrrrhhhhhhhhhhhhhhhhhr,\"\",\"\",\"\",h",
+  "hhhhhhhhrrhhhhhhhhhhhhhhhhhhhr\"\",\"\",\"\",\"h",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 24,
+   "y": 22,
+   "name": "the giant gumboot",
+   "what": "the giant corrugated-iron gumboot. Taihape is the Gumboot Capital of the World, on Hautapu Street"
+  },
+  {
+   "x": 21,
+   "y": 23,
+   "name": "The Majestic",
+   "what": "The Majestic, a theatre, on Outback Road",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 18,
+   "name": "New World",
+   "what": "New World, a supermarket, on Hautapu Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 17,
+   "name": "Museum",
+   "what": "Museum, a museum, on Huia Street",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 28,
+   "name": "Taihape Health Centre",
+   "what": "Taihape Health Centre, a hospital, on Hospital Road",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 21,
+   "name": "Town hall",
+   "what": "Town hall, a library, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 23,
+   "name": "Visitor Information Centre",
+   "what": "a building with 2 businesses: Visitor Information Centre and BP, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "name": "Taihape Police Station",
+   "what": "Taihape Police Station, a police station, on Outback Road",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 24,
+   "name": "Taihape",
+   "what": "Taihape, a railway station, on Eagle Road",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "name": "Tamatea Pokai Whenua",
+   "what": "Tamatea Pokai Whenua, a historic place, on Mataroa Road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "name": "Mount Stewart",
+   "what": "Mount Stewart, a hill, on Linnet Street"
+  },
+  {
+   "x": 30,
+   "y": 20,
+   "name": "Taihape Fire Station",
+   "what": "Taihape Fire Station, a fire station, on Kuku Street",
+   "enter": true
+  }
+ ],
+ "baseNotes": []
 }

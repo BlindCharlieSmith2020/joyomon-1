@@ -1,0 +1,766 @@
+{
+ "id": "bulls",
+ "name": "Bulls",
+ "width": 44,
+ "height": 38,
+ "metresPerSquare": 36,
+ "center": [
+  -40.1765,
+  175.383
+ ],
+ "rows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhrhhhhhrrhhhhrrhhhhhh",
+  "hrhhhhhhhhhhhhhhhhhhhhhhrrhhhhrrhhhrrhhhhhhh",
+  "hrrrhhhhhhhhhhhhhhhhhhhhhrhhhhrhhhrrhhhhhhhh",
+  "hhhrrhhhhhhhhhhhhrrrrrrrrrhhhhrhhhrhhhhhhhhh",
+  "hhhhrrhhhhhhhhhhrrhhhhrhhrhhhhrhhrrhhhhhhhhh",
+  "hhhhhrrhhhhhhhhhhhhhhhrhhrhhhhrhrrrhhhh,\"\",h",
+  "hhhhhhrrrhhhhhhhhhhhhhrhhrhhhhrhrhrrhh,\"\",\"h",
+  "hhhhhhhhrrhhhhhhhhhhhhrhhrYhhhrrrhhhh,\"\",\"\"h",
+  "hhhhhhhhhrrhhhhhhhhhhhrhhrYhhYrrY,\"\",\"\",\"\",h",
+  "hhhhhhhhhhrrrhhhhhhhhhrhhrYYYrrrrYrr\"\",\"\",\"h",
+  "hhhhhhhhhhhhrrhhhhrrrrrhhrrrrrYrrrrrrY\"\",\"\"h",
+  "hhhhhhhhhhhhhrrhhhhrhhrhhYrrYYrrhhhrr\"\",\"\",h",
+  "hhhhhhhhhhrrhrrrhhhrhYrrrrrYrrrhhhrr\"\",\"\"h\"h",
+  "hhhhhhhhhhhrrrhrrrhhhhhrrYrrrhhhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhrhhhhrrhhrrrYYrrYhhhrrhhhhhhhhhh",
+  "hhhhhhhhhrrrrhhhhhrrrr1rYYrhrrhhhYhhhhhhhhhh",
+  "hhhhhhhhhhrrrrrhhhrrrDhrhYrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrhDhhrYDrYYYhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhrrrhhhhrrhYrYhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhrrrhhhhhhhrh2rrYhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhrrhhhhhrrrhrhhhrYhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrrhhhhhhr,rhrrhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrrhhhhrrrr\"rhhrrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhrrrhrrhrrrhhrrrhhhhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhrrhhhhrrrhhhrrrrYhhhhrhhhrhhhhhhhhhhhh",
+  "hhhhrrrhhhhrrr3hhrrhhrhhhhhrhrrrhhhhhhhhhhhh",
+  "hhhrrhhhhhrrhrrhhrhhrrrrrrhrrrhhhhhhhhhhhhhh",
+  "hrrrhhhhhrrYhhrhhrrrrhrrhhhrrhhhhhhhhhhhhhhh",
+  "hrhhhhhhhhhhhhrrhhrhhhhrhrrrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhrrhhhrrhrrr\",rhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrhhhrrrrhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrrhhrrrhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrrrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "streets": [
+  "High Street",
+  "Bridge Street",
+  "Criterion Street",
+  "Johnson Street",
+  "Taumaihi Street",
+  "Kittyhawk Row",
+  "Domain Road",
+  "Hudson Avenue",
+  "Hammond Street",
+  "Holland Crescent",
+  "Devon Crescent",
+  "Gorton Street",
+  "Aitken Street",
+  "Daniell Street",
+  "Clifton Street",
+  "Ward Street",
+  "Dalziel Street",
+  "Canberra Square",
+  "Mansell Crescent",
+  "Pain Street",
+  "Ventura Grove",
+  "Walker Crescent",
+  "Bull Street",
+  "Fagan Street",
+  "Corsair Place",
+  "Meads Place",
+  "Oldfield Place",
+  "Vampire Grove"
+ ],
+ "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
+ "streetRows": [
+  "............................................",
+  "........................1.....dm....00......",
+  ".3......................11....dm...00.......",
+  ".333.....................1....d...00........",
+  "...33............bbbb88bb1....d...0.........",
+  "....33..........bb....8..1....d..00.........",
+  ".....33...............8..1....d.00n.........",
+  "......333.............8..1....d.0.nn........",
+  "........33............8..1....d00...........",
+  ".........33...........8..1....00............",
+  "..........333.........8..1...0022.66........",
+  "............33....llll8..11000.226666.......",
+  ".............33....p..8...00..22...66.......",
+  "..........jj.c33...p..88000.222...66........",
+  "...........jcc.333.....00.122....66.........",
+  "............c....33..000..12....66..........",
+  ".........qqcc.....3300.9..1.gg..............",
+  "..........cciii...000..9..1ggg..............",
+  ".................00....9..1.................",
+  "...............000....r9..1.................",
+  ".............000.......9..11................",
+  "............00.....aaa.9...1................",
+  "..........000......a.a.99..1................",
+  ".........004....5555.a..9991................",
+  ".......000.44.555..55a.....1................",
+  "......00....455...7755.....1...f............",
+  "....000....e44...77..5.....1.fff............",
+  "...00.....ee.44..7..755kkk.1ff..............",
+  ".000.....ee...4..7777.55...11...............",
+  ".0............44..7....5.4441...............",
+  "...............44...hh.444..1...............",
+  "................4...hh44....1...............",
+  "................44..444.....1...............",
+  ".................4444.......1...............",
+  "..................oo........1...............",
+  "............................1...............",
+  "............................11..............",
+  "............................................"
+ ],
+ "corners": [
+  [
+   30,
+   2,
+   13,
+   22
+  ],
+  [
+   30,
+   3,
+   13,
+   22
+  ],
+  [
+   21,
+   4,
+   8,
+   11
+  ],
+  [
+   22,
+   4,
+   8,
+   11
+  ],
+  [
+   25,
+   4,
+   1,
+   11
+  ],
+  [
+   33,
+   6,
+   0,
+   23
+  ],
+  [
+   30,
+   9,
+   0,
+   13
+  ],
+  [
+   31,
+   9,
+   0,
+   2
+  ],
+  [
+   19,
+   11,
+   21,
+   25
+  ],
+  [
+   22,
+   11,
+   8,
+   21
+  ],
+  [
+   32,
+   11,
+   2,
+   6
+  ],
+  [
+   14,
+   12,
+   3,
+   12
+  ],
+  [
+   26,
+   12,
+   0,
+   1
+  ],
+  [
+   14,
+   13,
+   3,
+   12
+  ],
+  [
+   26,
+   13,
+   0,
+   1
+  ],
+  [
+   12,
+   14,
+   12,
+   19
+  ],
+  [
+   23,
+   14,
+   0,
+   8
+  ],
+  [
+   12,
+   15,
+   12,
+   19
+  ],
+  [
+   23,
+   15,
+   0,
+   9
+  ],
+  [
+   26,
+   15,
+   1,
+   2
+  ],
+  [
+   11,
+   16,
+   12,
+   18
+  ],
+  [
+   12,
+   16,
+   12,
+   18
+  ],
+  [
+   10,
+   17,
+   12,
+   26
+  ],
+  [
+   19,
+   17,
+   0,
+   3
+  ],
+  [
+   26,
+   17,
+   1,
+   16
+  ],
+  [
+   23,
+   19,
+   9,
+   27
+  ],
+  [
+   23,
+   20,
+   9,
+   27
+  ],
+  [
+   10,
+   22,
+   0,
+   4
+  ],
+  [
+   11,
+   22,
+   0,
+   4
+  ],
+  [
+   18,
+   23,
+   5,
+   10
+  ],
+  [
+   19,
+   23,
+   5,
+   10
+  ],
+  [
+   27,
+   23,
+   1,
+   9
+  ],
+  [
+   19,
+   24,
+   5,
+   7
+  ],
+  [
+   20,
+   24,
+   5,
+   7
+  ],
+  [
+   20,
+   25,
+   5,
+   10
+  ],
+  [
+   21,
+   25,
+   5,
+   10
+  ],
+  [
+   12,
+   26,
+   4,
+   14
+  ],
+  [
+   13,
+   26,
+   4,
+   5
+  ],
+  [
+   21,
+   27,
+   5,
+   7
+  ],
+  [
+   27,
+   27,
+   1,
+   15
+  ],
+  [
+   22,
+   28,
+   5,
+   20
+  ],
+  [
+   23,
+   28,
+   5,
+   20
+  ],
+  [
+   28,
+   29,
+   1,
+   4
+  ],
+  [
+   23,
+   30,
+   4,
+   5
+  ],
+  [
+   24,
+   30,
+   4,
+   5
+  ],
+  [
+   21,
+   32,
+   4,
+   17
+  ],
+  [
+   19,
+   33,
+   4,
+   24
+  ]
+ ],
+ "places": [
+  {
+   "x": 27,
+   "y": 18,
+   "name": "Four Square",
+   "what": "Four Square, a supermarket, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 11,
+   "name": "Bulls Library",
+   "what": "a building with 2 businesses: Bulls Library and Bulls RSA, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 12,
+   "name": "Bulls Museum",
+   "what": "a building with 2 businesses: Bulls Museum and Stables, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "name": "Bulls Town Hall",
+   "what": "Bulls Town Hall, a council building, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 16,
+   "name": "Parewahawaha Marae",
+   "what": "Parewahawaha Marae, a marae, on Domain Road"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "name": "Bulls Police Station",
+   "what": "Bulls Police Station, a police station, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 15,
+   "name": "Bulls Community Centre",
+   "what": "Bulls Community Centre, a community centre, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 11,
+   "name": "Bulls Domain",
+   "what": "Bulls Domain, a park, on Domain Road"
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "name": "Bulls Great War Memorial",
+   "what": "Bulls Great War Memorial, a historic place, on High Street"
+  },
+  {
+   "x": 22,
+   "y": 25,
+   "name": "Te Arataumaihi",
+   "what": "Te Arataumaihi, a historic place, on Kittyhawk Row"
+  },
+  {
+   "x": 11,
+   "y": 28,
+   "name": "Clifton School",
+   "what": "Clifton School, the primary school on Clifton Street, on Clifton Street",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "name": "Bulls Fire Station",
+   "what": "Bulls Fire Station, a fire station, on Hammond Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 12,
+   "name": "Bulls Medical Centre",
+   "what": "Bulls Medical Centre, a medical centre, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 10,
+   "name": "The Father's House",
+   "what": "The Father's House, a church, on Domain Road",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 21,
+   "name": "BP Connect",
+   "what": "BP Connect, a dairy, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "name": "Bulls Bakery and Cafe",
+   "what": "Bulls Bakery and Cafe, a café, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 18,
+   "name": "Bulls Kebabs",
+   "what": "Bulls Kebabs, a takeaway shop, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 19,
+   "name": "Iyara",
+   "what": "Iyara, a restaurant, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 14,
+   "name": "La Bull Café & Bar",
+   "what": "La Bull Café & Bar, a café, on High Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 19,
+   "name": "McDonald's",
+   "what": "McDonald's, a takeaway shop, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 18,
+   "name": "Mint Cafe",
+   "what": "Mint Cafe, a café, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "name": "Rangitikei Tavern",
+   "what": "Rangitikei Tavern, a pub, on High Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 17,
+   "name": "Subway",
+   "what": "Subway, a takeaway shop, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 10,
+   "name": "The Bulls Super Store",
+   "what": "The Bulls Super Store, a dairy, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 20,
+   "name": "BP",
+   "what": "BP, a petrol station, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 15,
+   "name": "Bulls Antiques",
+   "what": "Bulls Antiques, an antiques shop, on High Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "name": "Bulls Liquor Centre",
+   "what": "Bulls Liquor Centre, a bottle store, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 18,
+   "name": "Mobil Bulls",
+   "what": "Mobil Bulls, a petrol station, on Holland Crescent",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 9,
+   "name": "The Army Surplus Store",
+   "what": "The Army Surplus Store, a military surplus shop, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 10,
+   "name": "Villekulla Cottage",
+   "what": "Villekulla Cottage, a second-hand shop, on High Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 9,
+   "name": "Waitomo",
+   "what": "Waitomo, a petrol station, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "name": "Bulls Bus Station",
+   "what": "Bulls Bus Station, a building, on Holland Crescent",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 10,
+   "name": "Rangitikei Hotel",
+   "what": "Rangitikei Hotel, a building, on High Street",
+   "enter": true
+  }
+ ],
+ "doors": [
+  {
+   "x": 21,
+   "y": 17,
+   "to": "cafe",
+   "name": "the café, High Street"
+  },
+  {
+   "x": 20,
+   "y": 18,
+   "to": "clinic",
+   "name": "the ManaMon Clinic, High Street"
+  },
+  {
+   "x": 25,
+   "y": 18,
+   "to": "dairy",
+   "name": "the dairy, Bridge Street"
+  }
+ ],
+ "notes": [],
+ "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
+ "baseRows": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhrhhhhhrrhhhhrrhhhhhh",
+  "hrhhhhhhhhhhhhhhhhhhhhhhrrhhhhrrhhhrrhhhhhhh",
+  "hrrrhhhhhhhhhhhhhhhhhhhhhrhhhhrhhhrrhhhhhhhh",
+  "hhhrrhhhhhhhhhhhhrrrrrrrrrhhhhrhhhrhhhhhhhhh",
+  "hhhhrrhhhhhhhhhhrrhhhhrhhrhhhhrhhrrhhhhhhhhh",
+  "hhhhhrrhhhhhhhhhhhhhhhrhhrhhhhrhrrrhhhh,\"\",h",
+  "hhhhhhrrrhhhhhhhhhhhhhrhhrhhhhrhrhrrhh,\"\",\"h",
+  "hhhhhhhhrrhhhhhhhhhhhhrhhrhhhhrrrhhhh,\"\",\"\"h",
+  "hhhhhhhhhrrhhhhhhhhhhhrhhrhhhYrrh,\"\",\"\",\"\",h",
+  "hhhhhhhhhhrrrhhhhhhhhhrhhrhhhrrrrhrr\"\",\"\",\"h",
+  "hhhhhhhhhhhhrrhhhhrrrrrhhrrrrrYrrrrrrY\"\",\"\"h",
+  "hhhhhhhhhhhhhrrhhhhrhhrhhhrrYhrrhhhrr\"\",\"\",h",
+  "hhhhhhhhhhrrhrrrhhhrhhrrrrrYrrrhhhrr\"\",\"\"h\"h",
+  "hhhhhhhhhhhrrrhrrrhhhhhrrhrrrhhhhrrhhhhhhhhh",
+  "hhhhhhhhhhhhrhhhhrrhhrrrhhrrYhhhrrhhhhhhhhhh",
+  "hhhhhhhhhrrrrhhhhhrrrr1rhYrhrrhhhYhhhhhhhhhh",
+  "hhhhhhhhhhrrrrrhhhrrrDhrhhrrrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrhDhhrhDrYhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhrrrhhhhrrhhrhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhrrrhhhhhhhrh2rrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhrrhhhhhrrrhrhhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhrrrhhhhhhr,rhrrhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhrrrhhhhrrrr\"rhhrrrrhhhhhhhhhhhhhhhh",
+  "hhhhhhhrrrhrrhrrrhhrrrhhhhhrhhhhhhhhhhhhhhhh",
+  "hhhhhhrrhhhhrrrhhhrrrrYhhhhrhhhrhhhhhhhhhhhh",
+  "hhhhrrrhhhhrrr3hhrrhhrhhhhhrhrrrhhhhhhhhhhhh",
+  "hhhrrhhhhhrrhrrhhrhhrrrrrrhrrrhhhhhhhhhhhhhh",
+  "hrrrhhhhhrrhhhrhhrrrrhrrhhhrrhhhhhhhhhhhhhhh",
+  "hrhhhhhhhhhhhhrrhhrhhhhrhrrrrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhrrhhhrrhrrr\",rhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrhhhrrrrhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhrrhhrrrhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhrrrrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "basePlaces": [
+  {
+   "x": 27,
+   "y": 18,
+   "name": "Four Square",
+   "what": "Four Square, a supermarket, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 11,
+   "name": "Bulls Library",
+   "what": "a building with 2 businesses: Bulls Library and Bulls RSA, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 12,
+   "name": "Bulls Museum",
+   "what": "a building with 2 businesses: Bulls Museum and Stables, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "name": "Bulls Town Hall",
+   "what": "Bulls Town Hall, a council building, on Criterion Street",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 16,
+   "name": "Parewahawaha Marae",
+   "what": "Parewahawaha Marae, a marae, on Domain Road"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "name": "Bulls Police Station",
+   "what": "Bulls Police Station, a police station, on Bridge Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 15,
+   "name": "Bulls Community Centre",
+   "what": "Bulls Community Centre, a community centre, on Dalziel Street",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 11,
+   "name": "Bulls Domain",
+   "what": "Bulls Domain, a park, on Domain Road"
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "name": "Bulls Great War Memorial",
+   "what": "Bulls Great War Memorial, a historic place, on High Street"
+  },
+  {
+   "x": 22,
+   "y": 25,
+   "name": "Te Arataumaihi",
+   "what": "Te Arataumaihi, a historic place, on Kittyhawk Row"
+  }
+ ],
+ "baseNotes": []
+}
