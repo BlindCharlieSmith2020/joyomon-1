@@ -51,8 +51,8 @@
 6,
 4
 ],
-"name":"Northland ManaMon Research Lab",
-"what":"the Northland ManaMon Research Lab, where Professor Rewi Pōtae studies the regional ManaMon of Te Tai Tokerau, Northland"
+"name":"Northland Joyomon Research Lab",
+"what":"the Northland Joyomon Research Lab, where Professor Rewi Pōtae studies the regional Joyomon of Te Tai Tokerau, Northland"
 },
 {
 "map":"auckland",
@@ -64,8 +64,8 @@
 6,
 4
 ],
-"name":"Tāmaki ManaMon Research Lab",
-"what":"the Tāmaki ManaMon Research Lab, where Professor Lily Chen studies the regional ManaMon of Tāmaki Makaurau, Auckland"
+"name":"Tāmaki Joyomon Research Lab",
+"what":"the Tāmaki Joyomon Research Lab, where Professor Lily Chen studies the regional Joyomon of Tāmaki Makaurau, Auckland"
 },
 {
 "map":"rotorua",
@@ -77,8 +77,8 @@
 6,
 4
 ],
-"name":"Geothermal ManaMon Research Lab",
-"what":"the Geothermal ManaMon Research Lab, where Professor Huia Ranginui studies the regional ManaMon of Te Moana-a-Toi, the Bay of Plenty and Rotorua"
+"name":"Geothermal Joyomon Research Lab",
+"what":"the Geothermal Joyomon Research Lab, where Professor Huia Ranginui studies the regional Joyomon of Te Moana-a-Toi, the Bay of Plenty and Rotorua"
 },
 {
 "map":"tongariro",
@@ -90,8 +90,8 @@
 6,
 4
 ],
-"name":"Plateau ManaMon Research Station",
-"what":"the Plateau ManaMon Research Station, where Dr Ihaia Moana studies the regional ManaMon of the Central Plateau"
+"name":"Plateau Joyomon Research Station",
+"what":"the Plateau Joyomon Research Station, where Dr Ihaia Moana studies the regional Joyomon of the Central Plateau"
 },
 {
 "map":"wellington",
@@ -103,8 +103,8 @@
 6,
 4
 ],
-"name":"Capital ManaMon Research Lab",
-"what":"the Capital ManaMon Research Lab, where Professor Talia Brooks studies the regional ManaMon of Te Whanganui-a-Tara, Wellington and the lower North Island"
+"name":"Capital Joyomon Research Lab",
+"what":"the Capital Joyomon Research Lab, where Professor Talia Brooks studies the regional Joyomon of Te Whanganui-a-Tara, Wellington and the lower North Island"
 },
 {
 "map":"kaikoura",
@@ -116,8 +116,8 @@
 6,
 4
 ],
-"name":"Coastal ManaMon Research Lab",
-"what":"the Coastal ManaMon Research Lab, where Dr Mere Tainui studies the regional ManaMon of Kaikōura and the top of the South Island"
+"name":"Coastal Joyomon Research Lab",
+"what":"the Coastal Joyomon Research Lab, where Dr Mere Tainui studies the regional Joyomon of Kaikōura and the top of the South Island"
 },
 {
 "map":"fiordland",
@@ -129,8 +129,8 @@
 6,
 4
 ],
-"name":"Fiordland ManaMon Field Station",
-"what":"the Fiordland ManaMon Field Station, where Dr Callum Fraser studies the regional ManaMon of Fiordland"
+"name":"Fiordland Joyomon Field Station",
+"what":"the Fiordland Joyomon Field Station, where Dr Callum Fraser studies the regional Joyomon of Fiordland"
 },
 {
 "map":"rakiura",
@@ -142,8 +142,8 @@
 6,
 4
 ],
-"name":"Rakiura ManaMon Field Station",
-"what":"the Rakiura ManaMon Field Station, where Dr Nikau Whaanga studies the regional ManaMon of Rakiura, Stewart Island"
+"name":"Rakiura Joyomon Field Station",
+"what":"the Rakiura Joyomon Field Station, where Dr Nikau Whaanga studies the regional Joyomon of Rakiura, Stewart Island"
 }
 ],
 "maps":[
@@ -15693,7 +15693,7 @@
 ],
 [
 "say",
-"Prescriptions are at the back counter. Need something for your ManaMon too? We stock salves."
+"Prescriptions are at the back counter. Need something for your Joyomon too? We stock salves."
 ],
 [
 "shop",
@@ -16631,7 +16631,7 @@
 ],
 [
 "say",
-"Prescriptions are at the back counter. Need something for your ManaMon too? We stock salves."
+"Prescriptions are at the back counter. Need something for your Joyomon too? We stock salves."
 ],
 [
 "shop",
@@ -17984,7 +17984,7 @@
 },
 {
 "id":"whangarei_research_lab",
-"name":"Northland ManaMon Research Lab",
+"name":"Northland Joyomon Research Lab",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -17997,7 +17997,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"The Northland ManaMon Research Lab. Benches of sample jars and humming equipment. Professor Rewi Pōtae is in front of you on the left, Ana on the right. The way out is behind you.",
+"intro":"The Northland Joyomon Research Lab. Benches of sample jars and humming equipment. Professor Rewi Pōtae is in front of you on the left, Ana on the right. The way out is behind you.",
 "warps":[
 {
 "to":"whangarei",
@@ -18017,7 +18017,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Professor Rewi Pōtae, and this is the Northland ManaMon Research Lab. We study the ManaMon that only live in Te Tai Tokerau, Northland."
+"Kia ora! I'm Professor Rewi Pōtae, and this is the Northland Joyomon Research Lab. We study the Joyomon that only live in Te Tai Tokerau, Northland."
 ],
 [
 "say",
@@ -18059,11 +18059,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Ana. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Ana. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18087,7 +18087,7 @@
 },
 {
 "id":"auckland_research_lab",
-"name":"Tāmaki ManaMon Research Lab",
+"name":"Tāmaki Joyomon Research Lab",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18100,7 +18100,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"The Tāmaki ManaMon Research Lab. Benches of sample jars and humming equipment. Professor Lily Chen is in front of you on the left, Sefa on the right. The way out is behind you.",
+"intro":"The Tāmaki Joyomon Research Lab. Benches of sample jars and humming equipment. Professor Lily Chen is in front of you on the left, Sefa on the right. The way out is behind you.",
 "warps":[
 {
 "to":"auckland",
@@ -18120,7 +18120,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Professor Lily Chen, and this is the Tāmaki ManaMon Research Lab. We study the ManaMon that only live in Tāmaki Makaurau, Auckland."
+"Kia ora! I'm Professor Lily Chen, and this is the Tāmaki Joyomon Research Lab. We study the Joyomon that only live in Tāmaki Makaurau, Auckland."
 ],
 [
 "say",
@@ -18162,11 +18162,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Sefa. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Sefa. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18190,7 +18190,7 @@
 },
 {
 "id":"rotorua_research_lab",
-"name":"Geothermal ManaMon Research Lab",
+"name":"Geothermal Joyomon Research Lab",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18203,7 +18203,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"rotorua",
-"intro":"The Geothermal ManaMon Research Lab. Benches of sample jars and humming equipment. Professor Huia Ranginui is in front of you on the left, Josh on the right. The way out is behind you.",
+"intro":"The Geothermal Joyomon Research Lab. Benches of sample jars and humming equipment. Professor Huia Ranginui is in front of you on the left, Josh on the right. The way out is behind you.",
 "warps":[
 {
 "to":"rotorua",
@@ -18223,7 +18223,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Professor Huia Ranginui, and this is the Geothermal ManaMon Research Lab. We study the ManaMon that only live in Te Moana-a-Toi, the Bay of Plenty and Rotorua."
+"Kia ora! I'm Professor Huia Ranginui, and this is the Geothermal Joyomon Research Lab. We study the Joyomon that only live in Te Moana-a-Toi, the Bay of Plenty and Rotorua."
 ],
 [
 "say",
@@ -18265,11 +18265,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Josh. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Josh. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18293,7 +18293,7 @@
 },
 {
 "id":"tongariro_research_lab",
-"name":"Plateau ManaMon Research Station",
+"name":"Plateau Joyomon Research Station",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18306,7 +18306,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"tongariro",
-"intro":"The Plateau ManaMon Research Station. Benches of sample jars and humming equipment. Dr Ihaia Moana is in front of you on the left, Grace on the right. The way out is behind you.",
+"intro":"The Plateau Joyomon Research Station. Benches of sample jars and humming equipment. Dr Ihaia Moana is in front of you on the left, Grace on the right. The way out is behind you.",
 "warps":[
 {
 "to":"tongariro",
@@ -18326,7 +18326,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Dr Ihaia Moana, and this is the Plateau ManaMon Research Station. We study the ManaMon that only live in the Central Plateau."
+"Kia ora! I'm Dr Ihaia Moana, and this is the Plateau Joyomon Research Station. We study the Joyomon that only live in the Central Plateau."
 ],
 [
 "say",
@@ -18368,11 +18368,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Grace. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Grace. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18396,7 +18396,7 @@
 },
 {
 "id":"wellington_research_lab",
-"name":"Capital ManaMon Research Lab",
+"name":"Capital Joyomon Research Lab",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18409,7 +18409,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"wellington",
-"intro":"The Capital ManaMon Research Lab. Benches of sample jars and humming equipment. Professor Talia Brooks is in front of you on the left, Manu on the right. The way out is behind you.",
+"intro":"The Capital Joyomon Research Lab. Benches of sample jars and humming equipment. Professor Talia Brooks is in front of you on the left, Manu on the right. The way out is behind you.",
 "warps":[
 {
 "to":"wellington",
@@ -18429,7 +18429,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Professor Talia Brooks, and this is the Capital ManaMon Research Lab. We study the ManaMon that only live in Te Whanganui-a-Tara, Wellington and the lower North Island."
+"Kia ora! I'm Professor Talia Brooks, and this is the Capital Joyomon Research Lab. We study the Joyomon that only live in Te Whanganui-a-Tara, Wellington and the lower North Island."
 ],
 [
 "say",
@@ -18471,11 +18471,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Manu. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Manu. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18499,7 +18499,7 @@
 },
 {
 "id":"kaikoura_research_lab",
-"name":"Coastal ManaMon Research Lab",
+"name":"Coastal Joyomon Research Lab",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18512,7 +18512,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"kaikoura",
-"intro":"The Coastal ManaMon Research Lab. Benches of sample jars and humming equipment. Dr Mere Tainui is in front of you on the left, Oliver on the right. The way out is behind you.",
+"intro":"The Coastal Joyomon Research Lab. Benches of sample jars and humming equipment. Dr Mere Tainui is in front of you on the left, Oliver on the right. The way out is behind you.",
 "warps":[
 {
 "to":"kaikoura",
@@ -18532,7 +18532,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Dr Mere Tainui, and this is the Coastal ManaMon Research Lab. We study the ManaMon that only live in Kaikōura and the top of the South Island."
+"Kia ora! I'm Dr Mere Tainui, and this is the Coastal Joyomon Research Lab. We study the Joyomon that only live in Kaikōura and the top of the South Island."
 ],
 [
 "say",
@@ -18574,11 +18574,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Oliver. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Oliver. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18602,7 +18602,7 @@
 },
 {
 "id":"fiordland_research_lab",
-"name":"Fiordland ManaMon Field Station",
+"name":"Fiordland Joyomon Field Station",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18615,7 +18615,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"fiordland",
-"intro":"The Fiordland ManaMon Field Station. Benches of sample jars and humming equipment. Dr Callum Fraser is in front of you on the left, Ruby on the right. The way out is behind you.",
+"intro":"The Fiordland Joyomon Field Station. Benches of sample jars and humming equipment. Dr Callum Fraser is in front of you on the left, Ruby on the right. The way out is behind you.",
 "warps":[
 {
 "to":"fiordland",
@@ -18635,7 +18635,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Dr Callum Fraser, and this is the Fiordland ManaMon Field Station. We study the ManaMon that only live in Fiordland."
+"Kia ora! I'm Dr Callum Fraser, and this is the Fiordland Joyomon Field Station. We study the Joyomon that only live in Fiordland."
 ],
 [
 "say",
@@ -18677,11 +18677,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Ruby. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Ruby. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }
@@ -18705,7 +18705,7 @@
 },
 {
 "id":"rakiura_research_lab",
-"name":"Rakiura ManaMon Field Station",
+"name":"Rakiura Joyomon Field Station",
 "rows":[
 "###########",
 "#JJ.R.R.GG#",
@@ -18718,7 +18718,7 @@
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"rakiura",
-"intro":"The Rakiura ManaMon Field Station. Benches of sample jars and humming equipment. Dr Nikau Whaanga is in front of you on the left, Isla on the right. The way out is behind you.",
+"intro":"The Rakiura Joyomon Field Station. Benches of sample jars and humming equipment. Dr Nikau Whaanga is in front of you on the left, Isla on the right. The way out is behind you.",
 "warps":[
 {
 "to":"rakiura",
@@ -18738,7 +18738,7 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Dr Nikau Whaanga, and this is the Rakiura ManaMon Field Station. We study the ManaMon that only live in Rakiura, Stewart Island."
+"Kia ora! I'm Dr Nikau Whaanga, and this is the Rakiura Joyomon Field Station. We study the Joyomon that only live in Rakiura, Stewart Island."
 ],
 [
 "say",
@@ -18780,11 +18780,11 @@
 "acts":[
 [
 "say",
-"Kia ora! I'm Isla. Look in the long grass and water around here for regional ManaMon."
+"Kia ora! I'm Isla. Look in the long grass and water around here for regional Joyomon."
 ],
 [
 "say",
-"Your ManaDex shows the regional form's name after you meet one."
+"Your JoyoDex shows the regional form's name after you meet one."
 ]
 ]
 }

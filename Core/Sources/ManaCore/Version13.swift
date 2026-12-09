@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// ManaMon 3: Aotearoa 1.3.0: every shop and building, Kamo Road and Tikipunga (Blind Low Vision NZ and Forget Me Not),
+// Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0: every shop and building, Kamo Road and Tikipunga (Blind Low Vision NZ and Forget Me Not),
 // Hilltop and Tauhara in Taupō (the Rātana office and Tahara Primary), Bulls (Clifton School) and Manurewa (Manurewa
 // High School and BLENNZ Homai with Manuka hostel). Street data: (c) OpenStreetMap contributors, ODbL 1.0. The interiors
 // themselves are in Interiors.swift; every character and line here is original.
@@ -45,7 +45,7 @@ extension World {
         bu.npcs["1"] = person("Bulls local", "a local outside the town hall on High Street", [
             "Kia ora, welcome to Bulls! A town like no udder. Every sign here is a pun: the police station is const-a-bull, the library is read-a-bull.",
             "Clifton School is on Clifton Street. The coach to Tongariro and beyond leaves from the clinic's travel desk."])
-        bu.npcs["2"] = person("Farmer", "a farmer in a swanndri on Bridge Street", ["The Rangitīkei River runs right past town. Good fishing, if the ManaMon don't nab it first."])
+        bu.npcs["2"] = person("Farmer", "a farmer in a swanndri on Bridge Street", ["The Rangitīkei River runs right past town. Good fishing, if the Joyomon don't nab it first."])
         bu.npcs["3"] = person("Clifton School pupil", "a kid with a school bag on Clifton Street", ["I go to Clifton School! Every classroom is open today. Room 4 is making volcanoes."])
         smallInteriors(&m, "bulls", town: "bulls", name: "Bulls", music: "mus_rangitikei")
 

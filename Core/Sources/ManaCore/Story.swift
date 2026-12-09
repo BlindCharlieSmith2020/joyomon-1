@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The story of ManaMon 3: Aotearoa, its places, people and chapters. All characters and dialogue are original.
+// The story of Joyomon 1: New Zealand and the Pleasures of Life Itself, its places, people and chapters. All characters and dialogue are original.
 // Tokens in text: {p} player name, {they} {them} {their} {kid} {sib} player pronouns and family words, {rival} the rival's name.
 import Foundation
 
@@ -11,7 +11,7 @@ public struct Chapter {
 
 public enum Story {
     public static let chapters: [Chapter] = [
-        Chapter(num: 1, title: "Home in Whangārei", blurb: "Meet Professor Kingi, choose your first ManaMon and earn the Kauri Badge."),
+        Chapter(num: 1, title: "Home in Whangārei", blurb: "Meet Professor Kingi, choose your first Joyomon and earn the Kauri Badge."),
         Chapter(num: 2, title: "City of Volcanoes", blurb: "Walk south to Auckland, where the Gorse Syndicate is making trouble at the harbour."),
         Chapter(num: 3, title: "Steam and Sulphur", blurb: "Follow the Waikato River to Rotorua, where someone is drilling into the geothermal field."),
         Chapter(num: 4, title: "The Mountains", blurb: "Cross the Volcanic Plateau to Tongariro, and treat the maunga with respect."),
@@ -19,7 +19,7 @@ public enum Story {
         Chapter(num: 6, title: "Across the Strait", blurb: "Sail across Cook Strait to Kaikōura, where the mountains meet the sea."),
         Chapter(num: 7, title: "Fiords and Feathers", blurb: "Head deep into Fiordland, where the Gorse Syndicate hunts a legend."),
         Chapter(num: 8, title: "Rakiura, Land of Glowing Skies", blurb: "Cross Foveaux Strait for the last badge and the final stand."),
-        Chapter(num: 9, title: "Epilogue", blurb: "Aotearoa is safe. Explore, fill your ManaDex and seek the moa of the hidden valley."),
+        Chapter(num: 9, title: "Epilogue", blurb: "Aotearoa is safe. Explore, fill your JoyoDex and seek the moa of the hidden valley."),
         Chapter(num: 10, title: "The Long Way Round", blurb: "Professor Kingi's Tour Card takes you to nine new towns, two Champion Cups and the last of the Gorse Syndicate."),
     ]
 
@@ -53,7 +53,7 @@ public enum Story {
         ("cup_tauranga", "Win the Mauao Cup at the Champion Arena on Cameron Road in Tauranga."),
         ("cup_christchurch", "Win the Ōtautahi Cup at the Champion Arena on Armagh Street in Christchurch."),
     ]
-    public static let finalObjective = "You're the hero of Aotearoa! Explore, fill your ManaDex, and look for the moa in the hidden valley at the bottom of the Rakiura Track."
+    public static let finalObjective = "You're the hero of Aotearoa! Explore, fill your JoyoDex, and look for the moa in the hidden valley at the bottom of the Rakiura Track."
 
     public static func chapter(for flags: Set<String>) -> Int {
         if flags.contains("tour_card") { return 10 }
@@ -103,7 +103,7 @@ public enum World {
     }
 
     static func addInteriors(_ m: inout [String: GameMap], town: String, name: String, music: String, clinicIdx: Int, gymIdx: Int, cafeIdx: Int?, leader: NPC, gymA: String, gymB: String, guide: [String]) {
-        let c = make("\(town)_clinic", "\(name) ManaMon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_indoor", town: town, region: town)
+        let c = make("\(town)_clinic", "\(name) Joyomon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_indoor", town: town, region: town)
         c.warps = [Warp(town, clinicIdx, "the door out to \(name)")]
         c.npcs["1"] = NPC("Travel desk", "the travel desk, for the coach, ferry and flights", [Talk([.travel])])
         m[c.id] = c
@@ -139,7 +139,7 @@ public enum World {
         var w = [Warp]()
         if let n = s.north { w.append(Warp(n.0, n.1, "the north exit")) }
         let base = w.count
-        w.append(Warp("\(s.id)_clinic", 0, "the ManaMon Clinic"))
+        w.append(Warp("\(s.id)_clinic", 0, "the Joyomon Clinic"))
         w.append(Warp("\(s.id)_dairy", 0, "the dairy"))
         w.append(Warp("\(s.id)_gym", 0, "the gym", need: s.gymNeed, blocked: s.gymBlocked))
         w.append(Warp("\(s.id)_cafe", 0, "the café"))
@@ -173,14 +173,14 @@ public enum World {
         // MARK: Whangārei
         let wh = make("whangarei", "Whangārei", ground: "grass", indoor: false, music: "mus_whangarei", amb: "amb_bush", town: "whangarei", region: "whangarei")
         wh.warps = [Warp("whangarei_home", 0, "your house"), Warp("whangarei_lab", 0, "Professor Kingi's lab"),
-                    Warp("whangarei_clinic", 0, "the ManaMon Clinic"), Warp("whangarei_dairy", 0, "the dairy"),
-                    Warp("whangarei_gym", 0, "the gym", need: "got_starter", blocked: "The gym door has a sign: Challengers need a ManaMon partner. See Professor Kingi first."),
+                    Warp("whangarei_clinic", 0, "the Joyomon Clinic"), Warp("whangarei_dairy", 0, "the dairy"),
+                    Warp("whangarei_gym", 0, "the gym", need: "got_starter", blocked: "The gym door has a sign: Challengers need a Joyomon partner. See Professor Kingi first."),
                     Warp("r1", 0, "the south exit to the Brynderwyn Bush Track", need: "badge1", blocked: "A Department of Conservation ranger smiles. The track south is for trainers with the Kauri Badge. Try the gym first."),
                     Warp("whangarei_city", doorIndex("whangarei_city", "whangarei"), "the road to the city centre: Bank Street, the Town Basin, and Raumanga beyond")]
         wh.signs = ["Whangārei. Where the falls sing and the kauri stand tall.", "South: Brynderwyn Bush Track, to Auckland. South-east: the city centre, Bank Street and Raumanga."]
         wh.npcs["1"] = NPC("Aunty Huia", "a friendly neighbour", [
             Talk(not: ["got_starter"], [.say("Mōrena, {p}! Big day today. Professor Kingi's lab is the building at the top, on the east side.")]),
-            Talk([.say("Remember to look after yourself as well as your ManaMon, love. Eat, drink, rest, and wash behind your ears!"), .say("Press N whenever you want to check how you're feeling.")]),
+            Talk([.say("Remember to look after yourself as well as your Joyomon, love. Eat, drink, rest, and wash behind your ears!"), .say("Press N whenever you want to check how you're feeling.")]),
         ])
         wh.npcs["2"] = NPC("Kid", "a kid with a fantail", [Talk([.say("My pīwakawaka follows me everywhere. It eats the bugs I scare up!")])], sound: "call_piwakawaka")
         wh.encounters = [Enc("piwakawaka", 3, 5, 12), Enc("weka", 3, 5, 10), Enc("huhugrub", 2, 4, 8), Enc("ruru", 4, 5, 6, time: 2)]
@@ -199,12 +199,12 @@ public enum World {
                                        .money(500), .give("manuka_salve", 3), .give("water_bottle", 2), .give("pie", 1), .set("mum_gift"),
                                        .say("Your brother made you a sign for your door. Ka kite, my darling. I'm so proud of you.")]),
             Talk(need: ["game_clear"], [.say("My {kid}, the hero of Aotearoa! Come here and give your mum a hug."), .heal, .say("There. All rested.")]),
-            Talk([.say("Have a rest whenever you need, {p}. Your bed's always made."), .heal, .say("Your ManaMon look happy and healthy now.")]),
+            Talk([.say("Have a rest whenever you need, {p}. Your bed's always made."), .heal, .say("Your Joyomon look happy and healthy now.")]),
         ])
         home.npcs["2"] = NPC("Nikau", "your little brother, Nikau", [
             Talk(not: ["got_starter"], [.say("Are you getting a kiwi? Get a kiwi! No, a tuatara! No, a penguin!")]),
             Talk(not: ["badge4"], [.say("When I'm older I'm going to catch a kākāpō. Did you know they smell like honey?")]),
-            Talk([.say("Everyone at school knows my big {sib} is a ManaMon champion. Choice!")]),
+            Talk([.say("Everyone at school knows my big {sib} is a Joyomon champion. Choice!")]),
         ])
         m[home.id] = home
 
@@ -212,24 +212,24 @@ public enum World {
         lab.warps = [Warp("whangarei", 1, "the door out")]
         lab.npcs["1"] = NPC("Professor Kingi", "Professor Anahera Kingi", [
             Talk(not: ["got_starter"], [
-                .say("Kia ora, {p}! Welcome to my lab. I study the ManaMon of Aotearoa, the creatures that share these islands with us."),
+                .say("Kia ora, {p}! Welcome to my lab. I study the Joyomon of Aotearoa, the creatures that share these islands with us."),
                 .say("Many of them are found nowhere else on Earth, and some are very rare. A good trainer is also a good kaitiaki, a guardian, who looks after them and the places they live."),
-                .say("I have seven young ManaMon who each need a friend. Listen to them, then choose."),
+                .say("I have seven young Joyomon who each need a friend. Listen to them, then choose."),
                 .starter,
                 .say("A wonderful choice. Look after each other."),
                 .line("Tama", "Aunty! Sorry I'm late. Ooh, then this one's mine!"),
                 .say("This is my nephew, Tama. He's just starting out too."),
                 .line("Tama", "Let's have a practice battle, {p}! Come on!"),
                 .battle("rival1"), .set("rival1_done"),
-                .say("What a battle! Here are five Nest Pods for catching wild ManaMon, and a care kit."),
+                .say("What a battle! Here are five Nest Pods for catching wild Joyomon, and a care kit."),
                 .give("nest_pod", 5), .give("care_kit", 1), .give("berry_mix", 3), .give("insect_mix", 3), .give("earthworms", 3), .set("pods_given"),
-                .say("ManaMon need care just like we do: food, water, a wash, rest and play. Open your team in the menu and choose Care. A well-loved ManaMon battles better and grows closer to you."),
+                .say("Joyomon need care just like we do: food, water, a wash, rest and play. Open your team in the menu and choose Care. A well-loved Joyomon battles better and grows closer to you."),
                 .say("The Whangārei gym leader, Rāwiri, is a good friend of mine. Earn his Kauri Badge, then the whole country opens up to you."),
-                .line("Tama", "See you on the road, {p}! I'm going to fill my ManaDex first!"),
+                .line("Tama", "See you on the road, {p}! I'm going to fill my JoyoDex first!"),
             ]),
             Talk(not: ["badge1"], [.say("The gym is the east building in the middle row of town. Bush types are weak to Volcanic, Sky, Frost and Critter moves."), .say("Press T in the menu, or look at the Type chart, to learn more.")]),
             Talk(need: ["game_clear"], not: ["tour_card"], [
-                .say("You did it, {p}. The country is safer, and the ManaMon are thriving. Thank you, kaitiaki."),
+                .say("You did it, {p}. The country is safer, and the Joyomon are thriving. Thank you, kaitiaki."),
                 .say("But Aotearoa is bigger than the main road. There are towns you haven't seen yet: Taupō and Waitahanui by the great lake, Te Puke and Tauranga in the Bay of Plenty, Taihape and Mangaweka in the hill country, Ōpunake under Taranaki, and Nelson and Christchurch in the south."),
                 .say("Here's my Tour Card. Get it stamped by the local guide in each town. I've heard the Gorse Syndicate left a few stragglers behind, too. Keep your eyes open."),
                 .give("tour_card", 1), .set("tour_card"),
@@ -345,12 +345,12 @@ public enum World {
                           npcs: [
                             "1": person("Commuter", "a busy commuter", ["Auckland is built on a volcanic field. Some of the cones are right in people's backyards!"]),
                             "2": NPC("Stacey Vane", "a woman in a yellow Gorse Syndicate jacket, by the harbour", [
-                                Talk(not: ["ak_gorse"], [.say("The Gorse Syndicate is shipping rare ManaMon overseas from this harbour. Priya tried to stop us. You won't do any better."),
+                                Talk(not: ["ak_gorse"], [.say("The Gorse Syndicate is shipping rare Joyomon overseas from this harbour. Priya tried to stop us. You won't do any better."),
                                                          .battle("stacey1"), .set("ak_gorse"),
                                                          .narrate("Stacey's crew scatters. Priya, the gym leader, jogs up the wharf."),
-                                                         .line("Priya", "You did that? Amazing! The cages are open and the ManaMon are safe. Meet me at the gym, I owe you a battle.")]),
+                                                         .line("Priya", "You did that? Amazing! The cages are open and the Joyomon are safe. Meet me at the gym, I owe you a battle.")]),
                             ], hideIf: "ak_gorse"),
-                            "3": person("Gym fan", "a gym fan", ["Priya's ManaMon burn hot. Water, Stone and Earth moves cool them right down."]),
+                            "3": person("Gym fan", "a gym fan", ["Priya's Joyomon burn hot. Water, Stone and Earth moves cool them right down."]),
                             "4": person("Busker", "a busker with a ukulele", ["I'm writing a song about a tūī who loves pies. Needs work."]),
                           ],
                           signs: ["Auckland, Tāmaki Makaurau. City of sails and volcanoes.", "South: Waikato River Trail, to Rotorua."],
@@ -370,7 +370,7 @@ public enum World {
                                                          .line("Hēmi", "Tēnā koe, {p}. This land and its waters are precious to the people here. Come to the gym when you're ready.")]),
                             ], hideIf: "ro_gorse", sound: "loop_geyser"),
                             "3": person("Gym fan", "a gym fan", ["Hēmi's Steam types hate Water moves. Stone and Steam moves don't do much to Steam though."]),
-                            "4": person("Tourist", "a tourist", ["I came for the mud pools and stayed for the ManaMon. Have you seen a thermal kōura? It glows a bit orange!"]),
+                            "4": person("Tourist", "a tourist", ["I came for the mud pools and stayed for the Joyomon. Have you seen a thermal kōura? It glows a bit orange!"]),
                           ],
                           signs: ["Rotorua. Mind the steam, and keep to the paths.", "South: Volcanic Plateau Trail, to Tongariro."],
                           leader: leader(3, "g3", "Hēmi, the Rotorua gym leader", ["Kia ora. Welcome to the Rotorua gym. Let's begin."],
@@ -383,7 +383,7 @@ public enum World {
                           gymNeed: "rival3_done", gymBlocked: "Tama is leaning on the gym door. He wants to talk to you first. He's on the east side of the village.",
                           npcs: [
                             "1": person("Ranger Pita", "a Department of Conservation ranger", ["Kia ora. These mountains are sacred to the local iwi, Ngāti Tūwharetoa, who gifted them so everyone could share them.",
-                                                                                              "Please stay on the tracks and treat the maunga with respect. No ManaMon battles on the summits."]),
+                                                                                              "Please stay on the tracks and treat the maunga with respect. No Joyomon battles on the summits."]),
                             "2": NPC("Tama", "Tama, waiting by the gym", [
                                 Talk(not: ["rival3_done"], [.say("There you are! Four badges is the big one. Let's warm up first."), .battle("rival3"), .set("rival3_done")]),
                                 Talk([.say("Go on, Ellie's waiting. She's tough!")]),

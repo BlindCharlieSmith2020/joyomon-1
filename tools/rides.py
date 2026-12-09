@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa 1.3.0 - Rainbow's End rides and Auckland Zoo animals: one timeline per ride drives both its
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0 - Rainbow's End rides and Auckland Zoo animals: one timeline per ride drives both its
 haptic pattern (data/haptics13.json, played on the iPhone Taptic Engine, the DualSense handles through GCController
 haptics, and Android vibration and controller rumble) and its sound (synthesised from maths with tools/synth.py; no
 recordings). Ride names are the park's; every description, sound and pattern here is our own.
@@ -451,5 +451,5 @@ def sounds():
         for aid, what, fn in animals:
             out['zoo_' + aid] = (f"Auckland Zoo: {what.split(',')[0]}", (lambda fn=fn: norm(np.asarray(fn(), float) * env(len(fn()), 0.01, 0.1), 0.8)))
     out['park_gate'] = ("The Rainbow's End entrance turnstile", lambda: norm(np.concatenate([click(1, 2500, 0.03), np.zeros(1500), click(2, 2200, 0.03), np.zeros(3000), lowpass(noise(0.3, 3), 500) * perc(int(RATE * 0.3), 12)]), 0.8))
-    out['lab_scanner'] = ("A research lab scanner reading a ManaMon", lambda: norm(np.concatenate([np.sin(2 * np.pi * (800 + 100 * k) * T(0.06)) * 0.4 for k in range(10)] + [fm_bell(1600, 0.6, 2.0, 1.5, 5.0)]), 0.8))
+    out['lab_scanner'] = ("A research lab scanner reading a Joyomon", lambda: norm(np.concatenate([np.sin(2 * np.pi * (800 + 100 * k) * T(0.06)) * 0.4 for k in range(10)] + [fm_bell(1600, 0.6, 2.0, 1.5, 5.0)]), 0.8))
     return out

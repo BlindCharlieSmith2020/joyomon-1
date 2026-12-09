@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Custom sounds and music: the Sounds folder in the Files app (On My iPad > ManaMon 3 > Sounds). A file with
+// Custom sounds and music: the Sounds folder in the Files app (On My iPad > Joyomon > Sounds). A file with
 // the same name as a built-in sound replaces it; subfolders are sound packs. Sound list.txt names every sound.
 import Foundation
 import ManaCore
@@ -93,6 +93,6 @@ final class SoundManager {
     }
 
     func folderText() -> String {
-        "Open the Files app, then On My iPad or On My iPhone, then ManaMon 3, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. A subfolder is a sound pack you can choose in Settings. \(overridden) are custom right now."
+        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. A subfolder is a sound pack you can choose in Settings. \(overridden) are custom right now."
     }
 }

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa - building blocks for every sound in the game, synthesised from maths.
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself - building blocks for every sound in the game, synthesised from maths.
 No recordings, samples or third-party audio are used anywhere."""
 import numpy as np
 

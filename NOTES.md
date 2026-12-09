@@ -1,6 +1,6 @@
 
 ## Evolution lines (steering 4, Dec 4 2026, about 5 pm NZDT)
-- All 71 species are in a line (25 young stages added, numbers 47-71; the ManaDex order comes from Dex.ordered, young before adult; use Dex.number(key)).
+- All 71 species are in a line (25 young stages added, numbers 47-71; the JoyoDex order comes from Dex.ordered, young before adult; use Dex.number(key)).
 - Evo kinds: level, bond, item (storm_feather/frost_crystal/paua_shell; geyser_pebble = Kōura form), night, day, location (EvoPlaces: tongariro/sea/alpine).
 - Legendaries Moa and Pouākai have an "ascended" form toggled with the Aurora Shard (Rakiura clinic after game clear). Calls call_moa_ascended / call_pouakai_ascended.
 - EvolutionScene (Evolution.swift): opening beats -> cancel() or complete(). Nickname kept, type change announced, moves learned, declinedEvoLevel stops re-asking until the next level.
@@ -11,7 +11,7 @@
 ## Release 1.0.0 (build 1), 4 Dec 2026
 - Built by CI run 47265416521 from commit e46d3d0. The IPA is 14,814,785 bytes,
   SHA-256 399b08863daf5edb210ebabda8eff58de7273bbc9e7b9031b1f6dbdc4f3a1e47.
-- The IPA, its checksum and the Google Doc player's guide are in Google Drive, in the "ManaMon 3 Aotearoa" folder.
+- The IPA, its checksum and the Google Doc player's guide are in Google Drive, in the "Joyomon 1 Aotearoa" folder.
 - Not yet tried on a real device: DualSense haptics and adaptive triggers, iPhone haptics, the VoiceOver nickname
   text field, audio performance, and touch gestures alongside VoiceOver. There is no app icon yet.
 
@@ -24,7 +24,7 @@
 - Saves: SaveData is unchanged; original map ids and door indexes are kept (a Whangārei door was appended, not inserted).
 - 28 tests pass, including a walk from Otaika Road to the Trading Centre.
 - Android: copy data/towns/*.json, the new sounds (282 total) and the new haptic names (speed_bump, metal_step, ramp, corner, driveway, street, trade).
-- Release: CI run 47281440008 from commit bdfa0ed; IPA 18,304,758 bytes, SHA-256 2cf20f80a8db904ccd13e97c2bdb07232be0a79311eb1eec69777feb06301b80. Uploaded to the Drive "ManaMon 3 Aotearoa" folder; the player's guide Doc was updated in place.
+- Release: CI run 47281440008 from commit bdfa0ed; IPA 18,304,758 bytes, SHA-256 2cf20f80a8db904ccd13e97c2bdb07232be0a79311eb1eec69777feb06301b80. Uploaded to the Drive "Joyomon 1 Aotearoa" folder; the player's guide Doc was updated in place.
 - Untested on hardware: the new haptics (speed bump, metal step, ramp, corner), ramp trigger resistance, and the audio for the 27 new sounds.
 
 ## Version 1.2.0 (build 3), 9 Dec 2026
@@ -51,3 +51,8 @@
 - Sounds: 49 new synthesised m4a (359 total), GameData/haptics13.json for ride and zoo patterns. SoundMigration marker stays cc0-1.2.1; the 49 new sounds are not in tools/cc0_sounds.sha256.
 - Memory: build with ulimit -v and -j 2 (an unlimited build froze the box). StreetData has one function per town.
 - OSM data: data/osm/kingdom_halls_nz.json, sylvia_park.json and the town files. (c) OpenStreetMap contributors, ODbL 1.0.
+
+## Version 1.3.1 (build 7), 10 Dec 2026
+- Renamed every user-facing ManaMon/ManaDex to Joyomon/JoyoDex (title "Joyomon 1: New Zealand and the Pleasures of Life Itself", display name "Joyomon"). The only remaining "Manamon" are the honest credits to VGStorm's games in About, README and the sound pack README.
+- Unchanged on purpose: PRODUCT_BUNDLE_IDENTIFIER nz.charlie.manamon3aotearoa, PRODUCT_NAME ManaMon3, the ManaCore package, manamon3-save.json (save file) and internal ids such as manamon_detector.
+- The iPad Wi-Fi password is now joyomon7 (the Android guide says so too).

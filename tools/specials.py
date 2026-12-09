@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3 1.3.0: the hand-made special places Charlie asked for, used by tools/buildings.py.
+"""Joyomon 1 1.3.0: the hand-made special places Charlie asked for, used by tools/buildings.py.
 
   * Blind Low Vision NZ, 277 Kamo Road, Whangārei, with Charlie's surprise gift: an Orbit Reader 40 braille display.
   * Forget Me Not Adult Day Centre, 119 Boundary Road, Tikipunga: in over a speed bump; morning tea, indoor bowls,

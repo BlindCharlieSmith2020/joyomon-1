@@ -1,7 +1,7 @@
-ManaMon 3: CC0 / public-domain sound and music pack
+Joyomon 1: CC0 / public-domain sound and music pack
 ===================================================
 
-310 audio files, one for every sound and music slot in ManaMon 3 version 1.2.0 (the game's
+310 audio files, one for every sound and music slot in Joyomon 1 version 1.2.0 (the game's
 SoundData list has 310 entries, not 282). File names are exactly the game's sound names, so
 each file replaces the built-in sound with the same name.
 
@@ -11,7 +11,7 @@ Formats (same as the built-in sounds):
   No OGG files.
 
 Where to put it
-  iPad / iPhone: Files app > On My iPad > ManaMon 3 > Sounds. Put the files straight in Sounds
+  iPad / iPhone: Files app > On My iPad > Joyomon > Sounds. Put the files straight in Sounds
     to replace the defaults, or put them in a subfolder (for example Sounds/CC0) and choose that
     sound pack in Settings.
   Android: copy the files into the folder you chose for custom sounds (the SAF folder), or into
@@ -32,6 +32,6 @@ Notes
   - Creature calls (call_*): real tui, bellbird/korimako, ruru and kea recordings are used where a
     CC0 one existed. The other calls are CC0 recordings of similar animals (pigeons, robins,
     owls, penguins, seals, crickets and so on), sometimes pitch-shifted. They are stand-ins for
-    the fictional ManaMon voices, not necessarily that species.
+    the fictional Joyomon voices, not necessarily that species.
   - Edits: trimmed, cut to length, pitch-shifted or filtered where noted, made mono, resampled
     to 22.05 kHz and level-normalised.

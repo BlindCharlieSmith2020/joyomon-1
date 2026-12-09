@@ -46,7 +46,7 @@ def main(ids):
         for attempt in range(10):
             try:
                 req = urllib.request.Request(servers[attempt % len(servers)], data=data,
-                                             headers={'User-Agent': 'ManaMon3-personal-game/1.1 (github BlindCharlieSmith2020)'})
+                                             headers={'User-Agent': 'Joyomon-personal-game/1.1 (github BlindCharlieSmith2020)'})
                 raw = urllib.request.urlopen(req, timeout=120).read()
                 js = json.loads(raw)
                 break

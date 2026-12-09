@@ -5,8 +5,8 @@ public enum ExtrasData {
     public static let voiceNames: [String: String] = ["auto": "your device's usual voice", "nz_female": "New Zealand English, female", "nz_male": "New Zealand English, male", "mi_female": "te reo Māori, female", "mi_male": "te reo Māori, male"]
     public static let adverts: [String] = [
         "Feeling peckish? Kūmara Kings hot chips: crunchy outside, fluffy inside, proudly grown in Dargaville.",
-        "Is your ManaMon looking a bit tired? Kawakawa Growth Tonic helps it grow a whole level. Ask at the Gift Centre in Totara Place!",
-        "Northland Nest Pods: woven by hand, loved by ManaMon. Gentle on feathers, tough on escapes.",
+        "Is your Joyomon looking a bit tired? Kawakawa Growth Tonic helps it grow a whole level. Ask at the Gift Centre in Totara Place!",
+        "Northland Nest Pods: woven by hand, loved by Joyomon. Gentle on feathers, tough on escapes.",
         "Rain again? Kiwi Gumboot Co. Fifty years of dry feet, from Kaitāia to Bluff.",
         "Feijoa Fizz! It's fizzy, it's feijoa, it's fabulous. Now in a new 1.5 litre bottle.",
         "Got a sore back from carrying all those pods? Talk to your GP or call Healthline, free, any time, on 0800 611 116.",
@@ -19,26 +19,26 @@ public enum ExtrasData {
     ]
     public static let gifts: [(id: String, name: String, desc: String)] = [
         ("money", "Spending money", "Charlie gives you 5,000 dollars."),
-        ("tonics", "Growth tonics", "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your ManaMon."),
+        ("tonics", "Growth tonics", "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your Joyomon."),
         ("pods", "Nest Pods", "Ten Great Nest Pods and five Ultra Nest Pods."),
         ("medicine", "Medicine bag", "Five Max Salves, five Revival Herbs and five bottles of Cool Spring Water."),
-        ("kai", "A bag of kai", "Pies, L and P, pavlova and a pack of ManaMon food."),
-        ("manamon", "A new ManaMon", "Choose one of the new Encouraging-type ManaMon."),
-        ("ipad", "An iPad Air", "A third-generation iPad Air with ASB banking, ManaMon Storage and detectors coming in iPadOS updates."),
+        ("kai", "A bag of kai", "Pies, L and P, pavlova and a pack of Joyomon food."),
+        ("manamon", "A new Joyomon", "Choose one of the new Encouraging-type Joyomon."),
+        ("ipad", "An iPad Air", "A third-generation iPad Air with ASB banking, Joyomon Storage and detectors coming in iPadOS updates."),
     ]
     public static let giftManaMon: [String] = ["pipipichick", "titipounamuchick", "pipipi", "titipounamu"]
     public static let ipadOS: [(version: String, feature: String, notes: String)] = [
         ("12.2", "", "The iPadOS your iPad Air came with."),
-        ("13.1", "manamon_detector", "iPadOS 13.1 is the first iPadOS. It adds the ManaMon Detector app, which lists the wild ManaMon living wherever you are, and Dark Mode."),
+        ("13.1", "manamon_detector", "iPadOS 13.1 is the first iPadOS. It adds the Joyomon Detector app, which lists the wild Joyomon living wherever you are, and Dark Mode."),
         ("13.4", "item_detector", "iPadOS 13.4 adds the Item Detector app, which beeps towards lost items hidden outdoors, plus trackpad and mouse support."),
         ("14.0", "needs_widget", "iPadOS 14 adds widgets. The new How You're Feeling widget tells you your food, drink, energy, bathroom, hygiene and mood at a glance."),
-        ("15.0", "dex_app", "iPadOS 15 adds Quick Note and a ManaDex app on the Home Screen."),
-        ("16.0", "clinic_finder", "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest ManaMon Clinic or travel desk from a town's streets."),
-        ("17.0", "detector_pro", "iPadOS 17 makes the detectors smarter: the ManaMon Detector shows levels and which ManaMon you have not caught yet, and the Item Detector gives the distance in metres."),
+        ("15.0", "dex_app", "iPadOS 15 adds Quick Note and a JoyoDex app on the Home Screen."),
+        ("16.0", "clinic_finder", "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest Joyomon Clinic or travel desk from a town's streets."),
+        ("17.0", "detector_pro", "iPadOS 17 makes the detectors smarter: the Joyomon Detector shows levels and which Joyomon you have not caught yet, and the Item Detector gives the distance in metres."),
     ]
     public static let updateEveryDays = 2
     public static let wifiNetworks: [String] = ["Totara Place Trading Centre", "Kiwi Home WiFi 5G", "Neighbours WiFi", "Raumanga Library Free WiFi"]
-    public static let wifiPassword = "manamon7"
+    public static let wifiPassword = "joyomon7"
     public static let hiddenItems: [String] = ["great_pod", "super_salve", "revive_herb", "growth_tonic", "berry_mix", "nectar_pot", "ultra_pod", "spring_water"]
     public static let starters: [(key: String, blurb: String)] = [
         ("kiwipi", "Sturdy and steady. A good first friend that hits hard and shrugs off knocks."),

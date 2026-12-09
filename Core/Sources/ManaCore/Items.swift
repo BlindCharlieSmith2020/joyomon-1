@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Items: Nest Pods for catching, salves, Kiwi kai for people and food for ManaMon, and key items.
+// Items: Nest Pods for catching, salves, Kiwi kai for people and food for Joyomon, and key items.
 import Foundation
 
 public enum ItemKind: Equatable {
@@ -25,14 +25,14 @@ public struct Item {
 
 public enum Items {
     public static let all: [Item] = [
-        Item(id: "nest_pod", name: "Nest Pod", price: 200, kind: .pod(1), desc: "A soft woven pod a wild ManaMon can rest in. Catches wild ManaMon."),
+        Item(id: "nest_pod", name: "Nest Pod", price: 200, kind: .pod(1), desc: "A soft woven pod a wild Joyomon can rest in. Catches wild Joyomon."),
         Item(id: "great_pod", name: "Great Nest Pod", price: 600, kind: .pod(1.5), desc: "A sturdier pod with a better chance of catching."),
         Item(id: "ultra_pod", name: "Ultra Nest Pod", price: 1200, kind: .pod(2), desc: "The best pod you can buy."),
         Item(id: "dusk_pod", name: "Dusk Pod", price: 1000, kind: .pod(1), desc: "Works very well at night."),
-        Item(id: "manuka_salve", name: "Mānuka Salve", price: 200, kind: .heal(25), desc: "Restores 25 health to one ManaMon."),
+        Item(id: "manuka_salve", name: "Mānuka Salve", price: 200, kind: .heal(25), desc: "Restores 25 health to one Joyomon."),
         Item(id: "super_salve", name: "Super Salve", price: 700, kind: .heal(70), desc: "Restores 70 health."),
         Item(id: "max_salve", name: "Max Salve", price: 2000, kind: .heal(0), desc: "Restores all health."),
-        Item(id: "revive_herb", name: "Revival Herb", price: 1500, kind: .revive, desc: "Wakes a fainted ManaMon with half its health."),
+        Item(id: "revive_herb", name: "Revival Herb", price: 1500, kind: .revive, desc: "Wakes a fainted Joyomon with half its health."),
         Item(id: "spring_water", name: "Cool Spring Water", price: 250, kind: .cure, desc: "Clears scorched, poisoned, stunned or asleep."),
         // Kai for you
         Item(id: "pie", name: "Mince and cheese pie", price: 6, kind: .meal(hunger: 45, thirst: -5, mood: 8, drink: false), desc: "A hot pie from the dairy warmer."),
@@ -48,7 +48,7 @@ public enum Items {
         Item(id: "lolly_cake", name: "Lolly cake", price: 4, kind: .meal(hunger: 20, thirst: 0, mood: 12, drink: false), desc: "Malt biscuit, coconut and chewy lollies."),
         Item(id: "afghan", name: "Afghan biscuit", price: 3, kind: .meal(hunger: 15, thirst: -3, mood: 10, drink: false), desc: "Chocolate, cornflakes and a walnut on top."),
         Item(id: "milk", name: "Bottle of milk", price: 3, kind: .meal(hunger: 10, thirst: 40, mood: 5, drink: true), desc: "Cold milk."),
-        // Food for ManaMon
+        // Food for Joyomon
         Item(id: "nectar_pot", name: "Nectar pot", price: 40, kind: .feed(.nectar), desc: "Sugary nectar for honeyeaters like tūī and korimako."),
         Item(id: "insect_mix", name: "Insect mix", price: 40, kind: .feed(.insects), desc: "Moths, beetles and flies for insect eaters."),
         Item(id: "berry_mix", name: "Berry mix", price: 40, kind: .feed(.fruit), desc: "Native berries and fruit."),
@@ -64,11 +64,11 @@ public enum Items {
         Item(id: "frost_crystal", name: "Frost Crystal", price: 2000, kind: .evoStone, desc: "Never melts. Evolves a Kekeno Pup."),
         Item(id: "paua_shell", name: "Pāua Shell", price: 2000, kind: .evoStone, desc: "Shimmers blue and green. Evolves a Kōtuku Chick."),
         Item(id: "orbit_reader_40", name: "Orbit Reader 40", price: 0, kind: .key, desc: "A slim braille display with 40 refreshable cells and a braille keyboard, a gift from Blind Low Vision NZ on Kamo Road. One like it costs about six thousand dollars new. Use it to read where you are in braille."),
-        Item(id: "aurora_shard", name: "Aurora Shard", price: 5000, kind: .formStone, desc: "Glows like the southern lights. Switches a legendary ManaMon between its normal and ascended forms."),
-        Item(id: "growth_tonic", name: "Kawakawa Growth Tonic", price: 3000, kind: .levelUp(1), desc: "A bitter-sweet tonic brewed from kawakawa leaves. Raises a ManaMon by one level."),
-        Item(id: "big_growth_tonic", name: "Big Growth Tonic", price: 12000, kind: .levelUp(5), desc: "A big bottle of growth tonic. Raises a ManaMon by five levels."),
+        Item(id: "aurora_shard", name: "Aurora Shard", price: 5000, kind: .formStone, desc: "Glows like the southern lights. Switches a legendary Joyomon between its normal and ascended forms."),
+        Item(id: "growth_tonic", name: "Kawakawa Growth Tonic", price: 3000, kind: .levelUp(1), desc: "A bitter-sweet tonic brewed from kawakawa leaves. Raises a Joyomon by one level."),
+        Item(id: "big_growth_tonic", name: "Big Growth Tonic", price: 12000, kind: .levelUp(5), desc: "A big bottle of growth tonic. Raises a Joyomon by five levels."),
         Item(id: "ipad_air3", name: "iPad Air", price: 0, kind: .key, desc: "Your iPad Air, third generation, a gift from Charlie. Open it from the game menu."),
-        Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your ManaMon."),
+        Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your Joyomon."),
         Item(id: "bus_pass", name: "Coach pass", price: 0, kind: .key, desc: "Lets you take the coach between towns you have visited."),
         Item(id: "ferry_ticket", name: "Ferry pass", price: 0, kind: .key, desc: "Lets you sail across Cook Strait and Foveaux Strait."),
         Item(id: "tour_card", name: "Tour Card", price: 0, kind: .key, desc: "Professor Kingi's Tour Card. Get it stamped by the local guide in Taupō, Waitahanui, Te Puke, Tauranga, Taihape, Mangaweka, Ōpunake, Nelson and Christchurch."),
@@ -82,7 +82,7 @@ public enum Items {
     }
 }
 
-/// What each kind of shop sells. Clinics sell pods, salves and ManaMon food; dairies sell people food and
+/// What each kind of shop sells. Clinics sell pods, salves and Joyomon food; dairies sell people food and
 /// drinks; cafés sell treats. Evolution items appear in clinic shops as you earn badges.
 public enum Shops {
     public static func stock(_ kind: String, badges: Int, town: String = "", cleared: Bool = false) -> [String] {

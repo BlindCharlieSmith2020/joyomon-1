@@ -434,7 +434,7 @@ extension GameApp {
         d.minutes += minutes
         while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1 }
         if !quiet && wasNight != d.night && explore != nil {
-            say(d.night ? "The sun has set. Night-time ManaMon are out now." : "The sun is up. Mōrena, it's morning.", false)
+            say(d.night ? "The sun has set. Night-time Joyomon are out now." : "The sun is up. Mōrena, it's morning.", false)
         }
     }
 
@@ -556,7 +556,7 @@ extension GameApp {
         case "D", "E":
             if let wi = m.warpIndex(ahead), wi < m.warps.count { say("\(m.warps[wi].name.capitalizedFirst). Walk into it to go through.", true) }
         case "~": say("Deep water. You'd need a boat to cross it.", true)
-        case "w": say("Shallow water. You can wade through it, and water ManaMon live here.", true)
+        case "w": say("Shallow water. You can wade through it, and water Joyomon live here.", true)
         case "g": sfx("loop_geyser"); say("A geyser vent hisses and steams. Too hot to touch!", true)
         case "f": say("A waterfall thunders down the rocks.", true)
         case "T": say("Trees. Native bush, thick and green.", true)
@@ -801,12 +801,12 @@ extension GameApp {
         music(nil)
         sfx("jin_heal")
         haptic("heal")
-        say("Your ManaMon are fully healed.", true)
+        say("Your Joyomon are fully healed.", true)
     }
 
     func clinicCounter() {
         sfx("clinic_counter")
-        dialog([("Nurse Ana", "Kia ora! Welcome to the ManaMon Clinic. I'll look after your team.")]) { [unowned self] in
+        dialog([("Nurse Ana", "Kia ora! Welcome to the Joyomon Clinic. I'll look after your team.")]) { [unowned self] in
             self.healTeam()
             self.d.lastClinic = self.d.map
             self.after(2.2) {
@@ -835,14 +835,14 @@ extension GameApp {
     }
 
     public func teamQuickText() -> String {
-        if d.team.isEmpty { return "You don't have any ManaMon yet." }
+        if d.team.isEmpty { return "You don't have any Joyomon yet." }
         return d.team.map { c in "\(c.name), level \(c.level), health \(c.hp) of \(c.maxHP)\(c.fainted ? ", fainted" : ""). \(c.careSummary())" }.joined(separator: " ")
     }
 
-    // MARK: getting ManaMon
+    // MARK: getting Joyomon
 
     func chooseStarter(_ k: @escaping () -> Void) {
-        let m = menu("Choose your first ManaMon", [], intro: "Seven to choose from. Up and Down to listen, Enter to choose, I for more.", canGoBack: false)
+        let m = menu("Choose your first Joyomon", [], intro: "Seven to choose from. Up and Down to listen, Enter to choose, I for more.", canGoBack: false)
         m.items = STARTERS.map { key in
             let sp = Dex.get(key)
             let blurb = ExtrasData.starters.first { $0.key == key }?.blurb ?? ""
@@ -869,7 +869,7 @@ extension GameApp {
         sfx(Dex.get(STARTERS[0]).callKey)
     }
 
-    /// Add a new ManaMon (caught or given), ask about a nickname, then go on.
+    /// Add a new Joyomon (caught or given), ask about a nickname, then go on.
     public func receiveCreature(_ c: Creature, gift: Bool, _ k: @escaping () -> Void) {
         d.seen.insert(c.species)
         d.caught.insert(c.species)
@@ -879,7 +879,7 @@ extension GameApp {
         }
         offerNickname(c) { [unowned self] in
             if self.d.team.count < 6 { self.d.team.append(c); self.say("\(c.name) joined your team.", true) }
-            else { self.d.box.append(c); self.say("Your team is full, so \(c.name) was sent to ManaMon storage. Use the storage terminal in any clinic.", true) }
+            else { self.d.box.append(c); self.say("Your team is full, so \(c.name) was sent to Joyomon storage. Use the storage terminal in any clinic.", true) }
             self.save()
             self.after(1.5, k)
         }
@@ -959,7 +959,7 @@ extension GameApp {
         switch o.mode {
         case "bus":
             lines = [("You climb aboard the intercity coach to \(name) and find a window seat.", "bus_ride", 3.5),
-                     ("The coach winds through farmland and bush. You doze a little, and your ManaMon peer out of the window.", nil, 2.5)]
+                     ("The coach winds through farmland and bush. You doze a little, and your Joyomon peer out of the window.", nil, 2.5)]
         case "ferry":
             let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
             lines = [("The ferry horn sounds as you walk up the gangway.", "ferry_horn", 2.5),
@@ -978,7 +978,7 @@ extension GameApp {
             self.sfx("jin_travel")
             self.warp(to: "\(o.town)_clinic", index: 0, silent: true)
             self.d.lastClinic = "\(o.town)_clinic"
-            self.say("You've arrived in \(name). It's \(self.d.timeText). You're in the ManaMon Clinic. \(self.aheadText())", true)
+            self.say("You've arrived in \(name). It's \(self.d.timeText). You're in the Joyomon Clinic. \(self.aheadText())", true)
             then()
             self.checkChapter()
         }
@@ -996,7 +996,7 @@ extension GameApp {
         let m = currentMap
         pos = m.warpPositions.first ?? P(2, 2)
         warp(to: dest, index: 0, silent: true)
-        say("All your ManaMon fainted. You hurry back to \(m.name), where everyone is looked after. No harm done. Your ManaMon are healed and ready to try again.", true)
+        say("All your Joyomon fainted. You hurry back to \(m.name), where everyone is looked after. No harm done. Your Joyomon are healed and ready to try again.", true)
     }
 }
 

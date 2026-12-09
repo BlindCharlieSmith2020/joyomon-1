@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa - original music, composed by a small rule-based sequencer in our own code.
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself - original music, composed by a small rule-based sequencer in our own code.
 Each track is a style description; melodies come from a seeded generator, so every theme is new."""
 import numpy as np
 from synth import RATE, T, env, perc, lowpass, highpass, bandpass, noise, fm_bell, pluck, reverb, norm, rng

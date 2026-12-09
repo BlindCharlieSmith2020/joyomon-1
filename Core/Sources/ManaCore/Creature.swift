@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// One ManaMon: stats, levels, moves, gender, form, nickname and care needs.
+// One Joyomon: stats, levels, moves, gender, form, nickname and care needs.
 import Foundation
 
 public struct MoveSlot: Codable, Equatable {
@@ -160,7 +160,7 @@ public final class Creature: Codable {
         let oldMax = maxHP
         let region = sp.forms[min(form, sp.forms.count - 1)].region
         species = key
-        form = Regional.formIndex(key, region: region) ?? 0   // 1.3.0: a regional ManaMon grows into the same region's form
+        form = Regional.formIndex(key, region: region) ?? 0   // 1.3.0: a regional Joyomon grows into the same region's form
         hp = max(1, hp + (maxHP - oldMax))
     }
 }

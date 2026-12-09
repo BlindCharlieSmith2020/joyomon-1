@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa 1.3.0 regional forms. Every region of the game has three regional forms of ManaMon that
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0 regional forms. Every region of the game has three regional forms of Joyomon that
 live nowhere else, and a research lab in its main town where a researcher talks about them. Everything here is
 original to this game (names of real New Zealand animals and places are used as plain words).
 
@@ -10,21 +10,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # region id: (main town map, region name, the towns (map town values, and the routes r1-r7) that belong to it, lab name, researcher, assistant)
 REGIONS = [
     ('northland', 'whangarei', 'Te Tai Tokerau, Northland', ['whangarei', 'whangarei_city', 'raumanga', 'whau_valley', 'tikipunga', 'r1'],
-     'Northland ManaMon Research Lab', 'Professor Rewi Pōtae', 'Ana'),
+     'Northland Joyomon Research Lab', 'Professor Rewi Pōtae', 'Ana'),
     ('auckland', 'auckland', 'Tāmaki Makaurau, Auckland', ['auckland', 'manurewa'],
-     'Tāmaki ManaMon Research Lab', 'Professor Lily Chen', 'Sefa'),
+     'Tāmaki Joyomon Research Lab', 'Professor Lily Chen', 'Sefa'),
     ('bay_of_plenty', 'rotorua', 'Te Moana-a-Toi, the Bay of Plenty and Rotorua', ['rotorua', 'tepuke', 'tauranga', 'r2'],
-     'Geothermal ManaMon Research Lab', 'Professor Huia Ranginui', 'Josh'),
+     'Geothermal Joyomon Research Lab', 'Professor Huia Ranginui', 'Josh'),
     ('central_plateau', 'tongariro', 'the Central Plateau', ['tongariro', 'taupo', 'waitahanui', 'taupo_hilltop', 'taihape', 'mangaweka', 'r3'],
-     'Plateau ManaMon Research Station', 'Dr Ihaia Moana', 'Grace'),
+     'Plateau Joyomon Research Station', 'Dr Ihaia Moana', 'Grace'),
     ('wellington', 'wellington', 'Te Whanganui-a-Tara, Wellington and the lower North Island', ['wellington', 'bulls', 'opunake', 'r4'],
-     'Capital ManaMon Research Lab', 'Professor Talia Brooks', 'Manu'),
+     'Capital Joyomon Research Lab', 'Professor Talia Brooks', 'Manu'),
     ('kaikoura', 'kaikoura', 'Kaikōura and the top of the South Island', ['kaikoura', 'nelson', 'christchurch', 'r5'],
-     'Coastal ManaMon Research Lab', 'Dr Mere Tainui', 'Oliver'),
+     'Coastal Joyomon Research Lab', 'Dr Mere Tainui', 'Oliver'),
     ('fiordland', 'fiordland', 'Fiordland', ['fiordland', 'r6'],
-     'Fiordland ManaMon Field Station', 'Dr Callum Fraser', 'Ruby'),
+     'Fiordland Joyomon Field Station', 'Dr Callum Fraser', 'Ruby'),
     ('rakiura', 'rakiura', 'Rakiura, Stewart Island', ['rakiura', 'r7'],
-     'Rakiura ManaMon Field Station', 'Dr Nikau Whaanga', 'Isla'),
+     'Rakiura Joyomon Field Station', 'Dr Nikau Whaanga', 'Isla'),
 ]
 
 # region: [(species, form name, types, what the researcher says)]
@@ -76,7 +76,7 @@ def data():
     for rid, main, name, towns, lab, prof, asst in REGIONS:
         regions.append(dict(id=rid, main=main, name=name, towns=towns, lab=lab, professor=prof, assistant=asst,
                             forms=[dict(species=s, form=f, types=t, text=x) for s, f, t, x in FORMS[rid]]))
-    return dict(attribution='Regional forms, labs and researchers are original to ManaMon 3: Aotearoa.', regions=regions)
+    return dict(attribution='Regional forms, labs and researchers are original to Joyomon 1: New Zealand and the Pleasures of Life Itself.', regions=regions)
 
 def write():
     d = data()

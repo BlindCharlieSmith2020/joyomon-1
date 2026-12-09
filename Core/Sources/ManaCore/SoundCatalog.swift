@@ -69,12 +69,12 @@ public enum SoundCatalog {
 
     public static func soundListText(version: String, build: Int) -> String {
         var lines = [
-            "ManaMon 3: Aotearoa \(version) build \(build): sound list",
+            "Joyomon 1: New Zealand and the Pleasures of Life Itself \(version) build \(build): sound list",
             "",
             "You can replace any of the game's sounds and music with your own.",
             "",
             "Where to put your files",
-            "- Open the Files app, choose On My iPad (or On My iPhone), then ManaMon 3, then the Sounds folder. This file is in that folder.",
+            "- Open the Files app, choose On My iPad (or On My iPhone), then Joyomon, then the Sounds folder. This file is in that folder.",
             "- Put your sound files straight into the Sounds folder.",
             "",
             "How to replace a sound",
@@ -83,7 +83,7 @@ public enum SoundCatalog {
             "- Upper or lower case is fine.",
             "- Names starting with mus_ are music and jin_ are short musical jingles. They use the Music volume. Music loops, so a track that ends cleanly sounds best.",
             "- Names starting with amb_ are background sounds and loop_ are sounds that come from a place on the map. They use the Ambience volume.",
-            "- Names starting with call_ are the ManaMon calls. They use the ManaMon calls volume.",
+            "- Names starting with call_ are the Joyomon calls. They use the Joyomon calls volume.",
             "- If a file is missing, the built-in sound is used. If a file is there but can't be loaded, the game tells you and uses the built-in sound.",
             "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",

@@ -1,5 +1,5 @@
 {
- "comment": "ManaMon 3: Aotearoa 1.2.0 content, portable for the Android port. tools/extras.py turns this into Core/Sources/ManaCore/ExtrasData.swift. All brands in the adverts are made up, apart from the places the game is set in.",
+ "comment": "Joyomon 1: New Zealand and the Pleasures of Life Itself 1.2.0 content, portable for the Android port. tools/extras.py turns this into Core/Sources/ManaCore/ExtrasData.swift. All brands in the adverts are made up, apart from the places the game is set in.",
  "voiceNames": {
   "auto": "your device's usual voice",
   "nz_female": "New Zealand English, female",
@@ -9,8 +9,8 @@
  },
  "adverts": [
   "Feeling peckish? Kūmara Kings hot chips: crunchy outside, fluffy inside, proudly grown in Dargaville.",
-  "Is your ManaMon looking a bit tired? Kawakawa Growth Tonic helps it grow a whole level. Ask at the Gift Centre in Totara Place!",
-  "Northland Nest Pods: woven by hand, loved by ManaMon. Gentle on feathers, tough on escapes.",
+  "Is your Joyomon looking a bit tired? Kawakawa Growth Tonic helps it grow a whole level. Ask at the Gift Centre in Totara Place!",
+  "Northland Nest Pods: woven by hand, loved by Joyomon. Gentle on feathers, tough on escapes.",
   "Rain again? Kiwi Gumboot Co. Fifty years of dry feet, from Kaitāia to Bluff.",
   "Feijoa Fizz! It's fizzy, it's feijoa, it's fabulous. Now in a new 1.5 litre bottle.",
   "Got a sore back from carrying all those pods? Talk to your GP or call Healthline, free, any time, on 0800 611 116.",
@@ -30,7 +30,7 @@
   {
    "id": "tonics",
    "name": "Growth tonics",
-   "desc": "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your ManaMon."
+   "desc": "Three Kawakawa Growth Tonics and one Big Growth Tonic, to level up your Joyomon."
   },
   {
    "id": "pods",
@@ -45,17 +45,17 @@
   {
    "id": "kai",
    "name": "A bag of kai",
-   "desc": "Pies, L and P, pavlova and a pack of ManaMon food."
+   "desc": "Pies, L and P, pavlova and a pack of Joyomon food."
   },
   {
    "id": "manamon",
-   "name": "A new ManaMon",
-   "desc": "Choose one of the new Encouraging-type ManaMon."
+   "name": "A new Joyomon",
+   "desc": "Choose one of the new Encouraging-type Joyomon."
   },
   {
    "id": "ipad",
    "name": "An iPad Air",
-   "desc": "A third-generation iPad Air with ASB banking, ManaMon Storage and detectors coming in iPadOS updates."
+   "desc": "A third-generation iPad Air with ASB banking, Joyomon Storage and detectors coming in iPadOS updates."
   }
  ],
  "giftManaMon": [
@@ -73,7 +73,7 @@
   {
    "version": "13.1",
    "feature": "manamon_detector",
-   "notes": "iPadOS 13.1 is the first iPadOS. It adds the ManaMon Detector app, which lists the wild ManaMon living wherever you are, and Dark Mode."
+   "notes": "iPadOS 13.1 is the first iPadOS. It adds the Joyomon Detector app, which lists the wild Joyomon living wherever you are, and Dark Mode."
   },
   {
    "version": "13.4",
@@ -88,17 +88,17 @@
   {
    "version": "15.0",
    "feature": "dex_app",
-   "notes": "iPadOS 15 adds Quick Note and a ManaDex app on the Home Screen."
+   "notes": "iPadOS 15 adds Quick Note and a JoyoDex app on the Home Screen."
   },
   {
    "version": "16.0",
    "feature": "clinic_finder",
-   "notes": "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest ManaMon Clinic or travel desk from a town's streets."
+   "notes": "iPadOS 16 adds the Clinic Finder to Maps, which tells you the way to the nearest Joyomon Clinic or travel desk from a town's streets."
   },
   {
    "version": "17.0",
    "feature": "detector_pro",
-   "notes": "iPadOS 17 makes the detectors smarter: the ManaMon Detector shows levels and which ManaMon you have not caught yet, and the Item Detector gives the distance in metres."
+   "notes": "iPadOS 17 makes the detectors smarter: the Joyomon Detector shows levels and which Joyomon you have not caught yet, and the Item Detector gives the distance in metres."
   }
  ],
  "updateEveryDays": 2,
@@ -108,7 +108,7 @@
   "Neighbours WiFi",
   "Raumanga Library Free WiFi"
  ],
- "wifiPassword": "manamon7",
+ "wifiPassword": "joyomon7",
  "hiddenItems": [
   "great_pod",
   "super_salve",

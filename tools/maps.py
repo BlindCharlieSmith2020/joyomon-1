@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa map grids. Run to check every map and write Core/Sources/ManaCore/MapData.swift.
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself map grids. Run to check every map and write Core/Sources/ManaCore/MapData.swift.
 
 Tiles: # wall, T trees, ^ rock, ~ deep water, g geyser, f waterfall, S sign, D door, E exit,
 , grass, " tall grass, : gravel path, = sand, _ boardwalk, t tile, m carpet, * snow, o mud, w shallow water,

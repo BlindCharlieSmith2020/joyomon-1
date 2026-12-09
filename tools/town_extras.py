@@ -2,7 +2,7 @@
 """Game additions for each street town: which real street the clinic, dairy and café doors sit on, named landmarks,
 people, exits and lakeside water. Landmark positions come from OpenStreetMap; 'at' is (lat, lon) for ones it lacks."""
 def STD(clinic, dairy, cafe, gym=None):
-    d = [dict(to='clinic', name='the ManaMon Clinic', street=clinic),
+    d = [dict(to='clinic', name='the Joyomon Clinic', street=clinic),
          dict(to='dairy', name='the dairy', street=dairy),
          dict(to='cafe', name='the café', street=cafe)]
     if gym: d.append(dict(to='gym', name='the Champion Arena', street=gym))

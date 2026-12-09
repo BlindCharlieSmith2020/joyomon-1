@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// ManaMon 3: Aotearoa for iPad and iPhone: app entry.
+// Joyomon 1: New Zealand and the Pleasures of Life Itself for iPad and iPhone: app entry.
 import UIKit
 
 @main

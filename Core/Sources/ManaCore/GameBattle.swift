@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The battle screen: menus for Fight, Bag, ManaMon and Run, spoken battle events with sounds and haptics,
+// The battle screen: menus for Fight, Bag, Joyomon and Run, spoken battle events with sounds and haptics,
 // then winnings, catching and nicknames, new moves and evolution.
 import Foundation
 
@@ -117,7 +117,7 @@ public final class BattleScreen: Screen {
         var items = [
             MenuItem("Fight", { [unowned self] in self.fightMenu() }),
             MenuItem("Bag", { [unowned self] in self.bagMenu() }),
-            MenuItem("ManaMon", { [unowned self] in self.teamMenu(forced: false) }),
+            MenuItem("Joyomon", { [unowned self] in self.teamMenu(forced: false) }),
         ]
         items.append(MenuItem(battle.isWild ? "Run" : "Run (you can't run from a trainer)", { [unowned self] in self.act(.run) }))
         let m = app.menu("What will \(c.name) do?", items, intro: "", ctx: .battle, canGoBack: false)
@@ -195,7 +195,7 @@ public final class BattleScreen: Screen {
                 } else { self.act(.switchTo(i)) }
             }, info: { c.fullSummary() })
         }
-        let m = app.menu(forced ? "Choose your next ManaMon" : "Switch to", items, intro: "I for a full summary.", ctx: .battle, canGoBack: !forced)
+        let m = app.menu(forced ? "Choose your next Joyomon" : "Switch to", items, intro: "I for a full summary.", ctx: .battle, canGoBack: !forced)
         app.push(m)
     }
 
@@ -230,7 +230,7 @@ public final class BattleScreen: Screen {
                     a.haptic("caught")
                     c.status = nil
                     c.metAt = a.currentMap.name
-                    a.say((self.battle.recruited ? "\(c.sp.name) joined you! " : "Gotcha! \(c.sp.name) was caught! ") + (a.d.caught.contains(c.species) ? "" : "New ManaDex entry: \(c.sp.name), the \(c.sp.english)."), true)
+                    a.say((self.battle.recruited ? "\(c.sp.name) joined you! " : "Gotcha! \(c.sp.name) was caught! ") + (a.d.caught.contains(c.species) ? "" : "New JoyoDex entry: \(c.sp.name), the \(c.sp.english)."), true)
                     a.after(2.5) { a.receiveCreature(c, gift: false, k) }
                 }
             }
@@ -239,7 +239,7 @@ public final class BattleScreen: Screen {
             if battle.trainer?.canLose == true {
                 steps.append { k in
                     for c in a.d.team { c.healFully() }
-                    a.say("You lost this time, but it was only a practice battle. Your ManaMon have had a rest.", true)
+                    a.say("You lost this time, but it was only a practice battle. Your Joyomon have had a rest.", true)
                     a.after(2.0, k)
                 }
             }
@@ -370,7 +370,7 @@ extension GameApp {
         } }, k)
     }
 
-    /// A ManaMon wants to learn a move: learn it, or choose one to forget.
+    /// A Joyomon wants to learn a move: learn it, or choose one to forget.
     public func offerMove(_ c: Creature, _ mv: String, _ k: @escaping () -> Void) {
         if c.moves.contains(where: { $0.id == mv }) { k(); return }
         let m = Moves.get(mv)

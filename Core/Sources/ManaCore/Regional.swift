@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// ManaMon 3: Aotearoa 1.3.0: regional forms. Each region (RegionalData, written by tools/regional.py) has three
-// ManaMon that look and behave differently there. Wild ManaMon met in a region come in its form; a regional
-// ManaMon keeps its region when it evolves, if what it grows into has a form for that region. All original.
+// Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0: regional forms. Each region (RegionalData, written by tools/regional.py) has three
+// Joyomon that look and behave differently there. Wild Joyomon met in a region come in its form; a regional
+// Joyomon keeps its region when it evolves, if what it grows into has a form for that region. All original.
 import Foundation
 
 public enum Regional {
@@ -31,8 +31,8 @@ public enum Regional {
 
     static let waterSpecies: Set<String> = ["tuna", "tupoupou", "koura", "hoiho", "tawaki", "korora", "kekeno", "whio"]
 
-    /// Makes sure every regional form can be met: each one joins the wild ManaMon of the region's routes and towns
-    /// that already have tall grass (or water, for water ManaMon), at the levels found there.
+    /// Makes sure every regional form can be met: each one joins the wild Joyomon of the region's routes and towns
+    /// that already have tall grass (or water, for water Joyomon), at the levels found there.
     static func addEncounters(_ m: inout [String: GameMap]) {
         for (region, species, _, _) in RegionalData.forms {
             guard let idx = formIndex(species, region: region) else { continue }

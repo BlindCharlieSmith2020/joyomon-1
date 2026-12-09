@@ -58,7 +58,7 @@ extension World {
 
     /// The clinic, dairy and café behind a street town's doors (and its Champion Arena, if it has one).
     static func smallInteriors(_ m: inout [String: GameMap], _ id: String, town: String, name: String, music: String) {
-        let c = make("\(id)_clinic", "\(name) ManaMon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_indoor", town: town, region: town)
+        let c = make("\(id)_clinic", "\(name) Joyomon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_indoor", town: town, region: town)
         c.warps = [Warp(id, doorIndex(id, "clinic"), "the door out to \(name)")]
         c.npcs["1"] = NPC("Travel desk", "the travel desk, for the coach, ferry and flights", [Talk([.travel])])
         m[c.id] = c
@@ -126,10 +126,10 @@ extension World {
                            route: ["totara7_garage": ("totara7_garage", doorIndex("totara7_garage", "trading_centre"))])
         tc.npcs["1"] = NPC("Ngaio", "Ngaio, the trade broker", [
             Talk(not: ["met_ngaio"], [.say("Nau mai, haere mai! Welcome to the Whangārei Trading Centre. You found us: up Raumanga Valley Road, over all seven speed bumps, down the long driveway and up the ramp."),
-                                      .say("Trainers from all over Northland swap ManaMon here. I've got friends who want to trade. Have a look."), .set("met_ngaio"), .trade]),
+                                      .say("Trainers from all over Northland swap Joyomon here. I've got friends who want to trade. Have a look."), .set("met_ngaio"), .trade]),
             Talk([.say("Kia ora, {p}! Fancy a trade?"), .trade]),
         ])
-        tc.npcs["2"] = NPC("Swap-shop counter", "the swap shop counter", [Talk([.say("Kia ora! Pods, kai for your ManaMon and a few rare bits. Have a browse."), .shop("trading")])])
+        tc.npcs["2"] = NPC("Swap-shop counter", "the swap shop counter", [Talk([.say("Kia ora! Pods, kai for your Joyomon and a few rare bits. Have a browse."), .shop("trading")])])
         tc.npcs["3"] = NPC("Uncle Rewi", "Uncle Rewi, who runs the Trading Centre", [Talk([
             .say("Kia ora, {p}. Mind that metal step at the bottom of the ramp, it catches everyone the first time."),
             .say("We built the ramp so everyone can get in, wheels or feet. The back door's always open to traders."),
@@ -154,7 +154,7 @@ extension World {
             "Kia ora, moko. Welcome to Waitahanui, on the eastern shore of the lake.",
             "In the season, the anglers stand shoulder to shoulder at the river mouth. We call it the picket fence. Tutetawhā Marae is just up the road."])
         wt.npcs["2"] = trainerNPC("t_waitahanui", "an angler on Mill Road")
-        wt.npcs["3"] = person("Kid on a bike", "a kid on a bike on Hurae Road", ["I saw a tuna as long as my leg in the river! Water ManaMon love it here.", "Wade into the lake shallows to find them. Hold the arrow to keep going."])
+        wt.npcs["3"] = person("Kid on a bike", "a kid on a bike on Hurae Road", ["I saw a tuna as long as my leg in the river! Water Joyomon love it here.", "Wade into the lake shallows to find them. Hold the arrow to keep going."])
         smallInteriors(&m, "waitahanui", town: "waitahanui", name: "Waitahanui", music: "mus_plateau")
 
         // MARK: Te Puke
@@ -179,7 +179,7 @@ extension World {
         tg.npcs["3"] = person("Book lover", "a book lover on Elizabeth Street", ["Have you seen the bronze dogs from the Hairy Maclary books? They're down by the waterfront. Kids love them.", "Big murals on the city walls too. Look up as you walk!"])
         smallInteriors(&m, "tauranga", town: "tauranga", name: "Tauranga", music: "mus_bayofplenty")
         arena(&m, "tauranga", name: "Tauranga", cup: "cup_tauranga", cupName: "Mauao Cup", leader: "cup1", a: "cup1a", b: "cup1b",
-              guide: "Moana uses sea and sky ManaMon. Storm moves hit Water and Sky hard. Bring healing: the Mauao Cup is the real deal.")
+              guide: "Moana uses sea and sky Joyomon. Storm moves hit Water and Sky hard. Bring healing: the Mauao Cup is the real deal.")
 
         // MARK: Taihape
         let th = streetMap(&m, "taihape", town: "taihape", music: "mus_rangitikei", amb: "amb_town",
@@ -246,7 +246,7 @@ extension World {
         ], hideIf: nil, sound: nil)
         smallInteriors(&m, "christchurch", town: "christchurch", name: "Christchurch", music: "mus_christchurch")
         arena(&m, "christchurch", name: "Christchurch", cup: "cup_christchurch", cupName: "Ōtautahi Cup", leader: "cup2", a: "cup2a", b: "cup2b",
-              guide: "Harriet uses the toughest ManaMon of the Southern Alps. Volcanic and Steam moves melt Frost; Stone moves knock down Sky.")
+              guide: "Harriet uses the toughest Joyomon of the Southern Alps. Volcanic and Steam moves melt Frost; Stone moves knock down Sky.")
     }
 }
 
@@ -271,7 +271,7 @@ extension GameApp {
 
     // MARK: Trading Centre
     public func openTrades(then: @escaping () -> Void = {}) {
-        let m = menu("Trades", [], intro: "Ngaio's friends want to swap. Choose a trade, then which ManaMon to send.", onBack: { [unowned self] in self.popQuiet(); then() })
+        let m = menu("Trades", [], intro: "Ngaio's friends want to swap. Choose a trade, then which Joyomon to send.", onBack: { [unowned self] in self.popQuiet(); then() })
         m.builder = { [unowned self] in
             NewRoads.trades.map { o in
                 let want = joinOr(o.wants.map { Dex.get($0).name })
@@ -292,7 +292,7 @@ extension GameApp {
             say("You don't have a \(joinOr(o.wants.map { Dex.get($0).name })) in your team. Catch one, or take it out of storage, then come back.", true)
             return
         }
-        let m = menu("Which ManaMon will you send?", picks.map { (i, c) in
+        let m = menu("Which Joyomon will you send?", picks.map { (i, c) in
             MenuItem("\(c.name), level \(c.level)", { [unowned self] in
                 self.ask("Trade \(c.name) for a \(Dex.get(o.gives).name)? \(c.name) will go to a good home.") { yes in
                     guard yes else { self.resumeTop(); return }

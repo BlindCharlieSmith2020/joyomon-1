@@ -51,6 +51,6 @@ enum SoundData13 {
         ["zoo_alligator", "Auckland Zoo: the alligator lagoon", "once", "m4a"],
         ["zoo_tortoise", "Auckland Zoo: the giant tortoise yard", "once", "m4a"],
         ["park_gate", "The Rainbow's End entrance turnstile", "once", "m4a"],
-        ["lab_scanner", "A research lab scanner reading a ManaMon", "once", "m4a"],
+        ["lab_scanner", "A research lab scanner reading a Joyomon", "once", "m4a"],
     ]
 }

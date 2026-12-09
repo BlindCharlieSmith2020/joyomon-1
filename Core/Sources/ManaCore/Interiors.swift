@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// ManaMon 3: Aotearoa 1.3.0: every shop and building. tools/buildings.py and tools/specials.py write the interiors
+// Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0: every shop and building. tools/buildings.py and tools/specials.py write the interiors
 // and entrances to data/interiors/*.json (shared with the Android port); tools/maps.py copies them into InteriorFiles (bundled resources).
 // Building names and positions: (c) OpenStreetMap contributors, ODbL 1.0. Layouts, people and lines are invented.
 import Foundation

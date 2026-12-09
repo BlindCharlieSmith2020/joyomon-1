@@ -46,7 +46,7 @@ final class Version12Tests: XCTestCase {
         }
         XCTAssertGreaterThan(cheered, 20)
         XCTAssertGreaterThan(recruited, 0)
-        // A trainer's ManaMon is cheered but never recruited.
+        // A trainer's Joyomon is cheered but never recruited.
         var rr = RNG(seed: 8)
         let b = Battle(trainer: Trainers.all[0], mine: [mine], foes: [Creature(species: "weka", level: 3, rng: &rr)], rng: RNG(seed: 8))
         fightToTheEnd(b, mine)
@@ -151,7 +151,7 @@ final class Version12Tests: XCTestCase {
         a.d.map = "whau_valley"
         a.manamonDetector()
         let spoken = d.host.spoken.joined(separator: " ") + " " + a.topTitle
-        XCTAssertTrue(spoken.contains("ManaMon Detector") || !d.host.sounds.isEmpty)
+        XCTAssertTrue(spoken.contains("Joyomon Detector") || !d.host.sounds.isEmpty)
         XCTAssertTrue(d.host.sounds.contains("detector_ping"))
     }
 

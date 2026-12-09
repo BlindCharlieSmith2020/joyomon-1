@@ -60,7 +60,7 @@ final class Version13AttractionsTests: XCTestCase {
     func testZooSylviaParkAndTheirDoors() {
         let auck = World.map("auckland")
         let names = auck.entrances.values.map { $0.name }
-        for n in ["Rainbow's End", "Auckland Zoo", "Sylvia Park", "Tāmaki ManaMon Research Lab"] { XCTAssertTrue(names.contains { $0.contains(n) }, n) }
+        for n in ["Rainbow's End", "Auckland Zoo", "Sylvia Park", "Tāmaki Joyomon Research Lab"] { XCTAssertTrue(names.contains { $0.contains(n) }, n) }
         let zoo = World.maps.values.filter { $0.id.hasPrefix("auckland_zoo_") }.flatMap { cues($0) }
         XCTAssertEqual(zoo.count, 20)
         for k in zoo { XCTAssertNotNil(SoundCatalog.byKey[k], k); XCTAssertGreaterThan(HapticPatterns.named(k).count, 2, k) }

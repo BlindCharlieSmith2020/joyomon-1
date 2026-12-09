@@ -24,7 +24,7 @@ def fetch(b):
     data = urllib.parse.urlencode({'data': q}).encode()
     for attempt in range(12):
         try:
-            req = urllib.request.Request(SERVERS[attempt % len(SERVERS)], data=data, headers={'User-Agent': 'ManaMon3-personal-game/1.3 (github BlindCharlieSmith2020)'})
+            req = urllib.request.Request(SERVERS[attempt % len(SERVERS)], data=data, headers={'User-Agent': 'Joyomon-personal-game/1.3 (github BlindCharlieSmith2020)'})
             return json.loads(urllib.request.urlopen(req, timeout=90).read())['elements']
         except Exception as ex:
             print('retry', ex, flush=True); time.sleep(4)

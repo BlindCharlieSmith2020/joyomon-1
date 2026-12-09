@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The in-game iPad Air (third generation): a realistic first-time setup, the Home Screen, ASB banking, ManaMon Storage,
+// The in-game iPad Air (third generation): a realistic first-time setup, the Home Screen, ASB banking, Joyomon Storage,
 // Settings with Software Update, and the apps that iPadOS updates add. Everything is spoken and menu-driven.
 import Foundation
 
@@ -196,13 +196,13 @@ extension GameApp {
         let available = updateAvailable
         var apps: [(String, () -> Void)] = [
             ("ASB, banking app", { self.asbApp() }),
-            ("ManaMon Storage", { self.ipadStorage() }),
+            ("Joyomon Storage", { self.ipadStorage() }),
             ("Settings" + (available ? ", 1 update available" : ""), { self.ipadSettings() }),
         ]
-        if ipadHas("manamon_detector") { apps.append(("ManaMon Detector", { self.manamonDetector() })) }
+        if ipadHas("manamon_detector") { apps.append(("Joyomon Detector", { self.manamonDetector() })) }
         if ipadHas("item_detector") { apps.append(("Item Detector", { self.itemDetector() })) }
         if ipadHas("needs_widget") { apps.append(("How You're Feeling widget", { self.say(self.d.needs.statusText(), true); self.after(0.5) { self.ipadHome() } })) }
-        if ipadHas("dex_app") { apps.append(("ManaDex", { self.openDex() })) }
+        if ipadHas("dex_app") { apps.append(("JoyoDex", { self.openDex() })) }
         if ipadHas("clinic_finder") { apps.append(("Maps, Clinic Finder", { self.clinicFinder() })) }
         apps.append(("Lock the iPad", { self.sfx("ipad_lock"); self.say("Click. The screen goes dark.", true); self.resumeQuiet() }))
         let os = ExtrasData.ipadOS[d.ipadOS].version
@@ -310,7 +310,7 @@ extension GameApp {
         }
     }
 
-    // MARK: ManaMon Storage, detectors and maps
+    // MARK: Joyomon Storage, detectors and maps
 
     func ipadStorage() {
         sfx("ipad_click")
@@ -323,19 +323,19 @@ extension GameApp {
         let pro = ipadHas("detector_pro")
         let now = m.encounters.filter { $0.time == 0 || ($0.time == 2) == d.night } + m.waterEnc.filter { $0.time == 0 || ($0.time == 2) == d.night }
         var text: String
-        if now.isEmpty { text = "No wild ManaMon detected around \(m.name)." }
+        if now.isEmpty { text = "No wild Joyomon detected around \(m.name)." }
         else {
             var seen = Set<String>()
             let list = now.filter { seen.insert($0.species).inserted }.map { e -> String in
                 let sp = Dex.get(e.species)
-                let name = d.seen.contains(e.species) ? sp.name : "an unknown ManaMon"
+                let name = d.seen.contains(e.species) ? sp.name : "an unknown Joyomon"
                 var s = name
                 if pro { s += ", levels \(e.minL) to \(e.maxL)" + (d.caught.contains(e.species) ? "" : ", not caught yet") }
                 return s
             }
-            text = "Wild ManaMon detected around \(m.name) right now: " + list.joined(separator: "; ") + "."
+            text = "Wild Joyomon detected around \(m.name) right now: " + list.joined(separator: "; ") + "."
         }
-        ipadScreen("ManaMon Detector", text, [("Back to the Home Screen", { self.ipadHome() })], onBack: { self.ipadHome() })
+        ipadScreen("Joyomon Detector", text, [("Back to the Home Screen", { self.ipadHome() })], onBack: { self.ipadHome() })
     }
 
     func itemDetector() {
@@ -357,7 +357,7 @@ extension GameApp {
         let m = currentMap
         var text = "Maps can't find a clinic from here. Try from a town's streets."
         if let st = m.streetTown, let i = st.doors.firstIndex(where: { $0.to == "clinic" }) {
-            text = "The ManaMon Clinic is \(directionText(from: pos, to: st.doors[i].p)), \(st.doors[i].name)."
+            text = "The Joyomon Clinic is \(directionText(from: pos, to: st.doors[i].p)), \(st.doors[i].name)."
         }
         ipadScreen("Maps", text, [("Back to the Home Screen", { self.ipadHome() })], onBack: { self.ipadHome() })
     }

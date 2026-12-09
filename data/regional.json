@@ -1,5 +1,5 @@
 {
- "attribution": "Regional forms, labs and researchers are original to ManaMon 3: Aotearoa.",
+ "attribution": "Regional forms, labs and researchers are original to Joyomon 1: New Zealand and the Pleasures of Life Itself.",
  "regions": [
   {
    "id": "northland",
@@ -13,7 +13,7 @@
     "tikipunga",
     "r1"
    ],
-   "lab": "Northland ManaMon Research Lab",
+   "lab": "Northland Joyomon Research Lab",
    "professor": "Professor Rewi Pōtae",
    "assistant": "Ana",
    "forms": [
@@ -54,7 +54,7 @@
     "auckland",
     "manurewa"
    ],
-   "lab": "Tāmaki ManaMon Research Lab",
+   "lab": "Tāmaki Joyomon Research Lab",
    "professor": "Professor Lily Chen",
    "assistant": "Sefa",
    "forms": [
@@ -97,7 +97,7 @@
     "tauranga",
     "r2"
    ],
-   "lab": "Geothermal ManaMon Research Lab",
+   "lab": "Geothermal Joyomon Research Lab",
    "professor": "Professor Huia Ranginui",
    "assistant": "Josh",
    "forms": [
@@ -143,7 +143,7 @@
     "mangaweka",
     "r3"
    ],
-   "lab": "Plateau ManaMon Research Station",
+   "lab": "Plateau Joyomon Research Station",
    "professor": "Dr Ihaia Moana",
    "assistant": "Grace",
    "forms": [
@@ -186,7 +186,7 @@
     "opunake",
     "r4"
    ],
-   "lab": "Capital ManaMon Research Lab",
+   "lab": "Capital Joyomon Research Lab",
    "professor": "Professor Talia Brooks",
    "assistant": "Manu",
    "forms": [
@@ -229,7 +229,7 @@
     "christchurch",
     "r5"
    ],
-   "lab": "Coastal ManaMon Research Lab",
+   "lab": "Coastal Joyomon Research Lab",
    "professor": "Dr Mere Tainui",
    "assistant": "Oliver",
    "forms": [
@@ -270,7 +270,7 @@
     "fiordland",
     "r6"
    ],
-   "lab": "Fiordland ManaMon Field Station",
+   "lab": "Fiordland Joyomon Field Station",
    "professor": "Dr Callum Fraser",
    "assistant": "Ruby",
    "forms": [
@@ -311,7 +311,7 @@
     "rakiura",
     "r7"
    ],
-   "lab": "Rakiura ManaMon Field Station",
+   "lab": "Rakiura Joyomon Field Station",
    "professor": "Dr Nikau Whaanga",
    "assistant": "Isla",
    "forms": [

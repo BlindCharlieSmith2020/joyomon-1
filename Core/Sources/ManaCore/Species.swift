@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The ManaMon of Aotearoa: New Zealand native creatures. Stats, moves, evolutions, diets and notes are our own.
+// The Joyomon of Aotearoa: New Zealand native creatures. Stats, moves, evolutions, diets and notes are our own.
 import Foundation
 
 public enum FoodKind: String, Codable, CaseIterable {
@@ -214,7 +214,7 @@ public enum Dex {
           "1 wing_flick,1 splash_jet,7 quick_dash,13 dive_swoop,19 ripple,25 talon_strike",
           [], [.fish, .insects], "Sits very still on a wire, then plunges. Its call is a sharp kek-kek-kek."),
 
-        // Young stages: every ManaMon has an evolution line.
+        // Young stages: every Joyomon has an evolution line.
         S(47, "piwakawakachick", "Pīwakawaka Chick", "fantail chick", [.sky], [32, 36, 30, 32, 32, 60], .ratio(0.5), 220, 40,
           "1 wing_flick,1 quick_dash,5 leg_scratch,9 updraft", [.level(14, "piwakawaka")], [.insects], "A stubby-tailed fantail chick that flutters after its parents begging for flies."),
         S(48, "korimakofledge", "Korimako Fledgling", "young bellbird", [.song], [40, 32, 36, 52, 44, 52], .ratio(0.5), 200, 50,
@@ -271,24 +271,24 @@ public enum Dex {
           "A fluffy brown chick that follows its flock through the canopy, chirping encouragement to anyone who will listen."),
         S(73, "pipipi", "Pīpipi", "brown creeper", [.encouraging, .bush], [62, 58, 62, 74, 72, 76], .ratio(0.5), 90, 140,
           "1 kind_words,1 cheer_on,1 high_five,14 pep_talk,18 vine_lash,22 never_give_up,28 you_got_this,36 standing_ovation", [], [.insects, .fruit],
-          "Travels in chattering flocks in the beech forests of Te Waipounamu. When a ManaMon faints, a Pīpipi is the first to sing it back to its feet."),
+          "Travels in chattering flocks in the beech forests of Te Waipounamu. When a Joyomon faints, a Pīpipi is the first to sing it back to its feet."),
         S(74, "titipounamuchick", "Tītitipounamu Chick", "rifleman chick", [.encouraging], [36, 42, 36, 40, 40, 60], .ratio(0.5), 190, 48,
           "1 kind_words,1 quick_dash,6 high_five,10 cheer_on,15 never_give_up", [.level(20, "titipounamu")], [.insects],
-          "The tiniest ManaMon of all. It weighs about as much as a teaspoon of sugar, but its pep talks are enormous."),
+          "The tiniest Joyomon of all. It weighs about as much as a teaspoon of sugar, but its pep talks are enormous."),
         S(75, "titipounamu", "Tītitipounamu", "rifleman", [.encouraging, .sky], [56, 70, 54, 66, 62, 92], .ratio(0.5), 90, 145,
           "1 kind_words,1 high_five,1 never_give_up,20 dive_swoop,24 pep_talk,30 you_got_this,38 standing_ovation", [], [.insects],
           "Flicks its wings as it spirals up tree trunks. It cheers so warmly that fainted foes sometimes get up and ask to join its team."),
-        S(45, "moa", "Moa", "giant moa", [.ancient, .earth], [120, 120, 100, 70, 90, 70], .none("Legendary ManaMon have no gender."), 25, 300,
+        S(45, "moa", "Moa", "giant moa", [.ancient, .earth], [120, 120, 100, 70, 90, 70], .none("Legendary Joyomon have no gender."), 25, 300,
           "1 heavy_stomp,1 old_bite,1 fault_shake,50 moa_stampede,55 deep_time,60 kauri_crush",
           [], [.leaves, .fruit, .seeds], "Real moa vanished hundreds of years ago. This one is a legend of the hidden valleys, gentle unless the forest is threatened.",
           forms: [Form(name: "ascended", types: [.ancient, .bush])], legendary: true),
-        S(46, "pouakai", "Pouākai", "Haast's eagle", [.sky, .ancient], [100, 130, 85, 80, 85, 110], .none("Legendary ManaMon have no gender."), 25, 300,
+        S(46, "pouakai", "Pouākai", "Haast's eagle", [.sky, .ancient], [100, 130, 85, 80, 85, 110], .none("Legendary Joyomon have no gender."), 25, 300,
           "1 talon_strike,1 dive_swoop,1 old_bite,45 giant_talon,50 deep_time,55 updraft",
           [], [.meat], "The largest eagle that ever lived once ruled the South Island skies. This legend still circles the high peaks of Fiordland.",
           forms: [Form(name: "ascended", types: [.sky, .storm])], legendary: true),
     ]
 
-    /// ManaDex order: each young stage comes just before what it grows into.
+    /// JoyoDex order: each young stage comes just before what it grows into.
     public static let ordered: [Species] = {
         var out = [Species]()
         var done = Set<String>()

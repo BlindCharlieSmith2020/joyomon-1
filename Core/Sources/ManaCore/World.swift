@@ -188,7 +188,7 @@ public final class GameMap {
         case "C": return "the clinic counter"
         case "$": return "the shop counter"
         case "Q": return "the café counter"
-        case "P": return "the ManaMon storage terminal"
+        case "P": return "the Joyomon storage terminal"
         case "W": return "a wardrobe"
         case "A": return "a table"
         case "D": return "a door"

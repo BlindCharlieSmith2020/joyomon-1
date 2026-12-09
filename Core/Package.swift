@@ -1,5 +1,5 @@
 // swift-tools-version:5.9
-// ManaMon 3: Aotearoa core: creatures, types, battles, world, story, life sim, save data and screen logic.
+// Joyomon 1: New Zealand and the Pleasures of Life Itself core: creatures, types, battles, world, story, life sim, save data and screen logic.
 // Pure Swift + Foundation (no Apple-only frameworks) so it can be unit tested anywhere.
 // GPL-2.0-or-later.
 import PackageDescription

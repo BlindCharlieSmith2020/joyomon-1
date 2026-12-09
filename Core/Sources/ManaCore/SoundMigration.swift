@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// 1.2.1 build 5: the iPad and iPhone keep the Documents folder (On My iPad > ManaMon 3 > Sounds) when a new
+// 1.2.1 build 5: the iPad and iPhone keep the Documents folder (On My iPad > Joyomon > Sounds) when a new
 // version is installed over an old one. Files there replace the built-in sounds, so copies of the old built-in
 // sounds (for example from "Export default sounds") would hide the new CC0 sounds. This moves those old copies
 // into a backup folder once per built-in sound version. Your own sounds (anything that isn't an exact old

@@ -1,4 +1,4 @@
-# ManaMon 3: Aotearoa
+# Joyomon 1: New Zealand and the Pleasures of Life Itself
 
 A fan-inspired audio role-playing game for iPad and iPhone (iOS 17 or later), set in Aotearoa New Zealand.
 Explore towns and tracks by sound, catch and care for native New Zealand creatures, battle trainers and
@@ -33,6 +33,10 @@ turns it into Swift.
 Street names and layouts: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0),
 https://www.openstreetmap.org/copyright.
 
+## Version 1.3.1: renamed to Joyomon
+
+The game is now **Joyomon 1: New Zealand and the Pleasures of Life Itself** (short name **Joyomon**), so it is clearly its own game. Every "ManaMon" in the game, menus, dialogue, item and type text, the About screen and these documents is now "Joyomon", and the ManaDex is the JoyoDex. Nothing else changed: the creatures, maps and story are the same. The bundle ID, Android application ID and save file names are unchanged, so 1.3.1 installs over 1.2.1 or 1.3.0 and your saves carry over. The Files-app folder (iOS) is now called Joyomon, because it takes the app's name; the Sounds folder inside it is the same. Source folders and code names such as ManaCore are internal and kept. The in-game Wi-Fi password in the Gift Centre's iPad setup is now joyomon7. The game is original and is not affiliated with VGStorm (see About).
+
 ## Version 1.3.0: every shop and building
 
 - **Every building is a door.** Where OpenStreetMap shows a shop, office, school or church in one of the real-street towns, there is a building square you can walk into (it is named when you are next to it, and the place list can take you there). Each has a small invented interior. The towns have about 4,000 interiors between them; shops follow a few generic layouts by type (dairy, cafe, chemist, hardware and so on).
@@ -42,7 +46,7 @@ https://www.openstreetmap.org/copyright.
 - **Rainbow's End** (south Auckland): 27 rides, each with its own synthesised sound, spoken description and its own vibration pattern (iPhone and iPad Taptic Engine and DualSense on iOS; phone vibrator and controller rumble on Android). Zones: Thrill, Exciting, Fun, Kidz, and food stalls. Ride names are the park's; every description is original. Motion Master is included as a classic from earlier years.
 - **Auckland Zoo:** 5 areas and 20 animals with synthesised calls and haptics (the animal list is an approximation).
 - **Sylvia Park:** 216 shops from OpenStreetMap, grouped into wings of up to 12 by category, each with a generic interior.
-- **Regional ManaMon:** 8 regions, 3 original regional forms each (24 in all). Wild ManaMon in a region appear in its form, and evolve keeping it. Each region's main town has a research lab with a professor. Old saves keep their form numbers.
+- **Regional Joyomon:** 8 regions, 3 original regional forms each (24 in all). Wild Joyomon in a region appear in its form, and evolve keeping it. Each region's main town has a research lab with a professor. Old saves keep their form numbers.
 - **Credits:** Building, shop, hall and street names and positions: (c) OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. Nearest-town lookups used Nominatim. Interiors, people, lines, ride sounds and vibration patterns are original (synthesised by tools/rides.py).
 - **Data pipeline:** tools/buildings.py, specials.py, attractions.py, regional.py, gen_sounds13.py then maps.py (see the top of each file).
 
@@ -52,11 +56,11 @@ Every built-in sound and music track (310 files, same names and formats) is now 
 
 ## Version 1.2: gifts, an iPad and health services
 
-- **Gift Centre.** Down the hallway (east door) of the Trading Centre at 7 Totara Place. Charlie gives gifts with no limit: money, growth tonics that raise a ManaMon's level, pods, medicine, kai, a new Encouraging-type ManaMon, and an iPad Air.
-- **Encouraging type.** A new type with seven moves and four new ManaMon (Pīpipi and Tītitipounamu lines). An Encouraging ManaMon cheers on a foe even after it faints, and a cheered-up wild ManaMon may get up and join you.
-- **In-game iPad Air (3rd generation).** Open it from the game menu. It has a realistic first-time setup (language, region, Wi-Fi with a password, Touch ID, passcode, Apple ID, terms, Screen Time, naming), ASB banking (PIN, Streamline and Savings Plus transfers), ManaMon Storage, Settings with Software Update, and iPadOS updates every two in-game days that add the ManaMon Detector, Item Detector (hidden items outdoors), a needs widget, a ManaDex app and Clinic Finder.
+- **Gift Centre.** Down the hallway (east door) of the Trading Centre at 7 Totara Place. Charlie gives gifts with no limit: money, growth tonics that raise a Joyomon's level, pods, medicine, kai, a new Encouraging-type Joyomon, and an iPad Air.
+- **Encouraging type.** A new type with seven moves and four new Joyomon (Pīpipi and Tītitipounamu lines). An Encouraging Joyomon cheers on a foe even after it faints, and a cheered-up wild Joyomon may get up and join you.
+- **In-game iPad Air (3rd generation).** Open it from the game menu. It has a realistic first-time setup (language, region, Wi-Fi with a password, Touch ID, passcode, Apple ID, terms, Screen Time, naming), ASB banking (PIN, Streamline and Savings Plus transfers), Joyomon Storage, Settings with Software Update, and iPadOS updates every two in-game days that add the Joyomon Detector, Item Detector (hidden items outdoors), a needs widget, a JoyoDex app and Clinic Finder.
 - **Commerce Street** (Whangārei city) has the district nurses and the sleep clinic. **Percy Street** (new Whau Valley map, north up Hatea Drive) has the urology centre. Both use real street names from OpenStreetMap.
-- **Seven starters.** Professor Kingi now offers seven young ManaMon: Kiwi Pī, Tuatara Hatchling, Hoiho Chick, and new in 1.2 Tūī Fledgling, Pīpipi Chick (Encouraging), Moko Baby and Pīwakawaka Chick, each with a short plain-language description. The rival takes the next partner in `starterRival` in `data/extras_1_2.json`.
+- **Seven starters.** Professor Kingi now offers seven young Joyomon: Kiwi Pī, Tuatara Hatchling, Hoiho Chick, and new in 1.2 Tūī Fledgling, Pīpipi Chick (Encouraging), Moko Baby and Pīwakawaka Chick, each with a short plain-language description. The rival takes the next partner in `starterRival` in `data/extras_1_2.json`.
 - **Shops** play a radio advert (made-up brands) and a jingle when you open them.
 - **Voices.** Settings, Built-in voice: NZ English or te reo Māori, female or male. The game picks the best installed Apple voice for the choice (premium and enhanced first). It cannot supply voices Apple has not installed; download more in Settings, Accessibility, Spoken Content, Voices.
 - Saves from 1.0 and 1.1 still load. New content data is in `data/extras_1_2.json` and `data/towns/*.json` for the Android port. 28 new synthesised sounds were added; no existing sound was renamed.
@@ -84,6 +88,6 @@ Every built-in sound and music track (310 files, same names and formats) is now 
 
 ## Custom sounds
 
-In the Files app, open On My iPad (or iPhone) > ManaMon 3 > Sounds. `Sound list.txt` names every sound and
+In the Files app, open On My iPad (or iPhone) > Joyomon > Sounds. `Sound list.txt` names every sound and
 music track. A file with the same name, in any common format, replaces the built-in one, and a subfolder is a
 sound pack. Use Settings > Export default sounds, Reload sounds and Preview sounds.

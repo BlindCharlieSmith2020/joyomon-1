@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The 14 ManaMon 3 types and the type chart. The chart is our own design for this game.
+// The 14 Joyomon 1 types and the type chart. The chart is our own design for this game.
 import Foundation
 
 public enum PType: String, Codable, CaseIterable {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Menus: the title screen and a new game, the pause menu, team and care, the bag, the ManaDex, storage, shops,
+// Menus: the title screen and a new game, the pause menu, team and care, the bag, the JoyoDex, storage, shops,
 // the bathroom, kitchen, wardrobe and bed, settings, the type chart, help and credits.
 import Foundation
 
@@ -14,15 +14,15 @@ public let HELP_LINES: [String] = [
     "Status. N, the touchpad button, or a three-finger swipe down: how you're feeling. K: your team's health and care. T, R2, or a three-finger swipe up: the time and your money. R, R3, or a three-finger swipe right: repeat the last message. Shift R or a three-finger swipe left: recent messages.",
     "Menus. Escape, Options, or a two-finger touch and hold: the game menu. P: team. B: bag. S: save. In menus, Up and Down move, Enter chooses, Escape goes back, Left and Right change settings, I gives more information, and a letter jumps to items starting with it. L1 and R1 jump by ten.",
     "Touch in menus: swipe up and down to move, left and right to change a setting, double tap to choose, single tap to hear the item again, two-finger tap for more information, two-finger touch and hold to go back.",
-    "Battles. Choose Fight, Bag, ManaMon or Run. In the moves list each move says its type, uses left and whether it's super effective. H says everyone's health. I describes the wild or trainer's ManaMon. Enter skips ahead in the battle commentary.",
-    "Catching. Weaken a wild ManaMon, then throw a Nest Pod from the Bag. Afterwards you can give it a nickname, typed in an accessible text field. Macrons are fine. Rename any time from its summary in the Team menu.",
-    "Evolution. When a ManaMon is ready it starts evolving. Press Escape, Circle, or a two-finger touch and hold during the shimmer to stop it. It will try again at its next level up. Some evolve when your bond is strong, at night, in daytime, near Tongariro, beside the sea, high in the mountains, or with an item.",
+    "Battles. Choose Fight, Bag, Joyomon or Run. In the moves list each move says its type, uses left and whether it's super effective. H says everyone's health. I describes the wild or trainer's Joyomon. Enter skips ahead in the battle commentary.",
+    "Catching. Weaken a wild Joyomon, then throw a Nest Pod from the Bag. Afterwards you can give it a nickname, typed in an accessible text field. Macrons are fine. Rename any time from its summary in the Team menu.",
+    "Evolution. When a Joyomon is ready it starts evolving. Press Escape, Circle, or a two-finger touch and hold during the shimmer to stop it. It will try again at its next level up. Some evolve when your bond is strong, at night, in daytime, near Tongariro, beside the sea, high in the mountains, or with an item.",
     "Looking after yourself. Hunger, thirst, energy, hygiene, bathroom and mood change as you play. Showers, toilets and basins are in your home, clinics and cafés. Eat at home, buy kai at dairies and cafés, and sleep in beds. Low needs only make you walk a little slower. Change or turn them off in Settings.",
-    "Looking after your ManaMon. In the Team menu choose Care to feed, water, groom, bathe, play with, pat or rest them. Every species has its own favourite foods. Well-cared-for ManaMon battle better, listen to you, and grow closer, and some evolve through a close bond.",
+    "Looking after your Joyomon. In the Team menu choose Care to feed, water, groom, bathe, play with, pat or rest them. Every species has its own favourite foods. Well-cared-for Joyomon battle better, listen to you, and grow closer, and some evolve through a close bond.",
     "Travel. Walk the routes between towns. After the third badge, the travel desk in any clinic offers the intercity coach between towns you've visited. Later come ferries across Cook Strait and Foveaux Strait, and finally flights.",
     "Controller summary. Cross: interact or choose. Circle: look around, or back in menus. Square: nearby list, or more info in menus. Triangle: goal, or health in battle. L1 and R1: pick a place, or page in menus. L2: where am I. R2: time and money. L3: walk to the picked place. R3: repeat. Touchpad button: how you're feeling. Options: game menu. Create: this help.",
     "Four-finger tap or Control stops speech. Three-finger double tap or F1 opens this help.",
-    "Custom sounds and music. In the Files app open On My iPad or iPhone, ManaMon 3, Sounds. Sound list.txt names every sound and music track. Put a file with the same name in the Sounds folder to replace it, then choose Reload sounds in Settings.",
+    "Custom sounds and music. In the Files app open On My iPad or iPhone, Joyomon, Sounds. Sound list.txt names every sound and music track. Put a file with the same name in the Sounds folder to replace it, then choose Reload sounds in Settings.",
 ]
 
 extension GameApp {
@@ -53,7 +53,7 @@ extension GameApp {
          "A fan-inspired audio adventure for personal use, set in Aotearoa New Zealand. Every creature, character, map and story line is original and made for this game.",
          "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt. Credits for every sound are in credits.csv.",
          "Inspired by the spirit of audio games like VGStorm's Manamon series, with thanks. Not affiliated with or endorsed by VGStorm.",
-         "\(Dex.all.count) ManaMon, \(Story.chapters.count) chapters, \(Story.towns.count) towns and \(World.maps.count) places.",
+         "\(Dex.all.count) Joyomon, \(Story.chapters.count) chapters, \(Story.towns.count) towns and \(World.maps.count) places.",
          "Buildings, shops, Kingdom Halls and street names of the real places: (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0), openstreetmap.org/copyright. The insides of buildings, the people in them and the lines they say are invented for the game.",
          "Ride, zoo and park sounds and their vibration patterns are synthesised for the game by tools/rides.py and are free software under the GNU General Public License, version 2 or later.",
          "Free software under the GNU General Public License, version 2 or later."]
@@ -78,7 +78,7 @@ extension GameApp {
         d.settings = keep
         d.rngSeed = rng.next()
         dialog([("Professor Kingi", "Kia ora, and welcome to Aotearoa! My name is Anahera Kingi, but everyone calls me Professor Kingi."),
-                ("Professor Kingi", "These islands are home to ManaMon, amazing creatures found nowhere else on Earth. Birds that sing like bells, ancient reptiles, penguins, dolphins and more."),
+                ("Professor Kingi", "These islands are home to Joyomon, amazing creatures found nowhere else on Earth. Birds that sing like bells, ancient reptiles, penguins, dolphins and more."),
                 ("Professor Kingi", "Some people battle with them, some study them, and the best of us look after them. But first, tell me a little about yourself.")]) { [unowned self] in
             let m = self.menu("Are you a boy, a girl, or neither?", [
                 MenuItem("A boy", { [unowned self] in self.d.gender = "boy"; self.popQuiet(); self.askName() }),
@@ -94,7 +94,7 @@ extension GameApp {
             let n = String((t ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(12))
             self.d.name = n.isEmpty ? "Charlie" : n
             self.dialog([("Professor Kingi", self.fill("\(self.d.name)! What a great name. You live in Whangārei, in Northland, with your mum Mere and your little brother Nikau.")),
-                         ("Professor Kingi", "Come and see me at my lab today. I have a ManaMon who would love to meet you."),
+                         ("Professor Kingi", "Come and see me at my lab today. I have a Joyomon who would love to meet you."),
                          (nil, "Your adventure begins. You wake up at home in Whangārei. Press O any time for your goal, and F1 for help.")]) { [unowned self] in
                 self.d.started = true
                 self.d.map = "whangarei_home"
@@ -111,9 +111,9 @@ extension GameApp {
 
     public func openPauseMenu() {
         var items = [
-            MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "ManaMon"))" }, { [unowned self] in self.openTeam() }),
+            MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "Joyomon"))" }, { [unowned self] in self.openTeam() }),
             MenuItem("Bag", { [unowned self] in self.openBag() }),
-            MenuItem(label: { [unowned self] in "ManaDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
+            MenuItem(label: { [unowned self] in "JoyoDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
             MenuItem("How you're feeling", { [unowned self] in self.say(self.d.needs.statusText(), true) }),
             MenuItem("Goal", { [unowned self] in self.say(self.objectiveText(), true) }),
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
@@ -149,7 +149,7 @@ extension GameApp {
                      badges.isEmpty ? "No badges yet." : "Badges: " + joinAnd(badges) + ".",
                      "Towns visited: " + joinAnd(Story.towns.filter { d.visited.contains($0.id) }.map { $0.name }) + ".",
                      travel.isEmpty ? "No fast travel yet." : "Fast travel: " + joinAnd(travel) + ".",
-                     "ManaDex: \(d.seen.count) seen, \(d.caught.count) caught, of \(Dex.all.count)."]
+                     "JoyoDex: \(d.seen.count) seen, \(d.caught.count) caught, of \(Dex.all.count)."]
         push(Reader(self, "Trainer card", lines))
     }
 
@@ -158,7 +158,7 @@ extension GameApp {
         items.insert(MenuItem(label: { [unowned self] in
             self.d.team.isEmpty ? "Your team: none yet." : "Your team. " + self.d.team.map { "\($0.name), \($0.displayTypes()): " + TypeChart.describeDefence($0.types) }.joined(separator: " ")
         }), at: 0)
-        push(menu("Type chart", items, intro: "Each type and what its moves are strong and weak against. Some ManaMon change type when they evolve."))
+        push(menu("Type chart", items, intro: "Each type and what its moves are strong and weak against. Some Joyomon change type when they evolve."))
     }
 
     // MARK: team and care
@@ -239,7 +239,7 @@ extension GameApp {
 
     func feedMenu(_ c: Creature) {
         let foods = Items.all.filter { if case .feed = $0.kind { return self.d.count($0.id) > 0 }; return false }
-        if foods.isEmpty { say("You don't have any ManaMon food. Clinic shops sell it. \(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true); return }
+        if foods.isEmpty { say("You don't have any Joyomon food. Clinic shops sell it. \(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true); return }
         let items = foods.map { it in
             MenuItem(label: { [unowned self] in "\(it.name), \(self.d.count(it.id)) left" }, { [unowned self] in
                 guard case .feed(let kind) = it.kind else { return }
@@ -274,7 +274,7 @@ extension GameApp {
             if let t = target { k(t) } else { pickCreature("Use \(it.name) on") { k($0) } }
         }
         switch it.kind {
-        case .pod: say("Nest Pods are for wild ManaMon. Use them in a battle.", true)
+        case .pod: say("Nest Pods are for wild Joyomon. Use them in a battle.", true)
         case .key:
             if it.id == Extras.ipadID { openIPad() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
         case .levelUp(let n):
@@ -335,7 +335,7 @@ extension GameApp {
         }
     }
 
-    // MARK: ManaDex
+    // MARK: JoyoDex
 
     func openDex() {
         let items = Dex.ordered.map { sp -> MenuItem in
@@ -345,19 +345,19 @@ extension GameApp {
                 if self.d.seen.contains(sp.key) { return "\(n). \(sp.name), seen." }
                 return "\(n). Unknown."
             }, { [unowned self] in
-                guard self.d.seen.contains(sp.key) else { self.say("You haven't met this ManaMon yet.", true); return }
+                guard self.d.seen.contains(sp.key) else { self.say("You haven't met this Joyomon yet.", true); return }
                 self.sfx(sp.callKey)
                 var lines = ["\(sp.name), the \(sp.english). Number \(n). \(sp.forms[0].types.map { $0.name }.joined(separator: " and ")) type.", sp.note, Dex.genderText(sp)]
                 let evos = sp.evo.filter { Dex.evoTarget($0) != sp.key }
                 if !evos.isEmpty { lines.append(evos.map { Dex.evoText($0) }.joined(separator: " ")) }
-                if let pre = Dex.all.first(where: { $0.evo.contains { Dex.evoTarget($0) == sp.key } && $0.key != sp.key }) { lines.append("Evolves from \(self.d.seen.contains(pre.key) ? pre.name : "a ManaMon you haven't met yet").") }
+                if let pre = Dex.all.first(where: { $0.evo.contains { Dex.evoTarget($0) == sp.key } && $0.key != sp.key }) { lines.append("Evolves from \(self.d.seen.contains(pre.key) ? pre.name : "a Joyomon you haven't met yet").") }
                 if sp.forms.count > 1 { lines.append("Other forms: " + sp.forms.dropFirst().map { "\($0.name), \($0.types.map { $0.name }.joined(separator: " and "))" }.joined(separator: "; ") + ".") }
                 lines.append("Favourite foods: \(joinAnd(sp.diet.map { $0.rawValue }.sorted())).")
                 if !self.d.caught.contains(sp.key) { lines.append("Not caught yet.") }
                 self.push(Reader(self, sp.name, lines))
             })
         }
-        push(menu("ManaDex", items, intro: "\(d.seen.count) seen and \(d.caught.count) caught of \(Dex.all.count). Each young ManaMon is listed just before what it grows into."))
+        push(menu("JoyoDex", items, intro: "\(d.seen.count) seen and \(d.caught.count) caught of \(Dex.all.count). Each young Joyomon is listed just before what it grows into."))
     }
 
     // MARK: storage
@@ -365,17 +365,17 @@ extension GameApp {
     func openStorage() {
         sfx("menu_select")
         let items = [
-            MenuItem("Put a ManaMon into storage", { [unowned self] in
-                guard self.d.team.count > 1 else { self.say("You need to keep at least one ManaMon with you.", true); return }
+            MenuItem("Put a Joyomon into storage", { [unowned self] in
+                guard self.d.team.count > 1 else { self.say("You need to keep at least one Joyomon with you.", true); return }
                 let m = MenuScreen(self, "Put into storage", [])
                 m.builder = { [unowned self] in self.d.team.map { c in MenuItem("\(c.name), level \(c.level)", { [unowned self] in
-                    guard self.d.team.count > 1, let i = self.d.team.firstIndex(where: { $0 === c }) else { self.say("You need to keep at least one ManaMon with you.", true); return }
+                    guard self.d.team.count > 1, let i = self.d.team.firstIndex(where: { $0 === c }) else { self.say("You need to keep at least one Joyomon with you.", true); return }
                     self.d.team.remove(at: i); c.healFully(); self.d.box.append(c)
                     self.say("\(c.name) is resting in storage.", true); self.pop()
                 }) } }
                 self.push(m)
             }),
-            MenuItem("Take a ManaMon out of storage", { [unowned self] in
+            MenuItem("Take a Joyomon out of storage", { [unowned self] in
                 guard !self.d.box.isEmpty else { self.say("Storage is empty.", true); return }
                 guard self.d.team.count < 6 else { self.say("Your team is full. Put one into storage first.", true); return }
                 let m = MenuScreen(self, "Take out of storage", [])
@@ -386,11 +386,11 @@ extension GameApp {
                 }, info: { c.fullSummary() }) } }
                 self.push(m)
             }),
-            MenuItem(label: { [unowned self] in "\(self.d.box.count) ManaMon in storage" }, { [unowned self] in
+            MenuItem(label: { [unowned self] in "\(self.d.box.count) Joyomon in storage" }, { [unowned self] in
                 self.push(Reader(self, "Storage", self.d.box.map { $0.summary() }))
             }),
         ]
-        push(menu("ManaMon storage terminal", items))
+        push(menu("Joyomon storage terminal", items))
     }
 
     // MARK: shops
@@ -491,7 +491,7 @@ extension GameApp {
         after(3.0) { [unowned self] in
             if full { self.sfx("morning_birds") }
             self.enterMapAudio()
-            self.say(full ? "Mōrena! You wake up refreshed at \(self.d.timeText)." + (home ? " Your ManaMon are rested and healed too." : "") + " " + (self.d.needs.bladder < 40 ? "You need the toilet. " : "") + "Maybe a shower and some breakfast?" : "You wake up feeling a bit better. It's \(self.d.timeText).", true)
+            self.say(full ? "Mōrena! You wake up refreshed at \(self.d.timeText)." + (home ? " Your Joyomon are rested and healed too." : "") + " " + (self.d.needs.bladder < 40 ? "You need the toilet. " : "") + "Maybe a shower and some breakfast?" : "You wake up feeling a bit better. It's \(self.d.timeText).", true)
             self.save()
         }
     }
@@ -500,11 +500,11 @@ extension GameApp {
 
     func showCredits(_ k: @escaping () -> Void) {
         music("mus_title")
-        let lines = ["The end of the story, for now. Thank you for playing ManaMon 3: Aotearoa.",
-                     "Story, characters, ManaMon and maps: original, made for this game.",
+        let lines = ["The end of the story, for now. Thank you for playing Joyomon 1: New Zealand and the Pleasures of Life Itself.",
+                     "Story, characters, Joyomon and maps: original, made for this game.",
                      "Sounds: CC0 1.0 from Freesound, Kenney.nl and OpenGameArt.",
                      "With respect and thanks to the people, places and creatures of Aotearoa. Look after them.",
-                     "Your adventure continues. Fill your ManaDex, fly anywhere you've been, and look for the moa in the hidden valley at the bottom of the Rakiura Track. "]
+                     "Your adventure continues. Fill your JoyoDex, fly anywhere you've been, and look for the moa in the hidden valley at the bottom of the Rakiura Track. "]
         dialog(lines.map { (nil, $0) }) { [unowned self] in self.enterMapAudio(); k() }
     }
 
@@ -527,7 +527,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Built-in voice speed: \(self.set.speech_rate)" }, adjust: { [unowned self] dd in self.set.speech_rate = clampInt(self.set.speech_rate + dd, -10, 10); apply() }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
-            MenuItem(label: { [unowned self] in "ManaMon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
+            MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),
             MenuItem(label: { [unowned self] in "Wall sounds: \(onoff(self.set.wall_sounds))" }, adjust: { [unowned self] _ in self.set.wall_sounds.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Say health after each hit: \(onoff(self.set.announce_health))" }, adjust: { [unowned self] _ in self.set.announce_health.toggle(); apply() }),
@@ -550,7 +550,7 @@ extension GameApp {
             MenuItem("Preview sounds and music", { [unowned self] in self.push(self.previewMenu()) }),
             MenuItem("Where is the Sounds folder?", { [unowned self] in self.say(self.host?.soundsFolderText() ?? "", true) }),
         ]
-        for (w, name) in [("master", "Master"), ("music", "Music"), ("sfx", "Sound effects"), ("ambience", "Background and places"), ("voices", "ManaMon calls")] {
+        for (w, name) in [("master", "Master"), ("music", "Music"), ("sfx", "Sound effects"), ("ambience", "Background and places"), ("voices", "Joyomon calls")] {
             items.insert(MenuItem(label: { [unowned self] in "\(name) volume: \(Int((self.set.volumes[w] * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.changeVolume(w, Double(dd) * 0.1) }), at: items.count - 5)
         }
         push(menu("Settings", items, intro: "Left and Right, or Enter, change a setting."))

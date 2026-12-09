@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3 1.3.0: every shop and building you can go into.
+"""Joyomon 1 1.3.0: every shop and building you can go into.
 
 Reads the street towns (data/towns/<id>.json, written by osm_towns.py and handmade_towns.py) and the raw OpenStreetMap
 data beside them (data/osm/<id>.json), and:
@@ -168,12 +168,12 @@ SHOP_LINES = {
     'op shop': "Everything here is donated, and every sale helps the community.",
     'shoe shop': "Have a seat and I'll measure your feet. Comfort first!",
     'hairdresser': "Take a seat. A trim, or something new today?",
-    'pharmacy': "Prescriptions are at the back counter. Need something for your ManaMon too? We stock salves.",
-    'chemist': "Prescriptions are at the back counter. We stock salves and sprays for your ManaMon, too.",
+    'pharmacy': "Prescriptions are at the back counter. Need something for your Joyomon too? We stock salves.",
+    'chemist': "Prescriptions are at the back counter. We stock salves and sprays for your Joyomon, too.",
     'phone shop': "Phones, chargers and cases. The new models are on the wall.",
     'hardware store': "Paint's in aisle three, garden in the yard out back, and the sausage sizzle's on Saturday.",
     'bottle store': "ID please if you're buying. Soft drinks are in the fridge by the door.",
-    'pet shop': "We've got food and toys for pets. ManaMon food too, if you ask nicely.",
+    'pet shop': "We've got food and toys for pets. Joyomon food too, if you ask nicely.",
     'florist': "Smell those roses! Flowers for someone special?",
     'laundromat': "Machines take coins or card. The dryers on the end are the hottest.",
     'petrol station': "Pump number three is out of order. Pies and drinks are inside.",
@@ -252,7 +252,7 @@ CUSTOMERS = {
     'sports': ["Leg day. Never again. Until Thursday."],
     'museum': ["Have you seen the old photos of the town? It's changed so much."],
     'school': ["Mum's just signing me in. I had the dentist."],
-    'kindy': ["I made a ManaMon out of playdough! It's a kiwi. Or a potato."],
+    'kindy': ["I made a Joyomon out of playdough! It's a kiwi. Or a potato."],
     'lodging': ["We're here for the week. Lovely spot."],
     'shop': ["I always find something I didn't know I needed in here."],
 }

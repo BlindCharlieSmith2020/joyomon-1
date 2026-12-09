@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Turn-based battles: one ManaMon a side, switching, items, catching with Nest Pods and running.
+// Turn-based battles: one Joyomon a side, switching, items, catching with Nest Pods and running.
 // The battle only produces events (text, sound, haptic); the game reads them out in order.
 import Foundation
 
@@ -103,7 +103,7 @@ public final class Battle {
             say("You couldn't get away!", "bump")
             foeTurn()
         case .pod(let id):
-            if trainer != nil { say("You can't catch another trainer's ManaMon."); return }
+            if trainer != nil { say("You can't catch another trainer's Joyomon."); return }
             if throwPod(id) { return }
             foeTurn()
         case .useItem(let id, let idx):
@@ -419,12 +419,12 @@ public final class Battle {
             me.cur.happy = max(0, me.cur.happy - 5)
             if me.aliveCount > 0 { needSwitch = true } else {
                 result = .lost
-                say("You have no ManaMon left who can battle.")
+                say("You have no Joyomon left who can battle.")
             }
         }
     }
 
-    /// The Encouraging type cheers on a foe even after it faints. A cheered-up wild ManaMon may get up and ask to join you.
+    /// The Encouraging type cheers on a foe even after it faints. A cheered-up wild Joyomon may get up and ask to join you.
     public var recruited = false
     func encourageFallen() -> Bool {
         guard me.types.contains(.encouraging), !me.cur.fainted else { return false }

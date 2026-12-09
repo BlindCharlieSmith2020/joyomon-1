@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa 1.3.0 - render the new sounds (Rainbow's End rides, Auckland Zoo animals, the park gate and the
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0 - render the new sounds (Rainbow's End rides, Auckland Zoo animals, the park gate and the
 research lab scanner) into Resources/Sounds, all synthesised from maths in tools/rides.py (no recordings), and write
 Core/Sources/ManaCore/SoundData13.swift, data/sounds13.json and the haptics file data/haptics13.json.
   python3 tools/gen_sounds13.py           everything

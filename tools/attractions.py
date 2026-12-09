@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa 1.3.0 - Rainbow's End, Auckland Zoo, Sylvia Park and the regional research labs.
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself 1.3.0 - Rainbow's End, Auckland Zoo, Sylvia Park and the regional research labs.
 Writes data/interiors/attractions.json. The doors are on the hand-made story town maps (the Auckland map stands for
 the whole city, so its doors say where each place really is). Ride names come from the park; the shop list at Sylvia
 Park comes from OpenStreetMap (data/osm/sylvia_park.json, (c) OpenStreetMap contributors, ODbL 1.0). Every
@@ -237,7 +237,7 @@ def labs():
         tid = r['main']; mid = f"{tid}_research_lab"
         prof, asst = r['professor'], r['assistant']
         forms = r['forms']
-        acts = [['say', f"Kia ora! I'm {prof}, and this is the {r['lab']}. We study the ManaMon that only live in {r['name']}."]]
+        acts = [['say', f"Kia ora! I'm {prof}, and this is the {r['lab']}. We study the Joyomon that only live in {r['name']}."]]
         acts += [['say', f['text']] for f in forms]
         acts += [['cue', 'lab_scanner'], ['narrate', f"{prof} runs a scanner over a sample case. It beeps, and a screen reads out three names: " +
                                                      join_and([f"{f['form']} {f['species'].capitalize()}" for f in forms]) + "."],
@@ -245,8 +245,8 @@ def labs():
                  ['set', f"lab_{r['id']}"]]
         npcs = {'1': dict(name=prof, what=f"{prof}, the researcher in charge, in a lab coat with muddy boots", talks=[dict(acts=acts)]),
                 '2': person(asst, f"{asst}, a research assistant sorting sample jars",
-                            f"Kia ora! I'm {asst}. Look in the long grass and water around here for regional ManaMon.",
-                            f"Your ManaDex shows the regional form's name after you meet one.")}
+                            f"Kia ora! I'm {asst}. Look in the long grass and water around here for regional Joyomon.",
+                            f"Your JoyoDex shows the regional form's name after you meet one.")}
         rows = ["###########", "#JJ.R.R.GG#", "#.........#", "#..1...2..#", "#.........#", "#####E#####"]
         fx = {'J': ['a bookcase of field notebooks', 'Shelves of field notebooks, each labelled with a place and a date.'],
               'R': ['a lab bench', 'A lab bench with a microscope, sample jars and a well-used kettle.'],
@@ -256,7 +256,7 @@ def labs():
                  f"The {r['lab']}. Benches of sample jars and humming equipment. {prof} is in front of you on the left, {asst} on the right. The way out is behind you.",
                  ground='tile', amb='amb_indoor', music='mus_clinic', fixtures=fx)
         maps.append(m)
-        ents.append(dict(map=tid, x=x, y=y, to=mid, index=0, front=[x, y + 1], name=r['lab'], what=f"the {r['lab']}, where {prof} studies the regional ManaMon of {r['name']}"))
+        ents.append(dict(map=tid, x=x, y=y, to=mid, index=0, front=[x, y + 1], name=r['lab'], what=f"the {r['lab']}, where {prof} studies the regional Joyomon of {r['name']}"))
     return maps, ents
 
 def write():

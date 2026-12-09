@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// ManaMon 3: Aotearoa 1.2.0: Charlie's Gift Centre, the Encouraging type's ManaMon, an in-game iPad Air (third generation)
-// with ASB banking, ManaMon Storage and iPadOS updates that add detectors, health services on Commerce Street and
+// Joyomon 1: New Zealand and the Pleasures of Life Itself 1.2.0: Charlie's Gift Centre, the Encouraging type's Joyomon, an in-game iPad Air (third generation)
+// with ASB banking, Joyomon Storage and iPadOS updates that add detectors, health services on Commerce Street and
 // Percy Street, and adverts on the shop radio. Text and lists that the Android port shares live in data/extras_1_2.json.
 import Foundation
 
@@ -24,7 +24,7 @@ extension World {
         ], sound: "gift_rustle")
         gh.npcs["2"] = person("Gift wrapper", "a volunteer wrapping presents", [
             "I've wrapped about a thousand presents this week. Charlie never runs out!",
-            "Charlie says the best gift is a friend who cheers you on. That's why the Encouraging ManaMon are here."])
+            "Charlie says the best gift is a friend who cheers you on. That's why the Encouraging Joyomon are here."])
         gh.npcs["3"] = NPC("Tech desk", "the Totara Place Tech Desk, for iPad help", [Talk([.custom("tech_desk")])])
         // Uncle Rewi now mentions the hallway.
         if let tc = m["trading_centre"] {
@@ -129,7 +129,7 @@ extension GameApp {
             got("5,000 dollars! You now have $\(d.money).")
         case "tonics":
             d.add("growth_tonic", 3); d.add("big_growth_tonic", 1)
-            got("three Kawakawa Growth Tonics and a Big Growth Tonic. Use them from your bag to level up a ManaMon.")
+            got("three Kawakawa Growth Tonics and a Big Growth Tonic. Use them from your bag to level up a Joyomon.")
         case "pods":
             d.add("great_pod", 10); d.add("ultra_pod", 5)
             got("ten Great Nest Pods and five Ultra Nest Pods.")
@@ -138,7 +138,7 @@ extension GameApp {
             got("five Max Salves, five Revival Herbs and five bottles of Cool Spring Water.")
         case "kai":
             d.add("pie", 3); d.add("lp", 3); d.add("pavlova", 2); d.add("berry_mix", 3); d.add("insect_mix", 3)
-            got("three pies, three L and P, two slices of pavlova, and berry and insect mix for your ManaMon.")
+            got("three pies, three L and P, two slices of pavlova, and berry and insect mix for your Joyomon.")
         case "manamon":
             let items = ExtrasData.giftManaMon.map { key -> MenuItem in
                 let sp = Dex.get(key)
@@ -150,11 +150,11 @@ extension GameApp {
                     self.rng = r
                     c.metAt = "Charlie's Gift Centre"
                     self.sfx("gift_open")
-                    self.say("Charlie hands you a woven pod tied with a ribbon. \(sp.name) pops out and chirps a cheer! Encouraging ManaMon cheer on every foe, even after it faints, and a cheered-up wild ManaMon sometimes asks to join you.", true)
+                    self.say("Charlie hands you a woven pod tied with a ribbon. \(sp.name) pops out and chirps a cheer! Encouraging Joyomon cheer on every foe, even after it faints, and a cheered-up wild Joyomon sometimes asks to join you.", true)
                     self.after(2.5) { self.receiveCreature(c, gift: true, k) }
                 }, info: { sp.note })
             }
-            let m = menu("Choose a new ManaMon", items, intro: "These are Encouraging-type ManaMon.")
+            let m = menu("Choose a new Joyomon", items, intro: "These are Encouraging-type Joyomon.")
             m.onBack = { [unowned self] in self.popQuiet(); k() }
             push(m)
         case "ipad":
@@ -176,9 +176,9 @@ extension GameApp {
         }
         let items = [
             MenuItem("What's the Wi-Fi password?", { [unowned self] in self.say("The Trading Centre Wi-Fi is called Totara Place Trading Centre, and the password is \(ExtrasData.wifiPassword). All lower case.", true) }),
-            MenuItem("How do I get updates?", { [unowned self] in self.say("New iPadOS updates come out every couple of days in the game. Open Settings, General, Software Update. Each one adds something new, like the ManaMon Detector.", true) }),
+            MenuItem("How do I get updates?", { [unowned self] in self.say("New iPadOS updates come out every couple of days in the game. Open Settings, General, Software Update. Each one adds something new, like the Joyomon Detector.", true) }),
             MenuItem("I forgot my passcode. Please reset my iPad", { [unowned self] in
-                self.ask("Erase the iPad and start the setup again? Your ASB money and ManaMon are safe, they're stored online.") { yes in
+                self.ask("Erase the iPad and start the setup again? Your ASB money and Joyomon are safe, they're stored online.") { yes in
                     if yes {
                         self.d.flags.subtract(["ipad_setup", "ipad_touchid", "asb_setup"])
                         self.d.ipadPasscode = ""; self.d.ipadName = ""
@@ -207,10 +207,10 @@ extension GameApp {
             "She wraps a cuff around your arm. It squeezes, hisses, and lets go. Blood pressure's good.",
             mood < 40 ? "You seem a bit flat today. That's okay. Talk to someone you trust, and remember you can call or text 1737 any time to talk to a counsellor for free." : "You look well. Keep drinking water and keep moving.",
             d.needs.bladder < 30 ? "And you look like you need the loo. There's one at the end of the hall." : "If anything changes, see your GP. That's what they're there for.",
-            "Your ManaMon look a little dusty, too. I'll give them a quick once-over.",
+            "Your Joyomon look a little dusty, too. I'll give them a quick once-over.",
         ].map { $0.replacingOccurrences(of: "{p}", with: d.name) }
         for c in d.team { c.healFully() }
-        dialog(lines.map { ("Mere", $0) }) { [unowned self] in self.sfx("heal_hp"); self.say("Your ManaMon are healed.", true); self.after(1.0, k) }
+        dialog(lines.map { ("Mere", $0) }) { [unowned self] in self.sfx("heal_hp"); self.say("Your Joyomon are healed.", true); self.after(1.0, k) }
     }
 
     func sleepClinic(_ k: @escaping () -> Void) {

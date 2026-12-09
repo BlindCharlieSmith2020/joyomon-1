@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Moves: every name and number here is our own design for ManaMon 3.
+// Moves: every name and number here is our own design for Joyomon 1.
 import Foundation
 
 public enum MoveCat: String, Codable { case physical, special, status }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Looking after yourself and your ManaMon: needs that change as you play, gentle reminders, and the step-by-step
+// Looking after yourself and your Joyomon: needs that change as you play, gentle reminders, and the step-by-step
 // activities (shower, toilet, basin, wardrobe, kitchen, bed, eating and drinking). Nothing here ever punishes you;
 // low needs only slow your walking a little and change what people say.
 import Foundation
@@ -58,10 +58,10 @@ public struct Needs: Codable, Equatable {
         switch n {
         case "hunger": return "Some kai would help. Dairies and cafés sell food, or eat something from your bag."
         case "thirst": return "A drink would help. Try water or L and P from the dairy."
-        case "energy": return "A rest would help. Beds are at home and in every ManaMon Clinic."
+        case "energy": return "A rest would help. Beds are at home and in every Joyomon Clinic."
         case "hygiene": return "A shower would freshen you up. Clinics and your home have bathrooms."
         case "bladder": return "Time to find a toilet. Every clinic, café and your home has one."
-        default: return "Doing something nice for yourself or your ManaMon will lift your mood."
+        default: return "Doing something nice for yourself or your Joyomon will lift your mood."
         }
     }
 
@@ -152,7 +152,7 @@ public enum Activities {
     ]
 }
 
-/// What happens when you care for a ManaMon. Returns the reaction text and the effect.
+/// What happens when you care for a Joyomon. Returns the reaction text and the effect.
 public enum Care {
     public static func feed(_ c: Creature, food: FoodKind) -> (String, Bool) {
         if !c.sp.diet.contains(food) {

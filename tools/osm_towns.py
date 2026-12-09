@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Turn cached OpenStreetMap data (data/osm/<id>.json) into ManaMon 3 street-town maps (data/towns/<id>.json).
+"""Turn cached OpenStreetMap data (data/osm/<id>.json) into Joyomon 1 street-town maps (data/towns/<id>.json).
 
 The output JSON is the portable source of truth for the iOS and Android builds:
   rows      grid of tiles (see tools/maps.py), r = road, h = buildings/sections, Y = landmark, D = door, E = exit,
@@ -142,7 +142,7 @@ def build(tid):
         for x in range(g.W):
             if g.t[y][x] == 'r' and (x, y) not in keep:
                 g.t[y][x] = 'h'; g.st[y][x] = set()
-    # Parks and reserves become grass you can walk into (wild ManaMon live there).
+    # Parks and reserves become grass you can walk into (wild Joyomon live there).
     parks = []
     for e in js['elements']:
         tg = e.get('tags', {})

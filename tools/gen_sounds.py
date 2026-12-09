@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""ManaMon 3: Aotearoa - render every built-in sound into Resources/Sounds and write SoundData.swift.
+"""Joyomon 1: New Zealand and the Pleasures of Life Itself - render every built-in sound into Resources/Sounds and write SoundData.swift.
 
   python3 tools/gen_sounds.py           everything
   python3 tools/gen_sounds.py --list    only SoundData.swift
@@ -131,7 +131,7 @@ def garage_door():
 reg('garage_door', 'A garage roller door', garage_door)
 reg('corner_turn', 'Turning a corner indoors', lambda: norm(fm_bell(700, 0.12, 1.5, 0.4, 35), 0.35))
 reg('street_name', 'Stepping onto a new street', lambda: norm(np.concatenate([fm_bell(1300, 0.06, 2, 0.3, 50), fm_bell(1750, 0.09, 2, 0.3, 40)]), 0.3))
-reg('trade_done', 'A ManaMon trade is complete', lambda: norm(np.concatenate([sweep(500, 1500, 0.4) * env(int(RATE * 0.4), 0.05, 0.2), fm_bell(1500, 0.6, 2, 0.5, 6)]), 0.6))
+reg('trade_done', 'A Joyomon trade is complete', lambda: norm(np.concatenate([sweep(500, 1500, 0.4) * env(int(RATE * 0.4), 0.05, 0.2), fm_bell(1500, 0.6, 2, 0.5, 6)]), 0.6))
 
 reg('bump', 'Walking into a wall or something solid', lambda: norm(lowpass(noise(0.15, 3), 300) * perc(int(RATE * 0.15), 30) + 0.5 * np.sin(2 * np.pi * 90 * T(0.15)) * perc(int(RATE * 0.15), 25), 0.7))
 reg('bump_tree', 'Walking into trees or bushes', lambda: norm(bandpass(noise(0.3, 4), 2500, 0.8) * np.sin(np.pi * T(0.3) / 0.3) ** 2 + 0.5 * lowpass(noise(0.3, 5), 200) * perc(int(RATE * 0.3), 20), 0.6))
@@ -150,7 +150,7 @@ reg('npc_near', 'Someone is right in front of you', lambda: norm(fm_bell(660, 0.
 reg('money', 'Getting or spending money', lambda: norm(sum(place(silence(0.5), fm_bell(2000 + 300 * k, 0.2, 5.1, 1.5, 15), 0.06 * k) for k in range(4)), 0.6))
 reg('save', 'Game saved', lambda: norm(np.concatenate([fm_bell(784, 0.12, 2, 0.5, 20), fm_bell(1047, 0.3, 2, 0.5, 10)]), 0.5))
 reg('item_get', 'Picking up or being given an item', lambda: norm(np.concatenate([fm_bell(1047, 0.1, 3, 0.8, 20), fm_bell(1568, 0.3, 3, 0.8, 9)]), 0.6))
-reg('encounter_sting', 'A wild ManaMon jumps out of the grass', lambda: norm(sum(place(silence(0.7), bandpass(noise(0.12, 20 + k), 2500, 1) * perc(int(RATE * 0.12), 20), 0.08 * k) for k in range(5)) + place(silence(0.7), sweep(400, 1600, 0.3, 'exp') * 0.4 * env(int(RATE * 0.3), 0.01, 0.1), 0.35), 0.8))
+reg('encounter_sting', 'A wild Joyomon jumps out of the grass', lambda: norm(sum(place(silence(0.7), bandpass(noise(0.12, 20 + k), 2500, 1) * perc(int(RATE * 0.12), 20), 0.08 * k) for k in range(5)) + place(silence(0.7), sweep(400, 1600, 0.3, 'exp') * 0.4 * env(int(RATE * 0.3), 0.01, 0.1), 0.35), 0.8))
 reg('clinic_counter', 'Ringing the clinic bell', lambda: norm(fm_bell(2093, 0.8, 3.5, 2, 4), 0.6))
 
 def loop_water():
@@ -250,7 +250,7 @@ reg('hit_weak', "A hit that's not very effective", lambda: norm(lowpass(noise(0.
 reg('hit_super', 'A super effective hit', lambda: norm(np.concatenate([lowpass(noise(0.12, 52), 3000) * perc(int(RATE * 0.12), 20), lowpass(noise(0.25, 53), 2000) * perc(int(RATE * 0.25), 14)]) + 0.7 * np.pad(np.sin(2 * np.pi * 80 * T(0.3)) * perc(int(RATE * 0.3), 10), (0, int(RATE * 0.07))), 0.9))
 reg('crit', 'A critical hit', lambda: norm(np.concatenate([fm_bell(2500, 0.1, 1.4, 3, 20), lowpass(noise(0.3, 54), 2500) * perc(int(RATE * 0.3), 12)]), 0.9))
 reg('miss', 'An attack misses or has no effect', lambda: norm(bandpass(noise(0.35, 55), 1200, 1) * np.sin(np.pi * T(0.35) / 0.35) ** 2, 0.45))
-reg('faint', 'A ManaMon faints', lambda: norm(sweep(600, 120, 0.9, 'exp') * env(int(RATE * 0.9), 0.02, 0.4), 0.6))
+reg('faint', 'A Joyomon faints', lambda: norm(sweep(600, 120, 0.9, 'exp') * env(int(RATE * 0.9), 0.02, 0.4), 0.6))
 reg('stat_up', 'A stat goes up', lambda: norm(sum(place(silence(0.5), fm_bell(600 * 1.26 ** k, 0.15, 2, 0.5, 20), 0.08 * k) for k in range(4)), 0.55))
 reg('stat_down', 'A stat goes down', lambda: norm(sum(place(silence(0.5), fm_bell(1200 / 1.26 ** k, 0.15, 2, 0.5, 20), 0.08 * k) for k in range(4)), 0.55))
 reg('status_burn', 'Scorched', lambda: norm(lowpass(noise(0.5, 56), 900) * env(int(RATE * 0.5), 0.02, 0.3) + 0.3 * highpass(noise(0.5, 57), 3000) * perc(int(RATE * 0.5), 5), 0.6))
@@ -261,16 +261,16 @@ reg('status_confuse', 'Confused', lambda: norm(sum(place(silence(0.8), sweep(f, 
 reg('heal_hp', 'Health restored', lambda: norm(sum(place(silence(0.7), fm_bell(800 * 1.12 ** k, 0.3, 2, 0.4, 8), 0.07 * k) for k in range(6)), 0.55))
 reg('pod_throw', 'Throwing a Nest Pod', lambda: norm(bandpass(noise(0.4, 60), 1200, 1) * np.sin(np.pi * T(0.4) / 0.4) ** 2 + place(silence(0.4), lowpass(noise(0.1, 61), 600) * perc(int(RATE * 0.1), 30), 0.3), 0.7))
 reg('pod_shake', 'The Nest Pod wobbles', lambda: norm(lowpass(noise(0.25, 62), 500) * (np.abs(np.sin(2 * np.pi * 8 * T(0.25)))) * env(int(RATE * 0.25), 0.01, 0.1), 0.6))
-reg('pod_open', 'The wild ManaMon breaks out of the Nest Pod', lambda: norm(np.concatenate([bandpass(noise(0.15, 63), 2000, 1) * perc(int(RATE * 0.15), 15), sweep(400, 900, 0.2) * env(int(RATE * 0.2), 0.01, 0.1) * 0.5]), 0.7))
-reg('pod_click', 'Click: the ManaMon is caught', lambda: norm(mix(click(64, 2500, 0.03) * 3, place(silence(0.3), fm_bell(1568, 0.25, 3, 0.8, 10), 0.05)), 0.8))
+reg('pod_open', 'The wild Joyomon breaks out of the Nest Pod', lambda: norm(np.concatenate([bandpass(noise(0.15, 63), 2000, 1) * perc(int(RATE * 0.15), 15), sweep(400, 900, 0.2) * env(int(RATE * 0.2), 0.01, 0.1) * 0.5]), 0.7))
+reg('pod_click', 'Click: the Joyomon is caught', lambda: norm(mix(click(64, 2500, 0.03) * 3, place(silence(0.3), fm_bell(1568, 0.25, 3, 0.8, 10), 0.05)), 0.8))
 reg('run_away', 'Running away from a battle', lambda: norm(sum(place(silence(0.8), lowpass(noise(0.08, 65 + k), 600) * perc(int(RATE * 0.08), 40), 0.12 * k) for k in range(6)), 0.6))
 reg('xp_tick', 'Gaining experience', lambda: norm(sum(place(silence(0.4), fm_bell(1800 + 100 * k, 0.05, 2, 0.3, 50), 0.04 * k) for k in range(8)), 0.4))
 reg('level_up', 'Growing a level', lambda: norm(sum(place(silence(0.6), fm_bell(523 * 2 ** (k * 4 / 12), 0.25, 2, 0.6, 8), 0.07 * k) for k in range(4)), 0.6))
 reg('learn', 'Learning a new move', lambda: norm(np.concatenate([fm_bell(1047, 0.1, 2, 0.5, 20), fm_bell(1319, 0.1, 2, 0.5, 20), fm_bell(1568, 0.3, 2, 0.5, 8)]), 0.55))
-reg('switch_out', 'Calling a ManaMon back', lambda: norm(sweep(1200, 400, 0.3, 'exp') * env(int(RATE * 0.3), 0.01, 0.1), 0.45))
-reg('switch_in', 'Sending a ManaMon out', lambda: norm(sweep(400, 1200, 0.3, 'exp') * env(int(RATE * 0.3), 0.01, 0.1), 0.45))
-reg('type_change', 'A ManaMon changes type', lambda: norm(sum(place(silence(0.9), fm_bell(f, 0.3, 1.5, 1.5, 8), 0.1 * k) for k, f in enumerate((500, 750, 600, 900, 700, 1050))), 0.55))
-reg('evolve_shimmer', 'A ManaMon is evolving', lambda: norm(sum(place(silence(2.5), fm_bell(400 * 1.06 ** k, 0.4, 2, 0.8, 5), 0.1 * k) for k in range(20)), 0.55))
+reg('switch_out', 'Calling a Joyomon back', lambda: norm(sweep(1200, 400, 0.3, 'exp') * env(int(RATE * 0.3), 0.01, 0.1), 0.45))
+reg('switch_in', 'Sending a Joyomon out', lambda: norm(sweep(400, 1200, 0.3, 'exp') * env(int(RATE * 0.3), 0.01, 0.1), 0.45))
+reg('type_change', 'A Joyomon changes type', lambda: norm(sum(place(silence(0.9), fm_bell(f, 0.3, 1.5, 1.5, 8), 0.1 * k) for k, f in enumerate((500, 750, 600, 900, 700, 1050))), 0.55))
+reg('evolve_shimmer', 'A Joyomon is evolving', lambda: norm(sum(place(silence(2.5), fm_bell(400 * 1.06 ** k, 0.4, 2, 0.8, 5), 0.1 * k) for k in range(20)), 0.55))
 
 # ---------------------------------------------------------------- life
 def water_run(d, seed, bright=1500):
@@ -314,13 +314,13 @@ def morning_birds():
         place(x, whistle(f, f * r.uniform(0.7, 1.4), r.uniform(0.08, 0.25)) * 0.3, r.uniform(0, d - 0.3))
     return norm(x, 0.5)
 reg('morning_birds', 'Waking up to birdsong', morning_birds)
-reg('pat', 'Patting a ManaMon', lambda: norm(sum(place(silence(0.8), lowpass(noise(0.08, 195 + k), 500) * perc(int(RATE * 0.08), 40), 0.3 * k) for k in range(2)), 0.45))
-reg('groom_brush', 'Brushing a ManaMon', lambda: norm(bandpass(noise(1.5, 197), 4000, 1.5) * (np.abs(np.sin(2 * np.pi * 1.5 * T(1.5))) ** 3), 0.45))
-reg('bathe_splash', 'Bathing a ManaMon', lambda: norm(water_run(1.2, 198, 1000) + sum(place(silence(1.2), bandpass(noise(0.15, 199 + k), 1200, 0.7) * perc(int(RATE * 0.15), 15), 0.3 * k) for k in range(4)), 0.6))
-reg('bowl_lap', 'A ManaMon drinking from a bowl', lambda: norm(sum(place(silence(1.2), bandpass(noise(0.06, 210 + k), 1800, 2) * perc(int(RATE * 0.06), 50), 0.2 * k) for k in range(5)), 0.5))
+reg('pat', 'Patting a Joyomon', lambda: norm(sum(place(silence(0.8), lowpass(noise(0.08, 195 + k), 500) * perc(int(RATE * 0.08), 40), 0.3 * k) for k in range(2)), 0.45))
+reg('groom_brush', 'Brushing a Joyomon', lambda: norm(bandpass(noise(1.5, 197), 4000, 1.5) * (np.abs(np.sin(2 * np.pi * 1.5 * T(1.5))) ** 3), 0.45))
+reg('bathe_splash', 'Bathing a Joyomon', lambda: norm(water_run(1.2, 198, 1000) + sum(place(silence(1.2), bandpass(noise(0.15, 199 + k), 1200, 0.7) * perc(int(RATE * 0.15), 15), 0.3 * k) for k in range(4)), 0.6))
+reg('bowl_lap', 'A Joyomon drinking from a bowl', lambda: norm(sum(place(silence(1.2), bandpass(noise(0.06, 210 + k), 1800, 2) * perc(int(RATE * 0.06), 50), 0.2 * k) for k in range(5)), 0.5))
 reg('toy_toss', 'Tossing the flax ball', lambda: norm(np.concatenate([bandpass(noise(0.3, 220), 900, 1) * np.sin(np.pi * T(0.3) / 0.3) ** 2, silence(0.15), lowpass(noise(0.1, 221), 500) * perc(int(RATE * 0.1), 30), silence(0.1), lowpass(noise(0.08, 222), 500) * perc(int(RATE * 0.08), 40) * 0.5]), 0.55))
-reg('feed_munch', 'A ManaMon eating', lambda: norm(sum(place(silence(1.2), bandpass(noise(0.07, 230 + k), 2500, 1.5) * perc(int(RATE * 0.07), 40), 0.18 * k) for k in range(6)), 0.5))
-reg('happy_chirp', 'A happy ManaMon', lambda: norm(np.concatenate([whistle(2000, 2800, 0.08), silence(0.04), whistle(2200, 3000, 0.1)]), 0.5))
+reg('feed_munch', 'A Joyomon eating', lambda: norm(sum(place(silence(1.2), bandpass(noise(0.07, 230 + k), 2500, 1.5) * perc(int(RATE * 0.07), 40), 0.18 * k) for k in range(6)), 0.5))
+reg('happy_chirp', 'A happy Joyomon', lambda: norm(np.concatenate([whistle(2000, 2800, 0.08), silence(0.04), whistle(2200, 3000, 0.1)]), 0.5))
 reg('shop_bell', 'The shop door bell', lambda: norm(fm_bell(2637, 0.6, 3.2, 1.5, 6) + place(silence(0.6), fm_bell(3136, 0.5, 3.2, 1.5, 6), 0.12), 0.5))
 reg('buy', 'Buying something', lambda: norm(np.concatenate([click(240, 2000, 0.02), fm_bell(1760, 0.3, 4, 1, 10)]), 0.55))
 
@@ -329,7 +329,7 @@ def _chime(fs, gap=0.1, d=0.35, ratio=2.0, idx=0.6, dec=8):
     x = silence(gap * len(fs) + d)
     for i, f in enumerate(fs): place(x, fm_bell(f, d, ratio, idx, dec), gap * i)
     return x
-reg('encourage', 'An Encouraging ManaMon cheers on a fainted foe', lambda: norm(mix(_chime([784, 988, 1175, 1568], 0.09, 0.4), place(silence(0.8), highpass(noise(0.5, 1201), 1500) * env(int(RATE * 0.5), 0.1, 0.3) * 0.2, 0.2)), 0.6))
+reg('encourage', 'An Encouraging Joyomon cheers on a fainted foe', lambda: norm(mix(_chime([784, 988, 1175, 1568], 0.09, 0.4), place(silence(0.8), highpass(noise(0.5, 1201), 1500) * env(int(RATE * 0.5), 0.1, 0.3) * 0.2, 0.2)), 0.6))
 reg('gift_rustle', 'Wrapping paper rustling at the Gift Centre', lambda: norm(bandpass(noise(0.9, 1202), 3500, 1.2) * env(int(RATE * 0.9), 0.05, 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * T(0.9))), 0.4))
 reg('gift_open', 'Unwrapping a present', lambda: norm(np.concatenate([bandpass(noise(0.4, 1203), 2500, 1) * env(int(RATE * 0.4), 0.01, 0.1), _chime([1047, 1319, 1568, 2093], 0.07, 0.5)]), 0.6))
 reg('ipad_boot', 'An iPad starting up', lambda: norm(np.concatenate([silence(0.3), tone(196, 1.2, (1, 0.4, 0.2)) * env(int(RATE * 1.2), 0.1, 0.8)]), 0.4))
@@ -696,14 +696,14 @@ for k_, dsc in AMBS.items():
 MUS = {'mus_title': 'Title screen theme', 'mus_whangarei': 'Whangārei town theme', 'mus_auckland': 'Auckland city theme', 'mus_rotorua': 'Rotorua town theme',
        'mus_tongariro': 'Tongariro village theme', 'mus_wellington': 'Wellington city theme', 'mus_kaikoura': 'Kaikōura town theme', 'mus_fiordland': 'Fiordland town theme',
        'mus_rakiura': 'Rakiura town theme', 'mus_route_north': 'North Island routes', 'mus_route_south': 'South Island routes', 'mus_home': 'Home and the lab',
-       'mus_clinic': 'ManaMon Clinic', 'mus_gym': 'Inside a gym', 'mus_gorse': 'The Gorse Syndicate', 'mus_battle_wild': 'Wild ManaMon battle',
-       'mus_battle_trainer': 'Trainer battle', 'mus_battle_gym': 'Gym leader battle', 'mus_battle_legend': 'Legendary ManaMon battle', 'mus_battle_villain': 'Gorse Syndicate battle',
+       'mus_clinic': 'Joyomon Clinic', 'mus_gym': 'Inside a gym', 'mus_gorse': 'The Gorse Syndicate', 'mus_battle_wild': 'Wild Joyomon battle',
+       'mus_battle_trainer': 'Trainer battle', 'mus_battle_gym': 'Gym leader battle', 'mus_battle_legend': 'Legendary Joyomon battle', 'mus_battle_villain': 'Gorse Syndicate battle',
        'mus_whangarei_city': 'Whangārei city centre and Raumanga', 'mus_trading': 'The Whangārei Trading Centre', 'mus_plateau': 'Taupō and Waitahanui',
        'mus_rangitikei': 'Taihape and Mangaweka', 'mus_taranaki': 'Ōpunake', 'mus_bayofplenty': 'Tauranga and Te Puke', 'mus_nelson': 'Nelson',
        'mus_christchurch': 'Christchurch', 'mus_cup': 'Champion Cup battle'}
 for k_, dsc in MUS.items():
     reg(k_, 'Music: ' + dsc, (lambda k_=k_: MU.render_track(MU.TRACKS[k_])), loops=True, kind='m4a')
-JIN = {'jin_victory': 'Winning a battle', 'jin_heal': 'Your ManaMon are healed', 'jin_catch': 'Catching a ManaMon', 'jin_levelup': 'Level up',
+JIN = {'jin_victory': 'Winning a battle', 'jin_heal': 'Your Joyomon are healed', 'jin_catch': 'Catching a Joyomon', 'jin_levelup': 'Level up',
        'jin_badge': 'Earning a badge', 'jin_evolve': 'Evolution complete', 'jin_item': 'Getting a special item', 'jin_sleep': 'Sleeping until morning',
        'jin_chapter': 'A new chapter begins', 'jin_travel': 'Arriving after a trip'}
 for k_, dsc in JIN.items():

@@ -36,7 +36,7 @@ public enum Trainers {
         // Version 1.1: the new towns, the Champion Cups and the last of the Gorse Syndicate
         T("t_taupo", "Hine", "Kayaker", "kotare:27,tuna:28,whio:28", "The lake's flat calm today. Perfect for a battle!", "Ka pai! I'm off for a paddle to cool down."),
         T("t_waitahanui", "Bruce", "Angler", "tunaelver:24,koura:26,tuna:27", "Shh, you'll scare the trout. Fine, a quick battle.", "Reckon I'll catch more fish than battles today."),
-        T("t_tepuke", "Raj", "Orchardist", "huhu:26,kaka:27,hihi:27", "My ManaMon guard the orchard from possums. Let's see how they go against you!", "Fair enough. Have a kiwifruit for the road."),
+        T("t_tepuke", "Raj", "Orchardist", "huhu:26,kaka:27,hihi:27", "My Joyomon guard the orchard from possums. Let's see how they go against you!", "Fair enough. Have a kiwifruit for the road."),
         T("t_tauranga", "Logan", "Sailor", "titi:31,toroa:33,kekeno:33", "Wind's up on the harbour, and so am I. Battle!", "Blown away. Literally."),
         T("t_taihape", "Gus", "Farmer", "weka:28,pukeko:28,kea:29", "Gumboots on? Let's go!", "You'd do well at Gumboot Day, I reckon."),
         T("t_mangaweka", "Jess", "Rafter", "whio:29,kotare:29,karearea:30", "The rapids are nothing next to my team!", "Swept away. Nice one."),
@@ -64,11 +64,11 @@ public enum Trainers {
         T("g1", "Rāwiri Paki", "Leader", "mokokakariki:9,huhugrub:10,kaka:12", "Kia ora! The forests of Te Tai Tokerau taught me patience. Let's see what you've learned.", "Ka pai! You've earned the Kauri Badge.", music: gym),
         T("g2", "Priya Sharma", "Leader", "weka:15:1,weka:16:1,karearea:17", "Auckland sits on more than fifty volcanoes. Feel the heat!", "Brilliant battle. The Cone Badge is yours.", music: gym),
         T("g3", "Hēmi Rangi", "Leader", "koura:20:1,pukeko:21:1,koura:22:1", "Rotorua's steam has warmed my family for generations. Let's see if you can handle it.", "You kept your cool. Here's the Geyser Badge.", music: gym),
-        T("g4", "Ellie McKenzie", "Leader", "piwauwau:25,pupurangi:26,wetapunga:27", "Mountains don't move for anyone. Neither do my ManaMon.", "Solid as rock. Take the Summit Badge.", music: gym),
+        T("g4", "Ellie McKenzie", "Leader", "piwauwau:25,pupurangi:26,wetapunga:27", "Mountains don't move for anyone. Neither do my Joyomon.", "Solid as rock. Take the Summit Badge.", music: gym),
         T("g5", "Sam Faleolo", "Leader", "whio:30,whio:31,toroa:32", "You can't beat Wellington on a good day! Hang on to your hat.", "Blown away! The Gale Badge is yours.", music: gym),
         T("g6", "Mei Chen", "Leader", "tupoupou:35,kekeno:36,kotuku:37", "The sea at Kaikōura goes down kilometres just offshore. Dive in!", "Like the tide, you just kept coming. The Tide Badge.", music: gym),
         T("g7", "Callum Fraser", "Leader", "piwauwau:40,kekeno:41,kea:41,tawaki:42", "Snow, ice and rain, all in one day. That's Fiordland. Ready?", "Ach, well fought. The Fiord Badge.", music: gym),
-        T("g8", "Kahurangi Tipene", "Leader", "ruru:45,pekapeka:45,korora:46,roroa:47,kakapo:48", "On Rakiura the night sky glows. My ManaMon see in the dark. Do yours?", "You shine brighter than the aurora. The Aurora Badge, the last one.", music: gym),
+        T("g8", "Kahurangi Tipene", "Leader", "ruru:45,pekapeka:45,korora:46,roroa:47,kakapo:48", "On Rakiura the night sky glows. My Joyomon see in the dark. Do yours?", "You shine brighter than the aurora. The Aurora Badge, the last one.", music: gym),
         // Gym trainers
         T("g1a", "Mere", "Ranger", "piwakawaka:7,weka:7", "The bush is full of surprises!", "Ka pai."),
         T("g1b", "Joe", "Ranger", "huhugrub:8", "Huhu grubs are tougher than they look.", "Okay, maybe not that tough."),
