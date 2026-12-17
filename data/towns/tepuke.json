@@ -10,39 +10,39 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrhrrrrrhrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhrrhrhhYrrrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhrhhhhhhh",
-  "hrrhhhhrhrhhhhhhhhhhhhhhhhrhhhhhhrrhhhhhhh",
-  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
-  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
-  "hYrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
-  "hhhrrrhrYrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
-  "hrrrhrrrrrhhhhYhhhhhhhhhrhhhhhhhhhrrhhhhhh",
-  "hY\"rrrrrrrrrrYYYhhhhhhhhrhhhhhhhhhhhhhhhhh",
-  "h\"\",rrhYrYhrrrrrrhYrhhhhrY\",\"hhrrrrhhhhhhh",
-  "h\",hrhhhrhhrYrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
-  "h,\"rrhhYrhhrYrhhhhrrrYYYrD\"\",\"\"hhrhhhhhhhh",
-  "h\"hrhhhhrhhrhrrrhhhrrrrrrrY,\"\",hhrhhhhhhhh",
-  "hrrrhhhhrhhrhrrhrrrrDrrrrrrrhhhhhrhhhhhhhh",
-  "hhhrhhhYrhhrhrrhhh3rYDrrrrYrrrYhrrhhhrhhhh",
-  "hhhrrrrrrrrrrrrrrrrrrrr1YrrrYrrrrhhhrrhhhh",
-  "hrrr\",\"Yrhhhhhhhhhhr2rrrYYrrrrrYrhhhr\",hhh",
-  "hhhr,\"\",rhhhrhhhhhhrYrrrrrYrYrrrrrrYr,\"hhh",
-  "hhhr\"\",\"rhhrrhhhhhhrrrYYrrrrYYYYYhrrr\"\"hhh",
-  "hhhr\",\"\"rrrrhhhhhhYrrrrhhrrhhhhhhhhhrrrrhh",
-  "hhhrhhhhrrrhhhrrrrrrrhrrrrhhhhhhhhhhhrrrrh",
-  "hhYrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
-  "hhhrhhhhrhhhhhhhhhhrrrrhrhhhhhhhhhhhhhhrYh",
-  "hhYrhhhhrhhhhrrrrrrrhhrrrhhhhhhhhhhhhhhrrh",
-  "hrrrhhYhrhhhhhhrhhhrhhhrrhhhhhhhhhhhhhhhrh",
-  "hhhrrrrrrrrrrrrrhhhrrrhrrhhhhhhhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrhrrrrrrhhhhhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrhhrhhhrrrrhhhhhhhhhhhh",
-  "hrrrhhhhhhhhhhhrhhhrhrrhhhhhrrrhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrrrhhhhhrrhrrhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrrhhhhhhrhrrrhhhhhhhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhhprrrrkYhprphhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhhprkrrrrrhrphhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhprrhrkpprrrphhhhh",
+  "hprphhhphphhhhhhhhhhhhhhhprphphhhprphhhhhh",
+  "hrrpphprhrphhhhhhhhhhhhhhprphhhhprrpphhhhh",
+  "hrrhrphrhrphhhhhhhhhhhhhhprphhhprrphrphhhh",
+  "hrrkrphrhrphhhhhhhhhhhhhhprphpprrphrrphhhh",
+  "hkrrrphrYrppppppppppppppkhrpkrrrphrrphhhhh",
+  "hYkrrrkrkrrrrrrrrrrrrrrrrrrrrrrrrrrkhhhhhh",
+  "hrrrhrrrrrkhhppppppppppprkkpkkpppkrrphhhhh",
+  "hY\"rrrrrrrrrrkYYhhYYYYYprpYhhhhhhhhphhhhhh",
+  "h\"\",rrkprpprrrrrrpprpYYpr\"\",\"hprrrrppphhhh",
+  "h\",hrpYprpYrprpprrrrpYYprpYh\",\"pprrrrrphhh",
+  "h,\"rrpYprphrYrphpprrrppDrD\"\",\"\"hprkppphhhh",
+  "h\"hrphhprphrYrrrp1krrrrrrrY,\"\",hprphhhhhhh",
+  "hrrrkhhprphrhrrprrrrkrrrrrrrpYYhprphhphhhh",
+  "hpprpppYrpprprrkY3prpDrrrrYrrrpprrphprphhh",
+  "hhkrrrrrrrrrrrrrrrrrrrrkprrrYrrrrkhprrphhh",
+  "hrrr\",\"YrppkhkkkppprkrrrpYrrrrrYrppYr\",hhh",
+  "hppr,\"\",rphprphhYYpr2rrrrrYrkrrrrrrkr,\"hhh",
+  "hhpr\"\",\"rpprrphhhYprrrpprrrrppppkprrr\"\"phh",
+  "hhpr\",\"\"rrrrphppppYrrrrpYrrphYYYhhpkrrrrph",
+  "hhprphhkrrrphprrrrrrrprrrrpYhhhhhhhhprrrrh",
+  "hYprphhprpphhhppppkrrpYkrrkhhhhhhhhhhprr\"h",
+  "hhprphhprphhhphhhhprrrrhrkhhhhhhhhhhhhkrYh",
+  "hpYrphYprphhprrrrrrrkprrrphhhhhhhhhhhhprrh",
+  "hrrrkpphrppphhprppkrkhkrrphhhhhhhhhhhhhprh",
+  "hpkrrrrrrrrrrrrrkhkrrrhrrpphhhhhhhhhhhhhph",
+  "hhprppppkpppppprphprprrrrrrpkphhhhhhhhhhhh",
+  "hphrphhhhhhhhhprphprphrppprrrrphhhhhhhhhhh",
+  "hrrrkhhhhhhhhhprphprhrrphhphrrrkhhhhhhhhhh",
+  "hpprphhhhhhhhhprphprrrphhhprrhrrkhhhhhhhhh",
+  "hhprphhhhhhhhhprphkrrphhhhprhrrrphhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -92,42 +92,89 @@
   "Raymond Avenue",
   "Queen Palms Rd"
  ],
+ "roadKinds": [
+  "a main road",
+  "a main road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a shared street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "..........................................",
-  "..p........................ffgg....9......",
-  "..p........................f.Bgggg.9......",
-  "..p.......................ff.B...g99......",
-  "..p.......................f.......9.......",
-  ".up....s.q................f......99.......",
-  ".up.x..s.q................f.....99..e.....",
-  ".u3.x..s.q................f....99..ee.....",
-  "..33x..s.q................f..999..ee......",
-  "...333.s.333333333333333333339eeeee.......",
-  ".000.33333..............7.........zz......",
-  "...0000000000...........7.................",
-  "....55..8..i00000..2....7......wwww.......",
-  "....5...8..i.o..0002....7........ccccc....",
-  "...55...8..i.o....000...7........c........",
-  "...5....8..i.oII...000077b.......c........",
-  ".HH5....8..i.oI.CCC2.0000bbb.....c........",
-  "...5....8..i.oI....2..7000.bbb..cc...n....",
-  "...44444444444444442447..000.bbbb...nn....",
-  ".FF5....8..........2.444..00000.c...n.....",
-  "...5....8...l......2.74444.6.000000.n.....",
-  "...5....8..ll......277..4446......000.....",
-  "...5....8lll.......22hh..66.........00AA..",
-  "...5....8EE...rrrrr27.hhh6...........00AA.",
-  "...5....8..........2j...66............00..",
-  "...5....8..........2jjj.6..............0..",
-  "...5....8....mmkmmm2..jj6..............11.",
-  ".DD5....8......k...2...66...............1.",
-  "...5dddd8ddddddd...2tt.6a.................",
-  "...5...........k...2.t66aaa...............",
-  "...5...........k...2..6...aaaa............",
-  ".GG5...........k...2.66.....vaa...........",
-  "...5...........k...266.....vv.aa..........",
-  "...5...........k...26......v.yya..........",
+  "..pp......................fffggg..999.....",
+  "..pp......................fffBgggg.99.....",
+  "..pp.....................fff.Bgggg999.....",
+  ".ppp...s.q...............fff.B...999......",
+  ".uppx.ss.qq..............fff....9999e.....",
+  ".up.xx.s.qq..............fff...9999.ee....",
+  ".u33xx.s.qq..............fff.99999.eee....",
+  ".333x3.s.q333333333333333.f339999.eee.....",
+  "..03333s3333333333333333333339eeeeee......",
+  ".000.333330..33333333333733339eeeezzz.....",
+  "...00000000000.........777.........z......",
+  "....5500800i000000022..77.....wwwwwccc....",
+  "....55.888.i0o0000020..777.....wccccccc...",
+  "...555.888.i.oo.0000000.7.......cccccc....",
+  "...55..888.i.oIIC.0000077b......ccc.......",
+  ".HH55..888.i.oICCCC200000bbbb...ccc..n....",
+  ".H55444.844i4oI4..222.7000.bbbbbccc.nnn...",
+  "..44444444444444444244700000.bbbbb.nnnn...",
+  ".FF5....8444.444442224444.00000.c00.n.....",
+  ".F55....88.lll....22.74444.600000000n.....",
+  "..55....88llll....2277444446600000000..A..",
+  "..55....8llll.rrrr.22hhh.666......0000AAA.",
+  "..555..88EEl.rrrrrr277hhh66.........000AA.",
+  "..555..888E...rrrr22jj.6666..........000..",
+  "..555..888...m....22jjj.66............00..",
+  ".D.55..888..mmmkmmm22jjj66............111.",
+  ".DD55dd.88dd..dkkm222.6666.............11.",
+  ".D55dddd8dddddddd.22tt.6aaa.............1.",
+  "..555ddd8ddddddkk.222t66aaaaaa............",
+  ".G.55.........kkk.222.66aaaaaaa...........",
+  ".GG55.........kkk.22.666..a.vaaa..........",
+  ".G555.........kkk.22666...vvv.aaa.........",
+  "..555.........kkk.2266....vv.yyaa.........",
   ".........................................."
  ],
  "corners": [
@@ -585,13 +632,13 @@
  "places": [
   {
    "x": 21,
-   "y": 14,
+   "y": 13,
    "name": "the Kiwifruit Capital sign",
    "what": "a sign: Te Puke, Kiwifruit Capital of the World, on Jellicoe Street"
   },
   {
-   "x": 23,
-   "y": 14,
+   "x": 22,
+   "y": 12,
    "name": "Capitol Cinema",
    "what": "Capitol Cinema, a cinema, on Jocelyn Street",
    "enter": true
@@ -603,22 +650,22 @@
    "what": "the road east to the kiwifruit orchards and Kiwi360, on Te Puke Highway"
   },
   {
-   "x": 25,
-   "y": 12,
+   "x": 26,
+   "y": 13,
    "name": "New World",
    "what": "New World, a supermarket, on Jocelyn Street",
    "enter": true
   },
   {
    "x": 28,
-   "y": 20,
+   "y": 18,
    "name": "Super Clearance",
-   "what": "Super Clearance, a supermarket, on Jellicoe Street",
+   "what": "Super Clearance, a supermarket, on Commerce Lane",
    "enter": true
   },
   {
    "x": 32,
-   "y": 3,
+   "y": 1,
    "name": "Ben Keys Reserve",
    "what": "Ben Keys Reserve, a park, on Ben Keys Street"
   },
@@ -664,7 +711,7 @@
   },
   {
    "x": 6,
-   "y": 27,
+   "y": 26,
    "name": "Te Puke High School",
    "what": "Te Puke High School, a school, on Tui Street",
    "enter": true
@@ -692,27 +739,27 @@
   },
   {
    "x": 1,
-   "y": 8,
+   "y": 9,
    "name": "Kingdom Hall, Te Puke",
-   "what": "the Kingdom Hall of Jehovah's Witnesses, Te Puke (in real life it's a little further out; here it's at the edge of the map), on Bainbridge Avenue",
+   "what": "the Kingdom Hall of Jehovah's Witnesses, Te Puke (in real life it's a little further out; here it's at the edge of the map), on Jellicoe Street",
    "enter": true
   },
   {
    "x": 26,
    "y": 20,
-   "name": "Mitre 10 and 1 more",
-   "what": "a building with 2 businesses: Mitre 10 and Life Pharmacy Te Puke, on Queen Street",
+   "name": "Mitre 10 and 4 more",
+   "what": "a building with 5 businesses: Mitre 10, Life Pharmacy Te Puke, Westpac and 2 more, on Queen Street",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 17,
-   "name": "Woolworths and 7 more",
-   "what": "a building with 8 businesses: Woolworths, Te Puke Physiotherapy, ANZ and 5 more, on Queen Street",
+   "x": 21,
+   "y": 12,
+   "name": "Woolworths",
+   "what": "Woolworths, a supermarket, on Boucher Avenue",
    "enter": true
   },
   {
-   "x": 2,
+   "x": 1,
    "y": 24,
    "name": "Te Puke Primary School",
    "what": "Te Puke Primary School, a school, on Cameron Road",
@@ -720,126 +767,119 @@
   },
   {
    "x": 22,
-   "y": 14,
-   "name": "Western Bay of Plenty District Council and Library and 2 more",
-   "what": "a building with 3 businesses: Western Bay of Plenty District Council and Library, Te Puke War Memorial Hall and Super Liquor, on Jellicoe Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 18,
-   "name": "Bay Audiology Te Puke and 3 more",
-   "what": "a building with 4 businesses: Bay Audiology Te Puke, Waitaha Health Centre, Indian Roots and 1 more, on Jellicoe Street",
-   "enter": true
-  },
-  {
-   "x": 25,
-   "y": 19,
-   "name": "Lumino The Dentists and 1 more",
-   "what": "a building with 2 businesses: Lumino The Dentists and Phil Booth100%, on Queen Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 20,
-   "name": "Te Puke Anglican Church",
-   "what": "Te Puke Anglican Church, a church, on Jocelyn Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 9,
-   "name": "Te Puke Baptist Church",
-   "what": "Te Puke Baptist Church, a church, on Station Road",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 21,
-   "name": "Te Puke Medical Centre and 2 more",
-   "what": "a building with 3 businesses: Te Puke Medical Centre, Bennetts Proactive and Ricado, on Queen Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 14,
-   "name": "Te Puke Methodist Church",
-   "what": "Te Puke Methodist Church, a church, on Oroua Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 20,
-   "name": "Te Puke Vet Centre",
-   "what": "Te Puke Vet Centre, a vet clinic, on Jellicoe Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 18,
-   "name": "Bank of New Zealand and 3 more",
-   "what": "a building with 4 businesses: Bank of New Zealand, Te Puke Hotel, Jellicoe Street restaurant and Bar and 1 more, on Jellicoe Street",
-   "enter": true
-  },
-  {
-   "x": 12,
    "y": 13,
-   "name": "Beacon Motel",
-   "what": "Beacon Motel, a motel, on Jellicoe Street",
+   "name": "Western Bay of Plenty District Council and Library and 1 more",
+   "what": "a building with 2 businesses: Western Bay of Plenty District Council and Library and Te Puke War Memorial Hall, on Jellicoe Street",
    "enter": true
   },
   {
    "x": 26,
    "y": 17,
-   "name": "My Pharmacy and 1 more",
-   "what": "a building with 2 businesses: My Pharmacy and Kebab Kitchen, on Jellicoe Street",
+   "name": "Bay Audiology Te Puke and 5 more",
+   "what": "a building with 6 businesses: Bay Audiology Te Puke, My Pharmacy, Te Puke Hotel and 3 more, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 19,
+   "name": "Lumino The Dentists and 4 more",
+   "what": "a building with 5 businesses: Lumino The Dentists, Bank of New Zealand, Preets Sweets and Takeaway and 2 more, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 20,
+   "name": "Te Puke Anglican Church",
+   "what": "Te Puke Anglican Church, a church, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "name": "Te Puke Baptist Church",
+   "what": "Te Puke Baptist Church, a church, on Station Road",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 22,
+   "name": "Te Puke Medical Centre and 1 more",
+   "what": "a building with 2 businesses: Te Puke Medical Centre and Unichem, on Stewart Street",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 15,
+   "name": "Te Puke Methodist Church",
+   "what": "Te Puke Methodist Church, a church, on Oroua Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 21,
+   "name": "Te Puke Physiotherapy",
+   "what": "Te Puke Physiotherapy, a clinic, on Gilmore Street",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 19,
+   "name": "Te Puke Vet Centre",
+   "what": "Te Puke Vet Centre, a vet clinic, on Jellicoe Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 16,
+   "name": "Waitaha Health Centre",
+   "what": "Waitaha Health Centre, a medical centre, on Commerce Lane",
    "enter": true
   },
   {
    "x": 22,
-   "y": 21,
-   "name": "Unichem",
-   "what": "Unichem, a pharmacy, on Stewart Street",
+   "y": 11,
+   "name": "ANZ",
+   "what": "ANZ, a bank, on Station Road",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 21,
-   "name": "Westpac and 2 more",
-   "what": "a building with 3 businesses: Westpac, Ella 's Cafe and Subway, on Oxford Street",
+   "x": 12,
+   "y": 14,
+   "name": "Beacon Motel",
+   "what": "Beacon Motel, a motel, on Jellicoe Street",
    "enter": true
   },
   {
    "x": 31,
    "y": 19,
-   "name": "A4 Bakery and Cafe and 3 more",
-   "what": "a building with 4 businesses: A4 Bakery and Cafe, Noodle and Fish, Te Puke Roast and 1 more, on Jellicoe Street",
+   "name": "A4 Bakery and Cafe and 7 more",
+   "what": "a building with 8 businesses: A4 Bakery and Cafe, Bar, Chinese Smorgasbord and 5 more, on Jellicoe Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 16,
    "y": 17,
-   "name": "Bar",
-   "what": "Bar, a bar, on Commerce Lane",
+   "name": "Four Square",
+   "what": "Four Square, a dairy, on Queen Street",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 21,
-   "name": "Chinese Smorgasbord and 3 more",
-   "what": "a building with 4 businesses: Chinese Smorgasbord, The Orchard Thieves, The Bottle-O and 1 more, on Jellicoe Street",
+   "x": 21,
+   "y": 11,
+   "name": "Hong Kong Takeaways",
+   "what": "Hong Kong Takeaways, a takeaway shop, on Station Road",
    "enter": true
   },
   {
    "x": 30,
-   "y": 21,
+   "y": 22,
    "name": "Indian Food Shop",
    "what": "Indian Food Shop, a dairy, on Jellicoe Street",
    "enter": true
   },
   {
    "x": 18,
-   "y": 12,
+   "y": 11,
    "name": "KFC",
    "what": "KFC, a takeaway shop, on Jellicoe Street",
    "enter": true
@@ -852,81 +892,109 @@
    "enter": true
   },
   {
-   "x": 7,
+   "x": 6,
    "y": 14,
    "name": "Learning Adventures",
    "what": "Learning Adventures, a kindergarten, on Beatty Avenue",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 12,
+   "x": 20,
+   "y": 11,
+   "name": "Mayfair Ice Cream Parlour",
+   "what": "Mayfair Ice Cream Parlour, an ice cream shop, on Boucher Avenue",
+   "enter": true
+  },
+  {
+   "x": 6,
+   "y": 13,
    "name": "McDonald's",
    "what": "McDonald's, a takeaway shop, on Jellicoe Street",
    "enter": true
   },
   {
+   "x": 30,
+   "y": 16,
+   "name": "One Step Beyond Cafe",
+   "what": "One Step Beyond Cafe, a café, on Commerce Lane",
+   "enter": true
+  },
+  {
    "x": 14,
    "y": 11,
-   "name": "Pizza Hut",
-   "what": "Pizza Hut, a restaurant, on Jellicoe Street",
+   "name": "Pizza Hut and 2 more",
+   "what": "a building with 3 businesses: Pizza Hut, Te Puke Burgers & Fries and Te Puke Self Service Laundromat, on Jellicoe Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 19,
-   "name": "Preets Sweets and Takeaway",
-   "what": "Preets Sweets and Takeaway, a takeaway shop, on Queen Street",
-   "enter": true
-  },
-  {
-   "x": 13,
+   "x": 19,
    "y": 11,
-   "name": "Te Puke Burgers & Fries",
-   "what": "Te Puke Burgers & Fries, a takeaway shop, on Jellicoe Street",
+   "name": "Te Puke Bakery",
+   "what": "Te Puke Bakery, a bakery, on Boucher Avenue",
    "enter": true
   },
   {
-   "x": 9,
-   "y": 12,
+   "x": 16,
+   "y": 20,
+   "name": "Te Puke Food Hut",
+   "what": "Te Puke Food Hut, a takeaway shop, on Queen Street",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 13,
    "name": "Te Puke Senior Citizens Club Restaurant",
    "what": "Te Puke Senior Citizens Club Restaurant, a restaurant, on Jellicoe Street",
    "enter": true
   },
   {
+   "x": 29,
+   "y": 22,
+   "name": "The Orchard Thieves and 1 more",
+   "what": "a building with 2 businesses: The Orchard Thieves and The Bottle-O, on Jellicoe Street",
+   "enter": true
+  },
+  {
    "x": 31,
-   "y": 21,
+   "y": 22,
    "name": "BP Te Puke",
    "what": "BP Te Puke, a petrol station, on Jellicoe Street",
    "enter": true
   },
   {
-   "x": 32,
-   "y": 21,
-   "name": "Liquid Laundromat",
-   "what": "Liquid Laundromat, a laundromat, on Jellicoe Street",
+   "x": 26,
+   "y": 11,
+   "name": "Super Liquor",
+   "what": "Super Liquor, a bottle store, on Station Road",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 10,
-   "name": "Te Puke Self Service Laundromat",
-   "what": "Te Puke Self Service Laundromat, a laundromat, on Station Road",
+   "x": 22,
+   "y": 24,
+   "name": "Bennetts Proactive",
+   "what": "Bennetts Proactive, an accountants, on Chaytor Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 23,
+   "name": "Ricado",
+   "what": "Ricado, a company office, on Oxford Street",
    "enter": true
   }
  ],
  "doors": [
   {
+   "x": 23,
+   "y": 14,
+   "to": "cafe",
+   "name": "the café, Jellicoe Street"
+  },
+  {
    "x": 25,
    "y": 14,
    "to": "dairy",
    "name": "the dairy, Commerce Lane"
-  },
-  {
-   "x": 20,
-   "y": 16,
-   "to": "cafe",
-   "name": "the café, Jellicoe Street"
   },
   {
    "x": 21,
@@ -935,55 +1003,252 @@
    "name": "the Joyomon Clinic, Jellicoe Street"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 10,
+   "text": "The end of Jellicoe Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 16,
+   "text": "The end of Raymond Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 19,
+   "text": "The end of Muir Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 27,
+   "text": "The end of Kowhai Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 31,
+   "text": "The end of Princess Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "text": "The end of Washer Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 3,
+   "y": 33,
+   "text": "The end of Cameron Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "text": "The end of Conifer Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "text": "The end of Malyon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "text": "The end of George Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 20,
+   "text": "The end of Brown Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 26,
+   "text": "The end of Glen Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 14,
+   "y": 23,
+   "text": "The end of Gilmore Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 15,
+   "text": "The end of Queen Palms Rd, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 33,
+   "text": "The end of Moehau Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "text": "The end of Slater Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 12,
+   "text": "The end of Boucher Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 33,
+   "text": "The end of Norm Freeman Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 3,
+   "text": "The end of Magnolia Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 33,
+   "text": "The end of Fleur Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "text": "The end of Stock Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 1,
+   "text": "The end of Harris Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 10,
+   "text": "The end of Gordon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 6,
+   "text": "The end of Lee Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 13,
+   "text": "The end of King Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 17,
+   "text": "The end of Jamieson Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 23,
+   "text": "The end of Landscape Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 27,
+   "text": "The end of Te Puke Highway, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhhrhrrrrrhrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhrrhrhhYrrrhhhhhh",
-  "hhrhhhhhhhhhhhhhhhhhhhhhhhrhhhhhhhrhhhhhhh",
-  "hrrhhhhrhrhhhhhhhhhhhhhhhhrhhhhhhrrhhhhhhh",
-  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhhrrhhrhhhhh",
-  "hrrhrhhrhrhhhhhhhhhhhhhhhhrhhhhrrhhrrhhhhh",
-  "hhrrrhhrhrhhhhhhhhhhhhhhhhrhhrrrhhrrhhhhhh",
-  "hhhrrrhrhrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhhhh",
-  "hrrrhrrrrrhhhhhhhhhhhhhhrhhhhhhhhhrrhhhhhh",
-  "hY\"rrrrrrrrrrhhhhhhhhhhhrhhhhhhhhhhhhhhhhh",
-  "h\"\",rrhhrhhrrrrrrhhrhhhhrY\",\"hhrrrrhhhhhhh",
-  "h\",hrhhhrhhrhrhhrrrrhhhhrhhh\",\"hhrrrrrhhhh",
-  "h,\"rrhhhrhhrhrhhhhrrrYhYrD\"\",\"\"hhrhhhhhhhh",
-  "h\"hrhhhhrhhrhrrrhhhrrrrrrrY,\"\",hhrhhhhhhhh",
-  "hrrrhhhhrhhrhrrhrrrrDrrrrrrrhhhhhrhhhhhhhh",
-  "hhhrhhhYrhhrhrrhhh3rhDrrrrhrrrhhrrhhhrhhhh",
-  "hhhrrrrrrrrrrrrrrrrrrrr1hrrrhrrrrhhhrrhhhh",
-  "hrrr\",\"Yrhhhhhhhhhhr2rrrhhrrrrrhrhhhr\",hhh",
-  "hhhr,\"\",rhhhrhhhhhhrhrrrrrhrYrrrrrrhr,\"hhh",
-  "hhhr\"\",\"rhhrrhhhhhhrrrhhrrrrhhhhhhrrr\"\"hhh",
-  "hhhr\",\"\"rrrrhhhhhhYrrrrhhrrhhhhhhhhhrrrrhh",
-  "hhhrhhhhrrrhhhrrrrrrrhrrrrhhhhhhhhhhhrrrrh",
-  "hhhrhhhhrhhhhhhhhhhrrhhhrrhhhhhhhhhhhhrr\"h",
-  "hhhrhhhhrhhhhhhhhhhrrrrhrhhhhhhhhhhhhhhrYh",
-  "hhYrhhhhrhhhhrrrrrrrhhrrrhhhhhhhhhhhhhhrrh",
-  "hrrrhhYhrhhhhhhrhhhrhhhrrhhhhhhhhhhhhhhhrh",
-  "hhhrrrrrrrrrrrrrhhhrrrhrrhhhhhhhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrhrrrrrrhhhhhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrhhrhhhrrrrhhhhhhhhhhhh",
-  "hrrrhhhhhhhhhhhrhhhrhrrhhhhhrrrhhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrrrhhhhhrrhrrhhhhhhhhhh",
-  "hhhrhhhhhhhhhhhrhhhrrhhhhhhrhrrrhhhhhhhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhhprrrrkYhprphhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhhprkrrrrrhrphhhhh",
+  "hhrphhhhhhhhhhhhhhhhhhhhhprrhrkpprrrphhhhh",
+  "hprphhhphphhhhhhhhhhhhhhhprphphhhprphhhhhh",
+  "hrrpphprhrphhhhhhhhhhhhhhprphhhhprrpphhhhh",
+  "hrrhrphrhrphhhhhhhhhhhhhhprphhhprrphrphhhh",
+  "hrrkrphrhrphhhhhhhhhhhhhhprphpprrphrrphhhh",
+  "hkrrrphrhrppppppppppppppkhrpkrrrphrrphhhhh",
+  "hhkrrrkrkrrrrrrrrrrrrrrrrrrrrrrrrrrkhhhhhh",
+  "hrrrhrrrrrkhhppppppppppprkkpkkpppkrrphhhhh",
+  "hY\"rrrrrrrrrrkhhhhhhhhhprphhhhhhhhhphhhhhh",
+  "h\"\",rrkprpprrrrrrpprphYpr\"\",\"hprrrrppphhhh",
+  "h\",hrphprphrprpprrrrpYhprpYh\",\"pprrrrrphhh",
+  "h,\"rrphprphrhrphpprrrppDrD\"\",\"\"hprkppphhhh",
+  "h\"hrphhprphrhrrrp1krrrrrrrY,\"\",hprphhhhhhh",
+  "hrrrkhhprphrhrrprrrrkrrrrrrrphhhprphhphhhh",
+  "hpprpppYrpprprrkh3prpDrrrrhrrrpprrphprphhh",
+  "hhkrrrrrrrrrrrrrrrrrrrrkprrrYrrrrkhprrphhh",
+  "hrrr\",\"Yrppkhkkkppprkrrrphrrrrrhrpphr\",hhh",
+  "hppr,\"\",rphprphhhhpr2rrrrrhrkrrrrrrkr,\"hhh",
+  "hhpr\"\",\"rpprrphhhhprrrpprrrrppppkprrr\"\"phh",
+  "hhpr\",\"\"rrrrphppppYrrrrphrrphhhhhhpkrrrrph",
+  "hhprphhkrrrphprrrrrrrprrrrphhhhhhhhhprrrrh",
+  "hhprphhprpphhhppppkrrphkrrkhhhhhhhhhhprr\"h",
+  "hhprphhprphhhphhhhprrrrhrkhhhhhhhhhhhhkrYh",
+  "hpYrphYprphhprrrrrrrkprrrphhhhhhhhhhhhprrh",
+  "hrrrkpphrppphhprppkrkhkrrphhhhhhhhhhhhhprh",
+  "hpkrrrrrrrrrrrrrkhkrrrhrrpphhhhhhhhhhhhhph",
+  "hhprppppkpppppprphprprrrrrrpkphhhhhhhhhhhh",
+  "hphrphhhhhhhhhprphprphrppprrrrphhhhhhhhhhh",
+  "hrrrkhhhhhhhhhprphprhrrphhphrrrkhhhhhhhhhh",
+  "hpprphhhhhhhhhprphprrrphhhprrhrrkhhhhhhhhh",
+  "hhprphhhhhhhhhprphkrrphhhhprhrrrphhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
   {
    "x": 21,
-   "y": 14,
+   "y": 13,
    "name": "the Kiwifruit Capital sign",
    "what": "a sign: Te Puke, Kiwifruit Capital of the World, on Jellicoe Street"
   },
   {
-   "x": 23,
-   "y": 14,
+   "x": 22,
+   "y": 12,
    "name": "Capitol Cinema",
    "what": "the Capitol Cinema, on Jocelyn Street"
   },
@@ -994,20 +1259,20 @@
    "what": "the road east to the kiwifruit orchards and Kiwi360, on Te Puke Highway"
   },
   {
-   "x": 25,
-   "y": 12,
+   "x": 26,
+   "y": 13,
    "name": "New World",
    "what": "New World, a supermarket, on Jocelyn Street"
   },
   {
    "x": 28,
-   "y": 20,
+   "y": 18,
    "name": "Super Clearance",
-   "what": "Super Clearance, a supermarket, on Jellicoe Street"
+   "what": "Super Clearance, a supermarket, on Commerce Lane"
   },
   {
    "x": 32,
-   "y": 3,
+   "y": 1,
    "name": "Ben Keys Reserve",
    "what": "Ben Keys Reserve, a park, on Ben Keys Street"
   },
@@ -1049,7 +1314,7 @@
   },
   {
    "x": 6,
-   "y": 27,
+   "y": 26,
    "name": "Te Puke High School",
    "what": "Te Puke High School, a school, on Tui Street"
   },
@@ -1075,5 +1340,202 @@
    "walk": true
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 10,
+   "text": "The end of Jellicoe Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 16,
+   "text": "The end of Raymond Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 19,
+   "text": "The end of Muir Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 27,
+   "text": "The end of Kowhai Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 31,
+   "text": "The end of Princess Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "text": "The end of Washer Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 3,
+   "y": 33,
+   "text": "The end of Cameron Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "text": "The end of Conifer Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "text": "The end of Malyon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "text": "The end of George Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 20,
+   "text": "The end of Brown Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 26,
+   "text": "The end of Glen Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 14,
+   "y": 23,
+   "text": "The end of Gilmore Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 15,
+   "text": "The end of Queen Palms Rd, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 33,
+   "text": "The end of Moehau Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "text": "The end of Slater Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 12,
+   "text": "The end of Boucher Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 33,
+   "text": "The end of Norm Freeman Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 3,
+   "text": "The end of Magnolia Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 33,
+   "text": "The end of Fleur Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "text": "The end of Stock Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 1,
+   "text": "The end of Harris Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 10,
+   "text": "The end of Gordon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 6,
+   "text": "The end of Lee Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 13,
+   "text": "The end of King Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 17,
+   "text": "The end of Jamieson Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 23,
+   "text": "The end of Landscape Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 27,
+   "text": "The end of Te Puke Highway, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }

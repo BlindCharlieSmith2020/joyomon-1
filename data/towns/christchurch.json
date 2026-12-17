@@ -10,38 +10,38 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhh\"\",\"rrrrrYrrrrrhhYrYhYrhhYrh\"rrrrrrrrrrrh",
-  "hh\"\",\"\",rhYrrrrrrrrrYrYhYrrrrrrrrrrhh,rrrhhh",
-  "h\"\",\"\",\"rrYYrrYrrrYrYrYYYrhYYrhhrrrr,\"\"rrrrh",
-  "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrrrrrrrrrhr,\"rrhh",
-  "h,\"\",\"\",\"rrYYrrYYrYYYrYYYrYYYrhhrrrrrr\"\"rrrh",
-  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrYYr\",rrhh",
-  "h\",\"\",\"\",rrYYrYrrrYYYrYY\"rhhYrrrrrrrYrrrrYhh",
+  "hhh\"\",\"rrrrrYrrrrrkYprpYprpYprY\"rrrrrrrrrrrh",
+  "hh\"\",\"\",rkprrrrrrrrrYrpYkrrrrrrrrrrph,rrrphh",
+  "h\"\",\"\",\"rrkYrrYrrrYrprppYrpYprpYrrrr,\"\"rrrrh",
+  "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrrrrrrrrrYr,\"rrhh",
+  "h,\"\",\"\",\"rrpYrrkYrpYprpYprpYprpYrrrrrr\"\"rrrh",
+  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrppr\",rrph",
+  "h\",\"\",\"\",rrpYrYrrrpYprkY\"rpYprrrrrrrYrrrrpYh",
   "h,\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"\",\"\",\"\"rYYr\"rYYr,YYrrYYrYrrrrYYrYYrYYrrYhh",
+  "h\"\",\"\",\"\"rkYr\"rpYr,YprrpYrYrrrrkYrpYrkYrrpYh",
   "h\",\"\",\"\",rrrr\"rrrrr\",rrrrrrr\"rrrrrrrrrrrrrrh",
-  "h,\"\",\"\",\"rYhr,rYYrY,Yrrrrr\"\"YrYYYrYYhYYrrrhh",
+  "h,\"\",\"\",\"rpYr,rpYrY,Yrrrrr\"\"YrpYprpYYYprrrYh",
   "h\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\",\"\",rYhhrYYYrrrYrDYrr,YYrYYYrYYhhYrrhhh",
-  "h,\"\",\"\",\"rrrrrrrrrrY1rrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"\",\"\",\"\"rYYYrYYrrrYrrDYrrrYr\"rYYrYhhYYrrhYh",
+  "h\",\"\",\"\",rpYkrkYkrrrprp1rr,YkrkYprpYYYprrpYh",
+  "h,\"\",\"\",\"rrrrrrrrrrkDrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\"\",\"\",\"\"rpYprpYrrrYrrkDrrrYr\"rpYrpYYYprrpYh",
   "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrr,rrrrrrrrrrrrrh",
-  "h,\"\",\"\",\"rYYYrY2rr3rrrrYDrrYr\"rYYrYYYhYrrYYh",
+  "h,\"\",\"\",\"rpYprp2rr3rrrrkDrrYr\"rpYrpYYYprrpYh",
   "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\",\"\",rYYYrY\"rrYrrrrDYrrYYrYYYrYYYYYrrYYh",
-  "hY\"\"hhh,\"rrrrrrrrrrrrrrrrrrrrrYhYrrrrrrrrrrh",
-  "hrYYYhhhYrrYYrYrrrrrrrYrrrrYYrYhhrYYYrYrrrrh",
-  "hrrrrYYYYYrrrrrrrrrrrrrrrrrrrrYhYrrrrrrrrYYh",
-  "h,\"\"rrrrrrrrrrrrYrYYYrYYYrrrrrYYYrYYYYrrrrYh",
+  "h\",\"\",\"\",rpYprY\"rrYrrrrkDrrpYrkpprpYYYprrpYh",
+  "h,Y\"Yhh,\"rrrrrrrrrrrrrrrrrrrrrkYkrrrrrrrrrrh",
+  "hrpYpYYYprrpYrYrrrrrrrYrrrrkYrpYprpYprYrrrrh",
+  "hrrrrppkYYrrrrrrrrrrrrrrrrrrrrkYkrrrrrrrrkph",
+  "h,\"\"rrrrrrrrrrrrYrkYprpYkrrrrrkpYrpYYkrrrrYh",
   "h\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\"rrYYrYrrrrrrrrrrrrrrrrrrrYYYrYYYYrrrrrh",
+  "h\",\"\"rrkYrYrrrrrrrrrrrrrrrrrrrpYprpYYprrrrrh",
   "h,\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"rrYr,\"YrYYYrYYYrYYrrrrrrYYYrYrrrYYYrrrrYYh",
-  "hrrYhr\"hYrYrrrrrrrYhYrYYYrrrrrYYrrrrrYYrrrrh",
-  "hrrhhr\"hYrYYYrYYYrYhYrYYYrrrrrYYrrYYrrrrrrrh",
-  "hrrrhr,hYrrrhrrrrrYYYrrrrrYYYrYhhrYhYhYrrrrh",
-  "hrhrrrhhYrhrrrYhhrrrrrYYYrrrYrhhYrhhhhYrrYrh",
-  "hrYhrrhhhrYrYrYhYrhYYrYhYrYYYrhhhrhhhhYrrYYh",
+  "h\"rrkr,\"prpYprkYprkkrrrrrrkYkrprrrkYprrrrpYh",
+  "hrrpYr\"YprYrrrrrrrkYprppkrrrrrkprrrrrpYrrrrh",
+  "hrrpYr\"YprpYprpYprpYprpYkrrrrrkYrrpprrrrrrrh",
+  "hrrrpr,YkrrrYrrrrrkpYrrrrrkYprpYprpYppkrrrrh",
+  "hrprrrpYprprrrkpkrrrrrkpkrrrYrpYprpYYYprrprh",
+  "hrpYrrpYprYrYrpYprpYprpYprkYprpYprpYhYprrpYh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -135,41 +135,132 @@
   "New Regent Street",
   "Nurseryman Lane"
  ],
+ "roadKinds": [
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street",
+  "a shared street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "............................................",
-  ".......nnTTp.9IIIb...k...7...a..A51111100ZZ.",
-  "........n..pp9JJJbMM.k...7EEEaAAA51...100...",
-  "........nl..p9.YYb.M.k...7...a..A51t...00**.",
+  ".......nnTTp.9IIIbb.kkk.777.aa..A51111100ZZ.",
+  "........nlppp9JJJbMM.kk.77EEEaAAA511..1000..",
+  "........nll.p9.YYb.Mkkkl.77.aaa.A51t...00**.",
   ".........llll9lllblllklll7lllalll11t.G..00..",
-  ".........ln..9p..b...k...7...a..11tVVG..00).",
-  ".........nnuu9ppubuuukuuu7uuuau115t..G..00..",
-  ".........nn..9.ppb...k...7...a11t5,,.Gt00...",
+  ".........lnl.9pl.bb.kkk.777.aaa.11tVVG..00).",
+  ".........nnuu9ppubuuukuuu7uuuau115ttGG..000.",
+  ".........nn8.9.ppb8.8k1..77.8a11t5,,.Gt000..",
   ".........88888888888811887888888858888800hh.",
-  ".........n..d.d..b...k1..7.11at..5..^..00...",
+  ".........n8.d.d8.b..8k11.7.11at8.55.^8.000..",
   ".........nzzd.dzzbz..k111111.ayyy5yyyyy00UU.",
-  ".........n..d.d..b...kttt7...a...5.....00U..",
+  ".........ni.d.dd.b...kttt7...aa.555...000U..",
   "........iiii99diibiiiiiii7iiiaiii5iiiii00ii.",
-  ".........r...9...btt.k..}7...a...5.....00...",
-  ".........6666666116..6666666666665666660066.",
-  ".........r...9..1tt.xk..]7:.f.f..5.....00...",
+  ".........r6.696.1bttik6.}7..6a6.555...0000..",
+  ".........66666661166.6666666666665666660066.",
+  ".........r6.696.1tt.xk6.]7:.f.f6.55...0000..",
   ".........rDDD9D11tvvxxxvv7vvf.fvv5vvvvv00vv.",
-  ".........r...9..1t.xxkx..7:.f.f..5.....00...",
+  ".........r4.494.1t.xxkx4.7:.f.f4.54...0000..",
   ".........4444444144444444444444444444440044.",
-  ".........r...9..1t.>>kw..7:..a...5.....00...",
-  ".........1jjj9j11jjjjjjjj7jjja...5jjjjj00jj.",
-  ".g.......11..9.1ct???k.jw7:..a...5...$.00&&.",
-  ".gggg.....111111ccmmmkmmm7mmma...5mmmmm00...",
-  "....ggggtqttt9tt.c...k...7w[[a...5....K00O..",
+  ".........r4.49..1t.>>kw4.7:4.a44454...0000..",
+  ".........1jjj9j11jjjjjjjj7jjjaa.55jjjjj00jj.",
+  ".gg.g...1111.9.1ct???k.jw7:j.aa.555.j$.00&&.",
+  ".ggggggg..111111ccmmmkmmm7mmmaa.55mmmmm000&.",
+  "....ggggtqttt9tt.c3.3k3.37w[[a33.53..3K00O..",
   "......e3333333333333333333333333333333300OO.",
-  ".....ee..q.//9///c<<<k///7;wwa...5....K0033.",
+  ".....ee2.q.//9///c<<<k///7;wwa2.252..2K0033.",
   "...e222222222222222222222222222222222220022.",
-  "..ee.B...q...9...c../kRRR7...a.oo5...!!00...",
-  ".ee..B...q.XX9QQQc...k...7PPPa..-5ooo..00NN.",
-  ".eC..B...q...9...c...k...7FFFa..-5..ooo00NN.",
-  ".sCC.B...q((.9SSSc...kLLL7...a...5.....00oo.",
-  ".s.CCB...q.WW9...cHHHk...7%%.a...5.....00.o.",
-  ".s..CB...q.W.9...c...k...7...a...5.....00...",
+  "..ee2B..2q2.292.2c22/kRRR72.2a2oo52.2!!000..",
+  ".eee.B..qq.XX9QQQcc.kkkR77PPPaao-5oooo.00NN.",
+  ".eCC.B..qqq.999.ccc.kkk.77FFFaa.-55oooo00NN.",
+  ".sCCBB..qq((.9SSSccH.kLLL77.aaa.555.oo000oo.",
+  ".ssCCBB.qqqWW99SccHHHkkL77%%.aa.555...0000o.",
+  ".ss.CBB.qq.W.99.ccc.kkk.777.aaa.555...0000..",
   "............................................"
  ],
  "corners": [
@@ -1760,13 +1851,13 @@
    "what": "Tūranga, the central library on Cathedral Square, on Colombo Street"
   },
   {
-   "x": 14,
+   "x": 15,
    "y": 15,
    "name": "Christchurch Art Gallery",
    "what": "Christchurch Art Gallery Te Puna o Waiwhetū, on Worcester Boulevard"
   },
   {
-   "x": 1,
+   "x": 2,
    "y": 20,
    "name": "Christchurch Botanic Gardens",
    "what": "the Christchurch Botanic Gardens, beside Hagley Park, on Riccarton Avenue"
@@ -1785,8 +1876,8 @@
    "enter": true
   },
   {
-   "x": 30,
-   "y": 19,
+   "x": 31,
+   "y": 20,
    "name": "the Cardboard Cathedral",
    "what": "the Cardboard Cathedral, by Latimer Square, on Hereford Street"
   },
@@ -1798,7 +1889,7 @@
    "enter": true
   },
   {
-   "x": 22,
+   "x": 23,
    "y": 23,
    "name": "FreshChoice",
    "what": "FreshChoice, a supermarket, on Lichfield Street",
@@ -1819,22 +1910,22 @@
    "enter": true
   },
   {
-   "x": 30,
+   "x": 31,
    "y": 29,
    "name": "ARA Library",
-   "what": "ARA Library, a library, on Madras Street",
+   "what": "ARA Library, a library, on Williams Street",
    "enter": true
   },
   {
    "x": 15,
    "y": 13,
    "name": "Canterbury Museum Pop-Up",
-   "what": "Canterbury Museum Pop-Up, a museum, on Gloucester Street",
+   "what": "Canterbury Museum Pop-Up, a museum, on Cambridge Terrace",
    "enter": true
   },
   {
    "x": 6,
-   "y": 22,
+   "y": 21,
    "name": "Christchurch Hospital",
    "what": "Christchurch Hospital, a hospital, on Riccarton Avenue",
    "enter": true
@@ -1917,115 +2008,122 @@
    "walk": true
   },
   {
-   "x": 20,
-   "y": 23,
-   "name": "A&C Homestore and 9 more",
-   "what": "a building with 10 businesses: A&C Homestore, Flare, Hoyts and 7 more, on Tuam Street",
-   "enter": true
-  },
-  {
    "x": 18,
    "y": 19,
-   "name": "Ballantynes and 9 more",
-   "what": "a building with 10 businesses: Ballantynes, Bailey Nelson, Connect Chiropractic - Central City and 7 more, on Cashel Street",
+   "name": "A&C Homestore and 9 more",
+   "what": "a building with 10 businesses: A&C Homestore, Bailey Nelson, Connect Chiropractic - Central City and 7 more, on Cashel Street",
    "enter": true
   },
   {
-   "x": 28,
+   "x": 14,
+   "y": 19,
+   "name": "Ballantynes and 9 more",
+   "what": "a building with 10 businesses: Ballantynes, Christchurch Box Lobby, Ibis Hotel Christchurch and 7 more, on Cashel Street",
+   "enter": true
+  },
+  {
+   "x": 27,
    "y": 1,
    "name": "Carters",
    "what": "Carters, a hardware store, on Aberdeen Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 2,
-   "name": "Global Living and 1 more",
-   "what": "a building with 2 businesses: Global Living and Saint Mary's Pro-Cathedral / Saint Mary's Catholic Church, on Manchester Street",
-   "enter": true
-  },
-  {
-   "x": 41,
-   "y": 32,
-   "name": "Liberty Market and 2 more",
-   "what": "a building with 3 businesses: Liberty Market, Pets & Garden Supplies and Accessman, on Fitzgerald Avenue",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 32,
-   "name": "New World",
-   "what": "New World, a supermarket, on Durham Street South",
-   "enter": true
-  },
-  {
    "x": 23,
-   "y": 31,
-   "name": "PAK'nSAVE",
-   "what": "PAK'nSAVE, a supermarket, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 30,
-   "name": "Reduced to Clear and 9 more",
-   "what": "a building with 10 businesses: Reduced to Clear, Bento Bowl, Chop N Wok and 7 more, on Bath Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 19,
-   "name": "The Crossing and 9 more",
-   "what": "a building with 10 businesses: The Crossing, Sunglass Hut, ANZ and 7 more, on Cashel Street",
+   "y": 1,
+   "name": "Global Living and 5 more",
+   "what": "a building with 6 businesses: Global Living, English Language Partners NZ, St Mary's School and 3 more, on Manchester Street",
    "enter": true
   },
   {
    "x": 42,
    "y": 32,
-   "name": "The Foodland",
-   "what": "The Foodland, a supermarket, on Ferry Road",
+   "name": "Liberty Market and 3 more",
+   "what": "a building with 4 businesses: Liberty Market, The Foodland, Grace Vineyard Church - City Campus and 1 more, on Ferry Road",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 32,
+   "name": "New World and 9 more",
+   "what": "a building with 10 businesses: New World, Sushi Time, Armstrong Motor Group and 7 more, on Wilmer Street",
    "enter": true
   },
   {
    "x": 23,
-   "y": 28,
-   "name": "Welder and 5 more",
-   "what": "a building with 6 businesses: Welder, Kokomo, Corkin and Friends and 3 more, on Welles Street",
+   "y": 32,
+   "name": "PAK'nSAVE and 9 more",
+   "what": "a building with 10 businesses: PAK'nSAVE, Muy Muy, Salut Salut and 7 more, on Dundas Street",
+   "enter": true
+  },
+  {
+   "x": 37,
+   "y": 32,
+   "name": "Pets & Garden Supplies and 3 more",
+   "what": "a building with 4 businesses: Pets & Garden Supplies, Accessman, HireKING and 1 more, on Fitzgerald Avenue",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 32,
+   "name": "Reduced to Clear and 9 more",
+   "what": "a building with 10 businesses: Reduced to Clear, Japanz Bakery, Little Saigon Vietnamese Restaurant and 7 more, on Bath Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 19,
+   "name": "The Crossing and 9 more",
+   "what": "a building with 10 businesses: The Crossing, BreakFree, Les Mills Gym and 7 more, on Cashel Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 29,
+   "name": "Welder and 9 more",
+   "what": "a building with 10 businesses: Welder, Bar Yoku, Barefoot Eatery and 7 more, on Dundas Street",
    "enter": true
   },
   {
    "x": 28,
    "y": 31,
-   "name": "Woolworths",
-   "what": "Woolworths, a supermarket, on Madras Street",
+   "name": "Woolworths and 9 more",
+   "what": "a building with 10 businesses: Woolworths, City Cafe, Dubbba Deluxe and 7 more, on Madras Street",
    "enter": true
   },
   {
    "x": 19,
-   "y": 27,
-   "name": "Ao Tawhiti Unlimited Discovery School and 9 more",
-   "what": "a building with 10 businesses: Ao Tawhiti Unlimited Discovery School, Besse, Cafe Valentino and 7 more, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 30,
    "y": 28,
-   "name": "Ara Institute of Canterbury (Madras St campus) and 1 more",
-   "what": "a building with 2 businesses: Ara Institute of Canterbury (Madras St campus) and Gordon Harris, on Madras Street",
+   "name": "Ao Tawhiti Unlimited Discovery School and 9 more",
+   "what": "a building with 10 businesses: Ao Tawhiti Unlimited Discovery School, Health & Sport Central, A Rolling Stone and 7 more, on Saint Asaph Street",
    "enter": true
   },
   {
-   "x": 36,
+   "x": 31,
+   "y": 30,
+   "name": "Ara Institute of Canterbury (Madras St campus) and 9 more",
+   "what": "a building with 10 businesses: Ara Institute of Canterbury (Madras St campus), Tokyo Ramen, Tom's Sandwiches and 7 more, on Barbadoes Street",
+   "enter": true
+  },
+  {
+   "x": 35,
    "y": 30,
    "name": "Catholic Cathedral College",
    "what": "Catholic Cathedral College, a school, on Ferry Road",
    "enter": true
   },
   {
-   "x": 12,
+   "x": 11,
    "y": 15,
-   "name": "Christchurch Art Gallery Te Puna o Waiwhetū and 3 more",
-   "what": "a building with 4 businesses: Christchurch Art Gallery Te Puna o Waiwhetū, Orari Bed & Breakfast, Fiddlesticks and 1 more, on Worcester Boulevard",
+   "name": "Christ's College and 9 more",
+   "what": "a building with 10 businesses: Christ's College, Ravenscar House, Woodcraft Gallery and 7 more, on Worcester Boulevard",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 17,
+   "name": "Christchurch Art Gallery Te Puna o Waiwhetū and 9 more",
+   "what": "a building with 10 businesses: Christchurch Art Gallery Te Puna o Waiwhetū, Rutherford's Den, The Central Art Gallery and 7 more, on Hereford Street",
    "enter": true
   },
   {
@@ -2036,94 +2134,73 @@
    "enter": true
   },
   {
-   "x": 34,
-   "y": 29,
-   "name": "Christchurch School of Music",
-   "what": "Christchurch School of Music, a music school, on Ferry Road",
+   "x": 35,
+   "y": 27,
+   "name": "Christchurch School of Music and 8 more",
+   "what": "a building with 9 businesses: Christchurch School of Music, The Darkroom, Galaxy Records and 6 more, on Ferry Road",
    "enter": true
   },
   {
-   "x": 14,
+   "x": 11,
    "y": 13,
-   "name": "CoCA and 1 more",
-   "what": "a building with 2 businesses: CoCA and Lumino The Dentists, on Gloucester Street",
+   "name": "CoCA and 9 more",
+   "what": "a building with 10 businesses: CoCA, Lumino The Dentists, University of Otago, Department of General Practice and 7 more, on Gloucester Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 1,
-   "name": "English Language Partners NZ and 4 more",
-   "what": "a building with 5 businesses: English Language Partners NZ, St Mary's School, Frobisher and 2 more, on Manchester Street",
-   "enter": true
-  },
-  {
-   "x": 3,
-   "y": 28,
-   "name": "Hagley Community College",
-   "what": "Hagley Community College, a school, on Hagley Avenue",
-   "enter": true
-  },
-  {
-   "x": 24,
+   "x": 16,
    "y": 23,
+   "name": "Flare and 9 more",
+   "what": "a building with 10 businesses: Flare, St Michael's Church School, Christchurch Central Police Station and 7 more, on Tuam Street",
+   "enter": true
+  },
+  {
+   "x": 4,
+   "y": 29,
+   "name": "Hagley Community College",
+   "what": "Hagley Community College, a school, on Stewart Street",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 21,
    "name": "MAINZ Christchurch and 9 more",
-   "what": "a building with 10 businesses: MAINZ Christchurch, Alice Cinematheque, The Muse Hotel and 7 more, on Tuam Street",
+   "what": "a building with 10 businesses: MAINZ Christchurch, Drifter Christchurch, Strong and 7 more, on Lichfield Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 13,
+   "x": 24,
+   "y": 9,
    "name": "Maevon Music and 9 more",
-   "what": "a building with 10 businesses: Maevon Music, Court Theatre, Isaac Theatre Royal and 7 more, on Gloucester Street",
+   "what": "a building with 10 businesses: Maevon Music, The Chamber, The Philip Carter Family Concert Hall and 7 more, on Cambridge Terrace",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 27,
    "y": 27,
    "name": "New Zealand Broadcasting School and 9 more",
-   "what": "a building with 10 businesses: New Zealand Broadcasting School, MetroMart, Tokyo Ramen and 7 more, on Saint Asaph Street",
+   "what": "a building with 10 businesses: New Zealand Broadcasting School, Southwark Apartments, BASE Woodfired Pizza and 7 more, on Southwark Street",
    "enter": true
   },
   {
    "x": 16,
    "y": 11,
-   "name": "Quake City",
-   "what": "Quake City, a museum, on Armagh Street",
+   "name": "Quake City and 9 more",
+   "what": "a building with 10 businesses: Quake City, Aldersgate / Puari Huinga, Hall 2 and 7 more, on Armagh Street",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 15,
-   "name": "Ravenscar House and 4 more",
-   "what": "a building with 5 businesses: Ravenscar House, Old Boys' Theatre, The Classic Villa and 2 more, on Worcester Boulevard",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 17,
-   "name": "Rutherford's Den and 5 more",
-   "what": "a building with 6 businesses: Rutherford's Den, Cloisters Studio, The Observatory Hotel and 3 more, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 7,
+   "x": 8,
    "y": 22,
-   "name": "School of Medicine",
-   "what": "School of Medicine, an university campus, on Riccarton Avenue",
+   "name": "School of Medicine and 7 more",
+   "what": "a building with 8 businesses: School of Medicine, University of Otago, Department of Psychological Medicine, Boat Shed Cafe and 5 more, on Oxford Terrace",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 23,
-   "name": "St Michael's Church School and 9 more",
-   "what": "a building with 10 businesses: St Michael's Church School, St Michael and All Angels Anglican Church, Canterbury Brewers Collective and 7 more, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 10,
+   "x": 11,
    "y": 19,
-   "name": "Teece Museum of Classical Antiquities and 2 more",
-   "what": "a building with 3 businesses: Teece Museum of Classical Antiquities, Hotel Give and Duo, on Cashel Street",
+   "name": "Teece Museum of Classical Antiquities and 9 more",
+   "what": "a building with 10 businesses: Teece Museum of Classical Antiquities, Hotel Give, Atawhai Cafe and 7 more, on Cashel Street",
    "enter": true
   },
   {
@@ -2134,332 +2211,311 @@
    "enter": true
   },
   {
-   "x": 11,
-   "y": 17,
-   "name": "The Central Art Gallery",
-   "what": "The Central Art Gallery, a museum, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 17,
-   "name": "The Physics Room and 4 more",
-   "what": "a building with 5 businesses: The Physics Room, Ashley and Martin, Haka House Christchurch and 2 more, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 15,
-   "name": "Tūranga (Christchurch Central Library) and 9 more",
-   "what": "a building with 10 businesses: Tūranga (Christchurch Central Library), Hotel 115, Novotel and 7 more, on Worcester Street",
-   "enter": true
-  },
-  {
    "x": 12,
    "y": 21,
-   "name": "University of Otago Christchurch Campus and 9 more",
-   "what": "a building with 10 businesses: University of Otago Christchurch Campus, Lumino, Grizzly and 7 more, on Cambridge Terrace",
+   "name": "The Physics Room and 9 more",
+   "what": "a building with 10 businesses: The Physics Room, Lumino, Amazonita and 7 more, on Cambridge Terrace",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 22,
-   "name": "University of Otago, Department of Paediatrics and 2 more",
-   "what": "a building with 3 businesses: University of Otago, Department of Paediatrics, Boat Shed Cafe and Pegasus Arms, on Oxford Terrace",
+   "x": 18,
+   "y": 11,
+   "name": "Tūranga (Christchurch Central Library) and 9 more",
+   "what": "a building with 10 businesses: Tūranga (Christchurch Central Library), Bealey 1, Bealey 2 and 7 more, on Armagh Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 27,
+   "name": "University of Otago Christchurch Campus and 9 more",
+   "what": "a building with 10 businesses: University of Otago Christchurch Campus, Canterbury Brewers Collective, Cluck Cluck and 7 more, on Walker Street",
    "enter": true
   },
   {
    "x": 10,
    "y": 25,
-   "name": "University of Otago, Department of Psychological Medicine and 6 more",
-   "what": "a building with 7 businesses: University of Otago, Department of Psychological Medicine, Christchurch Clinical Studies Trust, Parkside Pharmacy and 4 more, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 15,
-   "name": "Woodcraft Gallery and 3 more",
-   "what": "a building with 4 businesses: Woodcraft Gallery, The Arts Centre, Cook 'N' With Gas and 1 more, on Worcester Boulevard",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 23,
-   "name": "Bus Interchange and 9 more",
-   "what": "a building with 10 businesses: Bus Interchange, Akin, Coffee Culture and 7 more, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 23,
-   "name": "Christchurch Central Police Station and 9 more",
-   "what": "a building with 10 businesses: Christchurch Central Police Station, Christchurch District and High Court, Justice Building and 7 more, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 17,
-   "name": "Christchurch City Council and 9 more",
-   "what": "a building with 10 businesses: Christchurch City Council, Koha Fitness and Health Club, Civil Servant Cafe and 7 more, on Hereford Street",
+   "name": "University of Otago, Department of Paediatrics and 9 more",
+   "what": "a building with 10 businesses: University of Otago, Department of Paediatrics, Christchurch Clinical Studies Trust, Parkside Pharmacy and 7 more, on Saint Asaph Street",
    "enter": true
   },
   {
    "x": 31,
-   "y": 9,
-   "name": "Christchurch City Fire Station",
-   "what": "Christchurch City Fire Station, a fire station, on Chester Street East",
+   "y": 22,
+   "name": "Alice Cinematheque and 9 more",
+   "what": "a building with 10 businesses: Alice Cinematheque, Domino's, Dux Central and 7 more, on Tuam Street",
    "enter": true
   },
   {
    "x": 19,
-   "y": 9,
-   "name": "Christchurch Town Hall and 1 more",
-   "what": "a building with 2 businesses: Christchurch Town Hall and Douglas Lilburn Auditorium, on Kilmore Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 28,
-   "name": "Good Times Comedy Club and 7 more",
-   "what": "a building with 8 businesses: Good Times Comedy Club, Corianders, Muy Muy and 5 more, on Welles Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 19,
-   "name": "Lumière Cinemas",
-   "what": "Lumière Cinemas, a cinema, on Cashel Street",
+   "y": 29,
+   "name": "Bus Interchange and 9 more",
+   "what": "a building with 10 businesses: Bus Interchange, Chemist Warehouse, Bento Bowl and 7 more, on Bath Street",
    "enter": true
   },
   {
    "x": 32,
-   "y": 31,
-   "name": "ARA Health Centre",
-   "what": "ARA Health Centre, a clinic, on Barbadoes Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 29,
-   "name": "Active Health Parakiore Clinic",
-   "what": "Active Health Parakiore Clinic, a physiotherapy clinic, on Antigua Street",
-   "enter": true
-  },
-  {
-   "x": 34,
    "y": 9,
-   "name": "Advanced Ceramics and 1 more",
-   "what": "a building with 2 businesses: Advanced Ceramics and Indah, on Chester Street East",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 11,
-   "name": "Aldersgate / Puari Huinga",
-   "what": "Aldersgate / Puari Huinga, a church, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 13,
-   "name": "Auditorium 1-2 and 9 more",
-   "what": "a building with 10 businesses: Auditorium 1-2, Bealey 1, Bealey 2 and 7 more, on Armagh Street",
+   "name": "Christchurch City Fire Station and 1 more",
+   "what": "a building with 2 businesses: Christchurch City Fire Station and Heritage Psychology, on Chester Street East",
    "enter": true
   },
   {
    "x": 19,
-   "y": 14,
-   "name": "Auditorium 3-4 and 9 more",
-   "what": "a building with 10 businesses: Auditorium 3-4, Dobson Foyer, Dobson Rooms and 7 more, on Oxford Terrace",
+   "y": 9,
+   "name": "Christchurch Town Hall and 9 more",
+   "what": "a building with 10 businesses: Christchurch Town Hall, Avon Room, Douglas Lilburn Auditorium and 7 more, on Kilmore Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "name": "Court Theatre and 9 more",
+   "what": "a building with 10 businesses: Court Theatre, Christchurch Central City Apartment, Fable Christchurch and 7 more, on Gloucester Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 25,
+   "name": "Good Times Comedy Club and 9 more",
+   "what": "a building with 10 businesses: Good Times Comedy Club, Dice & Slice, Eightgrains and 7 more, on Saint Asaph Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 29,
+   "name": "Hoyts and 9 more",
+   "what": "a building with 10 businesses: Hoyts, Ally & Sid, Herba Gourmet and 7 more, on Wilmer Street",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 15,
+   "name": "Isaac Theatre Royal and 9 more",
+   "what": "a building with 10 businesses: Isaac Theatre Royal, Hotel 115, Novotel and 7 more, on Worcester Street",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 21,
+   "name": "Lumière Cinemas and 3 more",
+   "what": "a building with 4 businesses: Lumière Cinemas, Curators House, Paint 'n' Sip and 1 more, on Riccarton Avenue",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "name": "Old Boys' Theatre and 4 more",
+   "what": "a building with 5 businesses: Old Boys' Theatre, Vivace Espresso, Zen Sushi & Dumplings and 2 more, on Armagh Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 31,
+   "name": "ARA Health Centre and 9 more",
+   "what": "a building with 10 businesses: ARA Health Centre, Monotone, New City Barbers and 7 more, on Barbadoes Street",
+   "enter": true
+  },
+  {
+   "x": 7,
+   "y": 29,
+   "name": "Active Health Parakiore Clinic and 1 more",
+   "what": "a building with 2 businesses: Active Health Parakiore Clinic and Parakiore Recreation and Sport Centre, on Antigua Street",
    "enter": true
   },
   {
    "x": 36,
-   "y": 6,
+   "y": 7,
+   "name": "Advanced Ceramics",
+   "what": "Advanced Ceramics, a dental clinic, on Kilmore Street",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "name": "Auditorium 1-2 and 9 more",
+   "what": "a building with 10 businesses: Auditorium 1-2, Delhi Belly, Koji and 7 more, on Chester Street West",
+   "enter": true
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "name": "Auditorium 3-4 and 6 more",
+   "what": "a building with 7 businesses: Auditorium 3-4, Fino, Quest on Kilmore and 4 more, on Kilmore Street",
+   "enter": true
+  },
+  {
+   "x": 36,
+   "y": 4,
    "name": "Avon Loop Community Centre",
    "what": "Avon Loop Community Centre, a community centre, on Hurley Street",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 9,
-   "name": "Avon Room and 3 more",
-   "what": "a building with 4 businesses: Avon Room, James Hay Theatre, Limes Room and 1 more, on Kilmore Street",
-   "enter": true
-  },
-  {
    "x": 7,
-   "y": 25,
+   "y": 28,
    "name": "Canterbury Health Laboratories",
-   "what": "Canterbury Health Laboratories, a health service, on Saint Asaph Street",
+   "what": "Canterbury Health Laboratories, a health service, on Antigua Street",
    "enter": true
   },
   {
    "x": 5,
-   "y": 22,
+   "y": 21,
    "name": "Christchurch Nurses Memorial Chapel and 1 more",
    "what": "a building with 2 businesses: Christchurch Nurses Memorial Chapel and Christchurch Public Hospital, on Riccarton Avenue",
    "enter": true
   },
   {
+   "x": 23,
+   "y": 7,
+   "name": "Dobson Foyer and 9 more",
+   "what": "a building with 10 businesses: Dobson Foyer, Forte 2, Southern Eye Speicalists and 7 more, on Kilmore Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "name": "Dobson Rooms and 9 more",
+   "what": "a building with 10 businesses: Dobson Rooms, Club Arcadia, Kebab Hut and 7 more, on Kilmore Street",
+   "enter": true
+  },
+  {
    "x": 16,
    "y": 5,
-   "name": "Durham Street Gospel Hall",
-   "what": "Durham Street Gospel Hall, a church, on Peterborough Street",
+   "name": "Durham Street Gospel Hall and 2 more",
+   "what": "a building with 3 businesses: Durham Street Gospel Hall, Christchurch Casino and Thirsty Liquor, on Peterborough Street",
    "enter": true
   },
   {
    "x": 35,
    "y": 19,
-   "name": "Elim Church Christchurch City",
-   "what": "Elim Church Christchurch City, a church, on Cashel Street",
+   "name": "Elim Church Christchurch City and 6 more",
+   "what": "a building with 7 businesses: Elim Church Christchurch City, Physio Clinicans, Daddy's Dream Cafe and 4 more, on Cashel Street",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 32,
-   "name": "Etu Pasifika",
-   "what": "Etu Pasifika, a clinic, on Montreal Street",
+   "x": 12,
+   "y": 30,
+   "name": "Etu Pasifika and 9 more",
+   "what": "a building with 10 businesses: Etu Pasifika, EM Euromarque, Euromarque CMG Motors and 7 more, on St David Street",
    "enter": true
   },
   {
-   "x": 36,
-   "y": 7,
-   "name": "Faith Family Outreach Centre",
-   "what": "Faith Family Outreach Centre, a church, on Kilmore Street",
+   "x": 27,
+   "y": 17,
+   "name": "Exhibition Foyer and 9 more",
+   "what": "a building with 10 businesses: Exhibition Foyer, Chemist Warehouse, CityFitness and 7 more, on Hereford Street",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 9,
+   "name": "Faith Family Outreach Centre and 2 more",
+   "what": "a building with 3 businesses: Faith Family Outreach Centre, Chester Street Backpackers and Indah, on Chester Street East",
    "enter": true
   },
   {
    "x": 23,
-   "y": 7,
-   "name": "Forte 2 and 2 more",
-   "what": "a building with 3 businesses: Forte 2, Southern Eye Speicalists and Hertz, on Kilmore Street",
-   "enter": true
-  },
-  {
-   "x": 22,
    "y": 5,
    "name": "Forte Health and 1 more",
    "what": "a building with 2 businesses: Forte Health and Corkin and Friends, on Peterborough Street",
    "enter": true
   },
   {
-   "x": 41,
-   "y": 31,
-   "name": "Grace Vineyard Church - City Campus and 2 more",
-   "what": "a building with 3 businesses: Grace Vineyard Church - City Campus, Mag And Tyre Direct and Manges Autos, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 29,
-   "name": "Health & Sport Central and 9 more",
-   "what": "a building with 10 businesses: Health & Sport Central, D&N Souvlaki, Robert Harris and 7 more, on Colombo Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 28,
-   "name": "Manawa",
-   "what": "Manawa, a health service, on Antigua Street",
+   "x": 26,
+   "y": 9,
+   "name": "Groovy Glasses Ltd and 9 more",
+   "what": "a building with 10 businesses: Groovy Glasses Ltd, The Nook Eatery, Waffle Haus and 7 more, on Cambridge Terrace",
    "enter": true
   },
   {
    "x": 28,
+   "y": 11,
+   "name": "Hall 3 and 9 more",
+   "what": "a building with 10 businesses: Hall 3, The Piano, Casa Publica and 7 more, on Armagh Street",
+   "enter": true
+  },
+  {
+   "x": 19,
    "y": 5,
-   "name": "Nawawi Centre",
-   "what": "Nawawi Centre, a church, on Peterborough Street",
+   "name": "Level One Foyer",
+   "what": "Level One Foyer, an events venue, on Peterborough Street",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 28,
+   "name": "Manawa and 6 more",
+   "what": "a building with 7 businesses: Manawa, Archibalds Audi, Archibalds Jaguar & Land Rover and 4 more, on Antigua Street",
    "enter": true
   },
   {
    "x": 27,
-   "y": 19,
-   "name": "OPSM and 9 more",
-   "what": "a building with 10 businesses: OPSM, Basmati's, Mugen and 7 more, on Cashel Street",
+   "y": 5,
+   "name": "Nawawi Centre and 2 more",
+   "what": "a building with 3 businesses: Nawawi Centre, Knit World and Mainland Uniforms, on Peterborough Street",
    "enter": true
   },
   {
    "x": 20,
-   "y": 7,
-   "name": "OrthoSouth and 2 more",
-   "what": "a building with 3 businesses: OrthoSouth, Krung Thep Thai Street Food and The Guardian, on Kilmore Street",
+   "y": 2,
+   "name": "OrthoSouth and 7 more",
+   "what": "a building with 8 businesses: OrthoSouth, The Salvation Army Christchurch City Corps, Centre Point on Colombo Motel and 5 more, on Colombo Street",
    "enter": true
   },
   {
    "x": 35,
-   "y": 29,
+   "y": 31,
    "name": "Our Lady of Lourdes Shrine",
-   "what": "Our Lady of Lourdes Shrine, a church, on Ferry Road",
+   "what": "Our Lady of Lourdes Shrine, a church, on Barbadoes Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 31,
    "y": 11,
-   "name": "Oxford Terrace Baptist Church",
-   "what": "Oxford Terrace Baptist Church, a church, on Armagh Street",
+   "name": "Oxford Terrace Baptist Church and 1 more",
+   "what": "a building with 2 businesses: Oxford Terrace Baptist Church and Kindercare Christchurch Central, on Armagh Street",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 21,
-   "name": "Papa Hou and 1 more",
-   "what": "a building with 2 businesses: Papa Hou and Curators House, on Cambridge Terrace",
+   "x": 4,
+   "y": 20,
+   "name": "Papa Hou and 7 more",
+   "what": "a building with 8 businesses: Papa Hou, Swimming Pool, Upper West and 5 more, on Riccarton Avenue",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 28,
-   "name": "Peak Orthodontics and 3 more",
-   "what": "a building with 4 businesses: Peak Orthodontics, Gary Cockram, Vino Fino and 1 more, on Durham Street South",
+   "x": 11,
+   "y": 27,
+   "name": "Peak Orthodontics and 9 more",
+   "what": "a building with 10 businesses: Peak Orthodontics, Pure Pulp, Ramen Ria and 7 more, on Acton Street",
    "enter": true
   },
   {
-   "x": 34,
-   "y": 19,
-   "name": "Physio Clinicans and 4 more",
-   "what": "a building with 5 businesses: Physio Clinicans, Te Toka, City Mission Op Shop and 2 more, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 22,
+   "x": 23,
    "y": 2,
-   "name": "Rose Historic Chapel",
-   "what": "Rose Historic Chapel, a church, on Colombo Street",
+   "name": "Rose Historic Chapel and 1 more",
+   "what": "a building with 2 businesses: Rose Historic Chapel and Marryville Village Retirement Village, on Salisbury Street",
    "enter": true
   },
   {
    "x": 14,
    "y": 3,
-   "name": "SGINZ Centre Christchurch and 4 more",
-   "what": "a building with 5 businesses: SGINZ Centre Christchurch, Apollo Power Yoga, Become Wealth and 2 more, on Salisbury Street",
+   "name": "SGINZ Centre Christchurch and 5 more",
+   "what": "a building with 6 businesses: SGINZ Centre Christchurch, Apollo Power Yoga, Become Wealth and 3 more, on Salisbury Street",
    "enter": true
   },
   {
-   "x": 22,
+   "x": 27,
    "y": 32,
-   "name": "South City Church and 2 more",
-   "what": "a building with 3 businesses: South City Church, Liquorland and Rebel Sport, on Colombo Street",
+   "name": "South City Church and 9 more",
+   "what": "a building with 10 businesses: South City Church, Burger King, The Cuban and 7 more, on Eaton Place",
    "enter": true
   },
   {
-   "x": 37,
+   "x": 36,
    "y": 25,
-   "name": "Space Academy and 4 more",
-   "what": "a building with 5 businesses: Space Academy, Scoundrel, Doki and 2 more, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 11,
-   "name": "Te Pae / Christchurch Convention Centre and 3 more",
-   "what": "a building with 4 businesses: Te Pae / Christchurch Convention Centre, Ice Cream Charlie, Millie's House and 1 more, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 13,
-   "name": "Te Pae Lounge and 9 more",
-   "what": "a building with 10 businesses: Te Pae Lounge, MetroMart, Miro and 7 more, on Cambridge Terrace",
+   "name": "Space Academy and 6 more",
+   "what": "a building with 7 businesses: Space Academy, Pizza Trap, Scoundrel and 4 more, on Saint Asaph Street",
    "enter": true
   },
   {
@@ -2470,52 +2526,38 @@
    "enter": true
   },
   {
-   "x": 23,
-   "y": 17,
-   "name": "The Christchurch Doctors and 9 more",
-   "what": "a building with 10 businesses: The Christchurch Doctors, Distinction Hotel Christchurch, Heritage Christchurch Hotel and 7 more, on Hereford Street",
+   "x": 36,
+   "y": 19,
+   "name": "Te Toka and 2 more",
+   "what": "a building with 3 businesses: Te Toka, Smokey T's and Nifty, on Cashel Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 11,
-   "name": "The Piano and 1 more",
-   "what": "a building with 2 businesses: The Piano and Casa Publica, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 3,
-   "name": "The Salvation Army Christchurch City Corps",
-   "what": "The Salvation Army Christchurch City Corps, a church, on Salisbury Street",
+   "x": 27,
+   "y": 7,
+   "name": "The Atrium and 2 more",
+   "what": "a building with 3 businesses: The Atrium, Poplar Crescent and Thrifty, on Kilmore Street",
    "enter": true
   },
   {
    "x": 31,
-   "y": 19,
-   "name": "Transitional Cathedral",
-   "what": "Transitional Cathedral, a church, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 10,
    "y": 13,
-   "name": "University of Otago, Department of General Practice",
-   "what": "University of Otago, Department of General Practice, a health service, on Gloucester Street",
+   "name": "The Box and 3 more",
+   "what": "a building with 4 businesses: The Box, Wine Spot, Armagh Automotive and 1 more, on Gloucester Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 5,
-   "name": "Urology Associates",
-   "what": "Urology Associates, a clinic, on Peterborough Street",
+   "x": 32,
+   "y": 17,
+   "name": "Transitional Cathedral and 7 more",
+   "what": "a building with 8 businesses: Transitional Cathedral, Eco Villa, JD Sports and 5 more, on Hereford Street",
    "enter": true
   },
   {
-   "x": 15,
-   "y": 15,
-   "name": "Waitaki and 9 more",
-   "what": "a building with 10 businesses: Waitaki, Lux Espresso, Manu and 7 more, on Cambridge Terrace",
+   "x": 24,
+   "y": 3,
+   "name": "Urology Associates and 1 more",
+   "what": "a building with 2 businesses: Urology Associates and BestStart Salisbury Street, on Salisbury Street",
    "enter": true
   },
   {
@@ -2526,122 +2568,31 @@
    "enter": true
   },
   {
-   "x": 27,
-   "y": 21,
-   "name": "ASB Bank and 9 more",
-   "what": "a building with 10 businesses: ASB Bank, Dux Central, Nucleus and 7 more, on Lichfield Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 19,
-   "name": "Anytime Fitness and 4 more",
-   "what": "a building with 5 businesses: Anytime Fitness, Oriental Warehouse, Crystal Laundromat and 2 more, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 13,
-   "name": "Around The World Backpackers",
-   "what": "Around The World Backpackers, a backpackers, on Gloucester Street",
-   "enter": true
-  },
-  {
    "x": 37,
    "y": 19,
-   "name": "C Motel and 1 more",
-   "what": "a building with 2 businesses: C Motel and Mala Foods Christchurch, on Cashel Street",
+   "name": "Anytime Fitness and 6 more",
+   "what": "a building with 7 businesses: Anytime Fitness, C Motel, Mala Foods Christchurch and 4 more, on Cashel Street",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 2,
-   "name": "Centre Point on Colombo Motel",
-   "what": "Centre Point on Colombo Motel, a motel, on Colombo Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 30,
-   "name": "Chemist Warehouse and 7 more",
-   "what": "a building with 8 businesses: Chemist Warehouse, Claw Cage, Cockram MG and 5 more, on Bath Street",
+   "x": 32,
+   "y": 15,
+   "name": "Around The World Backpackers and 3 more",
+   "what": "a building with 4 businesses: Around The World Backpackers, Rydges Latimer, Urban Rooms and 1 more, on Worcester Street",
    "enter": true
   },
   {
    "x": 35,
-   "y": 9,
-   "name": "Chester Street Backpackers",
-   "what": "Chester Street Backpackers, a backpackers, on Chester Street East",
-   "enter": true
-  },
-  {
-   "x": 34,
    "y": 15,
    "name": "Christchurch Bowling Club",
    "what": "Christchurch Bowling Club, a sports centre, on Worcester Street",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 19,
-   "name": "Christchurch Box Lobby and 9 more",
-   "what": "a building with 10 businesses: Christchurch Box Lobby, Amazonita, Botanic and 7 more, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 13,
-   "name": "Christchurch Central City Apartment and 9 more",
-   "what": "a building with 10 businesses: Christchurch Central City Apartment, Child Sister, Story and 7 more, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 20,
-   "name": "City Central Motel Apartments",
-   "what": "City Central Motel Apartments, a motel, on Barbadoes Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 1,
-   "name": "City Centre Motel",
-   "what": "City Centre Motel, a motel, on Colombo Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 1,
-   "name": "Colombo In The City Motel",
-   "what": "Colombo In The City Motel, a motel, on Colombo Street",
-   "enter": true
-  },
-  {
-   "x": 28,
+   "x": 31,
    "y": 21,
-   "name": "Drifter Christchurch and 9 more",
-   "what": "a building with 10 businesses: Drifter Christchurch, Bánh Mì EM, Robbie's Sports Bar and Restaurant - Lichfield Courtyard and 7 more, on Lichfield Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 17,
-   "name": "Eco Villa",
-   "what": "Eco Villa, a backpackers, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 13,
-   "name": "Fable Christchurch",
-   "what": "Fable Christchurch, a hotel, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 7,
-   "name": "Fino",
-   "what": "Fino, a hotel, on Kilmore Street",
+   "name": "City Central Motel Apartments and 9 more",
+   "what": "a building with 10 businesses: City Central Motel Apartments, Pink Lady, Sal's and 7 more, on Barbadoes Street",
    "enter": true
   },
   {
@@ -2652,92 +2603,71 @@
    "enter": true
   },
   {
-   "x": 32,
-   "y": 9,
+   "x": 31,
+   "y": 5,
    "name": "Foley Towers",
-   "what": "Foley Towers, a backpackers, on Chester Street East",
+   "what": "Foley Towers, a backpackers, on Cambridge Terrace",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 11,
+   "x": 3,
+   "y": 21,
    "name": "Gym Block",
-   "what": "Gym Block, a gym, on Armagh Street",
+   "what": "Gym Block, a gym, on Riccarton Avenue",
    "enter": true
   },
   {
    "x": 4,
-   "y": 27,
+   "y": 28,
    "name": "Gym No. 1",
    "what": "Gym No. 1, a sports hall, on Saint Asaph Street",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 27,
-   "name": "High Performance Sport NZ and 1 more",
-   "what": "a building with 2 businesses: High Performance Sport NZ and Parakiore Fitness Centre, on Saint Asaph Street",
+   "x": 7,
+   "y": 30,
+   "name": "High Performance Sport NZ",
+   "what": "High Performance Sport NZ, a gym, on Antigua Street",
    "enter": true
   },
   {
    "x": 12,
    "y": 7,
-   "name": "Hotel Montreal and 1 more",
-   "what": "a building with 2 businesses: Hotel Montreal and Polo Bar & Restaurant, on Kilmore Street",
+   "name": "Hotel Montreal and 4 more",
+   "what": "a building with 5 businesses: Hotel Montreal, The George, 50 Bistro and 2 more, on Kilmore Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 19,
-   "name": "Les Mills Gym and 9 more",
-   "what": "a building with 10 businesses: Les Mills Gym, Get Flocked, Glassons and 7 more, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 34,
+   "x": 35,
    "y": 17,
-   "name": "Luxury Without Limits in CBD",
-   "what": "Luxury Without Limits in CBD, a backpackers, on Hereford Street",
+   "name": "Luxury Without Limits in CBD and 1 more",
+   "what": "a building with 2 businesses: Luxury Without Limits in CBD and The Great Opportunity Shop, on Hereford Street",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 30,
-   "name": "Parakiore Recreation and Sport Centre",
-   "what": "Parakiore Recreation and Sport Centre, a sports centre, on Antigua Street",
+   "x": 7,
+   "y": 31,
+   "name": "Parakiore Fitness Centre",
+   "what": "Parakiore Fitness Centre, a gym, on Antigua Street",
    "enter": true
   },
   {
    "x": 37,
-   "y": 9,
+   "y": 11,
    "name": "Pomeroy's on Kilmore",
-   "what": "Pomeroy's on Kilmore, a guest house, on Chester Street East",
+   "what": "Pomeroy's on Kilmore, a guest house, on Armagh Street",
    "enter": true
   },
   {
-   "x": 19,
-   "y": 7,
-   "name": "Quest on Kilmore",
-   "what": "Quest on Kilmore, a hotel, on Kilmore Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 27,
-   "name": "Quest on Manchester and 9 more",
-   "what": "a building with 10 businesses: Quest on Manchester, Celine's, Chic and 7 more, on Southwark Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 15,
-   "name": "Rydges Latimer",
-   "what": "Rydges Latimer, a hotel, on Worcester Street",
-   "enter": true
-  },
-  {
-   "x": 34,
+   "x": 27,
    "y": 30,
+   "name": "Quest on Manchester and 9 more",
+   "what": "a building with 10 businesses: Quest on Manchester, Black Betty, Estelle and 7 more, on Eaton Place",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 32,
    "name": "Seido Karate",
    "what": "Seido Karate, a sports centre, on Barbadoes Street",
    "enter": true
@@ -2750,31 +2680,17 @@
    "enter": true
   },
   {
-   "x": 30,
-   "y": 22,
-   "name": "Snap Fitness",
-   "what": "Snap Fitness, a gym, on Madras Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 27,
-   "name": "Southwark Apartments and 9 more",
-   "what": "a building with 10 businesses: Southwark Apartments, Black & White Coffee Cartel, Caribe Latin Kitchen and 7 more, on Southwark Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 7,
-   "name": "The George",
-   "what": "The George, a hotel, on Kilmore Street",
+   "x": 32,
+   "y": 23,
+   "name": "Snap Fitness and 9 more",
+   "what": "a building with 10 businesses: Snap Fitness, Sushi Soldier, The Monday Room and 7 more, on Tuam Street",
    "enter": true
   },
   {
    "x": 42,
    "y": 23,
-   "name": "The HIRT Lab and 1 more",
-   "what": "a building with 2 businesses: The HIRT Lab and Vynco Production, on Livingstone Street",
+   "name": "The HIRT Lab and 6 more",
+   "what": "a building with 7 businesses: The HIRT Lab, Cartridge World, Connect and 4 more, on Livingstone Street",
    "enter": true
   },
   {
@@ -2785,918 +2701,246 @@
    "enter": true
   },
   {
-   "x": 28,
-   "y": 3,
-   "name": "The Salisbury Hotel",
-   "what": "The Salisbury Hotel, a hotel, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 15,
-   "name": "Urban Rooms",
-   "what": "Urban Rooms, a holiday apartments, on Worcester Street",
-   "enter": true
-  },
-  {
    "x": 27,
-   "y": 15,
-   "name": "Urbanz Accommodation Christchurch and 9 more",
-   "what": "a building with 10 businesses: Urbanz Accommodation Christchurch, Junction Convenience, Sakimoto and 7 more, on Worcester Street",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 9,
-   "name": "50 Bistro",
-   "what": "50 Bistro, a restaurant, on Chester Street West",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 28,
-   "name": "A Rolling Stone and 7 more",
-   "what": "a building with 8 businesses: A Rolling Stone, Holey Moley, Mister Minit and 5 more, on The Greenway",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 23,
-   "name": "A'mano authentic pasta & cucina",
-   "what": "A'mano authentic pasta & cucina, a restaurant, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 29,
-   "name": "Ally & Sid",
-   "what": "Ally & Sid, a café, on Wilmer Street",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 29,
-   "name": "Antigua Street",
-   "what": "Antigua Street, a café, on Halkett Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 5,
-   "name": "Aroy Thai and 9 more",
-   "what": "a building with 10 businesses: Aroy Thai, Black & White Coffee Cartel, Christchurch Casino and 7 more, on Victoria Street",
+   "y": 3,
+   "name": "The Salisbury Hotel and 1 more",
+   "what": "a building with 2 businesses: The Salisbury Hotel and Briscoes, on Salisbury Street",
    "enter": true
   },
   {
    "x": 11,
-   "y": 21,
-   "name": "Atawhai Cafe and 1 more",
-   "what": "a building with 2 businesses: Atawhai Cafe and Westend Stories, on Cambridge Terrace",
+   "y": 29,
+   "name": "Antigua Street and 9 more",
+   "what": "a building with 10 businesses: Antigua Street, Honda, Serve Social and 7 more, on Halkett Street",
    "enter": true
   },
   {
-   "x": 38,
+   "x": 12,
+   "y": 5,
+   "name": "Aroy Thai and 1 more",
+   "what": "a building with 2 businesses: Aroy Thai and Smokeshack Victoria BBQ, on Peterborough Street",
+   "enter": true
+  },
+  {
+   "x": 37,
    "y": 17,
    "name": "Avenue Dairy",
    "what": "Avenue Dairy, a dairy, on Hereford Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 27,
-   "name": "BASE Woodfired Pizza and 9 more",
-   "what": "a building with 10 businesses: BASE Woodfired Pizza, BobaLab, Bohemian Bakery and 7 more, on Southwark Street",
+   "x": 12,
+   "y": 32,
+   "name": "BBQ Brazil and 9 more",
+   "what": "a building with 10 businesses: BBQ Brazil, Pagani, Phone Zone and 7 more, on St David Street",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 29,
-   "name": "BBQ Brazil and 6 more",
-   "what": "a building with 7 businesses: BBQ Brazil, Subway, Flawless Face & Beauty and 4 more, on Durham Street South",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 25,
-   "name": "Bacon Brothers and 6 more",
-   "what": "a building with 7 businesses: Bacon Brothers, The Monday Room, uncommon and 4 more, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 28,
-   "name": "Bar Yoku and 9 more",
-   "what": "a building with 10 businesses: Bar Yoku, Coffee Supreme, Salut Salut and 7 more, on Welles Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 29,
-   "name": "Barefoot Eatery",
-   "what": "Barefoot Eatery, a café, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 27,
-   "name": "Baretta Bar & Restaurant and 9 more",
-   "what": "a building with 10 businesses: Baretta Bar & Restaurant, Indo Tempeh, Pretty Good Pizza and 7 more, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 34,
+   "x": 35,
    "y": 11,
    "name": "Beat Street",
    "what": "Beat Street, a café, on Armagh Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 9,
-   "name": "Belle",
-   "what": "Belle, a café, on Cambridge Terrace",
-   "enter": true
-  },
-  {
-   "x": 23,
+   "x": 11,
    "y": 3,
-   "name": "BestStart Salisbury Street",
-   "what": "BestStart Salisbury Street, a kindergarten, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 19,
-   "name": "Better Burger and 9 more",
-   "what": "a building with 10 businesses: Better Burger, King of Snake, Ramen Ria and 7 more, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 30,
-   "name": "Black Betty and 3 more",
-   "what": "a building with 4 businesses: Black Betty, Native Thai Restaurant, Perry's Cafe and 1 more, on Allen Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 17,
-   "name": "Bloody Mary's",
-   "what": "Bloody Mary's, a bar, on Hereford Street",
+   "name": "Black & White Coffee Cartel and 4 more",
+   "what": "a building with 5 businesses: Black & White Coffee Cartel, Louis, Sister Kong and 2 more, on Salisbury Street",
    "enter": true
   },
   {
    "x": 42,
    "y": 19,
-   "name": "Bohemian Bakery",
-   "what": "Bohemian Bakery, a bakery, on Cashel Street",
+   "name": "Bohemian Bakery and 4 more",
+   "what": "a building with 5 businesses: Bohemian Bakery, Cashel Street Foodmarket, Cashel Street Takeways and 2 more, on Cashel Street",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 7,
+   "x": 19,
+   "y": 1,
    "name": "Bolina Indian Sweets and Restaurant",
-   "what": "Bolina Indian Sweets and Restaurant, a restaurant, on Cambridge Terrace",
+   "what": "Bolina Indian Sweets and Restaurant, a restaurant, on Gracefield Avenue",
    "enter": true
   },
   {
-   "x": 35,
-   "y": 6,
+   "x": 36,
+   "y": 11,
    "name": "Boteco",
-   "what": "Boteco, a café, on Nova Place",
-   "enter": true
-  },
-  {
-   "x": 37,
-   "y": 23,
-   "name": "Bunrunners and 7 more",
-   "what": "a building with 8 businesses: Bunrunners, Form, Radcliffe Electrical and 5 more, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 32,
-   "name": "Burger King",
-   "what": "Burger King, a takeaway shop, on Eaton Place",
-   "enter": true
-  },
-  {
-   "x": 41,
-   "y": 19,
-   "name": "Cashel Street Foodmarket and 2 more",
-   "what": "a building with 3 businesses: Cashel Street Foodmarket, Cashel Street Takeways and Kebab & Grill Corner Linwood, on Cashel Street",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 30,
-   "name": "City Cafe",
-   "what": "City Cafe, a restaurant, on Madras Street",
+   "what": "Boteco, a café, on Armagh Street",
    "enter": true
   },
   {
    "x": 38,
    "y": 21,
-   "name": "Coffee Embassy and 4 more",
-   "what": "a building with 5 businesses: Coffee Embassy, Cactus Outdoor, Omega Rental Cars Christchurch City Depot and 2 more, on Lichfield Street",
+   "name": "Bunrunners and 9 more",
+   "what": "a building with 10 businesses: Bunrunners, C4 Coffee Co, Cactus Outdoor and 7 more, on Lichfield Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 32,
+   "name": "Celine's and 2 more",
+   "what": "a building with 3 businesses: Celine's, Miles Kia and Miles Škoda, on Barbadoes Street",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 23,
+   "name": "Chichi Kitchen and 2 more",
+   "what": "a building with 3 businesses: Chichi Kitchen, The Mediterranean Food Company and Christchurch Community House, on Tuam Street",
    "enter": true
   },
   {
    "x": 36,
-   "y": 19,
-   "name": "Daddy's Dream Cafe and 2 more",
-   "what": "a building with 3 businesses: Daddy's Dream Cafe, Smokey T's and Nifty, on Cashel Street",
+   "y": 23,
+   "name": "Coffee Embassy and 6 more",
+   "what": "a building with 7 businesses: Coffee Embassy, Form, Radcliffe Electrical and 4 more, on Tuam Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 35,
    "y": 21,
-   "name": "Domino's and 2 more",
-   "what": "a building with 3 businesses: Domino's, Selvedge & Stitch and Sweaty Betty, on Madras Street",
+   "name": "Duck Island and 2 more",
+   "what": "a building with 3 businesses: Duck Island, My Kitchen and Auto City, on Lichfield Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 32,
-   "name": "Dubbba Deluxe",
-   "what": "Dubbba Deluxe, a restaurant, on Madras Street",
+   "x": 38,
+   "y": 28,
+   "name": "Galaxy Arcade and 5 more",
+   "what": "a building with 6 businesses: Galaxy Arcade, Mike Phillips Watercraft, Party Warehouse and 3 more, on Ferry Road",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 27,
-   "name": "Empire Coffee and 6 more",
-   "what": "a building with 7 businesses: Empire Coffee, The Dounut Dispensary, The Mediterranean Food Co and 4 more, on Walker Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 27,
-   "name": "Flash Browns",
-   "what": "Flash Browns, a takeaway shop, on Walker Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 22,
-   "name": "Galaxy Arcade",
-   "what": "Galaxy Arcade, a bar, on Barbadoes Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 25,
-   "name": "Good Habit",
-   "what": "Good Habit, a café, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 29,
-   "name": "Grizzly",
-   "what": "Grizzly, a bakery, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 17,
-   "name": "Gumption and 9 more",
-   "what": "a building with 10 businesses: Gumption, Mexico, O.G.B Bar & Cafe and 7 more, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 5,
-   "name": "Himalayas",
-   "what": "Himalayas, a restaurant, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 25,
-   "name": "Hokitika Sandwich Company",
-   "what": "Hokitika Sandwich Company, a takeaway shop, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 32,
-   "name": "Japanz Bakery and 1 more",
-   "what": "a building with 2 businesses: Japanz Bakery and The Christmas Collective, on Bath Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 11,
-   "name": "Kindercare Christchurch Central",
-   "what": "Kindercare Christchurch Central, a kindergarten, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 9,
-   "name": "Koji",
-   "what": "Koji, a restaurant, on Chester Street West",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 9,
-   "name": "Laneway Espresso",
-   "what": "Laneway Espresso, a café, on Chester Street West",
-   "enter": true
-  },
-  {
-   "x": 41,
+   "x": 42,
    "y": 9,
    "name": "Little Poms",
    "what": "Little Poms, a café, on Elm Grove",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 31,
-   "name": "Little Saigon Vietnamese Restaurant",
-   "what": "Little Saigon Vietnamese Restaurant, a restaurant, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 32,
-   "name": "Lone Star",
-   "what": "Lone Star, a restaurant, on Manchester Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 3,
-   "name": "Louis and 2 more",
-   "what": "a building with 3 businesses: Louis, Sister Kong and Spagalimis, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 30,
-   "name": "Madras Market",
-   "what": "Madras Market, a food court, on Eaton Place",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 29,
-   "name": "Makan and 1 more",
-   "what": "a building with 2 businesses: Makan and BBQ & More, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 14,
+   "x": 42,
    "y": 7,
-   "name": "Midori Japanese Restaurant and 4 more",
-   "what": "a building with 5 businesses: Midori Japanese Restaurant, Three Cows, Silk Clinical Aesthetics and 2 more, on Kilmore Street",
+   "name": "Pomeroy's and 1 more",
+   "what": "a building with 2 businesses: Pomeroy's and Scott Base Motors, on Avonside Drive",
    "enter": true
   },
   {
-   "x": 30,
-   "y": 20,
-   "name": "Mobil Mart",
-   "what": "Mobil Mart, a dairy, on Madras Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 30,
-   "name": "Mr Charcoal CHCH and 1 more",
-   "what": "a building with 2 businesses: Mr Charcoal CHCH and LDV, on Eaton Place",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 5,
-   "name": "Mr Sushi and 1 more",
-   "what": "a building with 2 businesses: Mr Sushi and Smokeshack Victoria BBQ, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 21,
-   "name": "My Kitchen",
-   "what": "My Kitchen, a restaurant, on Lichfield Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 5,
-   "name": "One shop Convenience",
-   "what": "One shop Convenience, a dairy, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 14,
+   "x": 42,
    "y": 27,
-   "name": "Pedro's Kitchen and 2 more",
-   "what": "a building with 3 businesses: Pedro's Kitchen, CMG Motors and Action Bicycle Club, on Walker Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 5,
-   "name": "Pescatore",
-   "what": "Pescatore, a restaurant, on Peterborough Street",
+   "name": "Purple Weka and 4 more",
+   "what": "a building with 5 businesses: Purple Weka, NZ Safety Blackwoods, Roses Carpets and 2 more, on Leeds Street",
    "enter": true
   },
   {
    "x": 36,
-   "y": 25,
-   "name": "Pizza Trap",
-   "what": "Pizza Trap, a restaurant, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 11,
-   "name": "Pomeroy's",
-   "what": "Pomeroy's, a pub, on Armagh Street",
+   "y": 31,
+   "name": "Seoul Jib",
+   "what": "Seoul Jib, a restaurant, on Ferry Road",
    "enter": true
   },
   {
    "x": 10,
-   "y": 3,
-   "name": "Posh Porridge",
-   "what": "Posh Porridge, a café, on Salisbury Street",
+   "y": 32,
+   "name": "Subway and 2 more",
+   "what": "a building with 3 businesses: Subway, Turners and Wheeler Motor Company, on Antigua Street",
    "enter": true
   },
   {
-   "x": 41,
-   "y": 27,
-   "name": "Purple Weka and 1 more",
-   "what": "a building with 2 businesses: Purple Weka and Wattyl, on Leeds Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 5,
-   "name": "Rangoon Ruby",
-   "what": "Rangoon Ruby, a restaurant, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 9,
-   "name": "Sampan House and 4 more",
-   "what": "a building with 5 businesses: Sampan House, Avis, Budget and 2 more, on Cambridge Terrace",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 19,
-   "name": "Subway",
-   "what": "Subway, a takeaway shop, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 13,
-   "name": "Table at Monks",
-   "what": "Table at Monks, a restaurant, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 36,
-   "y": 27,
-   "name": "The Darkroom and 2 more",
-   "what": "a building with 3 businesses: The Darkroom, Galaxy Records and The Listening Post, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 3,
-   "name": "The Hoi Polloi Bar & Bistro",
-   "what": "The Hoi Polloi Bar & Bistro, a restaurant, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 27,
-   "name": "The Lotus Heart and 1 more",
-   "what": "a building with 2 businesses: The Lotus Heart and A1 Automotive Cooling, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 23,
-   "name": "The Mediterranean Food Company and 1 more",
-   "what": "a building with 2 businesses: The Mediterranean Food Company and Christchurch Community House, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 28,
+   "x": 37,
+   "y": 31,
    "name": "The Pantry",
    "what": "The Pantry, a takeaway shop, on Ferry Road",
    "enter": true
   },
   {
-   "x": 31,
-   "y": 23,
-   "name": "Thonglor Thai Restaurant",
-   "what": "Thonglor Thai Restaurant, a restaurant, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 35,
+   "x": 36,
    "y": 17,
    "name": "Thrive Community Cafe",
    "what": "Thrive Community Cafe, a café, on Hereford Street",
    "enter": true
   },
   {
-   "x": 32,
-   "y": 23,
-   "name": "Toastie Lords",
-   "what": "Toastie Lords, a takeaway shop, on Tuam Street",
+   "x": 7,
+   "y": 32,
+   "name": "CMG Motors",
+   "what": "CMG Motors, a car yard, on Antigua Street",
    "enter": true
   },
   {
-   "x": 31,
-   "y": 29,
-   "name": "Unknown Chapter",
-   "what": "Unknown Chapter, a café, on Williams Street",
-   "enter": true
-  },
-  {
-   "x": 42,
-   "y": 22,
-   "name": "q",
-   "what": "q, a kindergarten, on Essex Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 23,
-   "name": "Arcadia Retro Arcade & Pinball Emporia",
-   "what": "Arcadia Retro Arcade & Pinball Emporia, a games arcade, on Tuam Street",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 27,
-   "name": "Archibalds Audi",
-   "what": "Archibalds Audi, a car yard, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 27,
-   "name": "Archibalds Jaguar & Land Rover",
-   "what": "Archibalds Jaguar & Land Rover, a car yard, on Acton Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 3,
-   "name": "Briscoes",
-   "what": "Briscoes, a homeware shop, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 41,
-   "y": 22,
-   "name": "C4 Coffee Co and 4 more",
-   "what": "a building with 5 businesses: C4 Coffee Co, Cartridge World, Connect and 2 more, on Livingstone Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 29,
-   "name": "EM Euromarque",
-   "what": "EM Euromarque, a car yard, on Acton Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 27,
-   "name": "Euromarque CMG Motors and 3 more",
-   "what": "a building with 4 businesses: Euromarque CMG Motors, Honda, Lexus of Christchurch and 1 more, on Acton Street",
-   "enter": true
-  },
-  {
-   "x": 38,
+   "x": 37,
    "y": 15,
-   "name": "Figlo Laundromat",
-   "what": "Figlo Laundromat, a laundromat, on Worcester Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 7,
-   "name": "Golden Blade Barbers",
-   "what": "Golden Blade Barbers, a hairdresser, on Kilmore Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 25,
-   "name": "Henry's",
-   "what": "Henry's, a bottle store, on Saint Asaph Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 31,
-   "name": "HireKING and 1 more",
-   "what": "a building with 2 businesses: HireKING and Repco, on Fitzgerald Avenue",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 11,
-   "name": "Jatt Cuts",
-   "what": "Jatt Cuts, a hairdresser, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 27,
-   "name": "KBL and 2 more",
-   "what": "a building with 3 businesses: KBL, NZ Safety Blackwoods and Redpaths, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 5,
-   "name": "Knit World",
-   "what": "Knit World, a wool shop, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 2,
-   "y": 32,
-   "name": "MIG Cars",
-   "what": "MIG Cars, a car yard, on Selwyn Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 5,
-   "name": "Mainland Uniforms",
-   "what": "Mainland Uniforms, a clothing shop, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 31,
-   "name": "Marcio's Hairdresser",
-   "what": "Marcio's Hairdresser, a hairdresser, on Antigua Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 32,
-   "name": "Mediterranean Tast",
-   "what": "Mediterranean Tast, a shop, on Bath Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 28,
-   "name": "Mike Phillips Watercraft",
-   "what": "Mike Phillips Watercraft, a jetski shop, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 28,
-   "name": "Miles Continental Volkswagen",
-   "what": "Miles Continental Volkswagen, a car yard, on Acton Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 32,
-   "name": "Miles Kia and 1 more",
-   "what": "a building with 2 businesses: Miles Kia and Miles Škoda, on Eaton Place",
-   "enter": true
-  },
-  {
-   "x": 42,
-   "y": 27,
-   "name": "NZ Safety Blackwoods and 1 more",
-   "what": "a building with 2 businesses: NZ Safety Blackwoods and Roses Carpets, on Leeds Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 29,
-   "name": "PB Tech",
-   "what": "PB Tech, a computer shop, on Wilmer Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 30,
-   "name": "Party Warehouse",
-   "what": "Party Warehouse, a party shop, on Ferry Road",
+   "name": "Figlo Laundromat and 1 more",
+   "what": "a building with 2 businesses: Figlo Laundromat and e-motors, on Worcester Street",
    "enter": true
   },
   {
    "x": 36,
-   "y": 23,
-   "name": "Photo Warehouse and 2 more",
-   "what": "a building with 3 businesses: Photo Warehouse, Motor Works and Tony's Tyre Service, on Tuam Street",
+   "y": 13,
+   "name": "Golden Blade Barbers",
+   "what": "Golden Blade Barbers, a hairdresser, on Gloucester Street",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 2,
-   "name": "Pinot & Picasso",
-   "what": "Pinot & Picasso, a craft shop, on Dorset Street",
+   "x": 31,
+   "y": 3,
+   "name": "Jatt Cuts",
+   "what": "Jatt Cuts, a hairdresser, on Salisbury Street",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 31,
-   "name": "SV Speciality Vehicles",
-   "what": "SV Speciality Vehicles, a car yard, on Wilmer Street",
+   "x": 3,
+   "y": 32,
+   "name": "MIG Cars",
+   "what": "MIG Cars, a car yard, on Waller Terrace",
    "enter": true
   },
   {
-   "x": 41,
-   "y": 7,
-   "name": "Scott Base Motors",
-   "what": "Scott Base Motors, a car yard, on Avonside Drive",
+   "x": 30,
+   "y": 1,
+   "name": "Southern Hospitality",
+   "what": "Southern Hospitality, a kitchen shop, on Ely Street",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 29,
-   "name": "St John Shop",
-   "what": "St John Shop, an op shop, on Wilmer Street",
-   "enter": true
-  },
-  {
-   "x": 37,
-   "y": 28,
-   "name": "Telfers Christchurch and 1 more",
-   "what": "a building with 2 businesses: Telfers Christchurch and The Pawnshop, on Ferry Road",
-   "enter": true
-  },
-  {
-   "x": 37,
+   "x": 42,
    "y": 11,
    "name": "The Dog Groomer",
    "what": "The Dog Groomer, a pet grooming shop, on Armagh Street",
    "enter": true
   },
   {
-   "x": 36,
-   "y": 17,
-   "name": "The Great Opportunity Shop",
-   "what": "The Great Opportunity Shop, an op shop, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 13,
-   "name": "Trinity Glass and 1 more",
-   "what": "a building with 2 businesses: Trinity Glass and McGirr Motors, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 32,
-   "name": "Turners",
-   "what": "Turners, a car yard, on St David Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 31,
-   "name": "Vinnies",
-   "what": "Vinnies, an op shop, on Dundas Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 32,
-   "name": "Wheeler Motor Company",
-   "what": "Wheeler Motor Company, a car yard, on St David Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 5,
-   "name": "Whiskey Galore",
-   "what": "Whiskey Galore, a bottle store, on Peterborough Street",
-   "enter": true
-  },
-  {
-   "x": 41,
-   "y": 17,
-   "name": "A1 Auto 4 Services",
-   "what": "A1 Auto 4 Services, a car repair workshop, on Hereford Street",
-   "enter": true
-  },
-  {
-   "x": 2,
-   "y": 21,
-   "name": "Albert Edward Oak",
-   "what": "Albert Edward Oak, a visitor centre, on Riccarton Avenue",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 9,
-   "name": "Apex",
-   "what": "Apex, a car rental office, on Cambridge Terrace",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 13,
-   "name": "Armagh Automotive",
-   "what": "Armagh Automotive, a car repair workshop, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 21,
-   "name": "Auto City",
-   "what": "Auto City, a tyre shop, on Lichfield Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 29,
-   "name": "CMG Motorcycles",
-   "what": "CMG Motorcycles, a motorbike shop, on Halkett Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 11,
-   "name": "Heritage Psychology",
-   "what": "Heritage Psychology, a counselling service, on Armagh Street",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 32,
-   "name": "Mag & Turbo",
-   "what": "Mag & Turbo, a tyre shop, on Fitzgerald Avenue",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 3,
-   "name": "Marryville Village Retirement Village",
-   "what": "Marryville Village Retirement Village, a community service, on Salisbury Street",
-   "enter": true
-  },
-  {
-   "x": 36,
-   "y": 21,
-   "name": "Mellow Studio",
-   "what": "Mellow Studio, a studio, on Lichfield Street",
-   "enter": true
-  },
-  {
-   "x": 3,
-   "y": 21,
-   "name": "New Zealand World Peace Bell",
-   "what": "New Zealand World Peace Bell, a visitor centre, on Riccarton Avenue",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 13,
-   "name": "Sēmisi Fetokai Potauaine",
-   "what": "Sēmisi Fetokai Potauaine, a visitor centre, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 4,
-   "y": 21,
-   "name": "World Peace Bell Association",
-   "what": "World Peace Bell Association, a visitor centre, on Riccarton Avenue",
-   "enter": true
-  },
-  {
    "x": 37,
+   "y": 13,
+   "name": "Trinity Glass",
+   "what": "Trinity Glass, a craft shop, on Gloucester Street",
+   "enter": true
+  },
+  {
+   "x": 36,
    "y": 15,
-   "name": "e-motors",
-   "what": "e-motors, a car repair workshop, on Worcester Street",
+   "name": "A1 Auto 4 Services",
+   "what": "A1 Auto 4 Services, a car repair workshop, on Worcester Street",
+   "enter": true
+  },
+  {
+   "x": 42,
+   "y": 13,
+   "name": "McGirr Motors",
+   "what": "McGirr Motors, a car repair workshop, on Gloucester Street",
    "enter": true
   }
  ],
  "doors": [
   {
-   "x": 22,
-   "y": 13,
+   "x": 20,
+   "y": 14,
    "to": "gym",
    "name": "the Champion Arena, Armagh Street"
   },
   {
-   "x": 22,
+   "x": 23,
    "y": 15,
    "to": "clinic",
    "name": "the Joyomon Clinic, Colombo Street"
@@ -3708,48 +2952,252 @@
    "name": "the dairy, Manchester Street"
   },
   {
-   "x": 23,
+   "x": 24,
    "y": 19,
    "to": "cafe",
    "name": "the café, Cashel Street"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 21,
+   "text": "The end of Riccarton Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 32,
+   "text": "The end of Selwyn Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "text": "The end of Park Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "text": "The end of Armagh Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 32,
+   "text": "The end of Antigua Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 28,
+   "text": "The end of Acton Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 32,
+   "text": "The end of St David Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 32,
+   "text": "The end of Montreal Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 32,
+   "text": "The end of Durham Street South, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "text": "The end of Chester Street West, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "text": "The end of Colombo Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 32,
+   "text": "The end of Colombo Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 1,
+   "text": "The end of Manchester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 32,
+   "text": "The end of Manchester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 31,
+   "text": "The end of Eaton Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 1,
+   "text": "The end of Madras Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 32,
+   "text": "The end of Madras Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 33,
+   "y": 32,
+   "text": "The end of Barbadoes Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 4,
+   "text": "The end of Bangor Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 1,
+   "text": "The end of Alexandra Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 3,
+   "text": "The end of Heywood Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 5,
+   "text": "The end of Harvey Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "text": "The end of Avonside Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 10,
+   "text": "The end of Elm Grove, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 12,
+   "text": "The end of Armagh Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 14,
+   "text": "The end of Gloucester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 16,
+   "text": "The end of Worcester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 18,
+   "text": "The end of Hereford Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 31,
+   "text": "The end of Ferry Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhh\"\",\"rrrrrhrrrrrhhhrhhhrhhhrh\"rrrrrrrrrrrh",
-  "hh\"\",\"\",rhhrrrrrrrrrhrhhhrrrrrrrrrrhh,rrrhhh",
-  "h\"\",\"\",\"rrhhrrhrrrhrhrhhhrhhhrhhrrrr,\"\"rrrrh",
+  "hhh\"\",\"rrrrrhrrrrrkhprphprphprh\"rrrrrrrrrrrh",
+  "hh\"\",\"\",rkprrrrrrrrrhrphkrrrrrrrrrrph,rrrphh",
+  "h\"\",\"\",\"rrkhrrhrrrhrprpphrphprphrrrr,\"\"rrrrh",
   "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrrrrrrrrrhr,\"rrhh",
-  "h,\"\",\"\",\"rrhhrrhhrhhhrhhhrhhhrhhrrrrrr\"\"rrrh",
-  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrhhr\",rrhh",
-  "h\",\"\",\"\",rrhhrhrrrhhhrhh\"rhhhrrrrrrrhrrrrhhh",
+  "h,\"\",\"\",\"rrphrrkhrphprphprphprphrrrrrr\"\"rrrh",
+  "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrppr\",rrph",
+  "h\",\"\",\"\",rrphrhrrrphprkh\"rphprrrrrrrhrrrrphh",
   "h,\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"\",\"\",\"\"rhhr\"rhhr,hhrrhhrhrrrrhhrhhrhhrrhhh",
+  "h\"\",\"\",\"\"rkhr\"rphr,hprrphrhrrrrkhrphrkhrrphh",
   "h\",\"\",\"\",rrrr\"rrrrr\",rrrrrrr\"rrrrrrrrrrrrrrh",
-  "h,\"\",\"\",\"rhhr,rhhrh,Yrrrrr\"\"hrhhhrhhhhhrrrhh",
+  "h,\"\",\"\",\"rphr,rphrh,Yrrrrr\"\"hrphprphhhprrrhh",
   "h\"\",\"\",\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\",\"\",rhhhrhYhrrrhrDhrr,hhrhhhrhhhhhrrhhh",
-  "h,\"\",\"\",\"rrrrrrrrrrh1rrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"\",\"\",\"\"rhhhrYhrrrYrrDhrrrhr\"rhhrhhhhhrrhhh",
+  "h\",\"\",\"\",rphkrkYkrrrprp1rr,hkrkhprphhhprrphh",
+  "h,\"\",\"\",\"rrrrrrrrrrkDrrrrrrrrrrrrrrrrrrrrrrh",
+  "h\"\",\"\",\"\"rphprpYrrrYrrkDrrrhr\"rphrphhhprrphh",
   "h\",\"\",\"\",rrrrrrrrrrrrrrrrrrrr,rrrrrrrrrrrrrh",
-  "h,\"\",\"\",\"rhhhrh2rr3rrrrhDrrhr\"rhhrhhhhhrrhhh",
+  "h,\"\",\"\",\"rphprp2rr3rrrrkDrrhr\"rphrphhhprrphh",
   "h\"\",\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\",\"\",rhhhrh\"rrhrrrrDhrrhhrYhhrhhhhhrrhhh",
-  "hY\"\"hhh,\"rrrrrrrrrrrrrrrrrrrrrhhhrrrrrrrrrrh",
-  "hrhhhhhhhrrhhrYrrrrrrrYrrrrhhrhhhrhhhrhrrrrh",
-  "hrrrrhYhhYrrrrrrrrrrrrrrrrrrrrhhhrrrrrrrrhhh",
-  "h,\"\"rrrrrrrrrrrrhrhYhrYhhrrrrrhhhrhhhhrrrrhh",
+  "h\",\"\",\"\",rphprh\"rrhrrrrkDrrphrkpprphhhprrphh",
+  "h,Y\"hhh,\"rrrrrrrrrrrrrrrrrrrrrkYkrrrrrrrrrrh",
+  "hrphphYhprrphrYrrrrrrrYrrrrkhrphprphprhrrrrh",
+  "hrrrrppkhYrrrrrrrrrrrrrrrrrrrrkhkrrrrrrrrkph",
+  "h,\"\"rrrrrrrrrrrrhrkYprpYkrrrrrkphrphhkrrrrhh",
   "h\"\",\"\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\",\"\"rrhYrhrrrrrrrrrrrrrrrrrrrhhhrhYhhrrrrrh",
+  "h\",\"\"rrkYrhrrrrrrrrrrrrrrrrrrrphprpYhprrrrrh",
   "h,\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrh",
-  "h\"rrhr,\"hrhhhrhhhrhhrrrrrrhhhrhrrrhhhrrrrhhh",
-  "hrrhhr\"hhrhrrrrrrrhhhrhhhrrrrrhhrrrrrhhrrrrh",
-  "hrrhhr\"hhrhhhrhhhrhhhrhhhrrrrrYhrrhhrrrrrrrh",
-  "hrrrhr,hhrrrhrrrrrhhYrrrrrhhhrhhhrhhhhhrrrrh",
-  "hrhrrrhhhrhrrrhhhrrrrrhhhrrrhrhhhrhhhhhrrhrh",
-  "hrhhrrhhhrhrhrhhhrhhhrhhhrhhhrhhhrhhhhhrrhhh",
+  "h\"rrkr,\"prphprkhprkkrrrrrrkhkrprrrkhprrrrphh",
+  "hrrphr\"hprhrrrrrrrkhprppkrrrrrkprrrrrphrrrrh",
+  "hrrphr\"hprphprphprphprphkrrrrrkYrrpprrrrrrrh",
+  "hrrrpr,hkrrrhrrrrrkpYrrrrrkhprphprphppkrrrrh",
+  "hrprrrphprprrrkpkrrrrrkpkrrrhrphprphhhprrprh",
+  "hrphrrphprhrhrphprphprphprkhprphprphhhprrphh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
@@ -3766,13 +3214,13 @@
    "what": "Tūranga, the central library on Cathedral Square, on Colombo Street"
   },
   {
-   "x": 14,
+   "x": 15,
    "y": 15,
    "name": "Christchurch Art Gallery",
    "what": "Christchurch Art Gallery Te Puna o Waiwhetū, on Worcester Boulevard"
   },
   {
-   "x": 1,
+   "x": 2,
    "y": 20,
    "name": "Christchurch Botanic Gardens",
    "what": "the Christchurch Botanic Gardens, beside Hagley Park, on Riccarton Avenue"
@@ -3790,8 +3238,8 @@
    "what": "the Antigua Boat Sheds, where you can hire a punt or canoe on the Avon River, Ōtākaro, on Cambridge Terrace"
   },
   {
-   "x": 30,
-   "y": 19,
+   "x": 31,
+   "y": 20,
    "name": "the Cardboard Cathedral",
    "what": "the Cardboard Cathedral, by Latimer Square, on Hereford Street"
   },
@@ -3802,7 +3250,7 @@
    "what": "Bombay Bazaar, a supermarket, on Tuam Street"
   },
   {
-   "x": 22,
+   "x": 23,
    "y": 23,
    "name": "FreshChoice",
    "what": "FreshChoice, a supermarket, on Lichfield Street"
@@ -3820,20 +3268,20 @@
    "what": "South City Shopping Centre, a shopping centre, on Colombo Street"
   },
   {
-   "x": 30,
+   "x": 31,
    "y": 29,
    "name": "ARA Library",
-   "what": "ARA Library, a library, on Madras Street"
+   "what": "ARA Library, a library, on Williams Street"
   },
   {
    "x": 15,
    "y": 13,
    "name": "Canterbury Museum Pop-Up",
-   "what": "Canterbury Museum Pop-Up, a museum, on Gloucester Street"
+   "what": "Canterbury Museum Pop-Up, a museum, on Cambridge Terrace"
   },
   {
    "x": 6,
-   "y": 22,
+   "y": 21,
    "name": "Christchurch Hospital",
    "what": "Christchurch Hospital, a hospital, on Riccarton Avenue"
   },
@@ -3913,5 +3361,209 @@
    "walk": true
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 21,
+   "text": "The end of Riccarton Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 32,
+   "text": "The end of Selwyn Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "text": "The end of Park Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "text": "The end of Armagh Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 32,
+   "text": "The end of Antigua Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 28,
+   "text": "The end of Acton Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 32,
+   "text": "The end of St David Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 32,
+   "text": "The end of Montreal Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 32,
+   "text": "The end of Durham Street South, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "text": "The end of Chester Street West, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "text": "The end of Colombo Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 32,
+   "text": "The end of Colombo Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 1,
+   "text": "The end of Manchester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 32,
+   "text": "The end of Manchester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 31,
+   "text": "The end of Eaton Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 1,
+   "text": "The end of Madras Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 32,
+   "text": "The end of Madras Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 33,
+   "y": 32,
+   "text": "The end of Barbadoes Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 4,
+   "text": "The end of Bangor Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 1,
+   "text": "The end of Alexandra Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 3,
+   "text": "The end of Heywood Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 5,
+   "text": "The end of Harvey Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "text": "The end of Avonside Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 10,
+   "text": "The end of Elm Grove, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 12,
+   "text": "The end of Armagh Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 14,
+   "text": "The end of Gloucester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 16,
+   "text": "The end of Worcester Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 18,
+   "text": "The end of Hereford Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 31,
+   "text": "The end of Ferry Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }

@@ -389,7 +389,7 @@ def write_streets():
         out.append(f'        let doors: [StreetDoor] = [' + ', '.join(f'StreetDoor({d["x"]}, {d["y"]}, {q(d["to"])}, {q(d["name"])})' for d in o['doors']) + ']')
         out.append(f'        let notes: [StreetNote] = [' + ', '.join(f'StreetNote({n["x"]}, {n["y"]}, {q(n["text"])}, {q(n["sound"])}, {q(n["haptic"])})' for n in o['notes']) + ']')
         out.append(f'        return StreetTown(id: {q(tid)}, name: {q(o["name"])}, metres: {o["metresPerSquare"]},')
-        out.append('            streets: [' + ', '.join(q(n) for n in o['streets']) + '],')
+        out.append('            streets: [' + ', '.join(q(n) for n in o['streets']) + '], roadKinds: [' + ', '.join(q(n) for n in o.get('roadKinds', [])) + '],')
         out.append('            streetRows: streetRows, corners: corners, places: places, doors: doors, notes: notes)')
         out.append('    }')
     out.append('    static let towns: [String: StreetTown] = {')

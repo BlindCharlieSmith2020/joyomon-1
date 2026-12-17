@@ -217,7 +217,8 @@ def sylvia_park():
         wt = []
         for j, u in enumerate(lst):
             uid = f"{wid}_{j + 1}"
-            maps.append(unit_interior(uid, u, tid, dict(to=wid, index=j, name="the door back to the wing"), "Sylvia Park"))
+            maps.append(unit_interior(uid, u, tid, dict(to=wid, index=j, name="the door back to the wing"), "Sylvia Park",
+                                      entry_turns=3 if j % 2 == 0 else 1))
             wt.append(dict(to=uid, index=0, name=wl[j]))
         finish_arcade(wm, wt, dict(to=hub, index=k, name="the way back to the main concourse"))
         maps.append(wm)
