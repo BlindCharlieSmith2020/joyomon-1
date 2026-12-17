@@ -31,6 +31,11 @@ final class Haptics {
         leftEngine?.stop(); rightEngine?.stop(); bothEngine?.stop()
         leftEngine = nil; rightEngine = nil; bothEngine = nil
         controller = c
+        if let c {
+            c.playerIndex = .index1
+            let col = TriggerProfile.light(nil)
+            c.light?.color = GCColor(red: Float(col.red), green: Float(col.green), blue: Float(col.blue))
+        }
         guard let h = c?.haptics else { return }
         let locs = h.supportedLocalities
         if locs.contains(.leftHandle) && locs.contains(.rightHandle) {
@@ -63,7 +68,7 @@ final class Haptics {
             guard v > 0.01 else { return nil }
             return CHHapticEvent(eventType: .hapticContinuous,
                                  parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: Float(min(1, v))),
-                                              CHHapticEventParameter(parameterID: .hapticSharpness, value: sharp)],
+                                              CHHapticEventParameter(parameterID: .hapticSharpness, value: Float(s.sharp ?? Double(sharp)))],
                                  relativeTime: Double(s.t) / 1000, duration: max(0.01, Double(s.d) / 1000))
         }
     }
@@ -72,7 +77,7 @@ final class Haptics {
         steps.compactMap { s in
             let v = max(s.lo, s.hi)
             guard v > 0.01 else { return nil }
-            let sh = Float(s.hi / max(0.0001, s.lo + s.hi))
+            let sh = Float(s.sharp ?? (s.hi / max(0.0001, s.lo + s.hi)))
             return CHHapticEvent(eventType: .hapticContinuous,
                                  parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: Float(min(1, v))),
                                               CHHapticEventParameter(parameterID: .hapticSharpness, value: sh)],
@@ -116,6 +121,10 @@ final class Haptics {
     }
 
     func trigger(_ kind: String?) {
+        if let controller {
+            let col = TriggerProfile.light(triggersEnabled ? kind : nil)
+            controller.light?.color = GCColor(red: Float(col.red), green: Float(col.green), blue: Float(col.blue))
+        }
         guard let ds = controller?.extendedGamepad as? GCDualSenseGamepad else { return }
         let (l, r) = TriggerProfile.profile(triggersEnabled ? kind : nil, strength: 0.75)
         set(ds.leftTrigger, l)
@@ -126,7 +135,13 @@ final class Haptics {
         switch m {
         case .off: t.setModeOff()
         case .resistance(let s): t.setModeFeedbackWithStartPosition(0.1, resistiveStrength: Float(min(1, s)))
-        case .vibration(let a): t.setModeVibrationWithStartPosition(0.1, amplitude: Float(min(1, a)), frequency: 0.2)
+        case .weapon(let start, let end, let s):
+            t.setModeWeaponWithStartPosition(Float(start), endPosition: Float(end), resistiveStrength: Float(min(1, s)))
+        case .slope(let start, let end, let from, let to):
+            t.setModeSlopeFeedbackWithStartPosition(Float(start), endPosition: Float(end),
+                                                    startStrength: Float(min(1, from)), endStrength: Float(min(1, to)))
+        case .vibration(let a, let f):
+            t.setModeVibrationWithStartPosition(0.1, amplitude: Float(min(1, a)), frequency: Float(min(1, f)))
         }
     }
 }
