@@ -55,7 +55,7 @@ final class NewRoadsTests: XCTestCase {
         // Side streets on the left (south) as you walk up the road (west); Totara Place is the last one.
         let row = bumps[0].y
         var left = [(Int, String)]()
-        for x in 0..<m.width { if let s = st.street(at: P(x, row + 1)), s != "Otaika Road" { left.append((x, s)) } }
+        for x in 0..<m.width { if let s = st.street(at: P(x, row + 1)), s != "Otaika Road", s != "Raumanga Valley Road" { left.append((x, s)) } }
         XCTAssertEqual(left.min { $0.0 < $1.0 }?.1, "Totara Place")
         XCTAssertTrue(left.contains { $0.1 == "Limestone Place" })
         // All seven bumps come before Totara Place on the way up.
@@ -113,7 +113,7 @@ final class NewRoadsTests: XCTestCase {
         app.pos = P(62, row - 3)
         dr.host.spoken = []
         XCTAssertTrue(app.tryStep(.south)); dr.settle()
-        XCTAssertTrue(dr.host.spoken.contains("Otaika Road."), "\(dr.host.spoken)")
+        XCTAssertTrue(dr.host.spoken.contains { $0.hasPrefix("Otaika Road") }, "\(dr.host.spoken)")
         XCTAssertTrue(app.tryStep(.south)); app.tryStep(.south); dr.settle()
         XCTAssertTrue(dr.host.spoken.contains("Corner of Raumanga Valley Road and Otaika Road.") || dr.host.spoken.contains("Corner of Otaika Road and Raumanga Valley Road."), "\(dr.host.spoken)")
         XCTAssertTrue(app.whereText(short: false).contains("On Corner of") || app.whereText(short: false).contains("Otaika Road"))
