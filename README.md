@@ -73,7 +73,7 @@ Every built-in sound and music track (310 files, same names and formats) is now 
   and has unit tests, including a test that plays the whole story through the real screens.
 - `App/`: the iOS layer. It handles VoiceOver and speech, the audio engine, the custom Sounds folder,
   DualSense and iPhone haptics, the keyboard, the controller, the touch surface and the text field for nicknames.
-- `Resources/Sounds/`: built-in sounds. Effects are WAV; music and ambience are M4A.
+- `Resources/Sounds/`: built-in sounds in category folders (music, ambience, calls, footsteps, battle, ui-and-world, life-and-home, attractions, ipad); filenames unchanged. Effects are WAV; music and ambience are M4A.
 - `tools/`: map checker and generator (`maps.py`), sound and music synthesis (`synth.py`, `music.py`,
   `gen_sounds.py`).
 - `.github/workflows/ci.yml`: core tests plus an unsigned IPA built on macOS (sideload it with Sideloadly or
@@ -89,5 +89,14 @@ Every built-in sound and music track (310 files, same names and formats) is now 
 ## Custom sounds
 
 In the Files app, open On My iPad (or iPhone) > Joyomon > Sounds. `Sound list.txt` names every sound and
-music track. A file with the same name, in any common format, replaces the built-in one, and a subfolder is a
-sound pack. Use Settings > Export default sounds, Reload sounds and Preview sounds.
+music track, grouped by category folder (music/overworld, music/battle, music/jingles, ambience, calls,
+footsteps, battle, ui-and-world, life-and-home, attractions, ipad). A file with the same name, in any
+common format, replaces the built-in one, whether it sits in the Sounds folder or a category folder, and
+any other subfolder is a sound pack. Use Settings > Export default sounds (which recreates the category
+folders), Reload sounds and Preview sounds.
+
+MIDI music: put your own SF2 soundfont as `soundfont.sf2` and MIDI files named like the music tracks
+(for example `mus_battle_wild.mid`) in Sounds/music/midi. A MIDI track replaces that music track and
+plays through your soundfont, crossfading between overworld and battle and ducking under speech; tracks
+without a MIDI file keep their built-in music, and with no soundfont the built-in music is used. Nothing
+is bundled: the soundfont and MIDI files are yours, imported through Files.

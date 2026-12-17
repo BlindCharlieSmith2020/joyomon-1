@@ -271,8 +271,19 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
 
     // MARK: GameHost
 
-    func speak(_ text: String, interrupt: Bool) { speaker.speak(text, interrupt: interrupt) }
-    func stopSpeech() { speaker.stop() }
+    private var duckGeneration = 0
+    func speak(_ text: String, interrupt: Bool) {
+        speaker.speak(text, interrupt: interrupt)
+        audio.duckMusic(true)
+        duckGeneration += 1
+        let gen = duckGeneration
+        // VoiceOver speech cannot be observed, so unduck after an estimated speaking time.
+        let seconds = max(1.0, Double(text.count) / 15.0)
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in
+            if self?.duckGeneration == gen { self?.audio.duckMusic(false) }
+        }
+    }
+    func stopSpeech() { speaker.stop(); duckGeneration += 1; audio.duckMusic(false) }
     func play(_ key: String, pan: Double, vol: Double) { audio.play(key, pan: pan, vol: vol) }
     func music(_ key: String?) { audio.music(key) }
     func ambience(_ key: String?) { audio.ambience(key) }

@@ -18,6 +18,8 @@ final class AudioEngine {
     private var lazyCache: [String: AVAudioPCMBuffer] = [:]
     private var lazyOrder: [String] = []
     var urls: [String: URL] = [:]
+    var midiUrls: [String: URL] = [:]
+    private(set) var midi: MidiMusic!
     private(set) var musicKey: String?
     private(set) var ambKey: String?
     var volumes = Volumes()
@@ -33,6 +35,7 @@ final class AudioEngine {
             loopNodes[k] = n
             attach(n)
         }
+        midi = MidiMusic(engine: engine)
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             self?.restart()
         }
@@ -152,12 +155,25 @@ final class AudioEngine {
         guard ok, engine.isRunning else { musicKey = key; return }
         if key == musicKey { refreshVolumes(); return }
         musicKey = key
+        // Custom MIDI through the player's own SF2 wins; anything else falls back to audio.
+        if let k = key, let mid = midiUrls[k.lowercased()], midi.play(key: k, midiURL: mid) {
+            musicNode.stop()
+            refreshVolumes()
+            return
+        }
+        midi.stop()
         musicNode.stop()
         if let k = key, let b = buffer(k) {
             refreshVolumes()
             musicNode.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
             musicNode.play()
         }
+    }
+
+    /// Duck music (MIDI and audio) under speech.
+    func duckMusic(_ on: Bool) {
+        midi.duck(on)
+        musicNode.volume = Float(volumes.master * volumes.music) * (on ? 0.35 : 1)
     }
 
     func ambience(_ key: String?) {
@@ -174,6 +190,7 @@ final class AudioEngine {
 
     func refreshVolumes() {
         musicNode.volume = Float(volumes.master * volumes.music)
+        midi.setBaseVolume(Float(volumes.master * volumes.music))
         ambNode.volume = Float(volumes.master * volumes.ambience * 0.8)
     }
 
@@ -197,7 +214,7 @@ final class AudioEngine {
     }
 
     func stopAll() {
-        musicNode.stop(); ambNode.stop()
+        musicNode.stop(); ambNode.stop(); midi.stop()
         musicKey = nil; ambKey = nil
         for (_, n) in loopNodes { n.stop() }
         loopPlaying = []

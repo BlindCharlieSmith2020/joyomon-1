@@ -61,11 +61,34 @@ final class SoundMigrationTests: XCTestCase {
         // Every bundled sound in the repo differs from the old built-in one.
         let dir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Sounds")
         var checked = 0
+        let bundled = SoundCatalog.index(folders: [dir])
         for (name, oldHash) in OldSoundHashes.byFile {
-            guard let data = try? Data(contentsOf: dir.appendingPathComponent(name)) else { XCTFail("missing \(name)"); continue }
+            let stem = (name as NSString).deletingPathExtension.lowercased()
+            guard let url = bundled[stem], let data = try? Data(contentsOf: url) else { XCTFail("missing \(name)"); continue }
             XCTAssertNotEqual(SHA256Hex.of(data), oldHash, "\(name) is still the old built-in sound")
             checked += 1
         }
         XCTAssertEqual(checked, 310)
+    }
+
+    func testCategoryFoldersIndexRecursivelyAndAreNotPacks() throws {
+        let root = tempDir()
+        let fm = FileManager.default
+        for sub in ["music/midi", "calls", "My pack/battle"] {
+            try fm.createDirectory(at: root.appendingPathComponent(sub), withIntermediateDirectories: true)
+        }
+        try Data("x".utf8).write(to: root.appendingPathComponent("call_tui.wav"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("calls/call_kea.wav"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/mus_battle_wild.mid"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/soundfont.sf2"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("My pack/battle/hit_plain.wav"))
+        let idx = SoundCatalog.index(folders: [root])
+        XCTAssertNotNil(idx["call_tui"])
+        XCTAssertNotNil(idx["call_kea"])
+        XCTAssertEqual(SoundCatalog.midiIndex(folders: [root])["mus_battle_wild"]?.lastPathComponent, "mus_battle_wild.mid")
+        XCTAssertEqual(SoundCatalog.soundFont(folders: [root])?.lastPathComponent, "soundfont.sf2")
+        XCTAssertEqual(SoundCatalog.listPacks(root: root), ["Default", "My pack"])
+        XCTAssertEqual(SoundCatalog.folder(for: "mus_battle_wild"), "music/battle")
+        XCTAssertEqual(SoundCatalog.folder(for: "mus_title"), "music/overworld")
     }
 }

@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Organise sounds into category folders
+        run: python3 tools/organise_sounds.py
       - name: Generate Xcode project
         run: brew install xcodegen && xcodegen generate
       - name: Build (unsigned)
@@ -30,9 +32,9 @@ jobs:
           APP=xcbuild/Build/Products/Release-iphoneos/ManaMon3.app
           test -f "$APP/ManaMon3"
           file "$APP/ManaMon3"
-          ls "$APP/Sounds" | wc -l
-          test -f "$APP/Sounds/call_tui.wav"
-          test -f "$APP/Sounds/mus_title.m4a"
+          find "$APP/Sounds" -type f | wc -l
+          test -f "$APP/Sounds/calls/call_tui.wav"
+          test -f "$APP/Sounds/music/overworld/mus_title.m4a"
           plutil -p "$APP/Info.plist" | grep -E "UIFileSharingEnabled|LSSupportsOpeningDocumentsInPlace|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion|UIDeviceFamily"
       - name: Check the bundled sounds are the CC0 pack
         run: |

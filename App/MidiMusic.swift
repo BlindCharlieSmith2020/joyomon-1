@@ -1,0 +1,240 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// MIDI soundtrack through the player's own SF2 soundfont (ship-empty: nothing bundled).
+// AVAudioSequencer + 16 AVAudioUnitSampler channels per deck, two decks for crossfades,
+// a master music mixer for volume and ducking under speech. Files come from
+// Files > Joyomon > Sounds (soundfont.sf2 + mus_<key>.mid, anywhere in the folder tree).
+import AVFoundation
+
+final class MidiMusic {
+    private final class Deck {
+        let mixer = AVAudioMixerNode()
+        var samplers: [AVAudioUnitSampler] = []
+        var sequencer: AVAudioSequencer?
+        var loopWork: DispatchWorkItem?
+        var key: String?
+    }
+
+    private let engine: AVAudioEngine
+    let mixer = AVAudioMixerNode()
+    private var decks: [Deck] = []
+    private var active = 0
+    private(set) var currentKey: String?
+    private(set) var soundFontURL: URL?
+    private var baseVolume: Float = 0.6
+    private var duckFactor: Float = 1
+    private var fadeTimer: Timer?
+    private var duckTimer: Timer?
+
+    init(engine: AVAudioEngine) {
+        self.engine = engine
+        engine.attach(mixer)
+        engine.connect(mixer, to: engine.mainMixerNode, format: nil)
+        for _ in 0..<2 {
+            let deck = Deck()
+            engine.attach(deck.mixer)
+            engine.connect(deck.mixer, to: mixer, format: nil)
+            deck.mixer.outputVolume = 0
+            for _ in 0..<16 {
+                let s = AVAudioUnitSampler()
+                engine.attach(s)
+                engine.connect(s, to: deck.mixer, format: nil)
+                deck.samplers.append(s)
+            }
+            decks.append(deck)
+        }
+        applyVolume()
+    }
+
+    var hasSoundFont: Bool { soundFontURL != nil }
+
+    /// Validate + remember the player's SF2 (RIFF/sfbk header). Returns a spoken error or nil.
+    @discardableResult
+    func setSoundFont(_ url: URL?) -> String? {
+        guard let url else { soundFontURL = nil; return nil }
+        guard let h = try? FileHandle(forReadingFrom: url).read(upToCount: 12),
+              h.count == 12, String(bytes: h[0..<4], encoding: .ascii) == "RIFF",
+              String(bytes: h[8..<12], encoding: .ascii) == "sfbk"
+        else {
+            soundFontURL = nil
+            return "\(url.lastPathComponent) is not an SF2 soundfont, so MIDI music is off and the built-in music is used."
+        }
+        soundFontURL = url
+        return nil
+    }
+
+    /// Play mus_<key>.mid looping, crossfading from the current deck. False = caller falls back to audio.
+    @discardableResult
+    func play(key: String, midiURL: URL) -> Bool {
+        guard let sf = soundFontURL else { return false }
+        if key == currentKey, decks[active].sequencer?.isPlaying == true { return true }
+        let next = 1 - active
+        let deck = decks[next]
+        stop(deck)
+        let seq = AVAudioSequencer(audioEngine: engine)
+        do { try seq.load(from: midiURL, options: []) } catch { return false }
+        let trackInfo = Self.trackInfo(in: midiURL)
+        for (i, track) in seq.tracks.enumerated() {
+            let info = i < trackInfo.count ? trackInfo[i] : (channel: min(i, 15), program: 0)
+            let ch = max(0, min(15, info.channel))
+            track.destinationAudioUnit = deck.samplers[ch]
+            let msb: UInt8 = ch == 9 ? 0x78 : 0x79  // percussion bank vs melodic bank
+            try? deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(max(0, min(127, info.program))),
+                                                           bankMSB: msb, bankLSB: 0)
+        }
+        seq.prepareToPlay()
+        deck.sequencer = seq
+        deck.key = key
+        seq.currentPositionInBeats = 0
+        do { try seq.start() } catch { stop(deck); return false }
+        scheduleLoop(deck)
+        let old = decks[active]
+        active = next
+        currentKey = key
+        crossfade(from: old, to: deck)
+        return true
+    }
+
+    private func scheduleLoop(_ deck: Deck) {
+        guard let seq = deck.sequencer else { return }
+        let beats = seq.tracks.map { $0.lengthInBeats }.max() ?? 0
+        guard beats > 0 else { return }
+        let seconds = seq.seconds(forBeats: beats)
+        guard seconds > 0.5 else { return }
+        let work = DispatchWorkItem { [weak self, weak deck] in
+            guard let self, let deck, deck.sequencer === seq, deck.key != nil else { return }
+            seq.currentPositionInBeats = 0
+            try? seq.start()
+            self.scheduleLoop(deck)
+        }
+        deck.loopWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
+    }
+
+    private func crossfade(from old: Deck, to new: Deck) {
+        fadeTimer?.invalidate()
+        let steps = 16
+        var step = 0
+        let oldStart = old.mixer.outputVolume
+        fadeTimer = Timer.scheduledTimer(withTimeInterval: 0.8 / Double(steps), repeats: true) { [weak self] timer in
+            guard let self else { timer.invalidate(); return }
+            step += 1
+            let t = Float(step) / Float(steps)
+            new.mixer.outputVolume = t
+            old.mixer.outputVolume = oldStart * (1 - t)
+            if step >= steps {
+                timer.invalidate()
+                self.fadeTimer = nil
+                new.mixer.outputVolume = 1
+                if old !== new { self.stop(old) }
+            }
+        }
+    }
+
+    private func stop(_ deck: Deck) {
+        deck.loopWork?.cancel()
+        deck.loopWork = nil
+        deck.sequencer?.stop()
+        deck.sequencer = nil
+        deck.key = nil
+        deck.mixer.outputVolume = 0
+        // AVAudioUnitSampler has no stop(): silence explicitly per channel
+        // (sampler index == MIDI channel) with all-sound-off + all-notes-off,
+        // then stop every note so nothing rings into the next track.
+        for (channel, sampler) in deck.samplers.enumerated() {
+            let ch = UInt8(channel)
+            sampler.sendController(120, withValue: 0, onChannel: ch)  // all sound off
+            sampler.sendController(123, withValue: 0, onChannel: ch)  // all notes off
+            for note in UInt8(0)...UInt8(127) {
+                sampler.stopNote(note, onChannel: ch)
+            }
+        }
+    }
+
+    func stop() {
+        fadeTimer?.invalidate()
+        fadeTimer = nil
+        decks.forEach { stop($0) }
+        currentKey = nil
+    }
+
+    func setBaseVolume(_ v: Float) { baseVolume = v; applyVolume() }
+
+    /// Duck under speech: ramp the music mixer, never hard-cut.
+    func duck(_ on: Bool) {
+        duckTimer?.invalidate()
+        let target: Float = on ? 0.35 : 1
+        let start = duckFactor
+        let duration = on ? 0.15 : 0.4
+        let steps = 10
+        var step = 0
+        duckTimer = Timer.scheduledTimer(withTimeInterval: duration / Double(steps), repeats: true) { [weak self] timer in
+            guard let self else { timer.invalidate(); return }
+            step += 1
+            self.duckFactor = start + (target - start) * Float(step) / Float(steps)
+            self.applyVolume()
+            if step >= steps { timer.invalidate(); self.duckTimer = nil }
+        }
+    }
+
+    private func applyVolume() { mixer.outputVolume = baseVolume * duckFactor }
+
+    /// Minimal Standard MIDI File scan: per track, the first channel used and its first
+    /// program change. Handles running status, meta and sysex events. Mid-track program
+    /// changes are a follow-up (v1 preset = first program change per channel).
+    static func trackInfo(in url: URL) -> [(channel: Int, program: Int)] {
+        guard let data = try? Data(contentsOf: url) else { return [] }
+        let b = [UInt8](data)
+        func u32(_ i: Int) -> Int { (Int(b[i]) << 24) | (Int(b[i + 1]) << 16) | (Int(b[i + 2]) << 8) | Int(b[i + 3]) }
+        var i = 0
+        var out: [(channel: Int, program: Int)] = []
+        while i + 8 <= b.count {
+            let type = String(bytes: b[i..<(i + 4)], encoding: .ascii) ?? ""
+            let length = u32(i + 4)
+            let start = i + 8
+            let end = min(b.count, start + length)
+            if type == "MTrk" {
+                var channel: Int? = nil
+                var programs: [Int: Int] = [:]
+                var p = start
+                var running: UInt8 = 0
+                func vlq() -> Int {
+                    var v = 0
+                    while p < end {
+                        let c = b[p]; p += 1
+                        v = (v << 7) | Int(c & 0x7F)
+                        if c & 0x80 == 0 { break }
+                    }
+                    return v
+                }
+                while p < end {
+                    _ = vlq()  // delta time
+                    guard p < end else { break }
+                    var status = b[p]
+                    if status & 0x80 != 0 { p += 1; if status < 0xF0 { running = status } }
+                    else { status = running }
+                    if status == 0xFF {  // meta
+                        guard p < end else { break }
+                        p += 1
+                        let len = vlq()
+                        p = min(end, p + len)
+                    } else if status == 0xF0 || status == 0xF7 {  // sysex
+                        let len = vlq()
+                        p = min(end, p + len)
+                    } else if status >= 0x80 && status < 0xF0 {
+                        let kind = status & 0xF0
+                        let ch = Int(status & 0x0F)
+                        if channel == nil { channel = ch }
+                        let dataBytes = (kind == 0xC0 || kind == 0xD0) ? 1 : 2
+                        if kind == 0xC0, p < end, programs[ch] == nil { programs[ch] = Int(b[p]) }
+                        p = min(end, p + dataBytes)
+                    } else { break }
+                }
+                let ch = channel ?? min(out.count, 15)
+                out.append((channel: ch, program: programs[ch] ?? 0))
+            }
+            i = start + length
+            if length < 0 { break }
+        }
+        return out
+    }
+}

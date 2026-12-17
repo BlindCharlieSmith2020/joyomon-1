@@ -14,6 +14,33 @@ public struct SoundRow: Equatable {
 public enum SoundCatalog {
     public static let listName = "Sound list.txt"
     public static let exts = [".wav", ".m4a", ".mp3", ".aac", ".caf", ".aif", ".aiff", ".flac", ".ogg"]
+    public static let midiExts = [".mid", ".midi"]
+    /// Category folders inside Sounds. These organise sounds; they are never sound packs.
+    public static let categoryFolders: Set<String> = ["music", "ambience", "calls", "footsteps", "battle",
+                                                       "ui-and-world", "life-and-home", "attractions", "ipad"]
+
+    /// The category folder a built-in sound lives in (filenames themselves never change).
+    public static func folder(for key: String) -> String {
+        let k = key.lowercased()
+        if k.hasPrefix("mus_battle") || ["mus_gym", "mus_cup", "mus_gorse"].contains(k) { return "music/battle" }
+        if k.hasPrefix("mus_") { return "music/overworld" }
+        if k.hasPrefix("jin_") || k == "advert_jingle" { return "music/jingles" }
+        if k.hasPrefix("loop_") { return "ambience/loops" }
+        if k.hasPrefix("amb_") { return "ambience" }
+        if k.hasPrefix("call_") { return "calls" }
+        if k.hasPrefix("step_") { return "footsteps" }
+        if k.hasPrefix("ride_") { return "attractions/rides" }
+        if k.hasPrefix("zoo_") { return "attractions/zoo" }
+        if k.hasPrefix("ipad_") || k.hasPrefix("asb_") || k.hasPrefix("touch_id_") || k == "update_done" { return "ipad" }
+        let battle = ["move_", "hit_", "status_", "stat_", "pod_", "switch_"]
+        if battle.contains(where: { k.hasPrefix($0) }) ||
+           ["crit", "miss", "faint", "encounter_sting", "encourage", "evolve_shimmer", "learn", "level_up",
+            "run_away", "type_change", "xp_tick"].contains(k) { return "battle" }
+        let ui = ["menu_", "item_", "gift_"]
+        if ui.contains(where: { k.hasPrefix($0) }) ||
+           ["buy", "dialog_next", "shop_bell", "poi_ping"].contains(k) { return "ui-and-world" }
+        return "life-and-home"
+    }
     public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
     public static var keys: [String] { rows.map { $0.key } }
     public static let byKey: [String: SoundRow] = Dictionary(uniqueKeysWithValues: rows.map { ($0.key, $0) })
@@ -37,7 +64,8 @@ public enum SoundCatalog {
         var seen: Set<String> = ["default"]
         let entries = (try? fm.contentsOfDirectory(atPath: root.path)) ?? []
         for name in entries.sorted(by: { $0.lowercased() < $1.lowercased() }) {
-            if name.hasPrefix(".") || name.lowercased() == "default" || name == SoundMigration.backupFolderName { continue }
+            if name.hasPrefix(".") || name.lowercased() == "default" || name == SoundMigration.backupFolderName ||
+               categoryFolders.contains(name.lowercased()) { continue }
             var isDir: ObjCBool = false
             if fm.fileExists(atPath: root.appendingPathComponent(name).path, isDirectory: &isDir), isDir.boolValue, !seen.contains(name.lowercased()) {
                 seen.insert(name.lowercased())
@@ -47,24 +75,52 @@ public enum SoundCatalog {
         return ["Default"] + names
     }
 
-    public static func index(folders: [URL], fm: FileManager = .default) -> [String: URL] {
-        var out = [String: URL]()
-        for folder in folders.reversed() {
-            let entries = ((try? fm.contentsOfDirectory(atPath: folder.path)) ?? []).sorted()
-            var ranked = [String: (Int, URL)]()
-            for name in entries {
-                let url = folder.appendingPathComponent(name)
-                var isDir: ObjCBool = false
-                guard fm.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue, !name.hasPrefix(".") else { continue }
-                let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
-                let stem = url.deletingPathExtension().lastPathComponent.lowercased()
-                let rank = exts.firstIndex(of: ext) ?? exts.count
-                if let cur = ranked[stem], cur.0 <= rank { continue }
-                ranked[stem] = (rank, url)
+    /// Every file under the given folders, recursively, so category folders and packs
+    /// containing category folders both work. Flat files in the root keep working.
+    private static func allFiles(folders: [URL], fm: FileManager) -> [(folder: Int, url: URL)] {
+        var out = [(Int, URL)]()
+        for (fi, folder) in folders.enumerated() {
+            guard let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey],
+                                         options: [.skipsHiddenFiles]) else { continue }
+            for case let url as URL in en {
+                if (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true {
+                    out.append((fi, url))
+                }
             }
-            for (stem, v) in ranked { out[stem] = v.1 }
         }
         return out
+    }
+
+    public static func index(folders: [URL], fm: FileManager = .default) -> [String: URL] {
+        var ranked = [String: (Int, Int, URL)]()  // stem -> (folder precedence, extension rank, url)
+        for (fi, url) in allFiles(folders: folders, fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard let rank = exts.firstIndex(of: ext) else { continue }
+            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            if let cur = ranked[stem], cur.0 < fi || (cur.0 == fi && cur.1 <= rank) { continue }
+            ranked[stem] = (fi, rank, url)
+        }
+        return ranked.mapValues { $0.2 }
+    }
+
+    /// Custom MIDI music by key (mus_<key>.mid), anywhere in the folder tree.
+    public static func midiIndex(folders: [URL], fm: FileManager = .default) -> [String: URL] {
+        var out = [String: URL]()
+        for (fi, url) in allFiles(folders: folders, fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard midiExts.contains(ext) else { continue }
+            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            if out[stem] == nil || fi == 0 { out[stem] = url }
+        }
+        return out
+    }
+
+    /// The player's own SF2 soundfont: soundfont.sf2 preferred, else the first .sf2 found.
+    public static func soundFont(folders: [URL], fm: FileManager = .default) -> URL? {
+        let fonts = allFiles(folders: folders, fm: fm)
+            .filter { $0.url.pathExtension.lowercased() == "sf2" }
+            .sorted { ($0.0, $0.1.lastPathComponent.lowercased()) < ($1.0, $1.1.lastPathComponent.lowercased()) }
+        return fonts.first { $0.1.lastPathComponent.lowercased() == "soundfont.sf2" }?.1 ?? fonts.first?.1
     }
 
     public static func soundListText(version: String, build: Int) -> String {
@@ -75,7 +131,8 @@ public enum SoundCatalog {
             "",
             "Where to put your files",
             "- Open the Files app, choose On My iPad (or On My iPhone), then Joyomon, then the Sounds folder. This file is in that folder.",
-            "- Put your sound files straight into the Sounds folder.",
+"- Put your sound files straight into the Sounds folder, or into category folders such as music, calls or battle. Both work.",
+            "- For MIDI music, put your own soundfont file named soundfont.sf2 and MIDI files named like the music, for example mus_battle_wild.mid, in Sounds, music, midi. A MIDI file replaces that music track and plays through your soundfont; tracks without a MIDI file keep their built-in music. If there is no soundfont, the built-in music is used.",
             "",
             "How to replace a sound",
             "- Use the exact name from the list below, with any of these extensions: .wav, .m4a, .mp3, .aac, .caf, .aiff or .flac.",
@@ -90,7 +147,7 @@ public enum SoundCatalog {
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
             "",
             "Sound packs",
-            "- A folder inside Sounds is a sound pack. Choose it in Settings, Sound pack. Default uses the files sitting directly in the Sounds folder.",
+"- A folder inside Sounds is a sound pack, except the category folders (music, ambience, calls, footsteps, battle, ui-and-world, life-and-home, attractions, ipad), which just organise sounds. Choose a pack in Settings, Sound pack. Default uses the files in the Sounds folder and its category folders.",
             "- A pack only needs the files you want to change. Everything else stays built-in.",
             "",
             "Haptics are separate, and keep working with your own sounds.",
@@ -99,7 +156,12 @@ public enum SoundCatalog {
             "Each line is: file name, then what it is used for, then whether it loops or plays once.",
             "",
         ]
-        for r in rows { lines.append("\(r.key)  —  \(r.desc)  —  \(r.loops ? "loops" : "plays once")") }
+        var lastFolder = ""
+        for r in rows.sorted(by: { (folder(for: $0.key), $0.key) < (folder(for: $1.key), $1.key) }) {
+            let f = folder(for: r.key)
+            if f != lastFolder { lines.append(""); lines.append("Folder: \(f)"); lastFolder = f }
+            lines.append("\(r.key)  —  \(r.desc)  —  \(r.loops ? "loops" : "plays once")")
+        }
         lines.append("")
         lines.append("\(rows.count) sounds in all.")
         lines.append("")
