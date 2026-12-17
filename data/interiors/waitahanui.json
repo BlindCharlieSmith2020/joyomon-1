@@ -5,36 +5,36 @@
 {
 "map":"waitahanui",
 "x":13,
-"y":13,
+"y":12,
 "to":"waitahanui_b1",
 "index":0,
 "front":[
-13,
-14
+12,
+12
 ],
 "name":"Te Kura o Waitahanui"
 },
 {
 "map":"waitahanui",
-"x":12,
-"y":12,
+"x":13,
+"y":11,
 "to":"waitahanui_b2",
 "index":0,
 "front":[
-11,
-12
+12,
+11
 ],
 "name":"Lake Front Accommodation"
 },
 {
 "map":"waitahanui",
 "x":13,
-"y":22,
+"y":23,
 "to":"waitahanui_b3",
 "index":0,
 "front":[
 13,
-21
+24
 ],
 "name":"Windsor Lodge"
 }
@@ -42,29 +42,33 @@
 "maps":[
 {
 "id":"waitahanui_b1",
-"name":"Te Kura o Waitahanui, School Lane",
+"name":"Te Kura o Waitahanui, State Highway 1",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#R...A#",
+"#R....#",
+"#....A#",
+"#..####",
+"E....A#",
+"#.....#",
+"#2.1.A#",
+"#J....#",
+"#J....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"waitahanui",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"waitahanui",
 "at":[
-13,
-14
+12,
+12
 ],
-"name":"the door out to School Lane"
+"name":"the door out to State Highway 1"
 }
 ],
 "npcs":{
@@ -120,12 +124,17 @@
 "id":"waitahanui_b2",
 "name":"Lake Front Accommodation, State Highway 1",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"######",
+"#...Z#",
+"#.A.Z#",
+"#2..Z#",
+"#...1#",
+"E.A..#",
+"#....#",
+"#....#",
+"#.O.O#",
+"#.O.O#",
+"######"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
@@ -136,8 +145,8 @@
 {
 "to":"waitahanui",
 "at":[
-11,
-12
+12,
+11
 ],
 "name":"the door out to State Highway 1"
 }
@@ -193,7 +202,7 @@
 },
 {
 "id":"waitahanui_b3",
-"name":"Windsor Lodge, Hurae Road",
+"name":"Windsor Lodge, Peehi Manini Road",
 "rows":[
 "###########",
 "#ZZZ1...OO#",
@@ -212,9 +221,9 @@
 "to":"waitahanui",
 "at":[
 13,
-21
+24
 ],
-"name":"the door out to Hurae Road"
+"name":"the door out to Peehi Manini Road"
 }
 ],
 "npcs":{
@@ -230,7 +239,7 @@
 ],
 [
 "say",
-"This is a backpackers, right here on Hurae Road."
+"This is a backpackers, right here on Peehi Manini Road."
 ]
 ]
 }
