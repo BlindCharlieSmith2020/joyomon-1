@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from synth import *  # noqa
 import music as MU
+from sound_folders import sound_path
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'Resources', 'Sounds')
@@ -748,7 +749,7 @@ if __name__ == '__main__':
             continue
         x = np.asarray(f(), dtype=float)
         if kind == 'm4a':
-            write_m4a(os.path.join(OUT, k + '.m4a'), x)
+            write_m4a(sound_path(OUT, k, '.m4a'), x)
         else:
-            write_wav(os.path.join(OUT, k + '.wav'), x)
+            write_wav(sound_path(OUT, k, '.wav'), x)
     print(len(SOUNDS), 'sounds')

@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rides
 from gen_sounds import write_m4a
+from sound_folders import sound_path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'Resources/Sounds')
 
@@ -26,7 +27,7 @@ def main():
     shutil.copy(os.path.join(ROOT, 'data/haptics13.json'), gd)
     if '--list' not in sys.argv:
         for k, (d, f) in snd.items():
-            write_m4a(os.path.join(OUT, k + '.m4a'), np.asarray(f(), float))
+            write_m4a(sound_path(OUT, k, '.m4a'), np.asarray(f(), float))
     print(len(snd), 'new sounds,', len(h), 'haptic patterns')
 
 if __name__ == '__main__':

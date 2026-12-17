@@ -56,3 +56,7 @@
 - Renamed every user-facing ManaMon/ManaDex to Joyomon/JoyoDex (title "Joyomon 1: New Zealand and the Pleasures of Life Itself", display name "Joyomon"). The only remaining "Manamon" are the honest credits to VGStorm's games in About, README and the sound pack README.
 - Unchanged on purpose: PRODUCT_BUNDLE_IDENTIFIER nz.charlie.manamon3aotearoa, PRODUCT_NAME ManaMon3, the ManaCore package, manamon3-save.json (save file) and internal ids such as manamon_detector.
 - The iPad Wi-Fi password is now joyomon7 (the Android guide says so too).
+
+## MIDI soundtrack + sound folders (branch midi-soundfont, unmerged)
+- Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
+- MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).

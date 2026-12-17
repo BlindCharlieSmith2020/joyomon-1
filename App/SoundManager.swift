@@ -23,9 +23,12 @@ final class SoundManager {
         try? SoundCatalog.soundListText(version: APP_VERSION, build: APP_BUILD).data(using: .utf8)?.write(to: list, options: .atomic)
     }
 
+    private var bundledIndex: [String: URL]?
     func bundledURL(_ key: String) -> URL? {
-        let ext = SoundCatalog.byKey[key]?.ext ?? "wav"
-        return bundled?.appendingPathComponent("\(key).\(ext)")
+        if bundledIndex == nil, let b = bundled {
+            bundledIndex = SoundCatalog.index(folders: [b])
+        }
+        return bundledIndex?[key.lowercased()]
     }
 
     /// Load all sounds. Returns what to say if something went wrong (nil when all is well).
@@ -36,7 +39,10 @@ final class SoundManager {
         prepareFolder()
         let moved = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
         if moved.ran { movedOldCopies = moved.moved.count }
-        let idx = SoundCatalog.index(folders: SoundCatalog.packDirs(root: root, pack: pack))
+        let dirs = SoundCatalog.packDirs(root: root, pack: pack)
+        let idx = SoundCatalog.index(folders: dirs)
+        audio.midiUrls = SoundCatalog.midiIndex(folders: dirs)
+        let sfError = audio.midi.setSoundFont(SoundCatalog.soundFont(folders: dirs))
         var urls = [String: URL]()
         overridden = 0
         custom = [:]
@@ -55,6 +61,10 @@ final class SoundManager {
             problems.append("Could not play \(fellBack.count) custom sound\(fellBack.count == 1 ? "" : "s"), so the built-in one is used: \(fellBack.prefix(8).joined(separator: ", ")). Use WAV, M4A, MP3, AAC, CAF, AIFF or FLAC; OGG does not work on iOS.")
         }
         if !still.isEmpty { problems.append("Could not load \(still.count) sounds: \(still.prefix(8).joined(separator: ", ")).") }
+        if let sfError { problems.append(sfError) }
+        else if !audio.midiUrls.isEmpty && !audio.midi.hasSoundFont {
+            problems.append("Found \(audio.midiUrls.count) MIDI music file\(audio.midiUrls.count == 1 ? "" : "s") but no soundfont.sf2, so the built-in music is used. Put your SF2 soundfont in Sounds, music, midi.")
+        }
         return problems.isEmpty ? nil : problems.joined(separator: " ")
     }
 
@@ -62,11 +72,17 @@ final class SoundManager {
         let problem = load()
         let packName = (pack.lowercased() == "default" ? "Default" : pack)
         var text = "Sounds reloaded. Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder."
+        if audio.midi.hasSoundFont {
+            text += " MIDI music: \(audio.midiUrls.count) track\(audio.midiUrls.count == 1 ? "" : "s") through \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
+        }
         if let p = problem { text += " " + p }
         return text
     }
 
     func describe(_ key: String) -> String {
+        if let mid = audio.midiUrls[key.lowercased()], audio.midi.hasSoundFont {
+            return "Your MIDI music: \(mid.lastPathComponent), through \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
+        }
         guard let u = custom[key] else { return "Built-in sound: the CC0 sound pack that came with the game." }
         let folder = u.deletingLastPathComponent()
         if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
@@ -82,17 +98,19 @@ final class SoundManager {
         try? fm.createDirectory(at: dest, withIntermediateDirectories: true)
         var n = 0, skipped = 0
         for key in SoundCatalog.keys {
-            guard let src = bundledURL(key) else { continue }
-            let d = dest.appendingPathComponent(src.lastPathComponent)
+            guard let src = bundledURL(key), let b = bundled else { continue }
+            let rel = String(src.path.dropFirst(b.path.count + 1))
+            let d = dest.appendingPathComponent(rel)
+            try? fm.createDirectory(at: d.deletingLastPathComponent(), withIntermediateDirectories: true)
             if fm.fileExists(atPath: d.path) { skipped += 1; continue }
             if (try? fm.copyItem(at: src, to: d)) != nil { n += 1 }
         }
         var t = "Exported \(n) default sounds and music tracks to Sounds, Default, in the Files app."
         if skipped > 0 { t += " \(skipped) were already there and were left alone." }
-        return t + " To change one, put a file with the same name straight in the Sounds folder, or make a subfolder as a sound pack, then choose Reload sounds."
+        return t + " Sounds are organised into category folders there. To change one, put a file with the same name in the Sounds folder or its category folder, or make a subfolder as a sound pack, then choose Reload sounds."
     }
 
     func folderText() -> String {
-        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. A subfolder is a sound pack you can choose in Settings. \(overridden) are custom right now."
+        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks, grouped by category folder. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. For MIDI music, put your soundfont.sf2 and mus_ MIDI files in Sounds, music, midi. A subfolder that is not a category folder is a sound pack you can choose in Settings. \(overridden) are custom right now."
     }
 }
