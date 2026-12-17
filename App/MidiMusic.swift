@@ -137,7 +137,17 @@ final class MidiMusic {
         deck.sequencer = nil
         deck.key = nil
         deck.mixer.outputVolume = 0
-        deck.samplers.forEach { $0.stop() }
+        // AVAudioUnitSampler has no stop(): silence explicitly per channel
+        // (sampler index == MIDI channel) with all-sound-off + all-notes-off,
+        // then stop every note so nothing rings into the next track.
+        for (channel, sampler) in deck.samplers.enumerated() {
+            let ch = UInt8(channel)
+            sampler.sendController(120, withValue: 0, onChannel: ch)  // all sound off
+            sampler.sendController(123, withValue: 0, onChannel: ch)  // all notes off
+            for note in UInt8(0)...UInt8(127) {
+                sampler.stopNote(note, onChannel: ch)
+            }
+        }
     }
 
     func stop() {
