@@ -43,6 +43,34 @@ public enum SoundCatalog {
     }
     public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
     public static var keys: [String] { rows.map { $0.key } }
+    /// Every looping music track that a supplied MIDI file can replace (29 tracks).
+    public static var musicRows: [SoundRow] { rows.filter { $0.key.hasPrefix("mus_") } }
+    public static var musicKeys: [String] { musicRows.map { $0.key } }
+
+    public struct MidiCoverage: Equatable {
+        public let supplied: [String]
+        public let missing: [String]
+        public let unknown: [String]
+        public var total: Int { supplied.count + missing.count }
+        public var isComplete: Bool { missing.isEmpty }
+        /// Spoken Reload report. Missing tracks keep their built-in music.
+        public var report: String {
+            var text = "MIDI music: \(supplied.count) of \(total) tracks supplied"
+            if missing.isEmpty { text += ", complete. Every music track will play as MIDI through your soundfont." }
+            else { text += ". Missing \(missing.count), still using built-in music: " + missing.map { $0 + ".mid" }.joined(separator: ", ") + "." }
+            if !unknown.isEmpty { text += " Ignored MIDI files with names that match no music track: " + unknown.map { $0 + ".mid" }.joined(separator: ", ") + "." }
+            return text
+        }
+    }
+
+    public static func midiCoverage(suppliedKeys: some Collection<String>) -> MidiCoverage {
+        let suppliedSet = Set(suppliedKeys.map { $0.lowercased() })
+        let known = musicKeys
+        return MidiCoverage(
+            supplied: known.filter { suppliedSet.contains($0) },
+            missing: known.filter { !suppliedSet.contains($0) },
+            unknown: suppliedSet.filter { !known.contains($0) }.sorted())
+    }
     public static let byKey: [String: SoundRow] = Dictionary(uniqueKeysWithValues: rows.map { ($0.key, $0) })
 
     /// Which volume slider a sound uses.
@@ -151,6 +179,11 @@ public enum SoundCatalog {
             "- A pack only needs the files you want to change. Everything else stays built-in.",
             "",
             "Haptics are separate, and keep working with your own sounds.",
+            "",
+            "MIDI music checklist",
+            "Put soundfont.sf2 and these 29 files in Sounds, music, midi. Each supplied file replaces that track; any missing track keeps its built-in music. Reload sounds reports how many are supplied and names the missing files.",
+            "",
+        ] + musicRows.map { "[ ] \($0.key).mid  —  \($0.desc)" } + [
             "",
             "The list",
             "Each line is: file name, then what it is used for, then whether it loops or plays once.",

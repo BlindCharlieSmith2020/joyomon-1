@@ -72,8 +72,11 @@ final class SoundManager {
         let problem = load()
         let packName = (pack.lowercased() == "default" ? "Default" : pack)
         var text = "Sounds reloaded. Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder."
+        let coverage = SoundCatalog.midiCoverage(suppliedKeys: audio.midiUrls.keys)
         if audio.midi.hasSoundFont {
-            text += " MIDI music: \(audio.midiUrls.count) track\(audio.midiUrls.count == 1 ? "" : "s") through \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
+            text += " " + coverage.report + " Soundfont: \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
+        } else if !audio.midiUrls.isEmpty {
+            text += " " + coverage.report
         }
         if let p = problem { text += " " + p }
         return text
