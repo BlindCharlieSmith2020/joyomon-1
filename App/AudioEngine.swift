@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Sound: AVAudioEngine with a pool of player nodes for effects and calls (with pan), one music track, one
-// ambience loop and a few looping sounds placed in the world. Short sounds are loaded up front; music and
-// ambience are decoded when first needed and a few are kept in memory.
+// ambience loop and a few looping sounds placed in the world. Short sounds decode on demand; music and
+// ambience stream from file. Nothing is preloaded wholesale: LiveContainer guests share the host
+// app's memory limit, so every decoded buffer here is byte-budgeted and evictable.
 import AVFoundation
 import UIKit
+import os
 import ManaCore
 
 final class AudioEngine {
@@ -11,20 +13,27 @@ final class AudioEngine {
     let format = AVAudioFormat(standardFormatWithSampleRate: 22050, channels: 1)!
     private var pool: [AVAudioPlayerNode] = []
     private var poolNext = 0
-    private let musicNode = AVAudioPlayerNode()
-    private let ambNode = AVAudioPlayerNode()
+    /// Music and ambience stream through AVAudioPlayer (loops = -1): minutes
+    /// of audio never become decoded PCM in RAM, which is the whole point
+    /// inside LiveContainer's shared memory limit.
+    private var musicPlayer: AVAudioPlayer?
+    private var ambPlayer: AVAudioPlayer?
     private var loopNodes: [String: AVAudioPlayerNode] = [:]
     private var loopPlaying: Set<String> = []
+    /// Short sounds decode on first use into a small LRU cache. Preloading all
+    /// ~340 of them held ~23 MB before a note of MIDI played; inside
+    /// LiveContainer the guest shares the host's jetsam limit, so that
+    /// headroom matters more than instant first play of a rare call.
     private var buffers: [String: AVAudioPCMBuffer] = [:]
+    private var bufferOrder: [String] = []
+    static let bufferByteBudget = 6 * 1024 * 1024
+    /// Jingles only: music and ambience stream from file, so a
+    /// 3-minute track no longer becomes ~16 MB of float PCM in a cache.
     private var lazyCache: [String: AVAudioPCMBuffer] = [:]
     private var lazyOrder: [String] = []
-    /// Decoded music/ambience is big: a 3-minute track is ~16 MB as float PCM.
-    /// A count-only cache (the old "keep 6") could hold ~90 MB beside a large
-    /// SF2 and the preloaded effects, which is how the game died after a while
-    /// of playing (jetsam). Budget by bytes, keep only a few, never evict what
-    /// is playing.
-    static let lazyByteBudget = 28 * 1024 * 1024
-    static let lazyMaxEntries = 4
+    static let lazyByteBudget = 4 * 1024 * 1024
+    static let lazyMaxEntries = 3
+
     private(set) var memoryWarnings = 0
     var urls: [String: URL] = [:]
     var midiUrls: [String: URL] = [:]
@@ -35,10 +44,8 @@ final class AudioEngine {
     private(set) var ok = false
 
     init() {
-        for _ in 0..<24 { pool.append(AVAudioPlayerNode()) }
+        for _ in 0..<12 { pool.append(AVAudioPlayerNode()) }
         for n in pool { attach(n) }
-        attach(musicNode)
-        attach(ambNode)
         for k in ["loop_water", "loop_geyser", "loop_waterfall", "loop_door"] {
             let n = AVAudioPlayerNode()
             loopNodes[k] = n
@@ -52,6 +59,7 @@ final class AudioEngine {
             guard let self else { return }
             self.memoryWarnings += 1
             self.purgeCaches()
+            self.midi.trimForMemoryWarning()
         }
     }
 
@@ -80,22 +88,17 @@ final class AudioEngine {
 
     static func isLazy(_ key: String) -> Bool { key.hasPrefix("mus_") || key.hasPrefix("amb_") || key.hasPrefix("jin_") }
 
-    /// Load the short sounds now. Returns the keys that failed (music and ambience are checked by opening them).
+    /// Register sound URLs without decoding them. Returns keys whose files
+    /// cannot even be opened; decoding happens on first play, into the LRU.
     func load(_ newUrls: [String: URL]) -> [String] {
         stopAll()
         urls = newUrls
+        buffers = [:]; bufferOrder = []
         lazyCache = [:]; lazyOrder = []
         var failed = [String]()
-        var newBuf = [String: AVAudioPCMBuffer]()
         for (key, url) in newUrls {
-            if Self.isLazy(key) {
-                if (try? AVAudioFile(forReading: url)) == nil { failed.append(key) }
-                continue
-            }
-            guard let b = Self.readMono(url, format: format) else { failed.append(key); continue }
-            newBuf[key] = b
+            if (try? AVAudioFile(forReading: url)) == nil { failed.append(key) }
         }
-        buffers = newBuf
         return failed.sorted()
     }
 
@@ -103,9 +106,9 @@ final class AudioEngine {
         urls[key] = url
         lazyCache[key] = nil
         if Self.isLazy(key) { return (try? AVAudioFile(forReading: url)) != nil }
-        guard let b = Self.readMono(url, format: format) else { return false }
-        buffers[key] = b
-        return true
+        buffers[key] = nil
+        bufferOrder.removeAll { $0 == key }
+        return (try? AVAudioFile(forReading: url)) != nil
     }
 
     static func bytes(_ b: AVAudioPCMBuffer) -> Int { Int(b.frameLength) * 4 }  // mono float32
@@ -113,18 +116,37 @@ final class AudioEngine {
     var lazyBytes: Int { lazyCache.values.reduce(0) { $0 + Self.bytes($1) } }
 
     func buffer(_ key: String) -> AVAudioPCMBuffer? {
-        if let b = buffers[key] { return b }
+        if let b = buffers[key] {
+            bufferOrder.removeAll { $0 == key }
+            bufferOrder.append(key)
+            return b
+        }
         if let b = lazyCache[key] {
-            // Touch: most-recently-used goes last.
             lazyOrder.removeAll { $0 == key }
             lazyOrder.append(key)
             return b
         }
         guard let u = urls[key], let b = Self.readMono(u, format: format) else { return nil }
-        lazyCache[key] = b
-        lazyOrder.append(key)
-        evictLazy(keeping: key)
+        if Self.isLazy(key) {
+            lazyCache[key] = b
+            lazyOrder.append(key)
+            evictLazy(keeping: key)
+        } else {
+            buffers[key] = b
+            bufferOrder.append(key)
+            evictBuffers(keeping: key)
+        }
         return b
+    }
+
+    private func evictBuffers(keeping keep: String) {
+        var bytes = buffers.values.reduce(0) { $0 + Self.bytes($1) }
+        while bytes > Self.bufferByteBudget {
+            guard let victim = bufferOrder.first(where: { $0 != keep && !loopPlaying.contains($0) }) else { break }
+            bufferOrder.removeAll { $0 == victim }
+            if let b = buffers[victim] { bytes -= Self.bytes(b) }
+            buffers[victim] = nil
+        }
     }
 
     private func evictLazy(keeping keep: String? = nil) {
@@ -139,18 +161,35 @@ final class AudioEngine {
     /// Memory warning: drop every decoded track except the music and ambience
     /// actually playing. They re-decode on next use.
     func purgeCaches() {
-        for k in Array(lazyCache.keys) where k != musicKey && k != ambKey { lazyCache[k] = nil }
-        lazyOrder = lazyOrder.filter { lazyCache[$0] != nil }
+        lazyCache = [:]; lazyOrder = []
+        for k in Array(buffers.keys) where !loopPlaying.contains(k) { buffers[k] = nil }
+        bufferOrder = bufferOrder.filter { buffers[$0] != nil }
     }
 
     /// Spoken by Reload sounds, so a crash-after-a-while can be diagnosed by ear.
+    /// Headroom is os_proc_available_memory: how much more this process may
+    /// use before iOS kills it. Inside LiveContainer that is the host's limit,
+    /// shared with LiveContainer itself, which is why it can bite sooner than
+    /// a real install.
     func diagnosticsText() -> String {
         let bufMB = buffers.values.reduce(0) { $0 + Self.bytes($1) } / 1_048_576
         let lazyMB = lazyBytes / 1_048_576
-        var s = "Memory: game using about \(Self.footprintMB()) megabytes. Short sounds \(buffers.count) loaded, \(bufMB) megabytes. Music and ambience cache \(lazyCache.count) tracks, \(lazyMB) megabytes."
+        var s = "Memory: game using about \(Self.footprintMB()) megabytes, with about \(Self.headroomMB()) megabytes of headroom before iOS would kill it. \(Self.hostText()) Short sounds cached \(buffers.count), \(bufMB) megabytes. Jingle cache \(lazyCache.count), \(lazyMB) megabytes. Music and ambience stream from file."
         s += " " + midi.diagnosticsText()
         if memoryWarnings > 0 { s += " iOS sent \(memoryWarnings) memory warning\(memoryWarnings == 1 ? "" : "s") this session; caches were trimmed each time." }
         return s
+    }
+
+    static func headroomMB() -> Int { Int(os_proc_available_memory() / 1_048_576) }
+
+    /// Best-effort: a LiveContainer guest's main bundle is not Joyomon's own.
+    static func hostText() -> String {
+        let id = Bundle.main.bundleIdentifier ?? ""
+        let path = Bundle.main.bundlePath
+        if id != "nz.charlie.manamon3aotearoa" || path.lowercased().contains("livecontainer") {
+            return "Running inside LiveContainer, so the memory limit is LiveContainer's, shared with the host app."
+        }
+        return "Running as a real install, with its own memory limit."
     }
 
     static func footprintMB() -> Int {
@@ -217,41 +256,43 @@ final class AudioEngine {
         musicKey = key
         // Custom MIDI through the player's own SF2 wins; anything else falls back to audio.
         if let k = key, let mid = midiUrls[k.lowercased()], midi.play(key: k, midiURL: mid) {
-            musicNode.stop()
+            musicPlayer?.stop(); musicPlayer = nil
             refreshVolumes()
             return
         }
         midi.stop()
-        musicNode.stop()
-        if let k = key, let b = buffer(k) {
+        musicPlayer?.stop(); musicPlayer = nil
+        if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
+            pl.numberOfLoops = -1
+            musicPlayer = pl
             refreshVolumes()
-            musicNode.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
-            musicNode.play()
+            pl.play()
         }
     }
 
     /// Duck music (MIDI and audio) under speech.
     func duckMusic(_ on: Bool) {
         midi.duck(on)
-        musicNode.volume = Float(volumes.master * volumes.music) * (on ? 0.35 : 1)
+        musicPlayer?.volume = Float(volumes.master * volumes.music) * (on ? 0.35 : 1)
     }
 
     func ambience(_ key: String?) {
         guard ok, engine.isRunning else { ambKey = key; return }
         if key == ambKey { refreshVolumes(); return }
         ambKey = key
-        ambNode.stop()
-        if let k = key, let b = buffer(k) {
+        ambPlayer?.stop(); ambPlayer = nil
+        if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
+            pl.numberOfLoops = -1
+            ambPlayer = pl
             refreshVolumes()
-            ambNode.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
-            ambNode.play()
+            pl.play()
         }
     }
 
     func refreshVolumes() {
-        musicNode.volume = Float(volumes.master * volumes.music)
+        musicPlayer?.volume = Float(volumes.master * volumes.music)
         midi.setBaseVolume(Float(volumes.master * volumes.music))
-        ambNode.volume = Float(volumes.master * volumes.ambience * 0.8)
+        ambPlayer?.volume = Float(volumes.master * volumes.ambience * 0.8)
     }
 
     func loops(_ voices: [LoopVoice]) {
@@ -274,7 +315,9 @@ final class AudioEngine {
     }
 
     func stopAll() {
-        musicNode.stop(); ambNode.stop(); midi.stop()
+        musicPlayer?.stop(); musicPlayer = nil
+        ambPlayer?.stop(); ambPlayer = nil
+        midi.stop()
         musicKey = nil; ambKey = nil
         for (_, n) in loopNodes { n.stop() }
         loopPlaying = []

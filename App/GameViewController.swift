@@ -76,6 +76,8 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         app = GameApp(store: store, host: self)
         app.launch()
         if let p = problem { app.say(p, false) }
+        if let r = sounds.previousSessionReport { app.say(r, false) }
+        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.sounds.heartbeat() }
         if sounds.movedOldCopies > 0 {
             app.say("The built-in sounds have been updated. \(sounds.movedOldCopies) old cop\(sounds.movedOldCopies == 1 ? "y" : "ies") of the earlier built-in sounds in your Sounds folder would have hidden them, so they were moved to the folder \(SoundMigration.backupFolderName).", false)
         }

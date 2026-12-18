@@ -8,7 +8,10 @@ import AVFoundation
 final class MidiMusic {
     private final class Deck {
         let mixer = AVAudioMixerNode()
-        var samplers: [AVAudioUnitSampler] = []
+        /// Only channels the current track uses get a sampler. Two decks of 16
+        /// samplers, each holding soundfont presets, was the fattest thing in
+        /// the game; inside LiveContainer that memory is the host's.
+        var samplers: [Int: AVAudioUnitSampler] = [:]
         var sequencer: AVAudioSequencer?
         var loopWork: DispatchWorkItem?
         var key: String?
@@ -43,12 +46,6 @@ final class MidiMusic {
             engine.attach(deck.mixer)
             engine.connect(deck.mixer, to: mixer, format: nil)
             deck.mixer.outputVolume = 0
-            for _ in 0..<16 {
-                let s = AVAudioUnitSampler()
-                engine.attach(s)
-                engine.connect(s, to: deck.mixer, format: nil)
-                deck.samplers.append(s)
-            }
             decks.append(deck)
         }
         applyVolume()
@@ -88,7 +85,14 @@ final class MidiMusic {
         for (i, track) in seq.tracks.enumerated() {
             let info = i < trackInfo.count ? trackInfo[i] : (channel: min(i, 15), program: 0)
             let ch = max(0, min(15, info.channel))
-            track.destinationAudioUnit = deck.samplers[ch]
+            let sampler = deck.samplers[ch] ?? {
+                let sm = AVAudioUnitSampler()
+                engine.attach(sm)
+                engine.connect(sm, to: deck.mixer, format: nil)
+                deck.samplers[ch] = sm
+                return sm
+            }()
+            track.destinationAudioUnit = sampler
             let msb: UInt8 = ch == 9 ? 0x78 : 0x79  // percussion bank vs melodic bank
             let program = max(0, min(127, info.program))
             let identity = "\(sf.path)|\(program)|\(msb)"
@@ -96,7 +100,7 @@ final class MidiMusic {
             wanted[ch] = identity
             if deck.loadedPresets[ch] == identity { loaded += 1; continue }  // already in the sampler
             do {
-                try deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(program),
+                try sampler.loadSoundBankInstrument(at: sf, program: UInt8(program),
                                                               bankMSB: msb, bankLSB: 0)
                 deck.loadedPresets[ch] = identity
                 presetLoads += 1
@@ -105,14 +109,14 @@ final class MidiMusic {
         }
         if loaded == 0 && !seq.tracks.isEmpty {
             lastError = "no instruments could be loaded from \(sf.lastPathComponent)"
-            stop(deck)
+            stop(deck); releaseSamplers(deck)
             return false
         }
         seq.prepareToPlay()
         deck.sequencer = seq
         deck.key = key
         seq.currentPositionInBeats = 0
-        do { try seq.start() } catch { lastError = "the MIDI player could not start"; stop(deck); return false }
+        do { try seq.start() } catch { lastError = "the MIDI player could not start"; stop(deck); releaseSamplers(deck); return false }
         lastError = nil
         tracksPlayed += 1
         scheduleLoop(deck)
@@ -154,7 +158,7 @@ final class MidiMusic {
                 timer.invalidate()
                 self.fadeTimer = nil
                 new.mixer.outputVolume = 1
-                if old !== new { self.stop(old) }
+                if old !== new { self.stop(old); self.releaseSamplers(old) }
             }
         }
     }
@@ -172,18 +176,35 @@ final class MidiMusic {
         // All-sound-off + all-notes-off per channel is enough; the old extra
         // 128 stopNote calls per channel (2,048 audio-unit calls per stop, on
         // the main thread, at every track change) were pure churn.
-        for (channel, sampler) in deck.samplers.enumerated() {
+        for (channel, sampler) in deck.samplers {
             let ch = UInt8(channel)
             sampler.sendController(120, withValue: 0, onChannel: ch)  // all sound off
             sampler.sendController(123, withValue: 0, onChannel: ch)  // all notes off
         }
     }
 
+    /// Detach and drop a deck's samplers so their soundfont preset samples
+    /// actually leave memory. There is no unload API; releasing the audio
+    /// unit is the only way. The next track recreates only its channels.
+    private func releaseSamplers(_ deck: Deck) {
+        for (_, sampler) in deck.samplers { engine.detach(sampler) }
+        deck.samplers = [:]
+        deck.loadedPresets = [:]
+    }
+
     func stop() {
         fadeTimer?.invalidate()
         fadeTimer = nil
-        decks.forEach { stop($0) }
+        decks.forEach { stop($0); releaseSamplers($0) }
         currentKey = nil
+    }
+
+    /// Memory warning: the inactive deck's presets go immediately.
+    func trimForMemoryWarning() {
+        for (i, deck) in decks.enumerated() where i != active {
+            stop(deck)
+            releaseSamplers(deck)
+        }
     }
 
     func setBaseVolume(_ v: Float) { baseVolume = v; applyVolume() }
@@ -209,7 +230,9 @@ final class MidiMusic {
 
     func diagnosticsText() -> String {
         let presets = decks.reduce(0) { $0 + $1.loadedPresets.count }
-        return "MIDI: \(tracksPlayed) tracks played this session, \(presetLoads) soundfont presets loaded, \(presets) held in the samplers."
+        let samplerCount = decks.reduce(0) { $0 + $1.samplers.count }
+        let sfMB = soundFontURL.flatMap { (try? FileManager.default.attributesOfItem(atPath: $0.path))?[.size] as? NSNumber }.map { $0.intValue / 1_048_576 } ?? 0
+        return "MIDI: \(tracksPlayed) tracks played this session, \(presetLoads) soundfont presets loaded, \(presets) held in \(samplerCount) samplers. Soundfont file \(sfMB) megabytes; a smaller soundfont leaves more headroom."
     }
 
     private func cachedTrackInfo(_ url: URL) -> [(channel: Int, program: Int)] {

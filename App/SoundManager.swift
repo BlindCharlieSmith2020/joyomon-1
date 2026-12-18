@@ -15,6 +15,10 @@ final class SoundManager {
     private(set) var packMissing = false
     private(set) var ignoredCustom = 0
     private(set) var soundFontFound: URL?
+    /// Set when the previous session never marked itself finished: a crash,
+    /// a jetsam kill, or a force-close. Spoken once at launch and in Reload.
+    private(set) var previousSessionReport: String?
+    private var sessionChecked = false
 
     init(audio: AudioEngine) { self.audio = audio }
 
@@ -46,8 +50,28 @@ final class SoundManager {
         return (["Sounds"] + rel).joined(separator: "/")
     }
 
+    private var sessionFile: URL { documents.appendingPathComponent("joyomon-session.txt") }
+
+    /// Heartbeat: rewritten every minute and on Reload with footprint and
+    /// headroom, so after a crash the last numbers survive to be read aloud.
+    func heartbeat() {
+        let text = "running\nversion \(APP_VERSION) build \(APP_BUILD)\nfootprintMB \(AudioEngine.footprintMB())\nheadroomMB \(AudioEngine.headroomMB())\nmusic \(audio.musicKey ?? "none")\n"
+        try? text.data(using: .utf8)?.write(to: sessionFile, options: .atomic)
+    }
+
+    private func checkPreviousSession() {
+        guard !sessionChecked else { return }
+        sessionChecked = true
+        if let old = try? String(contentsOf: sessionFile, encoding: .utf8), old.hasPrefix("running") {
+            let lines = old.split(separator: "\n").dropFirst().joined(separator: ", ")
+            previousSessionReport = "The last Joyomon session ended unexpectedly, which usually means iOS killed the game for memory, it crashed, or it was force-closed. Last heartbeat: \(lines). For the exact reason, open iOS Settings, Privacy and Security, Analytics and Improvements, Analytics Data, and look for a JetsamEvent or LiveContainer log from that time; sharing that file tells us precisely. Reload sounds now reports memory headroom, so we can watch it shrink before it happens."
+        }
+        heartbeat()
+    }
+
     func load() -> String? {
         prepareFolder()
+        checkPreviousSession()
         let moved = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
         if moved.ran { movedOldCopies = moved.moved.count }
         // A chosen pack whose folder is gone must not silently mean built-ins only.
@@ -132,6 +156,8 @@ final class SoundManager {
             }
         }
         text += " " + audio.diagnosticsText()
+        heartbeat()
+        if let r = previousSessionReport { text += " " + r }
         if let p = problem { text += " " + p }
         return text
     }
