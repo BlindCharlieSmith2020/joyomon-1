@@ -5,7 +5,7 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.4"
+public let APP_VERSION = "1.3.5"
 public let APP_BUILD = 10
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
@@ -285,15 +285,45 @@ public final class GameApp {
 
     public func haptic(_ name: String?) {
         guard let n = name, set.haptics || set.device_haptics else { return }
-        let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
+        let s = HapticPatterns.strengths[set.haptic_strength] ?? 1.25
         let steps = HapticPatterns.named(n).map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) }
         if !steps.isEmpty { host?.haptic(n, steps) }
     }
 
     public func hapticSteps(_ name: String, _ steps: [HStep]) {
         guard set.haptics || set.device_haptics else { return }
-        let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
+        let s = HapticPatterns.strengths[set.haptic_strength] ?? 1.25
         host?.haptic(name, steps.map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) })
+    }
+
+    /// Settings preview: handle thumps left then right, then each adaptive-trigger feel in turn,
+    /// with spoken cues to squeeze L2 and R2 slowly. Restores the exploring profile at the end.
+    public func dualSensePreview() {
+        say("DualSense PS5 test. \(host?.hapticsStateText() ?? "") First the handles: left, then right, then both.", true)
+        haptic("shake_left")
+        after(0.7) { [weak self] in self?.haptic("shake_right") }
+        after(1.4) { [weak self] in self?.haptic("encounter") }
+        let stages: [(Double, String, String)] = [
+            (2.6, "pod", "Now squeeze R2 slowly: a hard wall part-way down, like throwing a pod. L2 has steady resistance."),
+            (6.0, "battle", "Battle: squeeze both triggers slowly. Resistance rises the further you pull."),
+            (9.4, "struggle", "Struggle: keep holding both triggers. They buzz hard."),
+            (12.4, "gravel", "Gravel: a finer, faster buzz under both triggers."),
+            (15.4, "mud", "Mud: heavy steady resistance on both triggers."),
+        ]
+        for (delay, kind, text) in stages {
+            after(delay) { [weak self] in
+                guard let self else { return }
+                self.host?.triggerProfile(kind)
+                self.say(text, true)
+                self.haptic("bump")
+            }
+        }
+        after(18.6) { [weak self] in
+            guard let self else { return }
+            self.lastTriggerProfile = nil
+            self.host?.triggerProfile(nil)
+            self.say("Test finished. Triggers are back to gentle exploring resistance. If you felt no wall or buzz, check Settings: DualSense adaptive triggers on, controller haptics on, and that this controller is the one connected.", true)
+        }
     }
 
     public func music(_ key: String?) {

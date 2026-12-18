@@ -20,8 +20,12 @@ public struct Settings: Codable, Equatable {
     public var speech_rate = 0
     public var haptics = true
     public var device_haptics = true
-    public var haptic_strength = "medium"
-    public var haptic_triggers = false
+    public var haptic_strength = "high"
+    public var haptic_triggers = true
+    /// One-time migration marker: older saves had adaptive triggers off by default (experimental) and
+    /// medium strength, so the PS5 feel was invisible. First load after this change turns both up;
+    /// after that the player's own choices are kept.
+    public var ps5_haptics_defaults_applied = true
     public var needs = "normal"           // normal, slow, off
     public var care = "normal"
     public var narration = "normal"       // fast, normal, slow, manual
@@ -34,7 +38,7 @@ public struct Settings: Codable, Equatable {
     /// 1.2.0: the built-in voice: auto, nz_female, nz_male, mi_female, mi_male.
     public var voice = "auto"
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, needs, care, narration, wall_sounds, duck_speech, announce_health, encounter_rate, sound_pack, voice }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, duck_speech, announce_health, encounter_rate, sound_pack, voice }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -44,6 +48,14 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: device_haptics), forKey: .device_haptics) { device_haptics = v }
         if let v = try c.decodeIfPresent(type(of: haptic_strength), forKey: .haptic_strength) { haptic_strength = v }
         if let v = try c.decodeIfPresent(type(of: haptic_triggers), forKey: .haptic_triggers) { haptic_triggers = v }
+        if let v = try c.decodeIfPresent(type(of: ps5_haptics_defaults_applied), forKey: .ps5_haptics_defaults_applied) {
+            ps5_haptics_defaults_applied = v
+        } else {
+            // Save from before PS5 defaults: turn adaptive triggers on and strength up once.
+            haptic_triggers = true
+            haptic_strength = "high"
+            ps5_haptics_defaults_applied = true
+        }
         if let v = try c.decodeIfPresent(type(of: needs), forKey: .needs) { needs = v }
         if let v = try c.decodeIfPresent(type(of: care), forKey: .care) { care = v }
         if let v = try c.decodeIfPresent(type(of: narration), forKey: .narration) { narration = v }

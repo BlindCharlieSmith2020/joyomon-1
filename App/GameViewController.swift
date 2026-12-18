@@ -207,14 +207,14 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     // MARK: controller
 
     @objc private func padConnected() {
-        let c = GCController.controllers().first { $0.extendedGamepad != nil }
+        let c = GCController.controllers().first { $0.extendedGamepad is GCDualSenseGamepad } ?? GCController.controllers().first { $0.extendedGamepad != nil }
         guard c !== pad else { return }
         pad = c
         haptics.attach(c)
         if let g = c?.extendedGamepad {
             for b in [g.buttonMenu, g.buttonOptions, g.buttonHome].compactMap({ $0 }) { b.preferredSystemGestureState = .disabled }
             if let ds = g as? GCDualSenseGamepad { ds.touchpadButton.preferredSystemGestureState = .disabled }
-            app?.say("\(c?.vendorName ?? "Controller") connected.", false)
+            app?.say("\(c?.vendorName ?? "Controller") connected. \(haptics.stateText())", false)
         }
     }
 
@@ -305,6 +305,8 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         haptics.enabled = s.haptics
         haptics.deviceEnabled = s.device_haptics
         haptics.triggersEnabled = s.haptic_triggers
+        haptics.triggerStrength = min(1, HapticPatterns.strengths[s.haptic_strength] ?? 1)
+        haptics.reapplyTrigger()
         if !s.haptics && !s.device_haptics { haptics.stopAll() }
         if s.sound_pack.lowercased() != sounds.pack.lowercased() {
             sounds.pack = s.sound_pack

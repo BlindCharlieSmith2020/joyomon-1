@@ -541,11 +541,12 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Controller haptics: \(onoff(self.set.haptics)). \(self.host?.hapticsStateText() ?? "")" }, adjust: { [unowned self] _ in self.set.haptics.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "iPhone vibration: \(onoff(self.set.device_haptics))" }, adjust: { [unowned self] _ in self.set.device_haptics.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Haptic strength: \(self.set.haptic_strength)" }, adjust: cyc({ [unowned self] in self.set.haptic_strength }, { [unowned self] in self.set.haptic_strength = $0; apply() }, ["low", "medium", "high"])),
-            MenuItem(label: { [unowned self] in "DualSense adaptive triggers, experimental: \(onoff(self.set.haptic_triggers))" }, adjust: { [unowned self] _ in self.set.haptic_triggers.toggle(); if !self.set.haptic_triggers { self.host?.triggerProfile(nil) }; apply() }),
+            MenuItem(label: { [unowned self] in "DualSense adaptive triggers: \(onoff(self.set.haptic_triggers)). Squeeze L2 and R2 to feel them" }, adjust: { [unowned self] _ in self.set.haptic_triggers.toggle(); if !self.set.haptic_triggers { self.host?.triggerProfile(nil) }; apply() }),
             MenuItem("Test haptics", { [unowned self] in
                 self.say("Testing: the wild encounter heartbeat. \(self.host?.hapticsStateText() ?? "")", true)
                 self.haptic("encounter")
             }),
+            MenuItem("Test DualSense PS5 feel", { [unowned self] in self.dualSensePreview() }),
             MenuItem(label: { [unowned self] in "Sound pack: \(self.set.sound_pack.lowercased() == "default" ? "Default" : self.set.sound_pack)" }, adjust: { [unowned self] dd in
                 let packs = self.host?.soundPacks() ?? ["Default"]
                 let cur = packs.firstIndex { $0.lowercased() == self.set.sound_pack.lowercased() } ?? 0

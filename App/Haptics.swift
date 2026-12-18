@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Haptics: the DualSense handles through GCController haptics (low = left handle, soft and deep; high = right
-// handle, sharp), Core Haptics on an iPhone, and the experimental adaptive triggers. Devices without a motor
+// handle, sharp), Core Haptics on an iPhone, and the adaptive triggers. Devices without a motor
 // (like most iPads) are skipped quietly.
 import CoreHaptics
 import GameController
@@ -9,7 +9,9 @@ import ManaCore
 final class Haptics {
     var enabled = true
     var deviceEnabled = true
-    var triggersEnabled = false
+    var triggersEnabled = true
+    var triggerStrength = 1.0
+    private var currentTriggerKind: String?
 
     private var leftEngine: CHHapticEngine?
     private var rightEngine: CHHapticEngine?
@@ -49,7 +51,12 @@ final class Haptics {
             e.resetHandler = { [weak e] in try? e?.start() }
             try? e.start()
         }
+        // Apply the current profile to a controller connected mid-game (previously nothing was
+        // set until the next surface or battle change, so it felt like plain triggers).
+        trigger(currentTriggerKind)
     }
+
+    var isDualSense: Bool { controller?.extendedGamepad is GCDualSenseGamepad }
 
     var controllerReady: Bool { leftEngine != nil || bothEngine != nil }
     var controllerName: String { controller?.vendorName ?? "controller" }
@@ -58,6 +65,10 @@ final class Haptics {
         var parts = [String]()
         if !enabled { parts.append("controller haptics off") }
         else if controllerReady { parts.append("\(controllerName) haptics ready") } else if controller != nil { parts.append("\(controllerName) has no haptics") } else { parts.append("no controller connected") }
+        if controller != nil {
+            parts.append(isDualSense ? (triggersEnabled ? "DualSense adaptive triggers on: squeeze L2 and R2" : "DualSense adaptive triggers off in Settings")
+                                     : "not a DualSense, so no adaptive triggers")
+        }
         if deviceSupports { parts.append(deviceEnabled ? "this iPhone vibrates too" : "iPhone vibration off") } else { parts.append("this device has no vibration motor, so only the controller is used") }
         return parts.joined(separator: ", ") + "."
     }
@@ -121,15 +132,18 @@ final class Haptics {
     }
 
     func trigger(_ kind: String?) {
+        currentTriggerKind = kind
         if let controller {
             let col = TriggerProfile.light(triggersEnabled ? kind : nil)
             controller.light?.color = GCColor(red: Float(col.red), green: Float(col.green), blue: Float(col.blue))
         }
         guard let ds = controller?.extendedGamepad as? GCDualSenseGamepad else { return }
-        let (l, r) = TriggerProfile.profile(triggersEnabled ? kind : nil, strength: 0.75)
+        let (l, r) = triggersEnabled ? TriggerProfile.profile(kind, strength: triggerStrength) : (.off, .off)
         set(ds.leftTrigger, l)
         set(ds.rightTrigger, r)
     }
+
+    func reapplyTrigger() { trigger(currentTriggerKind) }
 
     private func set(_ t: GCDualSenseAdaptiveTrigger, _ m: TriggerProfile.Mode) {
         switch m {
