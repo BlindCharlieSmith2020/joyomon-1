@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build realistic everyday sounds from the CC0 recordings already bundled.
+"""Build realistic sounds from the CC0 recordings already bundled.
 
 Run by organise_sounds.py in CI (binary sounds cannot be snapshot-pushed):
 - all five footstep variants per surface rebuilt with heel-toe layering, a body
@@ -17,7 +17,7 @@ check skips the whole pass if the sources are already enhanced (running it
 twice in one checkout must not drift the sounds or their recorded hashes).
 If a source recording is ever replaced, update SENTINELS to its new hash.
 """
-import hashlib, math, os, random, struct, wave
+import hashlib, math, os, random, shutil, struct, subprocess, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOUNDS = os.path.join(ROOT, 'Resources', 'Sounds')
@@ -198,6 +198,176 @@ def main():
     write(os.path.join(SOUNDS, 'ambience', 'amb_shop.wav'), shop[:int(dur * RATE) - fade], 0.55)
     made += 1
     print(f'enhanced {made} realistic everyday sounds')
+    enhance_all()
+
+
+# ---------------------------------------------------------------------------
+# Second pass: enhance EVERY remaining sound, not just footsteps/doors/shops.
+# Category-aware layering over the bundled CC0 recordings + synthesis:
+# creature calls get body resonance, breath and outdoor echo; battle moves
+# get impact/whoosh and element flavour; UI/iPad get a soft glassy tick;
+# life-and-home gets water/eating/transport detail by keyword; ambience
+# loops deepen seamlessly; m4a ambience/attractions/jingles are decoded,
+# enhanced and re-encoded (afconvert on macOS CI, ffmpeg fallback).
+# Music tracks (mus_*.m4a) are left alone: Charlie's MIDI soundtrack
+# replaces them through his soundfont.
+ALREADY = {'door_open.wav', 'door_close.wav', 'shop_bell.wav', 'shop_till.wav',
+           'shop_bag.wav', 'amb_shop.wav'}
+
+
+def seed_of(name):
+    return int(hashlib.sha256(name.encode()).hexdigest()[:8], 16)
+
+
+def body(x, gain=0.25):
+    """Octave-down, low-passed layer truncated to the original length."""
+    low = smooth(resample(x, 0.5), 4)[:len(x)]
+    return [v * gain for v in low]
+
+
+def echo(x, delays=(0.09, 0.18), gains=(0.18, 0.08)):
+    return mix([(0, x)] + [(d, [v * g for v in x]) for d, g in zip(delays, gains)])
+
+
+def droplets(dur, seed, gain=0.15, count=14):
+    r = random.Random(seed)
+    parts = []
+    for _ in range(count):
+        at = r.uniform(0, max(0.01, dur - 0.05))
+        parts.append((at, tone(r.uniform(900, 2400), 0.05, gain * r.uniform(0.5, 1), 60)))
+    return mix(parts)
+
+
+def enhance_one(rel, x):
+    name = os.path.basename(rel)
+    stem = os.path.splitext(name)[0]
+    cat = rel.split(os.sep)[0]
+    dur = len(x) / RATE
+    sd = seed_of(name)
+    if cat == 'calls':
+        # Living creature: breath before, body resonance, outdoor echo.
+        y = mix([(0, noise(min(0.12, dur), sd, 0.05, 6)), (0.03, x),
+                 (0.03, body(x, 0.22))])
+        y = brighten(y, 0.35)
+        return echo(y), 0.88
+    if cat == 'battle':
+        parts = [(0, x), (0, body(x, 0.30))]
+        if stem.startswith('move_') or stem.startswith('hit_') or stem == 'crit':
+            parts.append((0, noise(min(0.25, dur), sd, 0.16, 3)))       # whoosh
+            parts.append((0.02, tone(58, 0.18, 0.35, 22)))              # impact
+        if any(k in stem for k in ('water', 'steam')):
+            parts.append((0, droplets(dur, sd, 0.12)))
+        if any(k in stem for k in ('frost', 'ancient', 'evolve', 'learn',
+                                   'level_up', 'encourage', 'type_change')):
+            for i, f in enumerate((1318, 1760, 2349)):
+                parts.append((0.05 * i, tone(f, 0.25, 0.10, 12)))       # sparkle
+        if any(k in stem for k in ('storm', 'earth', 'stone', 'volcanic')):
+            parts.append((0, noise(min(0.5, dur), sd + 1, 0.20, 10)))   # rumble
+        if stem.startswith('pod_'):
+            parts.append((0, noise(0.02, sd, 0.30, 1)))                 # mechanism click
+            parts.append((0.03, tone(2100, 0.05, 0.12, 55)))
+        if stem.startswith('status_'):
+            parts.append((0.04, [v * 0.4 for v in resample(x, 0.8)]))    # queasy double
+        y = brighten(mix(parts), 0.4)
+        return (echo(y, (0.07,), (0.12,)) if dur > 0.3 else y), 0.90
+    if cat in ('ui-and-world', 'ipad'):
+        # Soft glassy tick over the original, less harsh, a touch of body.
+        y = mix([(0, smooth(x, 1)), (0, body(x, 0.15)),
+                 (0, tone(2600, 0.03, 0.06, 80))])
+        return brighten(y, 0.3), 0.80
+    if cat == 'life-and-home':
+        parts = [(0, x), (0, body(x, 0.20))]
+        if any(k in stem for k in ('splash', 'wash', 'rinse', 'shower', 'flush',
+                                   'bowl', 'gulp', 'sip', 'fizz', 'water', 'bathe')):
+            parts.append((0, droplets(dur, sd, 0.14)))
+            parts.append((0, noise(min(dur, 0.6), sd + 2, 0.07, 5)))
+        if any(k in stem for k in ('chew', 'munch', 'crunch', 'brush', 'scrub',
+                                   'groom', 'clothes', 'towel', 'paste', 'shampoo')):
+            for i in range(5):
+                parts.append((dur * i / 5, noise(0.05, sd + i, 0.13, 2)))
+        if any(k in stem for k in ('bus', 'ferry', 'plane', 'garage', 'speed_bump')):
+            parts.append((0, noise(min(dur, 1.2), sd + 3, 0.10, 12)))   # engine rumble
+            parts.append((0, tone(52, min(dur, 1.0), 0.16, 3)))
+        if any(k in stem for k in ('bump', 'toy', 'pat', 'bed', 'toilet')):
+            parts.append((0.01, tone(74, 0.16, 0.30, 24)))              # soft thud
+        return brighten(mix(parts), 0.35), 0.88
+    if cat == 'ambience':
+        # Deepen and give it slow movement; keep loops seamless.
+        y = mix([(0, x), (0, body(x, 0.28))])
+        y = [v * (0.9 + 0.1 * math.sin(2 * math.pi * 0.13 * i / RATE))
+             for i, v in enumerate(y)]
+        if 'loops' in rel or stem.startswith('amb_'):
+            fade = min(int(0.4 * RATE), len(y) // 4)
+            if fade > 0:
+                for i in range(fade):
+                    t = i / fade
+                    y[i] = y[i] * t + y[-fade + i] * (1 - t)
+                y = y[:len(y) - fade]
+        return y, 0.62
+    # attractions, music jingles, anything else: fuller, gentle echo.
+    y = brighten(mix([(0, x), (0, body(x, 0.22))]), 0.35)
+    return (echo(y, (0.08, 0.16), (0.14, 0.06)) if dur > 0.4 else y), 0.85
+
+
+def decode_m4a(path):
+    """Decode to samples via afconvert (macOS CI) or ffmpeg; None if neither."""
+    with tempfile.TemporaryDirectory() as td:
+        wav = os.path.join(td, 'in.wav')
+        if shutil.which('afconvert'):
+            cmd = ['afconvert', '-f', 'WAVE', '-d', 'LEI16@22050', '-c', '1', path, wav]
+        elif shutil.which('ffmpeg'):
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', path,
+                   '-ar', '22050', '-ac', '1', wav]
+        else:
+            return None
+        if subprocess.run(cmd).returncode != 0 or not os.path.isfile(wav):
+            return None
+        return read(wav)
+
+
+def encode_m4a(samples, path, peak):
+    with tempfile.TemporaryDirectory() as td:
+        wav = os.path.join(td, 'out.wav')
+        write(wav, samples, peak)
+        tmp = os.path.join(td, 'out.m4a')
+        if shutil.which('afconvert'):
+            cmd = ['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '96000', wav, tmp]
+        elif shutil.which('ffmpeg'):
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', wav,
+                   '-c:a', 'aac', '-b:a', '96k', tmp]
+        else:
+            return False
+        if subprocess.run(cmd).returncode != 0 or not os.path.isfile(tmp):
+            return False
+        shutil.copyfile(tmp, path)
+        return True
+
+
+def enhance_all():
+    made = 0
+    for base, _dirs, files in os.walk(SOUNDS):
+        for name in sorted(files):
+            path = os.path.join(base, name)
+            rel = os.path.relpath(path, SOUNDS)
+            if name in ALREADY or rel.startswith('footsteps' + os.sep):
+                continue
+            if name.endswith('.wav'):
+                x = read(path)
+                if not x:
+                    continue
+                y, peak = enhance_one(rel, x)
+                write(path, y, peak)
+                made += 1
+            elif name.endswith('.m4a') and not name.startswith('mus_'):
+                x = decode_m4a(path)
+                if not x:
+                    print(f'no decoder available; leaving {rel} as is')
+                    continue
+                y, peak = enhance_one(rel, x)
+                if encode_m4a(y, path, peak):
+                    made += 1
+    print(f'enhanced {made} further sounds (every remaining category)')
+    return made
 
 
 if __name__ == '__main__':

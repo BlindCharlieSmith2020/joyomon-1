@@ -10,39 +10,39 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hrhhrrrrrYhrrrhhhrhYrrrrrrrrrrrrrrrYhhhhhhhh",
-  "hrrhYrrrrYrr\",\"hrrYYrrrhhrhYrrrrhrrrrrrrrrhh",
-  "hrrrhrYYrrr\",\"\"hrrhhrYrhhrrhhrrrhrhhhhrhhhhh",
-  "hrhrrrrrhrr,\"\",\"hrhYrrrrrrrrrrrrrrrrrrrrrrhh",
-  "hhhrrrrrrYr\"\",\"\"hrhhrrrrrrYhhhhhhrhhhhrYhhhh",
-  "hhrrhrhhrrrr,\"\",\"rrrrrrrYrrrhhhhYrrhrYrrrrhh",
-  "hrrrrrrrhrrr\"\",\"rhrrrrrrrrrrrrrrYrrhrYrrrrhh",
-  "hhrrrrrrrhrr\",\"\"rYhYrYYYYrrhrhrrrrrrrrrrrrrh",
-  "hhhhhhhhhhhr,\"YrrrYYrYrrrrrrr\"rhhrhhhhrhhhhh",
-  "hhhhhhhhhhhrr\"YrYrYYrYYYYrYrrrhhhrhhhhrhhhhh",
-  "hhhhhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrhhrhhhhh",
-  "hhhhrhhhhhrrrr\"rYYYYr2YrYrYrrYhhhrhrrrrrhhhh",
-  "hrrhrrrrrrrhhrrrYhhYrrrrrrYYrrrhhrhhhhrhhhhh",
-  "hhrrr\"\",\"rrYhYrrrYYYr1YY3rYYYYrrhrYYhYrhhhhh",
-  "hhhrrrr\"rrYhYrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhh",
-  "hhhrrhrrrYhYrrYrYYYYrDYYrrrY\",Y\"rrrYrrrhhhhh",
-  "hhhhhYrrYhhYrYYrYhhDrYhYrrrY,\"\",rrrrrrhhhhhh",
-  "hhhhhYrrrYYrrYYrYYYYrDYYrrrYY\",\"rhrrrrhhhhhh",
-  "hhhhhrrhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhYhh",
-  "hhhhYrrrYrrrrrrYYYrYrYrrrrYYYrYhrhrrrrhrrrrh",
-  "hhhYrrhrYrrrrYrrrrrrrrrrrrYhYrYYrhrhrrhrYrhh",
-  "hrhrrYhYrrYrYYrYYYrrrrrrYrYYYrYYrhhhrrhrhrhh",
-  "hrrrYhYrrhrrrYrrrrr,\"rrrrrrrrrrrrrrhhrhrhhhh",
-  "hrrrYhYrYrrhrYrYrYr\"\"rYrrrrYYrYYrYrrrrrrrrrh",
-  "hrrrrYrrhrhrrhrYrYrrrrYrrYrhhrYYrhrhhhrrhhhh",
-  "hrYYrrrhrrrrrhrhYhhrYrrrrhrhhrhhrhrhrrhrrhhh",
-  "hrYhYrhrrrrhrrrrrrrrhrhhrrrrrrrYrhrrrrrrrhhh",
-  "hYhhrrrrhrhhrhrhhrrrhrhhrhYYhrrrrrrrhrrhrrrh",
-  "hhYrrhrhrrhrrhrYhhYrhrhhrhhhhrhYrhhhhrrrrrrh",
-  "hhYrhrrrrhrrrrrhhhhrhrhhrhhhhrrhrhhhrrrrrrrh",
-  "hhrrhrhrrhrrhYrrhhrrrrrrrrrrrhrrrhhrrhhhrrrh",
-  "hrrhrrrrhrrr\"rrhhhhrhhrhrhhhrhhhrhrrhhhhhrrh",
-  "hrhhrrrhrrrhrrrYhhhrhhrhrhhhrrrhrrrhhhhhhhhh",
+  "hrphrrrrrpYrrrphprpYrrrrrrrrrrrrrrrpYhhhhhhh",
+  "hrrpprrrrYrr\",\"YrrpYrrrpprpprrrrprrrrrrrrrhh",
+  "hrrrYrkYrrr\",\"\"YrrpYrYrpYrrpYrrrhrphhprphhhh",
+  "hrprrrrrhrr,\"\",\"prpYrrrrrrrrrrrrrrrrrrrrrrhh",
+  "hphrrrrrrYr\"\",\"\"YrkkrrrrrrkYpkkkprpphprpYhhh",
+  "hhrrhrphrrrr,\"\",\"rrrrrrrYrrrkYYYprrhrYrrrrhh",
+  "hrrrrrrrhrrr\"\",\"rprrrrrrrrrrrrrrYrrprprrrrph",
+  "hprrrrrrrprr\",\"\"rppprpYYkrrYrYrrrrrrrrrrrrrh",
+  "hhpppppkpYpr,\"YrrrpYrYrrrrrrr\"rpprkpkprpppph",
+  "hhhhhhhYYYprr\"prYrpprpYYprYrrrpYprphhprphhhh",
+  "hhhhhhYYYYkrrrrrrrrrrrrrrrrrrrrrrrrrphrphhhh",
+  "hpphrppppprrrr\"rpkpprp2r3rprrpYpprprrrrrphhh",
+  "hrrkrrrrrrrkprrrkYYkrrrrrrkprrrpYrpppprphhhh",
+  "hprrr\"\",\"rrpYprrrppYrpDYkrkYYprrkrkYYprphhhh",
+  "hhprrrr\"rrpYprrrrrrrrrrrrrrrrrrrrrrrrrrkhhhh",
+  "hhprrprrrpYprrprkppprppprrrp\",Y\"rrrYrrrphhhh",
+  "hhhppYrrkYYkrpYrpYYprpDprrrY,\"\",rrrrrrphhhhh",
+  "hhhhYkrrrpkrrkkrppkDrppYrrrpY\",\"rYrrrrkpYYhh",
+  "hhhYkrrYrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrkkph",
+  "hhhYkrrrprrrrrrkYprYr1rrrrkpprkprprrrrkrrrrh",
+  "hpYprrprYrrrrkrrrrrrrrrrrrkYprpYrYrprrhrkrph",
+  "hrprrpYprrYrkYrpYprrrrrrYrkpYrpprpYprrhrhrhh",
+  "hrrrkYprrYrrrYrrrrr,\"rrrrrrrrrrrrrrpYrkrphph",
+  "hrrrkYprprrYrYrprpr\"\"rkrrrrpprpkrkrrrrrrrrrh",
+  "hrrrrkrrYrYrrYrYrYrrrrYrrprpYrpYrYrphkrrppph",
+  "hrpprrrYrrrrrkrpYpYrkrrrrYrpprpYrhrhrrhrrphh",
+  "hrpYprYrrrrprrrrrrrrYrpkrrrrrrrprprrrrrrrkph",
+  "hpYprrrrhrpYrkrpprrrYrpYrpppkrrrrrrrprrhrrrh",
+  "hYprrhrhrrYrrYrpYYprYrpYrpYYkrkprpkphrrrrrrh",
+  "hYprprrrrprrrrrkYYprprkprppphrrYrphprrrrrrrh",
+  "hprrhrhrrhrrkYrrphrrrrrrrrrrrkrrrkprrppprrrh",
+  "hrrprrrrhrrr\"rrkhhprpkrprppprhhkrhrrphhhprrh",
+  "hrphrrrhrrrhrrrpYhprphrhrphhrrrhrrrphhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -136,42 +136,133 @@
   "Martello Way",
   "Monro Way"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a state highway",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "............................................",
-  ".R..0000;..111...x..3kkkk8eeeeeee7e.........",
-  ".RR..P000.11....xx..3<<..8..==.^.7eeeeceee..",
-  ".RRu.P..000.....xx..3.<..8p..=.^.7....c.....",
-  ".R.uPPuH.00......x..3QQQQ8ppppppp7ppppcppp..",
-  "...uPuuHH.0......x..3~~]]8.......7....c.....",
-  "..uu.u..HH00.....xx{3YYY.8[[.....7|...cmmm..",
-  ".Kuuuu@@.H00....U.xx3mmmm8mmmmmm.7|...cmmm..",
-  "..KKKKKKK.00....U...3....8J.V..mm7mmmmcmmmm.",
-  "...........0...UU:..3.&&&8JJV....7....c.....",
-  "...........00..U.:..3....8.JVV...7....c.....",
-  "...........004424444344444EEvvvvv7vv..c.....",
-  "..........9000.2....3..`.8.EE....7.vvvcv....",
-  ".gg.GGGGGG9..000....3SSSS8..EEE..7....c.....",
-  "..ggg....99...600...3....8....EE.7....c.....",
-  "...%ggg.99...6620bbb3bbbb8bbbbbb777bbbb.....",
-  "...%%.g99...66.2....3...(8W.....77B..cc.....",
-  "......g9....6..2....3...(8W.....7ssB.c......",
-  "......99h..66..2....3...(8W.....7.ssBc......",
-  ".....99.hh66aa22aaaa3aaaa8aaaaaa7aaaBcci....",
-  ".....9!!.h6.ZZ2...?.3.-++8...w..7.>ssB.iiii.",
-  "....99.!.66hZ.2fffff3ffff8...w..7.>.sB.j....",
-  ".}.99...66.n..2...t..t...8...w..7...ss.j....",
-  ".}/9...66.nno.2$$$t..dddd8dddddd7dd..s.j....",
-  "./99...6.nn.o.2...t..t.A88,..w..7.dddddjlll.",
-  ".99TT.66.n.oo.2...tttt.A8.,..w..7.X...MM....",
-  ".9..T66.nnooz.2....t.AAA8.,..w..7.X.qq.MM...",
-  ".9...6.nnoo.zz2OOOOt.A..8yyyyww.7.Xqqqqqq...",
-  "....66nn.o..z.2....L.A..8....ywy7yqq.Fq.qqq.",
-  "...66.n.oo.Dz.2....L.A..8....*..7....FFFFCq.",
-  "...6.nnoo.DDzz2....L.A..8....**.7...IIFFCCC.",
-  "..66.n.oo.DN..2r..rrrrrr8rrrr.))7..II...CCC.",
-  ".66.nnoo.DDN.52....L....8.......7.II.....CC.",
-  ".6..nno.DDN.552....L....8.......III.........",
+  ".RR.0000;;.1111.xxx.3kkkk8eeeeeee7ee........",
+  ".RRu0P000.11....xxx.3<<k888e==.^77eeeeceee..",
+  ".RRu.P0.000.....xxx.3.<Q.8pp.=.^.77..ccc....",
+  ".RuuPPuH.00.....xxx.3QQQQ8ppppppp7ppppcppp..",
+  ".R.uPuuHH.0......xx33~~]]88.pppp777p.ccc....",
+  "..uu.uu.HH00.....xx{3YYY.8[[m...77|...cmmm..",
+  ".Kuuuu@@.H00....Uxxx3mmmm8mmmmmm.7|m.ccmmmm.",
+  ".KKKKKKKK000....UUx333..88J.V..mm7mmmmcmmmm.",
+  "..KKKKKKK.00...UU::.3.&&&8JJV..m777mmcccmmm.",
+  "..........000.4U.:4333..48.JVVv.777..ccc....",
+  "..........0004424444344444EEvvvvv7vvv.cc....",
+  ".gg..GGGG99000.2244333.`.88EEv.v777vvvcvv...",
+  ".gggGGGGGG9000000..33SSSS88EEEEE.77vvccc....",
+  ".gggg....999.06000b.33..888..bEE777..bcc....",
+  "..g%ggg.999.66620bbb3bbbb8bbbbbb777bbbbb....",
+  "..%%%gg999.666220bb333bb(8Wb....77B..ccc....",
+  "...%%.g99..666.22..333.((8W.....7ssB.cc.....",
+  ".....999hh6666222aa.33a.(8Wa....7.ssBcci....",
+  "....999.hh66aa22aaaa3aaaa8aaaaaa7aaaBcciiii.",
+  "....99!!hh6.ZZ22.a?.3.-++88aawa777>ssBciiii.",
+  ".}.9999!.66hZ22fffff3ffff88.www.7.>ssB.ji.i.",
+  ".}9999.666.nn.22.ft..t...88d.wd777.sss.j....",
+  ".}/99.666.nno.2$$$t..dddd8dddddd7ddd.sdjj.l.",
+  "./999.666nn.o.22.tt..tdA88,ddwd777dddddjlll.",
+  ".99TT666.n.oo.2...tttt.A88,,.ww.7.Xd.dMMlll.",
+  ".99TT66.nnooz222.O.ttAAA8.,ywww.7.X.qq.MMM..",
+  ".99.66.nnooozz2OOOOt.AA88yyyyww777Xqqqqqqqq.",
+  ".9.666nn.oo.z222O..L.AA.88yyyywy7yqqqFq.qqq.",
+  "..666.n.oo.Dz.22..LL.AA.88..**w777qq.FFFFCq.",
+  "..666nnoooDDzz22..rLrAr888rr.**.77.IIIFFCCC.",
+  ".666.n.oo.DNz.2rr.rrrrrr8rrrrr))77IIIIFCCCC.",
+  ".666nnoo.DDN.522..rLrr.888rr...77.III...CCC.",
+  ".66.nno.DDN.5522..LLL...88......IIII........",
   "............................................"
  ],
  "corners": [
@@ -1157,99 +1248,99 @@
    "enter": true
   },
   {
-   "x": 21,
-   "y": 20,
+   "x": 18,
+   "y": 17,
    "name": "Nelson Provincial Museum",
    "what": "Nelson Provincial Museum, a museum, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 10,
+   "x": 19,
+   "y": 9,
    "name": "Elma Turner Library",
-   "what": "Elma Turner Library, a library, on Halifax Street",
+   "what": "Elma Turner Library, a library, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 37,
+   "x": 36,
    "y": 14,
    "name": "the Centre of New Zealand walk",
    "what": "the track up the hill to the Centre of New Zealand monument, in the Botanical Reserve, on Milton Street"
   },
   {
    "x": 16,
-   "y": 18,
+   "y": 20,
    "name": "Asian Food Store",
-   "what": "Asian Food Store, a supermarket, on Rutherford Street",
+   "what": "Asian Food Store, a supermarket, on Hardy Street",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 18,
+   "x": 19,
+   "y": 14,
    "name": "CJ Asian Supermarket",
-   "what": "CJ Asian Supermarket, a supermarket, on Hardy Street",
+   "what": "CJ Asian Supermarket, a supermarket, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 31,
-   "y": 29,
+   "y": 30,
    "name": "Southern Cross Nelson Hospital",
-   "what": "Southern Cross Nelson Hospital, a hospital, on Manuka Street",
+   "what": "Southern Cross Nelson Hospital, a hospital, on Bronte Street East",
    "enter": true
   },
   {
    "x": 41,
-   "y": 19,
+   "y": 18,
    "name": "Botanical Reserve",
    "what": "Botanical Reserve, a visitor centre, on Hardy Street East",
    "enter": true
   },
   {
-   "x": 21,
+   "x": 22,
    "y": 10,
    "name": "DOC Whakatū / Nelson Visitor Centre",
    "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 19,
-   "y": 14,
+   "x": 18,
+   "y": 13,
    "name": "Farmers",
    "what": "Farmers, a department store, on Trafalgar Street",
    "enter": true
   },
   {
    "x": 5,
-   "y": 22,
+   "y": 23,
    "name": "Harvey Norman",
    "what": "Harvey Norman, a department store, on Saint Vincent Street",
    "enter": true
   },
   {
-   "x": 18,
+   "x": 19,
    "y": 2,
    "name": "Trafalgar Park",
-   "what": "Trafalgar Park, a stadium, on Hathaway Terrace"
+   "what": "Trafalgar Park, a stadium, on Trafalgar Street"
   },
   {
    "x": 21,
-   "y": 8,
+   "y": 9,
    "name": "Trafalgar Street Hall",
    "what": "Trafalgar Street Hall, a council building, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 19,
-   "y": 12,
+   "x": 22,
+   "y": 8,
    "name": "Arty Nelson Gallery",
    "what": "Arty Nelson Gallery, a gallery, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 10,
-   "name": "Bill Burke Gallery",
-   "what": "Bill Burke Gallery, a gallery, on Ajax Avenue",
+   "x": 27,
+   "y": 14,
+   "name": "Cultural Conversations",
+   "what": "Cultural Conversations, an arts centre, on Bridge Street",
    "enter": true
   },
   {
@@ -1310,209 +1401,181 @@
   },
   {
    "x": 13,
-   "y": 18,
+   "y": 22,
    "name": "Big Save Furniture and 9 more",
-   "what": "a building with 10 businesses: Big Save Furniture, Lone Star, Pizza Hut and 7 more, on Hardy Street",
+   "what": "a building with 10 businesses: Big Save Furniture, Pallace Backpackers, Bodywise and 7 more, on Rutherford Street",
    "enter": true
   },
   {
    "x": 23,
    "y": 14,
    "name": "Brownies Matress Direct and 9 more",
-   "what": "a building with 10 businesses: Brownies Matress Direct, Cultural Conversations, Anarchy Burgers - City and 7 more, on Bridge Street",
+   "what": "a building with 10 businesses: Brownies Matress Direct, Wall to Wall Art Gallery, APM and 7 more, on Bridge Street",
    "enter": true
   },
   {
    "x": 9,
-   "y": 1,
-   "name": "Burnsco and 1 more",
-   "what": "a building with 2 businesses: Burnsco and Kush Roadster & Micro Café, on Vickerman Street",
+   "y": 2,
+   "name": "Burnsco",
+   "what": "Burnsco, a hardware store, on Haven Road",
    "enter": true
   },
   {
    "x": 8,
    "y": 21,
-   "name": "Edito",
-   "what": "Edito, a furniture shop, on Vanguard Street",
+   "name": "Edito and 8 more",
+   "what": "a building with 9 businesses: Edito, Post Boy Hotel, Lighting Plus and 6 more, on Vanguard Street",
    "enter": true
   },
   {
-   "x": 26,
-   "y": 13,
-   "name": "FreshChoice and 5 more",
-   "what": "a building with 6 businesses: FreshChoice, Awanui Labs, Organic Foods Nelson and 3 more, on Collingwood Street",
+   "x": 28,
+   "y": 14,
+   "name": "FreshChoice and 9 more",
+   "what": "a building with 10 businesses: FreshChoice, Nelson Baptist Church, migym and 7 more, on Bridge Street",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 20,
-   "name": "Handi-Tek Limited and 6 more",
-   "what": "a building with 7 businesses: Handi-Tek Limited, Post Boy Hotel, Auto Super Shoppe and 4 more, on Gloucester Street",
+   "x": 9,
+   "y": 17,
+   "name": "Handi-Tek Limited and 9 more",
+   "what": "a building with 10 businesses: Handi-Tek Limited, Nelson Fire Station, Snap Fitness and 7 more, on Gloucester Street",
    "enter": true
   },
   {
    "x": 17,
-   "y": 18,
+   "y": 17,
    "name": "Jaycar - Nelson Electronics and 9 more",
    "what": "a building with 10 businesses: Jaycar - Nelson Electronics, Hot Clay Gallery, Aspire Church and 7 more, on Hardy Street",
    "enter": true
   },
   {
    "x": 10,
-   "y": 15,
-   "name": "Mico",
-   "what": "Mico, a hardware store, on Saint Vincent Street",
+   "y": 16,
+   "name": "Mico and 9 more",
+   "what": "a building with 10 businesses: Mico, Woolworths, One NZ and 7 more, on Saint Vincent Street",
    "enter": true
   },
   {
    "x": 10,
    "y": 22,
-   "name": "New World",
-   "what": "New World, a supermarket, on Konini Street",
+   "name": "New World and 1 more",
+   "what": "a building with 2 businesses: New World and BNT Automotive, on Konini Street",
    "enter": true
   },
   {
    "x": 4,
-   "y": 2,
+   "y": 3,
    "name": "ParaRubber",
-   "what": "ParaRubber, a hardware store, on Haven Road",
+   "what": "ParaRubber, a hardware store, on Fountain Place",
    "enter": true
   },
   {
-   "x": 2,
-   "y": 26,
-   "name": "PlaceMakers",
-   "what": "PlaceMakers, a hardware store, on Saint Vincent Street",
+   "x": 3,
+   "y": 27,
+   "name": "PlaceMakers and 1 more",
+   "what": "a building with 2 businesses: PlaceMakers and Guthries Collision Repair Specialists, on Vanguard Street",
    "enter": true
   },
   {
    "x": 23,
-   "y": 16,
+   "y": 18,
    "name": "Prego and 9 more",
-   "what": "a building with 10 businesses: Prego, Sleep Well Clinic, The Royal Hotel and 7 more, on Bridge Street",
+   "what": "a building with 10 businesses: Prego, Two Dollars Things, Craig Potton Gallery and 7 more, on Hardy Street",
    "enter": true
   },
   {
    "x": 17,
-   "y": 12,
-   "name": "SaveMore and 6 more",
-   "what": "a building with 7 businesses: SaveMore, Craft Beer Depot, Call a geek and 4 more, on Halifax Street",
+   "y": 13,
+   "name": "SaveMore and 9 more",
+   "what": "a building with 10 businesses: SaveMore, Parker Gallery, Quiet Dog Gallery and 7 more, on Haven Road",
    "enter": true
   },
   {
-   "x": 11,
-   "y": 14,
-   "name": "The Warehouse",
-   "what": "The Warehouse, a department store, on Saint Vincent Street",
+   "x": 9,
+   "y": 11,
+   "name": "The Warehouse and 5 more",
+   "what": "a building with 6 businesses: The Warehouse, The Framing Rooms, Wax & Beauty Lounge and 3 more, on Saint Vincent Street",
    "enter": true
   },
   {
    "x": 16,
    "y": 22,
-   "name": "Trade Central",
-   "what": "Trade Central, a trade supplies store, on Nile Street West",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 18,
-   "name": "Two Dollars Things and 9 more",
-   "what": "a building with 10 businesses: Two Dollars Things, The Chiro Pad, Kiwibank and 7 more, on Hardy Street",
+   "name": "Trade Central and 9 more",
+   "what": "a building with 10 businesses: Trade Central, Mockingbird Studio, Bay Audiology and 7 more, on Nile Street West",
    "enter": true
   },
   {
    "x": 16,
    "y": 10,
-   "name": "Woolworths",
-   "what": "Woolworths, a supermarket, on Halifax Street",
+   "name": "Woolworths and 9 more",
+   "what": "a building with 10 businesses: Woolworths, Impact Christian Church Assembly of God, Nelson Farmers Market and 7 more, on Halifax Street",
    "enter": true
   },
   {
-   "x": 9,
-   "y": 16,
-   "name": "Woolworths",
-   "what": "Woolworths, a supermarket, on Saint Vincent Street",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 12,
+   "x": 23,
+   "y": 10,
    "name": "Yogiji's Food Mart and 9 more",
-   "what": "a building with 10 businesses: Yogiji's Food Mart, Dayman's Convenience, Sublime Coffee Roasters and 7 more, on New Street",
+   "what": "a building with 10 businesses: Yogiji's Food Mart, The Gallery, Harrington Eyecare and 7 more, on Halifax Street",
    "enter": true
   },
   {
    "x": 9,
-   "y": 2,
+   "y": 5,
    "name": "Auckland Point School",
-   "what": "Auckland Point School, a school, on Haven Road",
+   "what": "Auckland Point School, a school, on Maori Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "name": "Bill Burke Gallery and 9 more",
+   "what": "a building with 10 businesses: Bill Burke Gallery, Kimchi & Wasabi, River Kitchen and 7 more, on Ajax Avenue",
    "enter": true
   },
   {
    "x": 24,
    "y": 22,
    "name": "Boost Your Learning and 9 more",
-   "what": "a building with 10 businesses: Boost Your Learning, Saint Johns in the City, Sports Therapy and 7 more, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 18,
-   "name": "Craig Potton Gallery and 9 more",
-   "what": "a building with 10 businesses: Craig Potton Gallery, Kuske, Matthews and 7 more, on Hardy Street",
+   "what": "a building with 10 businesses: Boost Your Learning, Nelson Centre of Musical Arts, Johnny Cash Room G104 and 7 more, on Nile Street",
    "enter": true
   },
   {
    "x": 14,
+   "y": 17,
+   "name": "English Language Partners New Zealand and 9 more",
+   "what": "a building with 10 businesses: English Language Partners New Zealand, Theatre Royal, The Salvation Army Nelson Tasman Bays and 7 more, on Rutherford Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 27,
+   "name": "Flamedaisy Glass Design and 5 more",
+   "what": "a building with 6 businesses: Flamedaisy Glass Design, Jens Hansen - The Ringmaker, Renaissance and 3 more, on Trafalgar Square",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 21,
+   "name": "G Space Gallery G103 and 9 more",
+   "what": "a building with 10 businesses: G Space Gallery G103, Nelson City Medical Centre, Rātā Medical and 7 more, on Nile Street",
+   "enter": true
+  },
+  {
+   "x": 33,
    "y": 18,
-   "name": "English Language Partners New Zealand and 5 more",
-   "what": "a building with 6 businesses: English Language Partners New Zealand, Chokdee, McDonald's and 3 more, on Rutherford Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 22,
-   "name": "Flamedaisy Glass Design and 9 more",
-   "what": "a building with 10 businesses: Flamedaisy Glass Design, Rutherford Hotel, Atom Café and 7 more, on Nile Street West",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 22,
-   "name": "G Space Gallery G103",
-   "what": "G Space Gallery G103, a gallery, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 14,
-   "name": "Maitai School",
-   "what": "Maitai School, a school, on Tasman Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 24,
-   "name": "Mockingbird Studio and 5 more",
-   "what": "a building with 6 businesses: Mockingbird Studio, Palazzo, The Barbers on Nile Street and 3 more, on Nile Street West",
+   "name": "Maitai School and 1 more",
+   "what": "a building with 2 businesses: Maitai School and Super Liquor, on Hardy Street",
    "enter": true
   },
   {
    "x": 28,
-   "y": 24,
-   "name": "Nelson Central School",
-   "what": "Nelson Central School, a school, on Nile Street",
+   "y": 25,
+   "name": "Nelson Central School and 1 more",
+   "what": "a building with 2 businesses: Nelson Central School and Alton Street Cycles and Coffee Shop, on Alton Street",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 24,
-   "name": "Nelson Centre of Musical Arts and 1 more",
-   "what": "a building with 2 businesses: Nelson Centre of Musical Arts and The Inn Between, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 18,
+   "x": 17,
    "y": 29,
    "name": "Nelson College for Girls",
    "what": "Nelson College for Girls, a school, on Trafalgar Street South",
@@ -1520,366 +1583,198 @@
   },
   {
    "x": 17,
-   "y": 20,
+   "y": 25,
    "name": "Nelson English Centre and 9 more",
-   "what": "a building with 10 businesses: Nelson English Centre, Nelson Club, Back Alley Cafe and 7 more, on Selwyn Place",
+   "what": "a building with 10 businesses: Nelson English Centre, Dr L.W. Hornbeck, Devon's Bakery and 7 more, on Examiner Street",
    "enter": true
   },
   {
    "x": 28,
-   "y": 21,
-   "name": "Nelson Marlborough Institute of Technology and 1 more",
-   "what": "a building with 2 businesses: Nelson Marlborough Institute of Technology and Ake Ake Café, on Alton Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 12,
-   "name": "Parker Gallery and 3 more",
-   "what": "a building with 4 businesses: Parker Gallery, Hattie's Cafe, Zink and 1 more, on Halifax Street",
+   "y": 22,
+   "name": "Nelson Marlborough Institute of Technology and 9 more",
+   "what": "a building with 10 businesses: Nelson Marlborough Institute of Technology, Trinity Presbyterian Church, 91 on Nile and 7 more, on Nile Street",
    "enter": true
   },
   {
    "x": 27,
-   "y": 14,
-   "name": "Protean",
-   "what": "Protean, a gallery, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 14,
-   "name": "Quiet Dog Gallery and 9 more",
-   "what": "a building with 10 businesses: Quiet Dog Gallery, Jewel Beetle, Lincraft and 7 more, on Bridge Street",
+   "y": 17,
+   "name": "Protean and 9 more",
+   "what": "a building with 10 businesses: Protean, Nelson Police Station, Dr Nick Anticich and 7 more, on Hardy Street",
    "enter": true
   },
   {
    "x": 27,
-   "y": 28,
+   "y": 29,
    "name": "St Joseph's School",
-   "what": "St Joseph's School, a school, on Manuka Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 12,
-   "name": "The Gallery and 9 more",
-   "what": "a building with 10 businesses: The Gallery, Porter Rheumatology, Quin Dental and 7 more, on New Street",
+   "what": "St Joseph's School, a school, on Bronte Street",
    "enter": true
   },
   {
    "x": 30,
    "y": 16,
-   "name": "The Suter Art Gallery and 1 more",
-   "what": "a building with 2 businesses: The Suter Art Gallery and The Suter Café, on Bridge Street",
+   "name": "The Suter Art Gallery and 9 more",
+   "what": "a building with 10 businesses: The Suter Art Gallery, Skin center, Organic Foods Nelson and 7 more, on Bridge Street",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 16,
-   "name": "Wall to Wall Art Gallery and 9 more",
-   "what": "a building with 10 businesses: Wall to Wall Art Gallery, migym, Maru - Japanese & Korean and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 22,
-   "name": "Johnny Cash Room G104 and 1 more",
-   "what": "a building with 2 businesses: Johnny Cash Room G104 and Rata Room Restaurant, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 16,
-   "name": "Nelson Courthouse and 7 more",
-   "what": "a building with 8 businesses: Nelson Courthouse, Harley Street Medical, Benjamin Black Goldsmith and 5 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 17,
-   "name": "Nelson Fire Station",
-   "what": "Nelson Fire Station, a fire station, on Gloucester Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 17,
-   "name": "Nelson Police Station and 1 more",
-   "what": "a building with 2 businesses: Nelson Police Station and Family Jewels, on Harley Street",
+   "x": 28,
+   "y": 18,
+   "name": "Nelson Courthouse and 9 more",
+   "what": "a building with 10 businesses: Nelson Courthouse, Life Prices Pharmacy, Nelson Care Chemist and 7 more, on Hardy Street",
    "enter": true
   },
   {
    "x": 19,
-   "y": 13,
-   "name": "State Cinemas and 9 more",
-   "what": "a building with 10 businesses: State Cinemas, Auroratech Backpackers, Miki D's Gym and 7 more, on Trafalgar Street",
+   "y": 4,
+   "name": "State Cinemas and 5 more",
+   "what": "a building with 6 businesses: State Cinemas, Delorenzo's Studio Apartments, Tides Bar & Eatery and 3 more, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 17,
-   "name": "Theatre Royal and 3 more",
-   "what": "a building with 4 businesses: Theatre Royal, St John Opportunity Shop, Summit and 1 more, on Rutherford Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 14,
-   "name": "APM and 9 more",
-   "what": "a building with 10 businesses: APM, Triton Hearing, F45 Training and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 14,
-   "name": "Advanced Dental and 9 more",
-   "what": "a building with 10 businesses: Advanced Dental, Lumino, Atomic Coffee Shop and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 12,
+   "x": 11,
    "y": 15,
-   "name": "All Saints Anglican Church and 2 more",
-   "what": "a building with 3 businesses: All Saints Anglican Church, Mag and Turbo and Young's Automotive, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 24,
-   "name": "Bay Audiology and 4 more",
-   "what": "a building with 5 businesses: Bay Audiology, Dr L.W. Hornbeck, INP Medical Clinic and 2 more, on Nile Street West",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 25,
-   "name": "Being and 1 more",
-   "what": "a building with 2 businesses: Being and Hearing Nelson, on Trafalgar Square",
+   "name": "All Saints Anglican Church and 9 more",
+   "what": "a building with 10 businesses: All Saints Anglican Church, Bank Lane Barber, Barkers and 7 more, on Vanguard Street",
    "enter": true
   },
   {
    "x": 26,
-   "y": 21,
-   "name": "Chiro Care and 9 more",
-   "what": "a building with 10 businesses: Chiro Care, Dental Aesthetics Nelson, Ear Nurse Specialist and 7 more, on Collingwood Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 17,
-   "name": "Chiropractic Life Nelson and 9 more",
-   "what": "a building with 10 businesses: Chiropractic Life Nelson, Mama San, Mango and 7 more, on Alma Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 29,
-   "name": "Dental Care Nelson and 1 more",
-   "what": "a building with 2 businesses: Dental Care Nelson and Spagalimis Pizzaria, on Rutherford Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 20,
-   "name": "Dr Lee, K. Im and 9 more",
-   "what": "a building with 10 businesses: Dr Lee, K. Im, Tern Coffee House, Tong Tara Thai Restaurant and 7 more, on Selwyn Place",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 18,
-   "name": "Dr Nick Anticich and 9 more",
-   "what": "a building with 10 businesses: Dr Nick Anticich, Nelson Orthopaedic Group, Nelson Care Chemist and 7 more, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 18,
-   "name": "Equilibrium and 9 more",
-   "what": "a building with 10 businesses: Equilibrium, Still Point Acupuncture, ASB Bank and 7 more, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 20,
-   "name": "Fertility Associates and 9 more",
-   "what": "a building with 10 businesses: Fertility Associates, Collingwood St Pharmacy, Life Prices Pharmacy and 7 more, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 16,
-   "name": "Gentle Dentle and 9 more",
-   "what": "a building with 10 businesses: Gentle Dentle, Safari Treats, Sushi House and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 23,
    "y": 10,
-   "name": "Harrington Eyecare and 1 more",
-   "what": "a building with 2 businesses: Harrington Eyecare and Bliss, on Halifax Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 18,
-   "name": "Hauora Health Centre and 1 more",
-   "what": "a building with 2 businesses: Hauora Health Centre and Fire Engine House, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 12,
-   "name": "Impact Christian Church Assembly of God and 9 more",
-   "what": "a building with 10 businesses: Impact Christian Church Assembly of God, Halifax Cafe, Kathmandu and 7 more, on Halifax Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 20,
-   "name": "Magenta Creative Space and 4 more",
-   "what": "a building with 5 businesses: Magenta Creative Space, La Forme, Wafu Bistro and 2 more, on Selwyn Place",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 17,
-   "name": "Matthews Sports Vision and 9 more",
-   "what": "a building with 10 businesses: Matthews Sports Vision, Nelson Women's Club, Specsavers and 7 more, on Trafalgar Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 16,
-   "name": "Motus Physio and 9 more",
-   "what": "a building with 10 businesses: Motus Physio, Nelson Osteopathic Clinic, OPSM and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 14,
-   "name": "Munro Dental and 9 more",
-   "what": "a building with 10 businesses: Munro Dental, Body Fit Training, Westpac and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 14,
-   "name": "Nelson Baptist Church",
-   "what": "Nelson Baptist Church, a church, on Bridge Street",
+   "name": "Awanui Labs and 9 more",
+   "what": "a building with 10 businesses: Awanui Labs, Nelson Tasman Pasifika Community Trust, DeVille and 7 more, on Riverside",
    "enter": true
   },
   {
    "x": 22,
-   "y": 10,
-   "name": "Nelson Dental Centre and 1 more",
-   "what": "a building with 2 businesses: Nelson Dental Centre and Nelson City Framers, on Halifax Street",
+   "y": 25,
+   "name": "Chiro Care and 9 more",
+   "what": "a building with 10 businesses: Chiro Care, Arden Bar & Kitchen, Culture Beer House and 7 more, on Shelbourne Street",
    "enter": true
   },
   {
-   "x": 27,
-   "y": 20,
-   "name": "Nelson ENT and 4 more",
-   "what": "a building with 5 businesses: Nelson ENT, Seido Karate Nelson, Beggs and 2 more, on Hardy Street",
+   "x": 23,
+   "y": 28,
+   "name": "Dental Aesthetics Nelson and 1 more",
+   "what": "a building with 2 businesses: Dental Aesthetics Nelson and Kandy Korner Store, on Collingwood Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 25,
+   "name": "Dental Care Nelson and 9 more",
+   "what": "a building with 10 businesses: Dental Care Nelson, Unite Church, Palazzo and 7 more, on Rutherford Street",
    "enter": true
   },
   {
    "x": 25,
-   "y": 25,
-   "name": "Nelson Ear Nose & Throat Specialist and 1 more",
-   "what": "a building with 2 businesses: Nelson Ear Nose & Throat Specialist and Kandy Korner Store, on Collingwood Street",
+   "y": 26,
+   "name": "Ear Nurse Specialist and 7 more",
+   "what": "a building with 8 businesses: Ear Nurse Specialist, Eclectic Antique Centre, Mariposa and 5 more, on Manuka Street",
    "enter": true
   },
   {
-   "x": 30,
-   "y": 21,
-   "name": "Nelson East Medical and 1 more",
-   "what": "a building with 2 businesses: Nelson East Medical and Alton Street Cycles and Coffee Shop, on Alton Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 10,
-   "name": "Nelson Farmers Market and 1 more",
-   "what": "a building with 2 businesses: Nelson Farmers Market and Burger King, on Halifax Street",
+   "x": 13,
+   "y": 23,
+   "name": "Equilibrium and 9 more",
+   "what": "a building with 10 businesses: Equilibrium, Lone Star, McDonald's and 7 more, on Rutherford Street",
    "enter": true
   },
   {
    "x": 31,
-   "y": 27,
-   "name": "Nelson Oral Surgery",
-   "what": "Nelson Oral Surgery, a dental clinic, on Manuka Street",
+   "y": 21,
+   "name": "Fertility Associates",
+   "what": "Fertility Associates, a medical centre, on Tasman Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 20,
-   "name": "Nelson Plastic Surgery",
-   "what": "Nelson Plastic Surgery, a medical centre, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 12,
-   "name": "Nelson Skin Doctors and 1 more",
-   "what": "a building with 2 businesses: Nelson Skin Doctors and Nelson Tasman Pasifika Community Trust, on Riverside",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 16,
-   "name": "Osteopathy Nelson and 9 more",
-   "what": "a building with 10 businesses: Osteopathy Nelson, Bridge Street Backpackers, The Cooperative Bank and 7 more, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 16,
-   "name": "Ruru Remedial Care and 9 more",
-   "what": "a building with 10 businesses: Ruru Remedial Care, Living Light, Massage Works and 7 more, on Haven Road",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 28,
-   "name": "Saint Mary's Parish",
-   "what": "Saint Mary's Parish, a church, on Manuka Street",
-   "enter": true
-  },
-  {
-   "x": 29,
+   "x": 12,
    "y": 14,
-   "name": "Skin center and 1 more",
-   "what": "a building with 2 businesses: Skin center and Bridge Street Kindergarten, on Bridge Street",
+   "name": "Gentle Dentle and 9 more",
+   "what": "a building with 10 businesses: Gentle Dentle, Bin Inn, Kebab Kitchen and 7 more, on Vanguard Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 29,
+   "name": "Health @ 132",
+   "what": "Health @ 132, a health service, on Collingwood Street",
+   "enter": true
+  },
+  {
+   "x": 33,
+   "y": 21,
+   "name": "Nelson East Medical and 1 more",
+   "what": "a building with 2 businesses: Nelson East Medical and Honeysuckle House Backpackers, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 26,
+   "name": "Nelson Oral Surgery",
+   "what": "Nelson Oral Surgery, a dental clinic, on Tasman Street",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 12,
+   "name": "Nelson Skin Doctors and 9 more",
+   "what": "a building with 10 businesses: Nelson Skin Doctors, Riverside Pool, Benjamin Barker's Barber Shop and 7 more, on Riverside",
+   "enter": true
+  },
+  {
+   "x": 18,
+   "y": 26,
+   "name": "Nelson Women's Club and 9 more",
+   "what": "a building with 10 businesses: Nelson Women's Club, Tank, The Vic Public House and 7 more, on Examiner Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 9,
+   "name": "OPSM and 9 more",
+   "what": "a building with 10 businesses: OPSM, Akobe Hair Design, Backdoor and 7 more, on Halifax Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 6,
-   "name": "The Haven Seventh-Day Adventist Church",
-   "what": "The Haven Seventh-Day Adventist Church, a church, on Grove Street",
+   "name": "Porter Rheumatology and 5 more",
+   "what": "a building with 6 businesses: Porter Rheumatology, Lipscombe Auction House, Nelson City Framers and 3 more, on Grove Street",
+   "enter": true
+  },
+  {
+   "x": 26,
+   "y": 29,
+   "name": "Saint Mary's Parish",
+   "what": "Saint Mary's Parish, a church, on Bronte Street",
    "enter": true
   },
   {
    "x": 16,
-   "y": 17,
-   "name": "The Nelson Market and 9 more",
-   "what": "a building with 10 businesses: The Nelson Market, The Salvation Army Nelson Tasman Bays, YHA Nelson by Accents and 7 more, on Rutherford Street",
+   "y": 26,
+   "name": "The Chiro Pad and 4 more",
+   "what": "a building with 5 businesses: The Chiro Pad, Skylight Villa, The Salvation Army Family Store and 2 more, on Examiner Street",
    "enter": true
   },
   {
    "x": 27,
-   "y": 24,
-   "name": "Trinity Presbyterian Church",
-   "what": "Trinity Presbyterian Church, a church, on Nile Street",
+   "y": 8,
+   "name": "The Haven Seventh-Day Adventist Church and 8 more",
+   "what": "a building with 9 businesses: The Haven Seventh-Day Adventist Church, Little Dove Cafe, Nissan and 6 more, on Shakespeare Walk",
    "enter": true
   },
   {
-   "x": 15,
-   "y": 25,
-   "name": "Unite Church",
-   "what": "Unite Church, a church, on Rutherford Street",
+   "x": 10,
+   "y": 17,
+   "name": "The Nelson Market and 9 more",
+   "what": "a building with 10 businesses: The Nelson Market, CityFitness, Pizza Hut and 7 more, on Vanguard Street",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 24,
+   "name": "The Refinery ArtSpace and 9 more",
+   "what": "a building with 10 businesses: The Refinery ArtSpace, The Vegetarian Butcher, BYD and 7 more, on Rutherford Street",
    "enter": true
   },
   {
@@ -1890,94 +1785,80 @@
    "enter": true
   },
   {
-   "x": 35,
+   "x": 36,
    "y": 1,
    "name": "Amber House",
    "what": "Amber House, a guest house, on Weka Street",
    "enter": true
   },
   {
+   "x": 13,
+   "y": 25,
+   "name": "Body Wave and 6 more",
+   "what": "a building with 7 businesses: Body Wave, Tile Warehouse, Wax On Wax Off and 4 more, on Rutherford Street",
+   "enter": true
+  },
+  {
    "x": 19,
-   "y": 4,
-   "name": "Cedar Grove Motor Lodge and 1 more",
-   "what": "a building with 2 businesses: Cedar Grove Motor Lodge and Delorenzo's Studio Apartments, on Trafalgar Street",
+   "y": 3,
+   "name": "Cedar Grove Motor Lodge",
+   "what": "Cedar Grove Motor Lodge, a hotel, on Trafalgar Street",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 18,
-   "name": "CityFitness and 9 more",
-   "what": "a building with 10 businesses: CityFitness, Arnel's Takeaway, Coupland's and 7 more, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 26,
+   "x": 27,
    "y": 5,
    "name": "Collingswood Manor",
    "what": "Collingswood Manor, a guest house, on Di Leva Way",
    "enter": true
   },
   {
-   "x": 9,
-   "y": 18,
-   "name": "Courier Post and 2 more",
-   "what": "a building with 3 businesses: Courier Post, Snap Fitness and Repco, on Gloucester Street",
+   "x": 7,
+   "y": 19,
+   "name": "Courier Post",
+   "what": "Courier Post, a post shop, on Natalie Street",
    "enter": true
   },
   {
    "x": 31,
-   "y": 22,
-   "name": "Fern Lodge",
-   "what": "Fern Lodge, a backpackers, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 21,
-   "name": "Honeysuckle House Backpackers",
-   "what": "Honeysuckle House Backpackers, a backpackers, on Tasman Street",
+   "y": 25,
+   "name": "Fern Lodge and 2 more",
+   "what": "a building with 3 businesses: Fern Lodge, Mabin House and Secolo, on Tasman Street",
    "enter": true
   },
   {
    "x": 21,
    "y": 3,
-   "name": "Kings Gate Motel",
-   "what": "Kings Gate Motel, a motel, on Elliott Street",
+   "name": "Kings Gate Motel and 1 more",
+   "what": "a building with 2 businesses: Kings Gate Motel and Club Italia, on Elliott Street",
    "enter": true
   },
   {
-   "x": 39,
+   "x": 16,
+   "y": 5,
+   "name": "Miki D's Gym and 3 more",
+   "what": "a building with 4 businesses: Miki D's Gym, PB Tech, Solo and 1 more, on Hathaway Terrace",
+   "enter": true
+  },
+  {
+   "x": 40,
    "y": 5,
    "name": "Milton Chalet",
    "what": "Milton Chalet, a motel, on Grove Street",
    "enter": true
   },
   {
-   "x": 13,
-   "y": 21,
-   "name": "Pallace Backpackers",
-   "what": "Pallace Backpackers, a backpackers, on Kerr Street",
-   "enter": true
-  },
-  {
-   "x": 14,
+   "x": 9,
    "y": 9,
    "name": "Palms Motel",
-   "what": "Palms Motel, a motel, on Paru Paru Road",
+   "what": "Palms Motel, a motel, on Haven Road",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 12,
-   "name": "Riverside Pool",
-   "what": "Riverside Pool, a sports centre, on Riverside",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 26,
-   "name": "Skylight Villa",
-   "what": "Skylight Villa, a hotel, on Examiner Street",
+   "x": 11,
+   "y": 24,
+   "name": "Rutherford Hotel",
+   "what": "Rutherford Hotel, a hotel, on Mount Street",
    "enter": true
   },
   {
@@ -1988,17 +1869,31 @@
    "enter": true
   },
   {
-   "x": 27,
-   "y": 2,
+   "x": 28,
+   "y": 3,
    "name": "Tasman Bay Backpackers",
-   "what": "Tasman Bay Backpackers, a backpackers, on Weka Street",
+   "what": "Tasman Bay Backpackers, a backpackers, on Cambria Street",
    "enter": true
   },
   {
-   "x": 16,
+   "x": 9,
+   "y": 10,
+   "name": "The Gravity Well",
+   "what": "The Gravity Well, a sports centre, on Haven Road",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 28,
+   "name": "The Inn Between",
+   "what": "The Inn Between, a hotel, on Shelbourne Street",
+   "enter": true
+  },
+  {
+   "x": 32,
    "y": 13,
-   "name": "The Gravity Well and 9 more",
-   "what": "a building with 10 businesses: The Gravity Well, Connings Pop Up, Foxglove & Find Forest Pop Up and 7 more, on Haven Road",
+   "name": "The Royal Hotel",
+   "what": "The Royal Hotel, a backpackers, on Tasman Street",
    "enter": true
   },
   {
@@ -2009,476 +1904,568 @@
    "enter": true
   },
   {
-   "x": 19,
-   "y": 9,
-   "name": "Tides Hotel and 8 more",
-   "what": "a building with 9 businesses: Tides Hotel, River Kitchen, Tides Bar & Eatery and 6 more, on Trafalgar Street",
+   "x": 15,
+   "y": 3,
+   "name": "Tides Hotel",
+   "what": "Tides Hotel, a hotel, on Hathaway Terrace",
+   "enter": true
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "name": "Trafalgar Centre",
+   "what": "Trafalgar Centre, a sports centre, on Queen Elizabeth II Drive",
    "enter": true
   },
   {
    "x": 9,
-   "y": 5,
-   "name": "Trafalgar Centre",
-   "what": "Trafalgar Centre, a sports centre, on Maori Road",
+   "y": 23,
+   "name": "myBJJ",
+   "what": "myBJJ, a gym, on Konini Street",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 22,
-   "name": "myBJJ and 1 more",
-   "what": "a building with 2 businesses: myBJJ and Electrify NZ Nelson, on Vanguard Street",
+   "x": 10,
+   "y": 25,
+   "name": "Arnel's Takeaway",
+   "what": "Arnel's Takeaway, a takeaway shop, on Mount Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 22,
-   "name": "91 on Nile",
-   "what": "91 on Nile, a café, on Nile Street",
+   "x": 16,
+   "y": 29,
+   "name": "Atom Café",
+   "what": "Atom Café, a café, on Examiner Street",
    "enter": true
   },
   {
-   "x": 32,
+   "x": 31,
+   "y": 10,
+   "name": "Atomic Coffee Shop",
+   "what": "Atomic Coffee Shop, a café, on Halifax Street East",
+   "enter": true
+  },
+  {
+   "x": 31,
    "y": 6,
    "name": "Bobby Franks",
-   "what": "Bobby Franks, a café, on Tasman Street",
+   "what": "Bobby Franks, a café, on Grove Street",
    "enter": true
   },
   {
    "x": 40,
-   "y": 21,
+   "y": 18,
    "name": "Busy Bees Hardy Street",
    "what": "Busy Bees Hardy Street, a kindergarten, on Hardy Street East",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 8,
+   "y": 11,
+   "name": "Connings Pop Up",
+   "what": "Connings Pop Up, a fruit and vegetable shop, on Hastings Street",
+   "enter": true
+  },
+  {
+   "x": 6,
    "y": 22,
-   "name": "Chai-Yo takeaways",
-   "what": "Chai-Yo takeaways, a takeaway shop, on Nile Street",
+   "name": "Coupland's and 1 more",
+   "what": "a building with 2 businesses: Coupland's and Nelson Auto Glass, on Vanguard Street",
    "enter": true
   },
   {
-   "x": 19,
-   "y": 2,
-   "name": "Club Italia",
-   "what": "Club Italia, a restaurant, on Trafalgar Street",
+   "x": 29,
+   "y": 8,
+   "name": "Dayman's Convenience",
+   "what": "Dayman's Convenience, a dairy, on Grove Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 5,
    "y": 24,
-   "name": "Fish-Stop",
-   "what": "Fish-Stop, a takeaway shop, on Nile Street",
+   "name": "Domino's and 2 more",
+   "what": "a building with 3 businesses: Domino's, Canon and Suncity, on Vanguard Street",
    "enter": true
   },
   {
-   "x": 15,
-   "y": 22,
+   "x": 7,
+   "y": 3,
+   "name": "Kush Roadster & Micro Café and 4 more",
+   "what": "a building with 5 businesses: Kush Roadster & Micro Café, BP, Ford and 2 more, on Maori Road",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 29,
    "name": "Lombardi's",
-   "what": "Lombardi's, a restaurant, on Nile Street West",
+   "what": "Lombardi's, a restaurant, on Bronte Street",
    "enter": true
   },
   {
    "x": 2,
-   "y": 27,
-   "name": "Mean Greens Fruit and Veges",
-   "what": "Mean Greens Fruit and Veges, a dairy, on Saint Vincent Street",
-   "enter": true
-  },
-  {
-   "x": 37,
-   "y": 7,
-   "name": "Milton Street Store",
-   "what": "Milton Street Store, a dairy, on Grove Street",
+   "y": 28,
+   "name": "Mean Greens Fruit and Veges and 1 more",
+   "what": "a building with 2 businesses: Mean Greens Fruit and Veges and Smith&Smith, on Vanguard Street",
    "enter": true
   },
   {
    "x": 37,
    "y": 6,
-   "name": "Milton Street Takeaway and 1 more",
-   "what": "a building with 2 businesses: Milton Street Takeaway and Sprig & Fern, on Milton Street",
+   "name": "Milton Street Store and 2 more",
+   "what": "a building with 3 businesses: Milton Street Store, Milton Street Takeaway and Sprig & Fern, on Milton Street",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 30,
+   "name": "Oceano Restaurant",
+   "what": "Oceano Restaurant, a restaurant, on Bronte Street",
    "enter": true
   },
   {
    "x": 13,
-   "y": 14,
-   "name": "Nelson Training Centre and 2 more",
-   "what": "a building with 3 businesses: Nelson Training Centre, Tasman Physio and Evo Cycles, on Vanguard Street",
+   "y": 29,
+   "name": "Port O'Call Bar",
+   "what": "Port O'Call Bar, a bar, on Wellington Street",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 16,
-   "name": "Oriental and 5 more",
-   "what": "a building with 6 businesses: Oriental, Float Shop, SPCA Op Shop and 3 more, on Vanguard Street",
+   "x": 34,
+   "y": 22,
+   "name": "Prince Albert and 2 more",
+   "what": "a building with 3 businesses: Prince Albert, Global Soap and Hairanoya, on Nile Street",
    "enter": true
   },
   {
-   "x": 31,
-   "y": 24,
-   "name": "Prince Albert",
-   "what": "Prince Albert, a pub, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 15,
+   "x": 16,
    "y": 33,
    "name": "Rutherford Street Kindergarten",
    "what": "Rutherford Street Kindergarten, a kindergarten, on Rutherford Street",
    "enter": true
   },
   {
-   "x": 3,
-   "y": 26,
-   "name": "Shelstar Coffee",
-   "what": "Shelstar Coffee, a café, on Parere Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 13,
-   "name": "Someday Somewhere",
-   "what": "Someday Somewhere, a café, on Riverside",
-   "enter": true
-  },
-  {
-   "x": 13,
-   "y": 17,
-   "name": "Takor Thai and 1 more",
-   "what": "a building with 2 businesses: Takor Thai and Op Shop on Vanguard, on Vanguard Street",
-   "enter": true
-  },
-  {
    "x": 6,
-   "y": 3,
-   "name": "BP",
-   "what": "BP, a petrol station, on Beachville Crescent",
+   "y": 27,
+   "name": "Shelstar Coffee",
+   "what": "Shelstar Coffee, a café, on Konini Street",
    "enter": true
   },
   {
-   "x": 13,
-   "y": 23,
-   "name": "BYD",
-   "what": "BYD, a car yard, on Rutherford Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 10,
-   "name": "Bowater Toyota",
-   "what": "Bowater Toyota, a car yard, on Halifax Street",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 16,
-   "name": "Briscoes",
-   "what": "Briscoes, a homeware shop, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 5,
-   "y": 25,
-   "name": "Canon",
-   "what": "Canon, a camera shop, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 25,
-   "name": "Eclectic Antique Centre",
-   "what": "Eclectic Antique Centre, an antiques shop, on Shelbourne Street",
+   "x": 35,
+   "y": 14,
+   "name": "Someday Somewhere and 1 more",
+   "what": "a building with 2 businesses: Someday Somewhere and Green Gables - Aged Care & Retirement Village, on Bridge Street",
    "enter": true
   },
   {
    "x": 13,
    "y": 31,
-   "name": "Evolve Ink",
-   "what": "Evolve Ink, a tattoo studio, on Waimea Road",
+   "name": "Spagalimis Pizzaria and 1 more",
+   "what": "a building with 2 businesses: Spagalimis Pizzaria and Evolve Ink, on Waimea Road",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 3,
-   "name": "Ford and 2 more",
-   "what": "a building with 3 businesses: Ford, Haven of Nelson and Mazda, on Maori Road",
-   "enter": true
-  },
-  {
-   "x": 33,
-   "y": 24,
-   "name": "Global Soap and 1 more",
-   "what": "a building with 2 businesses: Global Soap and Hairanoya, on Nile Street",
-   "enter": true
-  },
-  {
-   "x": 11,
+   "x": 5,
    "y": 17,
-   "name": "Guthrie Bowron and 1 more",
-   "what": "a building with 2 businesses: Guthrie Bowron and Rebel Sport, on Vanguard Street",
+   "name": "Auto Super Shoppe and 2 more",
+   "what": "a building with 3 businesses: Auto Super Shoppe, Supercheap Auto and U-Save Tyre Co, on Saint Vincent Street",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 26,
-   "name": "Jens Hansen - The Ringmaker and 1 more",
-   "what": "a building with 2 businesses: Jens Hansen - The Ringmaker and Roost Cycles, on Trafalgar Square",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 9,
-   "name": "KJ Style and 1 more",
-   "what": "a building with 2 businesses: KJ Style and Nelson Shared Pathways, on Ajax Avenue",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 8,
-   "name": "Little Dove Cafe",
-   "what": "Little Dove Cafe, a gift shop, on Ajax Avenue",
+   "x": 29,
+   "y": 6,
+   "name": "Bliss",
+   "what": "Bliss, a beauty salon, on Grove Street",
    "enter": true
   },
   {
    "x": 8,
-   "y": 24,
-   "name": "MD Outdoors and 2 more",
-   "what": "a building with 3 businesses: MD Outdoors, St Vincent De Paul Op Shop and The Cutting Bar, on Vanguard Street",
+   "y": 10,
+   "name": "Bowater Toyota",
+   "what": "Bowater Toyota, a car yard, on Stanley Crescent",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 3,
+   "name": "Caci",
+   "what": "Caci, a beauty salon, on Elliott Street",
    "enter": true
   },
   {
    "x": 30,
-   "y": 25,
-   "name": "Mabin House",
-   "what": "Mabin House, a beauty salon, on Alton Street",
+   "y": 6,
+   "name": "Dayman's MG",
+   "what": "Dayman's MG, a car yard, on Grove Street",
    "enter": true
   },
   {
-   "x": 13,
-   "y": 24,
-   "name": "Mitsubishi",
-   "what": "Mitsubishi, a car yard, on Rutherford Street",
+   "x": 7,
+   "y": 11,
+   "name": "Float Shop",
+   "what": "Float Shop, a massage clinic, on Hastings Street",
    "enter": true
   },
   {
-   "x": 6,
-   "y": 23,
-   "name": "Nelson Auto Glass",
-   "what": "Nelson Auto Glass, a car parts shop, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 9,
-   "name": "Nelson Tailors Menswear",
-   "what": "Nelson Tailors Menswear, a clothing shop, on Tahaki Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 8,
-   "name": "Pre-Loved Style",
-   "what": "Pre-Loved Style, a clothing shop, on Hathaway Terrace",
+   "x": 16,
+   "y": 30,
+   "name": "No 4 Salon",
+   "what": "No 4 Salon, a beauty salon, on Bronte Street",
    "enter": true
   },
   {
    "x": 4,
-   "y": 23,
-   "name": "Resene and 2 more",
-   "what": "a building with 3 businesses: Resene, Turners Cars and Mechanical Repair, on Saint Vincent Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 25,
-   "name": "Secolo",
-   "what": "Secolo, an antiques shop, on Tasman Street",
-   "enter": true
-  },
-  {
-   "x": 2,
-   "y": 29,
-   "name": "Seeka",
-   "what": "Seeka, a car parts shop, on Vanguard Street",
+   "y": 18,
+   "name": "Red Cross",
+   "what": "Red Cross, an op shop, on Saint Vincent Street",
    "enter": true
   },
   {
    "x": 3,
+   "y": 20,
+   "name": "Resene and 1 more",
+   "what": "a building with 2 businesses: Resene and npd, on Saint Vincent Street",
+   "enter": true
+  },
+  {
+   "x": 1,
+   "y": 30,
+   "name": "Seeka and 1 more",
+   "what": "a building with 2 businesses: Seeka and Automatic Transmission Specialists, on Vanguard Street",
+   "enter": true
+  },
+  {
+   "x": 2,
    "y": 21,
    "name": "Stoke Equipment Co",
    "what": "Stoke Equipment Co, a roof rack store shop, on Saint Vincent Street",
    "enter": true
   },
   {
-   "x": 5,
-   "y": 18,
-   "name": "Supercheap Auto",
-   "what": "Supercheap Auto, a car parts shop, on Saint Vincent Street",
+   "x": 11,
+   "y": 28,
+   "name": "The Barbers on Nile Street",
+   "what": "The Barbers on Nile Street, a hairdresser, on Locking Street",
    "enter": true
   },
   {
-   "x": 26,
-   "y": 10,
-   "name": "Suzuki",
-   "what": "Suzuki, a car yard, on Riverside",
+   "x": 8,
+   "y": 25,
+   "name": "The Cutting Bar",
+   "what": "The Cutting Bar, a hairdresser, on Konini Street",
    "enter": true
   },
   {
-   "x": 13,
-   "y": 22,
-   "name": "TAB and 2 more",
-   "what": "a building with 3 businesses: TAB, Taylor's Cars and Tony's Tyre Service, on Rutherford Street",
+   "x": 10,
+   "y": 29,
+   "name": "The Flooring Room",
+   "what": "The Flooring Room, a flooring shop, on Locking Street",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 8,
+   "x": 15,
+   "y": 2,
    "name": "The Inside",
-   "what": "The Inside, an interior decoration shop, on Tahaki Street",
+   "what": "The Inside, an interior decoration shop, on Hathaway Terrace",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 8,
-   "name": "Woman",
-   "what": "Woman, a beauty salon, on Ajax Avenue",
+   "x": 3,
+   "y": 19,
+   "name": "Turners Cars",
+   "what": "Turners Cars, a car yard, on Saint Vincent Street",
    "enter": true
   },
   {
-   "x": 4,
-   "y": 20,
-   "name": "npd",
-   "what": "npd, a petrol station, on Saint Vincent Street",
+   "x": 7,
+   "y": 10,
+   "name": "Young's Automotive",
+   "what": "Young's Automotive, a car parts shop, on Stanley Crescent",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 8,
-   "name": "Anchor Print",
-   "what": "Anchor Print, a print shop, on Ajax Avenue",
-   "enter": true
-  },
-  {
-   "x": 2,
-   "y": 30,
-   "name": "Automatic Transmission Specialists",
-   "what": "Automatic Transmission Specialists, a car repair workshop, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 14,
-   "name": "Green Gables - Aged Care & Retirement Village",
-   "what": "Green Gables - Aged Care & Retirement Village, a community service, on Bridge Street",
-   "enter": true
-  },
-  {
-   "x": 4,
-   "y": 27,
-   "name": "Guthries Collision Repair Specialists",
-   "what": "Guthries Collision Repair Specialists, a car repair workshop, on Vanguard Street",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 20,
-   "name": "Nelson Technical School",
-   "what": "Nelson Technical School, a visitor centre, on Hardy Street",
-   "enter": true
-  },
-  {
-   "x": 4,
-   "y": 24,
-   "name": "Quality Paint & Panel",
-   "what": "Quality Paint & Panel, a car repair workshop, on Parere Street",
+   "x": 33,
+   "y": 25,
+   "name": "Fire Engine House",
+   "what": "Fire Engine House, a building, on Tasman Street",
    "enter": true
   },
   {
    "x": 1,
-   "y": 28,
-   "name": "Smith&Smith",
-   "what": "Smith&Smith, a car repair workshop, on Saint Vincent Street",
+   "y": 29,
+   "name": "Mechanical Repair",
+   "what": "Mechanical Repair, a car repair workshop, on Saint Vincent Street",
    "enter": true
   },
   {
    "x": 6,
-   "y": 24,
-   "name": "Suncity",
-   "what": "Suncity, a car repair workshop, on Vanguard Street",
+   "y": 11,
+   "name": "Miltons Acre Reserve - Anzac Park",
+   "what": "Miltons Acre Reserve - Anzac Park, a visitor centre, on Hastings Street",
    "enter": true
   },
   {
-   "x": 12,
-   "y": 22,
-   "name": "The Copier Company Ltd",
-   "what": "The Copier Company Ltd, a print shop, on Mount Street",
+   "x": 36,
+   "y": 23,
+   "name": "Nelson Technical School",
+   "what": "Nelson Technical School, a visitor centre, on Nile Street",
    "enter": true
   },
   {
-   "x": 5,
-   "y": 17,
-   "name": "U-Save Tyre Co",
-   "what": "U-Save Tyre Co, a tyre shop, on Washington Road",
+   "x": 7,
+   "y": 26,
+   "name": "Quality Paint & Panel",
+   "what": "Quality Paint & Panel, a car repair workshop, on Konini Street",
    "enter": true
   }
  ],
  "doors": [
   {
-   "x": 21,
-   "y": 16,
+   "x": 22,
+   "y": 14,
    "to": "dairy",
    "name": "the dairy, Bridge Street"
   },
   {
-   "x": 19,
+   "x": 22,
    "y": 17,
-   "to": "cafe",
-   "name": "the café, Trafalgar Street"
-  },
-  {
-   "x": 21,
-   "y": 18,
    "to": "clinic",
    "name": "the Joyomon Clinic, Hardy Street"
+  },
+  {
+   "x": 19,
+   "y": 18,
+   "to": "cafe",
+   "name": "the café, Trafalgar Street"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 1,
+   "text": "The end of Mount Pleasant Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "text": "The end of Mount Pleasant Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "text": "The end of Stanley Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 13,
+   "text": "The end of Washington Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "text": "The end of Martello Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 27,
+   "text": "The end of Saint Vincent Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 33,
+   "text": "The end of Vanguard Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "text": "The end of Haven Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 21,
+   "text": "The end of Natalie Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "text": "The end of Stanley Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 33,
+   "text": "The end of Locking Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 33,
+   "text": "The end of Waimea Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "text": "The end of Queen Elizabeth II Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 31,
+   "text": "The end of Bronte Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "text": "The end of Paru Paru Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "text": "The end of Hathaway Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 31,
+   "text": "The end of Bronte Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 33,
+   "text": "The end of Trafalgar Street South, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "text": "The end of Ajax Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 33,
+   "text": "The end of Collingwood Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 21,
+   "text": "The end of Barrington Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "text": "The end of Halifax Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 2,
+   "text": "The end of Weka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 4,
+   "text": "The end of Cambria Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "text": "The end of Grove Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 20,
+   "text": "The end of Hardy Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 24,
+   "text": "The end of Nile Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hrhhrrrrrhhrrrhhhrhhrrrrrrrrrrrrrrrhhhhhhhhh",
-  "hrrhhrrrrhrr\",\"hrrYhrrrhhrhhrrrrhrrrrrrrrrhh",
-  "hrrrhrhhrrr\",\"\"hrrhhrhrhhrrhhrrrhrhhhhrhhhhh",
-  "hrhrrrrrhrr,\"\",\"hrhhrrrrrrrrrrrrrrrrrrrrrrhh",
-  "hhhrrrrrrhr\"\",\"\"hrhhrrrrrrhhhhhhhrhhhhrhhhhh",
-  "hhrrhrhhrrrr,\"\",\"rrrrrrrhrrrhhhhhrrhrhrrrrhh",
-  "hrrrrrrrhrrr\"\",\"rhrrrrrrrrrrrrrrhrrhrhrrrrhh",
-  "hhrrrrrrrhrr\",\"\"rhhhrYhhhrrhrhrrrrrrrrrrrrrh",
-  "hhhhhhhhhhhr,\"hrrrhhrhrrrrrrr\"rhhrhhhhrhhhhh",
-  "hhhhhhhhhhhrr\"hrhrYhrYhhYrhrrrhhhrhhhhrhhhhh",
-  "hhhhhhhhhhhrrrrrrrrrrrrrrrrrrrrrrrrrhhrhhhhh",
-  "hhhhrhhhhhrrrr\"rhhhYr2hrhrhrrhhhhrhrrrrrhhhh",
-  "hrrhrrrrrrrhhrrrhhhhrrrrrrhhrrrhhrhhhhrhhhhh",
-  "hhrrr\"\",\"rrhhhrrrhhYr1hh3rhhhhrrhrhhhYrhhhhh",
-  "hhhrrrr\"rrhhhrrrrrrrrrrrrrrrrrrrrrrrrrrhhhhh",
-  "hhhrrhrrrhhhrrhrhhhhrDhhrrrh\",h\"rrrhrrrhhhhh",
-  "hhhhhhrrhhhhrhhrhhhDrhhhrrrh,\"\",rrrrrrhhhhhh",
-  "hhhhhhrrrhhrrhhrYhYhrDhhrrrhh\",\"rhrrrrhhhhhh",
-  "hhhhhrrhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrhYhh",
-  "hhhhhrrrhrrrrrrhhhrYrYrrrrhhhrhhrhrrrrhrrrrh",
-  "hhhhrrhrhrrrrhrrrrrrrrrrrrhhhrhhrhrhrrhrhrhh",
-  "hrhrrYhhrrhrhhrhhhrrrrrrhrhhhrhhrhhhrrhrhrhh",
-  "hrrrhhhrrhrrrhrrrrr,\"rrrrrrrrrrrrrrhhrhrhhhh",
-  "hrrrhhhrhrrhrhrhrhr\"\"rhrrrrhhrhhrhrrrrrrrrrh",
-  "hrrrrhrrhrhrrhrhrhrrrrhrrhrhhrhhrhrhhhrrhhhh",
-  "hrhhrrrhrrrrrhrhhhhrhrrrrhrhhrhhrhrhrrhrrhhh",
-  "hrhhhrhrrrrhrrrrrrrrhrhhrrrrrrrhrhrrrrrrrhhh",
-  "hhhhrrrrhrhhrhrhhrrrhrhhrhhhhrrrrrrrhrrhrrrh",
-  "hhhrrhrhrrhrrhrhhhhrhrhhrhhhhrhYrhhhhrrrrrrh",
-  "hhhrhrrrrhrrrrrhhhhrhrhhrhhhhrrhrhhhrrrrrrrh",
-  "hhrrhrhrrhrrhhrrhhrrrrrrrrrrrhrrrhhrrhhhrrrh",
-  "hrrhrrrrhrrr\"rrhhhhrhhrhrhhhrhhhrhrrhhhhhrrh",
-  "hrhhrrrhrrrhrrrhhhhrhhrhrhhhrrrhrrrhhhhhhhhh",
+  "hrphrrrrrphrrrphprphrrrrrrrrrrrrrrrphhhhhhhh",
+  "hrrpprrrrhrr\",\"hrrpYrrrpprpprrrrprrrrrrrrrhh",
+  "hrrrhrkhrrr\",\"\"hrrphrhrphrrphrrrhrphhprphhhh",
+  "hrprrrrrhrr,\"\",\"prphrrrrrrrrrrrrrrrrrrrrrrhh",
+  "hphrrrrrrhr\"\",\"\"hrkkrrrrrrkhpkkkprpphprphhhh",
+  "hhrrhrphrrrr,\"\",\"rrrrrrrhrrrkhhhprrhrhrrrrhh",
+  "hrrrrrrrhrrr\"\",\"rprrrrrrrrrrrrrrhrrprprrrrph",
+  "hprrrrrrrprr\",\"\"rppprpYhkrrhrhrrrrrrrrrrrrrh",
+  "hhpppppkphpr,\"hrrrpYrYrrrrrrr\"rpprkpkprpppph",
+  "hhhhhhhhhhprr\"prhrpprpYhprhrrrphprphhprphhhh",
+  "hhhhhhhhhhkrrrrrrrrrrrrrrrrrrrrrrrrrphrphhhh",
+  "hpphrppppprrrr\"rpkpprp2r3rprrphpprprrrrrphhh",
+  "hrrkrrrrrrrkprrrkhYkrrrrrrkprrrphrpppprphhhh",
+  "hprrr\"\",\"rrphprrrppYrpDhkrkYhprrkrkhYprphhhh",
+  "hhprrrr\"rrphprrrrrrrrrrrrrrrrrrrrrrrrrrkhhhh",
+  "hhprrprrrphprrprkppprppprrrp\",h\"rrrhrrrphhhh",
+  "hhhpphrrkhhkrphrphYprpDprrrh,\"\",rrrrrrphhhhh",
+  "hhhhhkrrrpkrrkkrppkDrpphrrrph\",\"rhrrrrkphYhh",
+  "hhhhkrrhrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrkkph",
+  "hhhhkrrrprrrrrrkYprYr1rrrrkpprkprprrrrkrrrrh",
+  "hphprrprhrrrrkrrrrrrrrrrrrkhprphrhrprrhrkrph",
+  "hrprrphprrhrkhrphprrrrrrhrkphrpprphprrhrhrhh",
+  "hrrrkYprrhrrrhrrrrr,\"rrrrrrrrrrrrrrphrkrphph",
+  "hrrrkhprprrhrhrprpr\"\"rkrrrrpprpkrkrrrrrrrrrh",
+  "hrrrrkrrhrhrrhrhrhrrrrhrrprphrphrhrphkrrppph",
+  "hrpprrrhrrrrrkrphphrkrrrrhrpprphrhrhrrhrrphh",
+  "hrphprhrrrrprrrrrrrrhrpkrrrrrrrprprrrrrrrkph",
+  "hphprrrrhrphrkrpprrrhrphrpppkrrrrrrrprrhrrrh",
+  "hhprrhrhrrhrrhrphhprhrphrphhkrkprpkphrrrrrrh",
+  "hhprprrrrprrrrrkhhprprkprppphrrYrphprrrrrrrh",
+  "hprrhrhrrhrrkhrrphrrrrrrrrrrrkrrrkprrppprrrh",
+  "hrrprrrrhrrr\"rrkhhprpkrprppprhhkrhrrphhhprrh",
+  "hrphrrrhrrrhrrrphhprphrhrphhrrrhrrrphhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
@@ -2489,88 +2476,88 @@
    "what": "Christ Church Cathedral, at the top of the Church Steps on Trafalgar Street, on Trafalgar Street"
   },
   {
-   "x": 21,
-   "y": 20,
+   "x": 18,
+   "y": 17,
    "name": "Nelson Provincial Museum",
    "what": "Nelson Provincial Museum, Pupuri Taonga o Te Tai Ao, on Trafalgar Street"
   },
   {
-   "x": 18,
-   "y": 10,
+   "x": 19,
+   "y": 9,
    "name": "Elma Turner Library",
    "what": "Elma Turner Library, on Halifax Street"
   },
   {
-   "x": 37,
+   "x": 36,
    "y": 14,
    "name": "the Centre of New Zealand walk",
    "what": "the track up the hill to the Centre of New Zealand monument, in the Botanical Reserve, on Milton Street"
   },
   {
    "x": 16,
-   "y": 18,
+   "y": 20,
    "name": "Asian Food Store",
-   "what": "Asian Food Store, a supermarket, on Rutherford Street"
+   "what": "Asian Food Store, a supermarket, on Hardy Street"
   },
   {
-   "x": 18,
-   "y": 18,
+   "x": 19,
+   "y": 14,
    "name": "CJ Asian Supermarket",
-   "what": "CJ Asian Supermarket, a supermarket, on Hardy Street"
+   "what": "CJ Asian Supermarket, a supermarket, on Trafalgar Street"
   },
   {
    "x": 31,
-   "y": 29,
+   "y": 30,
    "name": "Southern Cross Nelson Hospital",
    "what": "Southern Cross Nelson Hospital, a hospital, on Manuka Street"
   },
   {
    "x": 41,
-   "y": 19,
+   "y": 18,
    "name": "Botanical Reserve",
    "what": "Botanical Reserve, a visitor centre, on Hardy Street East"
   },
   {
-   "x": 21,
+   "x": 22,
    "y": 10,
    "name": "DOC Whakatū / Nelson Visitor Centre",
    "what": "DOC Whakatū / Nelson Visitor Centre, a visitor centre, on Trafalgar Street"
   },
   {
-   "x": 19,
-   "y": 14,
+   "x": 18,
+   "y": 13,
    "name": "Farmers",
    "what": "Farmers, a department store, on Trafalgar Street"
   },
   {
    "x": 5,
-   "y": 22,
+   "y": 23,
    "name": "Harvey Norman",
    "what": "Harvey Norman, a department store, on Saint Vincent Street"
   },
   {
-   "x": 18,
+   "x": 19,
    "y": 2,
    "name": "Trafalgar Park",
-   "what": "Trafalgar Park, a stadium, on Hathaway Terrace"
+   "what": "Trafalgar Park, a stadium, on Trafalgar Street"
   },
   {
    "x": 21,
-   "y": 8,
+   "y": 9,
    "name": "Trafalgar Street Hall",
-   "what": "Trafalgar Street Hall, a council building, on Trafalgar Street"
+   "what": "Trafalgar Street Hall, a council building, on Ajax Avenue"
   },
   {
-   "x": 19,
-   "y": 12,
+   "x": 22,
+   "y": 8,
    "name": "Arty Nelson Gallery",
    "what": "Arty Nelson Gallery, a gallery, on Trafalgar Street"
   },
   {
-   "x": 24,
-   "y": 10,
-   "name": "Bill Burke Gallery",
-   "what": "Bill Burke Gallery, a gallery, on Ajax Avenue"
+   "x": 27,
+   "y": 14,
+   "name": "Cultural Conversations",
+   "what": "Cultural Conversations, an arts centre, on Bridge Street"
   },
   {
    "x": 19,
@@ -2629,5 +2616,195 @@
    "walk": true
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 1,
+   "text": "The end of Mount Pleasant Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "text": "The end of Mount Pleasant Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "text": "The end of Stanley Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 13,
+   "text": "The end of Washington Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "text": "The end of Martello Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 27,
+   "text": "The end of Saint Vincent Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 33,
+   "text": "The end of Vanguard Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "text": "The end of Haven Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 21,
+   "text": "The end of Natalie Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "text": "The end of Stanley Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 33,
+   "text": "The end of Locking Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 33,
+   "text": "The end of Waimea Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "text": "The end of Queen Elizabeth II Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 31,
+   "text": "The end of Bronte Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "text": "The end of Paru Paru Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "text": "The end of Hathaway Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 31,
+   "text": "The end of Bronte Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 33,
+   "text": "The end of Trafalgar Street South, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "text": "The end of Ajax Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 33,
+   "text": "The end of Collingwood Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 21,
+   "text": "The end of Barrington Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "text": "The end of Halifax Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 2,
+   "text": "The end of Weka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 4,
+   "text": "The end of Cambria Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "text": "The end of Grove Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 20,
+   "text": "The end of Hardy Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 42,
+   "y": 24,
+   "text": "The end of Nile Street East, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }
