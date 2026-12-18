@@ -26,6 +26,14 @@ final class MockHost: GameHost {
         done(textAnswers.isEmpty ? "" : textAnswers.removeFirst())
         return true
     }
+    var numberPrompts: [String] = []
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
+        if useFallbackText { return false }
+        numberPrompts.append("\(title) \(message)")
+        let answer = textAnswers.isEmpty ? "" : textAnswers.removeFirst()
+        done(answer == "<cancel>" ? nil : answer)
+        return true
+    }
     func speechBackendName() -> String { "test" }
     func hapticsStateText() -> String { "" }
     func soundPacks() -> [String] { ["Default"] }

@@ -74,6 +74,52 @@ final class Version12Tests: XCTestCase {
         XCTAssertEqual(d.app.d.count(Extras.ipadID), 1)
     }
 
+    func testGiftCentreQuantityDialogGivesManyAtOnce() {
+        let d = newGame()
+        // Choosing a gift opens the number dialog; entering 3 gives three lots at once.
+        let before = d.app.d.money
+        d.host.textAnswers = ["3"]
+        d.app.giftCentre {}
+        XCTAssertEqual(d.app.topTitle, "Charlie's Gift Centre")
+        d.press(.enter)   // Spending money, first item
+        XCTAssertEqual(d.host.numberPrompts.count, 1)
+        XCTAssertTrue(d.host.numberPrompts[0].contains("How many gifts?"))
+        XCTAssertTrue(d.host.numberPrompts[0].contains("1 to 999"))
+        XCTAssertEqual(d.app.d.money, before + 15000)
+        XCTAssertEqual(d.app.topTitle, "Charlie's Gift Centre", "back at the menu for more")
+        XCTAssertTrue(d.host.spoken.contains { $0.contains("3 presents") })
+
+        // Bulk quantities multiply every part of a gift.
+        d.app.giveGift("pods", quantity: 2) {}
+        XCTAssertEqual(d.app.d.count("great_pod"), 20)
+        XCTAssertEqual(d.app.d.count("ultra_pod"), 10)
+        d.app.giveGift("tonics", quantity: 4) {}
+        XCTAssertEqual(d.app.d.count("growth_tonic"), 12)
+        XCTAssertEqual(d.app.d.count("big_growth_tonic"), 4)
+
+        // Invalid answers are explained and asked again; commas are fine.
+        var asked: Int?? = nil
+        d.host.textAnswers = ["0", "lots", "1,2"]
+        d.app.askGiftQuantity(ExtrasData.gifts[0]) { asked = $0 }
+        XCTAssertEqual(asked ?? nil, 12)
+        XCTAssertEqual(d.host.numberPrompts.count, 4)
+        XCTAssertTrue(d.host.spoken.contains { $0.contains("Please enter a whole number from 1 to 999") })
+
+        // Cancelling gives nothing and returns nil.
+        var cancelled: Int?? = nil
+        d.host.textAnswers = ["<cancel>"]
+        d.app.askGiftQuantity(ExtrasData.gifts[0]) { cancelled = $0 }
+        XCTAssertNil(cancelled ?? nil)
+
+        // Several Joyomon at once, with no nickname prompt for each.
+        let teamBefore = d.app.d.team.count
+        d.app.giveGift("manamon", quantity: 3) {}
+        XCTAssertEqual(d.app.topTitle, "Choose a new Joyomon")
+        d.press(.enter)
+        XCTAssertEqual(d.app.d.team.count, teamBefore + 3)
+        XCTAssertTrue(d.host.spoken.contains { $0.contains("3 woven pods") })
+    }
+
     func testGrowthTonicRaisesLevels() {
         let d = newGame()
         d.app.d.add("big_growth_tonic", 1)

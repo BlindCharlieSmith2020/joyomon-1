@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.11"
-public let APP_BUILD = 17
+public let APP_VERSION = "1.3.12"
+public let APP_BUILD = 18
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -32,6 +32,8 @@ public protocol GameHost: AnyObject {
     func voiceDescription() -> String
     /// Ask for typed text with an accessible text field. Return false if there is no way to show one.
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
+    /// Ask for a whole number with an accessible number-pad field. Return false if there is no way to show one.
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
     func speechBackendName() -> String
     func hapticsStateText() -> String
     func soundPacks() -> [String]
@@ -40,6 +42,11 @@ public protocol GameHost: AnyObject {
     func soundsFolderText() -> String
     func previewSound(_ key: String) -> String
     func randomSeed() -> UInt64
+}
+
+public extension GameHost {
+    /// Hosts without a native number field fall back to the built-in spoken text entry.
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
 }
 
 // MARK: - screens
@@ -393,6 +400,34 @@ public final class GameApp {
             return
         }
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: initial, done: done))
+    }
+
+    /// A spoken number-entry dialog: the host's accessible number pad where it has one, otherwise the
+    /// built-in text entry. Empty, non-numeric or out-of-range answers are explained and asked again;
+    /// cancelling calls back with nil. Commas and spaces in the number are fine ("1,000").
+    public func requestNumber(title: String, message: String, initial: Int = 1, range: ClosedRange<Int>, _ done: @escaping (Int?) -> Void) {
+        sfx("text_prompt")
+        let answer: (String?) -> Void = { [weak self] t in
+            guard let self else { return }
+            guard let t else { done(nil); return }
+            let trimmed = t.trimmingCharacters(in: .whitespacesAndNewlines)
+            let cleaned = trimmed.filter { $0.isNumber }
+            let onlyNumberChars = trimmed.allSatisfy { $0.isNumber || $0 == "," || $0 == " " }
+            if onlyNumberChars, let n = Int(cleaned), range.contains(n) {
+                done(n)
+            } else {
+                self.sfx("menu_edge")
+                self.say("Please enter a whole number from \(range.lowerBound) to \(range.upperBound).", true)
+                self.after(1.2) { [weak self] in
+                    self?.requestNumber(title: title, message: message, initial: initial, range: range, done)
+                }
+            }
+        }
+        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: answer) {
+            say("\(title). \(message)", true)
+            return
+        }
+        push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: "\(initial)", done: answer))
     }
 
     public func showHelp() { push(Reader(self, "Controls and help", HELP_LINES)) }
