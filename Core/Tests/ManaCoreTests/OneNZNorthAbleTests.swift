@@ -37,3 +37,29 @@ final class OneNZNorthAbleTests: XCTestCase {
         }
     }
 }
+
+final class RetailShopsTests: XCTestCase {
+    func testChemistWarehouseDepartmentsAndPrices() {
+        XCTAssertGreaterThanOrEqual(RetailCatalogue.chemist.count, 9)
+        XCTAssertGreaterThan(RetailCatalogue.chemist.flatMap { $0.products }.count, 70)
+        XCTAssertEqual(RetailCatalogue.product("cw_panadol16")?.cents, 399)
+        XCTAssertEqual(Items.get("cw_panadol16").priceText, "$3.99")
+        XCTAssertTrue(Shops.stock("chemist", badges: 0).contains("cw_sunscreen_neutrogena"))
+    }
+    func testNoelLeemingWindowsLaptops() {
+        let laptops = RetailCatalogue.noelLeeming.first { $0.name == "Windows laptops" }!.products
+        XCTAssertGreaterThanOrEqual(laptops.count, 10)
+        XCTAssertTrue(laptops.allSatisfy { $0.name.contains("Windows 11") })
+        XCTAssertEqual(RetailCatalogue.product("nl_dell15")?.cents, 89900)
+    }
+    func testExactCentsAndFictionalNumbers() throws {
+        var d = SaveData(); d.money = 10; d.moneyCents = 50
+        XCTAssertTrue(d.spendCents(661)); XCTAssertEqual(d.moneyText, "$3.89")
+        d.characterMobile = OneNZ.characterMobile; d.motherMobile = OneNZ.motherMobile
+        let back = try JSONDecoder().decode(SaveData.self, from: JSONEncoder().encode(d))
+        XCTAssertEqual(back.characterMobile, "021 555 0147")
+        XCTAssertEqual(back.motherMobile, "027 555 0192")
+        XCTAssertEqual(Items.get("pie").priceCents, 661)
+        XCTAssertEqual(Items.get("flat_white").priceText, "$6.50")
+    }
+}

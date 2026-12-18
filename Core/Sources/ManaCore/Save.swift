@@ -111,9 +111,13 @@ public struct SaveData: Codable {
     public var wallpaper = "Whangārei Falls"
     public var ringtone = "Opening"
     public var darkMode = false
+    public var moneyCents = 0              // cents part of everyday money, 0...99, for exact NZ prices
+    public var characterMobile = ""        // fictional in-game One NZ number (021 555 ...)
+    public var motherMobile = ""           // fictional in-game number for Mum Mere (027 555 ...)
+    public var laptopModel = ""
     public var textSize = "default"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -167,6 +171,10 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: ringtone), forKey: .ringtone) { ringtone = v }
         if let v = try c.decodeIfPresent(type(of: darkMode), forKey: .darkMode) { darkMode = v }
         if let v = try c.decodeIfPresent(type(of: textSize), forKey: .textSize) { textSize = v }
+        if let v = try c.decodeIfPresent(type(of: moneyCents), forKey: .moneyCents) { moneyCents = v }
+        if let v = try c.decodeIfPresent(type(of: characterMobile), forKey: .characterMobile) { characterMobile = v }
+        if let v = try c.decodeIfPresent(type(of: motherMobile), forKey: .motherMobile) { motherMobile = v }
+        if let v = try c.decodeIfPresent(type(of: laptopModel), forKey: .laptopModel) { laptopModel = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }
@@ -175,6 +183,12 @@ public struct SaveData: Codable {
         let h = minutes / 60, mm = minutes % 60
         let h12 = h % 12 == 0 ? 12 : h % 12
         return "\(h12):\(mm < 10 ? "0" : "")\(mm) \(h < 12 ? "a m" : "p m"), day \(day)"
+    }
+    public var totalMoneyCents: Int { money * 100 + moneyCents }
+    public var moneyText: String { MoneyText.format(cents: totalMoneyCents) }
+    public mutating func spendCents(_ cents: Int) -> Bool {
+        guard totalMoneyCents >= cents else { return false }
+        let left = totalMoneyCents - cents; money = left / 100; moneyCents = left % 100; return true
     }
     public func count(_ item: String) -> Int { bag[item] ?? 0 }
     public mutating func add(_ item: String, _ n: Int) {

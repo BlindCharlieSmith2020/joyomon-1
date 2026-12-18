@@ -18,13 +18,28 @@ public enum ItemKind: Equatable {
 public struct Item {
     public let id: String
     public let name: String
+    /// Whole-dollar price kept for fictional Joyomon goods and older code.
     public let price: Int
+    /// Exact NZ shelf price in cents for real-world goods (Dec 2026 representative prices).
+    public let priceCents: Int
     public let kind: ItemKind
     public let desc: String
+    public init(id: String, name: String, price: Int, kind: ItemKind, desc: String, cents: Int? = nil) {
+        self.id = id; self.name = name; self.price = price; self.kind = kind; self.desc = desc
+        self.priceCents = cents ?? price * 100
+    }
+    public var priceText: String { MoneyText.format(cents: priceCents) }
+}
+
+public enum MoneyText {
+    public static func format(cents: Int) -> String {
+        let sign = cents < 0 ? "-" : ""; let a = abs(cents)
+        return "\(sign)$\(a / 100).\(String(format: "%02d", a % 100))"
+    }
 }
 
 public enum Items {
-    public static let all: [Item] = [
+    public static let baseAll: [Item] = [
         Item(id: "nest_pod", name: "Nest Pod", price: 200, kind: .pod(1), desc: "A soft woven pod a wild Joyomon can rest in. Catches wild Joyomon."),
         Item(id: "great_pod", name: "Great Nest Pod", price: 600, kind: .pod(1.5), desc: "A sturdier pod with a better chance of catching."),
         Item(id: "ultra_pod", name: "Ultra Nest Pod", price: 1200, kind: .pod(2), desc: "The best pod you can buy."),
@@ -35,19 +50,19 @@ public enum Items {
         Item(id: "revive_herb", name: "Revival Herb", price: 1500, kind: .revive, desc: "Wakes a fainted Joyomon with half its health."),
         Item(id: "spring_water", name: "Cool Spring Water", price: 250, kind: .cure, desc: "Clears scorched, poisoned, stunned or asleep."),
         // Kai for you
-        Item(id: "pie", name: "Mince and cheese pie", price: 6, kind: .meal(hunger: 45, thirst: -5, mood: 8, drink: false), desc: "A hot pie from the dairy warmer."),
-        Item(id: "fish_chips", name: "Fish and chips", price: 12, kind: .meal(hunger: 65, thirst: -10, mood: 12, drink: false), desc: "Wrapped in paper, best eaten by the sea."),
-        Item(id: "lp", name: "L and P", price: 4, kind: .meal(hunger: 0, thirst: 40, mood: 8, drink: true), desc: "A fizzy lemon drink, famous since the early 1900s."),
-        Item(id: "water_bottle", name: "Bottle of water", price: 2, kind: .meal(hunger: 0, thirst: 55, mood: 2, drink: true), desc: "Cold and plain. Good for you."),
-        Item(id: "flat_white", name: "Flat white", price: 5, kind: .meal(hunger: 5, thirst: 25, mood: 10, drink: true), desc: "A smooth coffee with silky milk."),
-        Item(id: "pavlova", name: "Slice of pavlova", price: 7, kind: .meal(hunger: 25, thirst: 0, mood: 15, drink: false), desc: "Crisp meringue, cream and kiwifruit."),
-        Item(id: "hokey_pokey", name: "Hokey pokey ice cream", price: 5, kind: .meal(hunger: 15, thirst: 5, mood: 15, drink: false), desc: "Vanilla with crunchy honeycomb toffee."),
-        Item(id: "kumara_chips", name: "Kūmara chips", price: 6, kind: .meal(hunger: 35, thirst: -5, mood: 8, drink: false), desc: "Sweet potato chips with sour cream."),
-        Item(id: "sausage_sizzle", name: "Sausage sizzle", price: 3, kind: .meal(hunger: 30, thirst: -5, mood: 8, drink: false), desc: "A sausage in a slice of bread with tomato sauce."),
-        Item(id: "feijoas", name: "Bag of feijoas", price: 4, kind: .meal(hunger: 20, thirst: 10, mood: 8, drink: false), desc: "Fragrant and tangy."),
-        Item(id: "lolly_cake", name: "Lolly cake", price: 4, kind: .meal(hunger: 20, thirst: 0, mood: 12, drink: false), desc: "Malt biscuit, coconut and chewy lollies."),
-        Item(id: "afghan", name: "Afghan biscuit", price: 3, kind: .meal(hunger: 15, thirst: -3, mood: 10, drink: false), desc: "Chocolate, cornflakes and a walnut on top."),
-        Item(id: "milk", name: "Bottle of milk", price: 3, kind: .meal(hunger: 10, thirst: 40, mood: 5, drink: true), desc: "Cold milk."),
+        Item(id: "pie", name: "Mince and cheese pie", price: 6, kind: .meal(hunger: 45, thirst: -5, mood: 8, drink: false), desc: "A hot pie from the dairy warmer.", cents: 661),
+        Item(id: "fish_chips", name: "Fish and chips", price: 12, kind: .meal(hunger: 65, thirst: -10, mood: 12, drink: false), desc: "Wrapped in paper, best eaten by the sea.", cents: 1107),
+        Item(id: "lp", name: "L and P", price: 4, kind: .meal(hunger: 0, thirst: 40, mood: 8, drink: true), desc: "A fizzy lemon drink, famous since the early 1900s.", cents: 399),
+        Item(id: "water_bottle", name: "Bottle of water", price: 2, kind: .meal(hunger: 0, thirst: 55, mood: 2, drink: true), desc: "Cold and plain. Good for you.", cents: 250),
+        Item(id: "flat_white", name: "Flat white", price: 5, kind: .meal(hunger: 5, thirst: 25, mood: 10, drink: true), desc: "A smooth coffee with silky milk.", cents: 650),
+        Item(id: "pavlova", name: "Slice of pavlova", price: 7, kind: .meal(hunger: 25, thirst: 0, mood: 15, drink: false), desc: "Crisp meringue, cream and kiwifruit.", cents: 750),
+        Item(id: "hokey_pokey", name: "Hokey pokey ice cream", price: 5, kind: .meal(hunger: 15, thirst: 5, mood: 15, drink: false), desc: "Vanilla with crunchy honeycomb toffee.", cents: 550),
+        Item(id: "kumara_chips", name: "Kūmara chips", price: 6, kind: .meal(hunger: 35, thirst: -5, mood: 8, drink: false), desc: "Sweet potato chips with sour cream.", cents: 650),
+        Item(id: "sausage_sizzle", name: "Sausage sizzle", price: 3, kind: .meal(hunger: 30, thirst: -5, mood: 8, drink: false), desc: "A sausage in a slice of bread with tomato sauce.", cents: 350),
+        Item(id: "feijoas", name: "Bag of feijoas", price: 4, kind: .meal(hunger: 20, thirst: 10, mood: 8, drink: false), desc: "Fragrant and tangy.", cents: 499),
+        Item(id: "lolly_cake", name: "Lolly cake", price: 4, kind: .meal(hunger: 20, thirst: 0, mood: 12, drink: false), desc: "Malt biscuit, coconut and chewy lollies.", cents: 450),
+        Item(id: "afghan", name: "Afghan biscuit", price: 3, kind: .meal(hunger: 15, thirst: -3, mood: 10, drink: false), desc: "Chocolate, cornflakes and a walnut on top.", cents: 350),
+        Item(id: "milk", name: "Milk, 2 litres", price: 3, kind: .meal(hunger: 10, thirst: 40, mood: 5, drink: true), desc: "Cold milk.", cents: 471),
         // Food for Joyomon
         Item(id: "nectar_pot", name: "Nectar pot", price: 40, kind: .feed(.nectar), desc: "Sugary nectar for honeyeaters like tūī and korimako."),
         Item(id: "insect_mix", name: "Insect mix", price: 40, kind: .feed(.insects), desc: "Moths, beetles and flies for insect eaters."),
@@ -71,47 +86,49 @@ public enum Items {
         Item(id: "iphone_18_pro", name: "iPhone 18 Pro", price: 2549, kind: .key, desc: "Your iPhone 18 Pro from One NZ. Open it from the game menu."),
 
         // Realistic everyday shopping
-        Item(id: "bread_loaf", name: "Loaf of bread", price: 3, kind: .meal(hunger: 25, thirst: 0, mood: 3, drink: false), desc: "Fresh white bread from the dairy."),
-        Item(id: "eggs_dozen", name: "Dozen eggs", price: 8, kind: .meal(hunger: 30, thirst: 0, mood: 4, drink: false), desc: "Free-range eggs, handle with care."),
-        Item(id: "cheese_block", name: "Block of cheese", price: 11, kind: .meal(hunger: 25, thirst: -3, mood: 5, drink: false), desc: "Tasty cheddar, 500 grams."),
-        Item(id: "baked_beans", name: "Tin of baked beans", price: 2, kind: .meal(hunger: 30, thirst: 5, mood: 4, drink: false), desc: "Beans in tomato sauce. On toast, obviously."),
-        Item(id: "weetbix", name: "Box of wheat biscuits", price: 6, kind: .meal(hunger: 35, thirst: -5, mood: 5, drink: false), desc: "Breakfast of champions, with milk and banana."),
-        Item(id: "bananas", name: "Bunch of bananas", price: 4, kind: .meal(hunger: 20, thirst: 5, mood: 6, drink: false), desc: "Just ripe, not too spotty."),
-        Item(id: "apples_bag", name: "Bag of apples", price: 5, kind: .meal(hunger: 18, thirst: 8, mood: 6, drink: false), desc: "Crisp Hawke's Bay apples."),
-        Item(id: "chocolate_bar", name: "Chocolate bar", price: 3, kind: .meal(hunger: 12, thirst: -3, mood: 14, drink: false), desc: "Milk chocolate, breaks into squares."),
-        Item(id: "chips_packet", name: "Packet of chips", price: 3, kind: .meal(hunger: 15, thirst: -8, mood: 10, drink: false), desc: "Salt and vinegar, extra tangy."),
-        Item(id: "orange_juice", name: "Orange juice", price: 5, kind: .meal(hunger: 5, thirst: 45, mood: 7, drink: true), desc: "No bits, extra cold."),
-        Item(id: "tea_box", name: "Box of tea bags", price: 4, kind: .meal(hunger: 0, thirst: 30, mood: 8, drink: true), desc: "Strong gumboot tea."),
-        Item(id: "coffee_jar", name: "Jar of instant coffee", price: 9, kind: .meal(hunger: 0, thirst: 25, mood: 10, drink: true), desc: "Eeffoc for home emergencies."),
-        Item(id: "toothpaste", name: "Toothpaste", price: 4, kind: .key, desc: "Minty fresh. Your teeth say thanks."),
-        Item(id: "shampoo", name: "Shampoo", price: 7, kind: .key, desc: "Smells like kawakawa and rain."),
-        Item(id: "soap_bar", name: "Bar of soap", price: 2, kind: .key, desc: "Plain, gentle, gets the mud off."),
-        Item(id: "sunscreen", name: "Sunscreen SPF 50", price: 14, kind: .key, desc: "Slip, slop, slap. Aotearoa sun is no joke."),
-        Item(id: "plasters", name: "Box of plasters", price: 5, kind: .key, desc: "For blisters from long walks."),
-        Item(id: "pain_relief", name: "Pain relief tablets", price: 6, kind: .key, desc: "For headaches. Follow the packet directions."),
-        Item(id: "aa_batteries", name: "AA batteries, 8 pack", price: 12, kind: .key, desc: "For torches, remotes and talking gadgets."),
-        Item(id: "usb_cable", name: "USB-C charging cable", price: 19, kind: .key, desc: "Braided, two metres, charges the iPhone and iPad."),
-        Item(id: "phone_case", name: "iPhone 18 Pro case", price: 49, kind: .key, desc: "Clear, grippy, drop-tested. Fits your new phone."),
-        Item(id: "earbuds", name: "Wireless earbuds", price: 129, kind: .key, desc: "For music, audiobooks and VoiceOver in private."),
-        Item(id: "power_bank", name: "Power bank", price: 59, kind: .key, desc: "10,000 milliamp hours. Be ready for anything."),
-        Item(id: "tshirt", name: "T-shirt", price: 25, kind: .key, desc: "Soft cotton, your choice of colour."),
-        Item(id: "gumboots", name: "Gumboots", price: 45, kind: .key, desc: "Essential Whangārei footwear."),
-        Item(id: "rain_jacket", name: "Rain jacket", price: 79, kind: .key, desc: "Waterproof, hood, pockets for pods."),
-        Item(id: "notebook", name: "Notebook and pen", price: 8, kind: .key, desc: "For lists, lyrics and Joyomon notes."),
-        Item(id: "birthday_card", name: "Birthday card", price: 6, kind: .key, desc: "Blank inside, kiwi on the front."),
-        Item(id: "dog_treats", name: "Dog treats", price: 9, kind: .key, desc: "For Akira, Nala and every heart-thieving dog."),
-        Item(id: "flat_white_large", name: "Large flat white", price: 6, kind: .meal(hunger: 5, thirst: 30, mood: 12, drink: true), desc: "Double shot, silky milk."),
-        Item(id: "hot_chocolate", name: "Hot chocolate", price: 5, kind: .meal(hunger: 10, thirst: 30, mood: 12, drink: true), desc: "With marshmallows on the side."),
-        Item(id: "muffin", name: "Blueberry muffin", price: 5, kind: .meal(hunger: 25, thirst: -3, mood: 10, drink: false), desc: "Warm, bursting with berries."),
-        Item(id: "scone", name: "Cheese scone", price: 5, kind: .meal(hunger: 28, thirst: -3, mood: 9, drink: false), desc: "Buttered, café style."),
-        Item(id: "sandwich", name: "Club sandwich", price: 9, kind: .meal(hunger: 40, thirst: 0, mood: 8, drink: false), desc: "Chicken, egg and salad, cut in triangles."),
+        Item(id: "bread_loaf", name: "Loaf of bread", price: 3, kind: .meal(hunger: 25, thirst: 0, mood: 3, drink: false), desc: "Fresh white bread from the dairy.", cents: 429),
+        Item(id: "eggs_dozen", name: "Dozen eggs", price: 8, kind: .meal(hunger: 30, thirst: 0, mood: 4, drink: false), desc: "Free-range eggs, handle with care.", cents: 949),
+        Item(id: "cheese_block", name: "Block of cheese", price: 11, kind: .meal(hunger: 25, thirst: -3, mood: 5, drink: false), desc: "Tasty cheddar, 500 grams.", cents: 1099),
+        Item(id: "baked_beans", name: "Tin of baked beans", price: 2, kind: .meal(hunger: 30, thirst: 5, mood: 4, drink: false), desc: "Beans in tomato sauce. On toast, obviously.", cents: 249),
+        Item(id: "weetbix", name: "Box of wheat biscuits", price: 6, kind: .meal(hunger: 35, thirst: -5, mood: 5, drink: false), desc: "Breakfast of champions, with milk and banana.", cents: 649),
+        Item(id: "bananas", name: "Bunch of bananas", price: 4, kind: .meal(hunger: 20, thirst: 5, mood: 6, drink: false), desc: "Just ripe, not too spotty.", cents: 499),
+        Item(id: "apples_bag", name: "Bag of apples", price: 5, kind: .meal(hunger: 18, thirst: 8, mood: 6, drink: false), desc: "Crisp Hawke's Bay apples.", cents: 599),
+        Item(id: "chocolate_bar", name: "Chocolate bar", price: 3, kind: .meal(hunger: 12, thirst: -3, mood: 14, drink: false), desc: "Milk chocolate, breaks into squares.", cents: 349),
+        Item(id: "chips_packet", name: "Packet of chips", price: 3, kind: .meal(hunger: 15, thirst: -8, mood: 10, drink: false), desc: "Salt and vinegar, extra tangy.", cents: 329),
+        Item(id: "orange_juice", name: "Orange juice", price: 5, kind: .meal(hunger: 5, thirst: 45, mood: 7, drink: true), desc: "No bits, extra cold.", cents: 549),
+        Item(id: "tea_box", name: "Box of tea bags", price: 4, kind: .meal(hunger: 0, thirst: 30, mood: 8, drink: true), desc: "Strong gumboot tea.", cents: 449),
+        Item(id: "coffee_jar", name: "Jar of instant coffee", price: 9, kind: .meal(hunger: 0, thirst: 25, mood: 10, drink: true), desc: "Eeffoc for home emergencies.", cents: 999),
+        Item(id: "toothpaste", name: "Toothpaste", price: 4, kind: .key, desc: "Minty fresh. Your teeth say thanks.", cents: 449),
+        Item(id: "shampoo", name: "Shampoo", price: 7, kind: .key, desc: "Smells like kawakawa and rain.", cents: 999),
+        Item(id: "soap_bar", name: "Bar of soap", price: 2, kind: .key, desc: "Plain, gentle, gets the mud off.", cents: 249),
+        Item(id: "sunscreen", name: "Sunscreen SPF 50", price: 14, kind: .key, desc: "Slip, slop, slap. Aotearoa sun is no joke.", cents: 849),
+        Item(id: "plasters", name: "Box of plasters", price: 5, kind: .key, desc: "For blisters from long walks.", cents: 549),
+        Item(id: "pain_relief", name: "Pain relief tablets", price: 6, kind: .key, desc: "For headaches. Follow the packet directions.", cents: 399),
+        Item(id: "aa_batteries", name: "AA batteries, 8 pack", price: 12, kind: .key, desc: "For torches, remotes and talking gadgets.", cents: 1499),
+        Item(id: "usb_cable", name: "USB-C charging cable", price: 19, kind: .key, desc: "Braided, two metres, charges the iPhone and iPad.", cents: 2499),
+        Item(id: "phone_case", name: "iPhone 18 Pro case", price: 49, kind: .key, desc: "Clear, grippy, drop-tested. Fits your new phone.", cents: 4999),
+        Item(id: "earbuds", name: "Wireless earbuds", price: 129, kind: .key, desc: "For music, audiobooks and VoiceOver in private.", cents: 12900),
+        Item(id: "power_bank", name: "Power bank", price: 59, kind: .key, desc: "10,000 milliamp hours. Be ready for anything.", cents: 5999),
+        Item(id: "tshirt", name: "T-shirt", price: 25, kind: .key, desc: "Soft cotton, your choice of colour.", cents: 2499),
+        Item(id: "gumboots", name: "Gumboots", price: 45, kind: .key, desc: "Essential Whangārei footwear.", cents: 4999),
+        Item(id: "rain_jacket", name: "Rain jacket", price: 79, kind: .key, desc: "Waterproof, hood, pockets for pods.", cents: 8999),
+        Item(id: "notebook", name: "Notebook and pen", price: 8, kind: .key, desc: "For lists, lyrics and Joyomon notes.", cents: 899),
+        Item(id: "birthday_card", name: "Birthday card", price: 6, kind: .key, desc: "Blank inside, kiwi on the front.", cents: 699),
+        Item(id: "dog_treats", name: "Dog treats", price: 9, kind: .key, desc: "For Akira, Nala and every heart-thieving dog.", cents: 999),
+        Item(id: "flat_white_large", name: "Large flat white", price: 6, kind: .meal(hunger: 5, thirst: 30, mood: 12, drink: true), desc: "Double shot, silky milk.", cents: 720),
+        Item(id: "hot_chocolate", name: "Hot chocolate", price: 5, kind: .meal(hunger: 10, thirst: 30, mood: 12, drink: true), desc: "With marshmallows on the side.", cents: 650),
+        Item(id: "muffin", name: "Blueberry muffin", price: 5, kind: .meal(hunger: 25, thirst: -3, mood: 10, drink: false), desc: "Warm, bursting with berries.", cents: 550),
+        Item(id: "scone", name: "Cheese scone", price: 5, kind: .meal(hunger: 28, thirst: -3, mood: 9, drink: false), desc: "Buttered, café style.", cents: 550),
+        Item(id: "sandwich", name: "Club sandwich", price: 9, kind: .meal(hunger: 40, thirst: 0, mood: 8, drink: false), desc: "Chicken, egg and salad, cut in triangles.", cents: 950),
+        Item(id: "windows_laptop", name: "Windows laptop", price: 899, kind: .key, desc: "Your Windows 11 laptop from Noel Leeming, set up with Narrator and ready for NVDA. Open it from the game menu.", cents: 89900),
         Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your Joyomon."),
         Item(id: "bus_pass", name: "Coach pass", price: 0, kind: .key, desc: "Lets you take the coach between towns you have visited."),
         Item(id: "ferry_ticket", name: "Ferry pass", price: 0, kind: .key, desc: "Lets you sail across Cook Strait and Foveaux Strait."),
         Item(id: "tour_card", name: "Tour Card", price: 0, kind: .key, desc: "Professor Kingi's Tour Card. Get it stamped by the local guide in Taupō, Waitahanui, Te Puke, Tauranga, Taihape, Mangaweka, Ōpunake, Nelson and Christchurch."),
         Item(id: "flight_pass", name: "Flight pass", price: 0, kind: .key, desc: "Lets you fly to any town you have visited."),
     ]
-    public static let byId: [String: Item] = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+    public static var all: [Item] { baseAll + RetailCatalogue.items }
+    public static let byId: [String: Item] = Dictionary(uniqueKeysWithValues: (baseAll + RetailCatalogue.items).map { ($0.id, $0) })
     public static func get(_ id: String) -> Item { byId[id]! }
 
     public static func foodFor(_ k: FoodKind) -> String {
@@ -133,6 +150,10 @@ public enum Shops {
             if badges >= 4 { s.append("paua_shell") }
             if badges >= 5 { s.append("frost_crystal") }
             return s
+        case "chemist":
+            return RetailCatalogue.chemist.flatMap { $0.products.map { $0.id } }
+        case "noel_leeming":
+            return RetailCatalogue.noelLeeming.flatMap { $0.products.map { $0.id } }
         case "cafe":
             return ["flat_white", "flat_white_large", "hot_chocolate", "muffin", "scone", "sandwich", "pavlova", "afghan", "lolly_cake", "water_bottle", "hokey_pokey", "coffee_jar", "tea_box"]
         default:

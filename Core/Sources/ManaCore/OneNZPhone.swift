@@ -16,6 +16,9 @@ public enum OneNZ {
         ("Pay Monthly, 25 gigabytes", 73, 250),
         ("Prepay, no monthly plan", 0, 0)]
     public static let deposit = 99
+    /// Fictional in-game numbers in the 555 range, never real subscribers.
+    public static let characterMobile = "021 555 0147"
+    public static let motherMobile = "027 555 0192"
 
     public static func monthlyPhone(price: Int, saving: Int, term: Int) -> Int {
         max(1, Int((Double(price - deposit - saving) / Double(term)).rounded()))
@@ -45,7 +48,7 @@ extension GameApp {
                 buttons.append(("Pay off my phone balance, $\(balance)", { self.payPhoneBalance() }))
             }
             buttons.append(("My One NZ account", {
-                self.say("One NZ account. \(self.d.iphonePlan.isEmpty ? "Prepay." : self.d.iphonePlan + ", $\(self.d.iphonePlanMonthly) a month.") Phone balance $\(balance). Next bill day \(self.d.iphoneNextBillDay). Everyday money $\(self.d.money), savings $\(self.d.savings).", true)
+                self.say("One NZ account. Your mobile number is \(self.d.characterMobile.isEmpty ? OneNZ.characterMobile : self.d.characterMobile). Mum Mere's mobile is \(self.d.motherMobile.isEmpty ? OneNZ.motherMobile : self.d.motherMobile). These are fictional in-game numbers. \(self.d.iphonePlan.isEmpty ? "Prepay." : self.d.iphonePlan + ", $\(self.d.iphonePlanMonthly) a month.") Phone balance $\(balance). Next bill day \(self.d.iphoneNextBillDay). Everyday money \(self.d.moneyText), savings $\(self.d.savings).", true)
                 self.after(1.0) { self.openOneNZ() }
             }))
         } else {
@@ -123,6 +126,8 @@ extension GameApp {
         d.iphonePlanMonthly = plan.monthly
         d.iphoneTermMonths = term
         d.iphoneNextBillDay = d.day + 30
+        d.characterMobile = OneNZ.characterMobile
+        d.motherMobile = OneNZ.motherMobile
         d.flags.insert("iphone_owned")
         save()
         sfx("shop_till"); haptic("door")
@@ -264,7 +269,7 @@ extension GameApp {
 
     func iphoneESIM() {
         sfx("ipad_click")
-        phoneScreen("Mobile Service", "One NZ has prepared an eSIM for your number. No plastic SIM card needed.", [
+        phoneScreen("Mobile Service", "One NZ has prepared an eSIM for your number, \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile). No plastic SIM card needed. Mum Mere, \(d.motherMobile.isEmpty ? OneNZ.motherMobile : d.motherMobile), is already in your contacts.", [
             ("Activate One NZ eSIM", {
                 self.sfx("ipad_wifi")
                 self.say("eSIM activated. One NZ, 5G, full signal. Your plan: \(self.d.iphonePlan.isEmpty ? "Prepay" : self.d.iphonePlan).", true)
@@ -297,8 +302,8 @@ extension GameApp {
 
     func iphoneHome() {
         var apps: [(String, () -> Void)] = [
-            ("Phone", { self.say("Phone. No missed calls. One NZ, 5G.", true); self.after(0.8) { self.iphoneHome() } }),
-            ("Messages", { self.say("Messages. One NZ: Welcome to your new iPhone 18 Pro. Your first bill is due on day \(self.d.iphoneNextBillDay).", true); self.after(0.8) { self.iphoneHome() } }),
+            ("Phone, my number \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile)", { self.iphonePhoneApp() }),
+            ("Messages", { self.say("Messages. Mum Mere, \(self.d.motherMobile.isEmpty ? OneNZ.motherMobile : self.d.motherMobile): Welcome to your new phone, love. One NZ: Welcome to your new iPhone 18 Pro. Your first bill is due on day \(self.d.iphoneNextBillDay).", true); self.after(0.8) { self.iphoneHome() } }),
             ("ASB, banking app", { self.say("ASB. Everyday $\(self.d.money). Savings Plus $\(self.d.savings).", true); self.after(0.8) { self.iphoneHome() } }),
             ("Joyomon Storage", { self.ipadStorage() }),
             ("One NZ app", { self.openOneNZ() }),
@@ -307,6 +312,16 @@ extension GameApp {
         if ipadHas("manamon_detector") { apps.insert(("Joyomon Detector", { self.manamonDetector() }), at: 4) }
         phoneScreen("\(d.iphoneName.isEmpty ? "iPhone" : d.iphoneName), Home Screen",
                     "It's \(d.timeText). One NZ 5G. Battery 100 percent.", apps)
+    }
+
+    func iphonePhoneApp() {
+        let mine = d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile
+        let mum = d.motherMobile.isEmpty ? OneNZ.motherMobile : d.motherMobile
+        phoneScreen("Phone", "My number: \(mine), One NZ. Fictional in-game numbers.", [
+            ("Call Mum Mere, \(mum)", { self.sfx("ipad_click"); self.say("Calling Mum Mere on \(mum). Ring ring. Kia ora love, it's Mum. Dinner is at six, and give Akira and Nala a pat from me.", true); self.after(1.2) { self.iphonePhoneApp() } }),
+            ("Text Mum Mere, \(mum)", { self.say("Message sent to Mum Mere on \(mum): Kia ora Mum, my new iPhone works. Love you.", true); self.after(1.0) { self.iphonePhoneApp() } }),
+            ("Contacts", { self.say("Contacts. Mum Mere, \(mum). Professor Kingi. Uncle Rewi. NorthAble Lynkz. One NZ, 777.", true); self.after(1.0) { self.iphonePhoneApp() } }),
+            ("Back to the Home Screen", { self.iphoneHome() })], onBack: { self.iphoneHome() })
     }
 
     func iphoneSettings() {

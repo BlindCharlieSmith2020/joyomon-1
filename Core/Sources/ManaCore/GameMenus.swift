@@ -120,6 +120,8 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
             MenuItem("Type chart", { [unowned self] in self.openTypeChart() }),
             MenuItem("NorthAble, Lynkz day programme", { [unowned self] in self.openNorthAble() }),
+            MenuItem("Chemist Warehouse", { [unowned self] in self.openChemistWarehouse() }),
+            MenuItem(label: { [unowned self] in self.d.count("windows_laptop") > 0 ? "Windows laptop, \(self.d.laptopModel)" : "Noel Leeming, buy a Windows laptop" }, { [unowned self] in self.d.count("windows_laptop") > 0 ? self.openWindowsLaptop() : self.openNoelLeeming() }),
             MenuItem(label: { [unowned self] in "Customise \(self.d.name) and my devices" }, { [unowned self] in self.customiseCharacter { self.openPauseMenu() } }),
             MenuItem("Save game", { [unowned self] in self.saveGame() }),
             MenuItem("Settings", { [unowned self] in self.openSettings() }),
@@ -280,7 +282,7 @@ extension GameApp {
         switch it.kind {
         case .pod: say("Nest Pods are for wild Joyomon. Use them in a battle.", true)
         case .key:
-            if it.id == Extras.ipadID { openIPad() } else if it.id == OneNZ.phoneID { openIPhone() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
+            if it.id == Extras.ipadID { openIPad() } else if it.id == OneNZ.phoneID { openIPhone() } else if it.id == "windows_laptop" { openWindowsLaptop() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
         case .levelUp(let n):
             withTarget { [unowned self] c in
                 guard c.level < 100 else { self.say("\(c.name) is already level 100.", true); return }
@@ -403,18 +405,17 @@ extension GameApp {
         sfx("shop_bell")
         ambience("amb_shop")
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
-        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : "Clinic shop"
+        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : kind == "chemist" ? "Chemist Warehouse" : kind == "noel_leeming" ? "Noel Leeming" : "Clinic shop"
         sfx("advert_jingle")
-        let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have $\(d.money). Enter buys one. I describes an item.")
+        let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have \(d.moneyText). Prices are representative New Zealand prices, December 2026. Enter buys one. I describes an item.")
         m.builder = { [unowned self] in
             stock.map { id in
                 let it = Items.get(id)
-                return MenuItem(label: { [unowned self] in "\(it.name), $\(it.price). You have \(self.d.count(id))." }, { [unowned self] in
-                    guard self.d.money >= it.price else { self.sfx("menu_edge"); self.say("You can't afford that. You have $\(self.d.money).", true); return }
-                    self.d.money -= it.price
+                return MenuItem(label: { [unowned self] in "\(it.name), \(it.priceText). You have \(self.d.count(id))." }, { [unowned self] in
+                    guard self.d.spendCents(it.priceCents) else { self.sfx("menu_edge"); self.say("You can't afford that. You have \(self.d.moneyText).", true); return }
                     self.d.add(id, 1)
                     self.sfx("shop_till"); self.sfx("shop_bag", vol: 0.7)
-                    self.say("Bought \(it.name). You have $\(self.d.money) left.", true)
+                    self.say("Bought \(it.name) for \(it.priceText). You have \(self.d.moneyText) left.", true)
                 }, info: { it.desc })
             }
         }
