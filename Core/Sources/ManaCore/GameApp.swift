@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.2"
-public let APP_BUILD = 8
+public let APP_VERSION = "1.3.3"
+public let APP_BUILD = 9
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -247,6 +247,7 @@ public final class GameApp {
     var lastTriggerProfile: String?
     var lastStreet: String?
     var lastStreetName: String?
+    var lastTile: Character = "."
 
     public init(store: SaveStore, host: GameHost?) {
         self.store = store
@@ -285,14 +286,14 @@ public final class GameApp {
     public func haptic(_ name: String?) {
         guard let n = name, set.haptics || set.device_haptics else { return }
         let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
-        let steps = HapticPatterns.named(n).map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s)) }
+        let steps = HapticPatterns.named(n).map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) }
         if !steps.isEmpty { host?.haptic(n, steps) }
     }
 
     public func hapticSteps(_ name: String, _ steps: [HStep]) {
         guard set.haptics || set.device_haptics else { return }
         let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
-        host?.haptic(name, steps.map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s)) })
+        host?.haptic(name, steps.map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) })
     }
 
     public func music(_ key: String?) {
