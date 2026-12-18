@@ -66,8 +66,30 @@ enum Interiors {
                 }
                 for (k, v) in (mo["npcs"] as? [String: [String: Any]]) ?? [:] {
                     guard let c = k.first else { continue }
-                    let talks = ((v["talks"] as? [[String: Any]]) ?? []).map { t in
+                    var talks = ((v["talks"] as? [[String: Any]]) ?? []).map { t in
                         Talk(need: t["need"] as? [String] ?? [], not: t["not"] as? [String] ?? [], acts(t["acts"]))
+                    }
+                    // Staff offer the real services of this place, not just a chat:
+                    // a hairdresser cuts hair, a massage clinic gives massages, a
+                    // library lends audiobooks. Story/custom scripts are left alone.
+                    if c == "1", let first = talks.first,
+                       talks.allSatisfy({ talk in talk.acts.allSatisfy { act in
+                           switch act { case .say, .line, .narrate, .shop, .sound, .haptic, .cue, .need: return true; default: return false }
+                       } }) {
+                        var acts = first.acts
+                        var shopActs: [Act] = []
+                        acts.removeAll { act in
+                            if case .shop = act { shopActs.append(act); return true }
+                            return false
+                        }
+                        var options: [(String, [Act])] = [("Use the services here", [.custom("building_services")])]
+                        if !shopActs.isEmpty { options.append(("Browse and buy", shopActs)) }
+                        options.append(("Just looking around, thanks", [.say("Of course. Take your time, and sing out if you need anything.")]))
+                        acts.append(.choice("What would you like to do here?", options))
+                        talks[0] = Talk(need: first.need, not: first.not, acts)
+                        if let intro = g.intro, !intro.contains("services here") {
+                            g.intro = intro + " Talk to the staff to use the services here."
+                        }
                     }
                     g.npcs[c] = NPC(v["name"] as? String ?? "Someone", v["what"] as? String ?? "someone", talks, sound: v["sound"] as? String)
                 }

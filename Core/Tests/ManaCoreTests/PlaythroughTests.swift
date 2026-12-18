@@ -416,7 +416,8 @@ final class PlaythroughTests: XCTestCase {
         }
         // The nine new towns are reached by coach from their hub towns, and their places from there.
         let viaCoach = Set(World.maps.keys.filter { id in (NewRoads.tourTowns + ["bulls", "manurewa"]).contains { id == $0 || id.hasPrefix($0 + "_") } })
-        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
+        // building_visit is entered dynamically by walking into a house/landmark (Buildings.swift).
+        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(["building_visit"])), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
     }
 
     func testEverySoundUsedExists() {

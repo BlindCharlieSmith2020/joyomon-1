@@ -94,6 +94,7 @@ extension GameApp {
         case "district_nurse": districtNurse(k)
         case "sleep_clinic": sleepClinic(k)
         case "urology": urology(k)
+        case "building_services": openBuildingServices(done: k)
         default: k()
         }
     }

@@ -128,9 +128,14 @@ public struct SaveData: Codable {
     public var motherMobile = ""           // fictional in-game number for Mum Mere (027 555 ...)
     public var laptopModel = ""
     public var appointments: [GameAppointment] = []   // booked doctor/hospital/shop services
+    // Inside a generated building interior (building_visit): where the way out leads.
+    public var buildingReturnMap = ""
+    public var buildingReturnX = 0
+    public var buildingReturnY = 0
+    public var buildingReturnName = ""
     public var textSize = "default"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -189,6 +194,10 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: motherMobile), forKey: .motherMobile) { motherMobile = v }
         if let v = try c.decodeIfPresent(type(of: laptopModel), forKey: .laptopModel) { laptopModel = v }
         if let v = try c.decodeIfPresent(type(of: appointments), forKey: .appointments) { appointments = v }
+        if let v = try c.decodeIfPresent(type(of: buildingReturnMap), forKey: .buildingReturnMap) { buildingReturnMap = v }
+        if let v = try c.decodeIfPresent(type(of: buildingReturnX), forKey: .buildingReturnX) { buildingReturnX = v }
+        if let v = try c.decodeIfPresent(type(of: buildingReturnY), forKey: .buildingReturnY) { buildingReturnY = v }
+        if let v = try c.decodeIfPresent(type(of: buildingReturnName), forKey: .buildingReturnName) { buildingReturnName = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

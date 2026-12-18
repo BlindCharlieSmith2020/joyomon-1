@@ -90,12 +90,12 @@ public struct Trigger {
 
 public final class GameMap {
     public let id: String
-    public let name: String
+    public var name: String
     public let rows: [[Character]]
-    public let ground: String
+    public var ground: String
     public let indoor: Bool
-    public let music: String
-    public let ambience: String
+    public var music: String
+    public var ambience: String
     public let town: String?
     public var warps: [Warp] = []
     public var npcs: [Character: NPC] = [:]

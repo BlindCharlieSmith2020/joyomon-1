@@ -499,7 +499,12 @@ extension GameApp {
     func openAppointment(_ appt: GameAppointment) {
         let items = [
             MenuItem("Attend this appointment now", { [unowned self] in
-                guard let svc = ServiceCatalogue.service(appt.serviceID) else { self.say("That service is no longer listed.", true); return }
+                // Building services are generated per place, so rebuild from the booking.
+                let svc = ServiceCatalogue.service(appt.serviceID) ?? GameService(
+                    id: appt.serviceID, name: appt.title, place: appt.place, category: "Buildings",
+                    cents: appt.priceCents, minutes: appt.duration,
+                    desc: appt.title, outcome: "You are looked after properly at \(appt.place), with everything explained aloud and your access needs met.",
+                    access: appt.accessNotes, mood: 10, energy: 0, hygiene: 0)
                 self.attendService(svc, appointment: appt)
             }),
             MenuItem("Access and getting there", { [unowned self] in
@@ -527,6 +532,7 @@ extension GameApp {
             return
         }
         if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
+        while let top = stack.last, !(top is ExploreScreen) { popQuiet() }
         _ = d.spendCents(svc.cents)
         sfx("shop_bell"); ambience("amb_indoor")
         passTime(svc.minutes)
