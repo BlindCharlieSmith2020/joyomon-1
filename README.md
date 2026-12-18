@@ -97,6 +97,6 @@ folders), Reload sounds and Preview sounds.
 
 MIDI music: put your own SF2 soundfont as `soundfont.sf2` and MIDI files named like the music tracks
 (for example `mus_battle_wild.mid`) in Sounds/music/midi. A MIDI track replaces that music track and
-plays through your soundfont, crossfading between overworld and battle and ducking under speech; tracks
+plays through your soundfont, crossfading between overworld and battle (ducking under speech is off by default; turn it on in Settings if you want it); tracks
 without a MIDI file keep their built-in music, and with no soundfont the built-in music is used. Nothing
 is bundled: the soundfont and MIDI files are yours, imported through Files.

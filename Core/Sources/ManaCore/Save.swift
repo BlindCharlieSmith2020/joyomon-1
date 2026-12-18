@@ -26,13 +26,15 @@ public struct Settings: Codable, Equatable {
     public var care = "normal"
     public var narration = "normal"       // fast, normal, slow, manual
     public var wall_sounds = true
+    /// Duck music under speech. Off by default (Charlie: no need).
+    public var duck_speech = false
     public var announce_health = true
     public var encounter_rate = "normal"  // low, normal, high
     public var sound_pack = "default"
     /// 1.2.0: the built-in voice: auto, nz_female, nz_male, mi_female, mi_male.
     public var voice = "auto"
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, needs, care, narration, wall_sounds, announce_health, encounter_rate, sound_pack, voice }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, needs, care, narration, wall_sounds, duck_speech, announce_health, encounter_rate, sound_pack, voice }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -46,6 +48,7 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: care), forKey: .care) { care = v }
         if let v = try c.decodeIfPresent(type(of: narration), forKey: .narration) { narration = v }
         if let v = try c.decodeIfPresent(type(of: wall_sounds), forKey: .wall_sounds) { wall_sounds = v }
+        if let v = try c.decodeIfPresent(type(of: duck_speech), forKey: .duck_speech) { duck_speech = v }
         if let v = try c.decodeIfPresent(type(of: announce_health), forKey: .announce_health) { announce_health = v }
         if let v = try c.decodeIfPresent(type(of: encounter_rate), forKey: .encounter_rate) { encounter_rate = v }
         if let v = try c.decodeIfPresent(type(of: sound_pack), forKey: .sound_pack) { sound_pack = v }

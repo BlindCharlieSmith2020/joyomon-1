@@ -272,8 +272,10 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     // MARK: GameHost
 
     private var duckGeneration = 0
+    private var duckSpeechEnabled = false
     func speak(_ text: String, interrupt: Bool) {
         speaker.speak(text, interrupt: interrupt)
+        guard duckSpeechEnabled else { return }
         audio.duckMusic(true)
         duckGeneration += 1
         let gen = duckGeneration
@@ -298,6 +300,8 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         speaker.mode = s.speech
         speaker.voiceChoice = s.voice
         speaker.rate = s.speech_rate
+        duckSpeechEnabled = s.duck_speech
+        if !s.duck_speech { duckGeneration += 1; audio.duckMusic(false) }
         haptics.enabled = s.haptics
         haptics.deviceEnabled = s.device_haptics
         haptics.triggersEnabled = s.haptic_triggers
