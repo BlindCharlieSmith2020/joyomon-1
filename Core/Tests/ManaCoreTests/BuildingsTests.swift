@@ -95,6 +95,52 @@ final class BuildingsTests: XCTestCase {
         XCTAssertTrue(visit?.rows.flatMap { $0 }.contains("E") ?? false)
     }
 
+    /// Regression: the kitchen table sat on the only square inside a house door,
+    /// so warp() could not step off the doorway and the player arrived standing
+    /// on the door, with it beneath their feet.
+    func testEnteringRandomHouseDoorIsBehindYouNotBeneathYou() {
+        let visit = World.maps["building_visit"]!
+        let door = visit.warpPositions[0]
+        XCTAssertFalse(GameMap.solid.contains(visit.tile(door + Dir.north.delta)),
+                       "the square inside the house door must be clear floor")
+        let d = Driver()
+        d.app.d.started = true
+        d.app.d.name = "Charlie"
+        var r = RNG(seed: 3)
+        d.app.d.team = [Creature(species: "tui", level: 20, rng: &r)]
+        d.app.enterWorld()
+        // Find any plain house with a clear square to stand on beside it.
+        var found: (map: String, stand: P, dir: Dir)?
+        for (id, m) in World.maps where !m.indoor && found == nil {
+            for (y, row) in m.rows.enumerated() where found == nil {
+                for (x, t) in row.enumerated() where t == "h" && found == nil && m.placeAt[P(x, y)] == nil {
+                    for dir in Dir.allCases {
+                        let stand = P(x, y) - dir.delta
+                        if stand.x > 0, stand.y > 0, stand.x < m.width - 1, stand.y < m.height - 1,
+                           !GameMap.solid.contains(m.tile(stand)), !m.tile(stand).isNumber {
+                            found = (id, stand, dir)
+                            break
+                        }
+                    }
+                }
+            }
+        }
+        let house = try! XCTUnwrap(found, "no house with a clear square beside it")
+        d.app.d.map = house.map
+        d.app.pos = house.stand
+        XCTAssertTrue(d.app.tryStep(house.dir), "walk into the house")
+        d.settle()
+        XCTAssertEqual(d.app.d.map, "building_visit")
+        XCTAssertFalse(["D", "E"].contains(d.app.currentMap.tile(d.app.pos)),
+                       "player must not arrive standing on the door")
+        XCTAssertEqual(d.app.pos, door + Dir.north.delta, "just inside the door")
+        XCTAssertEqual(d.app.d.facing, .north, "door behind, facing into the house")
+        // And the way out is one step back south, returning to the same square.
+        XCTAssertTrue(d.app.tryStep(.south), "walk back out")
+        XCTAssertEqual(d.app.d.map, house.map)
+        XCTAssertEqual(d.app.pos, house.stand)
+    }
+
     func testBuildingReturnSaveRoundTrip() throws {
         var d = SaveData()
         d.map = "building_visit"

@@ -477,8 +477,10 @@ public enum World {
         // One reusable interior for houses, landmark buildings, parks and marae without
         // their own map (Buildings.swift re-dresses it per building, so memory stays flat).
         let visit = GameMap(id: "building_visit", name: "Inside a building",
+                            // The square inside the door (north of E) must stay clear floor:
+                            // a table there left the player standing on the door itself.
                             rows: ["###########", "#LK#..JJ..#", "#tt#......#", "##t#..1...#",
-                                   "#..G...R..#", "#OO..A..Z2#", "#####E#####"],
+                                   "#..G...R..#", "#OO...A.Z2#", "#####E#####"],
                             ground: "wood", indoor: true, music: "mus_whangarei_city",
                             ambience: "amb_indoor", town: nil, region: "whangarei")
         visit.warps = [Warp("whangarei", 0, "the way out")]

@@ -532,6 +532,23 @@ extension GameApp {
             let q = p + dir.delta
             if !blocked(q) && !isDoor(q) && q.x > 0 && q.y > 0 && q.x < dest.width - 1 && q.y < dest.height - 1 { pos = q; d.facing = dir; break }
         }
+        // If every square beside the door is blocked (a table in front of a house
+        // door did this), walk to the nearest clear square instead of leaving the
+        // player standing on the door, with the door beneath their feet.
+        if at == nil && isDoor(pos) {
+            var seen: Set<P> = [p], todo = [p]
+            while !todo.isEmpty && isDoor(pos) {
+                let cur = todo.removeFirst()
+                for dir in Dir.allCases {
+                    let q = cur + dir.delta
+                    guard !seen.contains(q), q.x > 0, q.y > 0,
+                          q.x < dest.width - 1, q.y < dest.height - 1, !blocked(q) else { continue }
+                    seen.insert(q)
+                    if !isDoor(q) { pos = q; d.facing = dir; break }
+                    todo.append(q)
+                }
+            }
+        }
         var firstVisit = false
         if let town = dest.town {
             if !d.visited.contains(town) { firstVisit = true }
