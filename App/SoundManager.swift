@@ -39,10 +39,11 @@ final class SoundManager {
         prepareFolder()
         let moved = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
         if moved.ran { movedOldCopies = moved.moved.count }
-        let dirs = SoundCatalog.packDirs(root: root, pack: pack)
-        let idx = SoundCatalog.index(folders: dirs)
-        audio.midiUrls = SoundCatalog.midiIndex(folders: dirs)
-        let sfError = audio.midi.setSoundFont(SoundCatalog.soundFont(folders: dirs))
+        // Scoped for Default: exported old built-ins in Sounds/Default, the backup
+        // folder and unselected packs must not shadow the current built-in sounds.
+        let idx = SoundCatalog.customIndex(root: root, pack: pack)
+        audio.midiUrls = SoundCatalog.customMidiIndex(root: root, pack: pack)
+        let sfError = audio.midi.setSoundFont(SoundCatalog.customSoundFont(root: root, pack: pack))
         var urls = [String: URL]()
         overridden = 0
         custom = [:]
@@ -89,7 +90,7 @@ final class SoundManager {
         guard let u = custom[key] else { return "Built-in sound: the CC0 sound pack that came with the game." }
         let folder = u.deletingLastPathComponent()
         if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
-        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent). Delete it from Sounds, Default to hear the built-in CC0 sound." }
+        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent)." }
         return "From the sound pack \(folder.lastPathComponent): \(u.lastPathComponent)."
     }
 
@@ -109,8 +110,8 @@ final class SoundManager {
             if (try? fm.copyItem(at: src, to: d)) != nil { n += 1 }
         }
         var t = "Exported \(n) default sounds and music tracks to Sounds, Default, in the Files app."
-        if skipped > 0 { t += " \(skipped) were already there and were left alone." }
-        return t + " Sounds are organised into category folders there. To change one, put a file with the same name in the Sounds folder or its category folder, or make a subfolder as a sound pack, then choose Reload sounds."
+        if skipped > 0 { t += " \(skipped) were already there and were left alone, so they may be from an older version; delete the Default folder and export again for fresh copies." }
+        return t + " Sounds are organised into category folders there. The Default folder is only for listening: it never replaces a sound. To change one, put a file with the same name in the Sounds folder or its category folder, or make a subfolder as a sound pack, then choose Reload sounds."
     }
 
     func folderText() -> String {

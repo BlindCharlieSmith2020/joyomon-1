@@ -77,7 +77,7 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         app.launch()
         if let p = problem { app.say(p, false) }
         if sounds.movedOldCopies > 0 {
-            app.say("The built-in sounds are now the CC0 sound pack. \(sounds.movedOldCopies) old cop\(sounds.movedOldCopies == 1 ? "y" : "ies") of the earlier built-in sounds in your Sounds folder would have hidden them, so they were moved to the folder \(SoundMigration.backupFolderName).", false)
+            app.say("The built-in sounds have been updated. \(sounds.movedOldCopies) old cop\(sounds.movedOldCopies == 1 ? "y" : "ies") of the earlier built-in sounds in your Sounds folder would have hidden them, so they were moved to the folder \(SoundMigration.backupFolderName).", false)
         }
 
         NotificationCenter.default.addObserver(self, selector: #selector(padConnected), name: .GCControllerDidConnect, object: nil)

@@ -105,4 +105,48 @@ final class SoundMigrationTests: XCTestCase {
         XCTAssertEqual(SoundCatalog.folder(for: "mus_battle_wild"), "music/battle")
         XCTAssertEqual(SoundCatalog.folder(for: "mus_title"), "music/overworld")
     }
+
+    func testDefaultPackIgnoresExportedOldSoundsAndUnselectedPacks() throws {
+        // Exported copies of older built-ins (Sounds/Default/footsteps/...) and
+        // unselected packs used to shadow newer built-in sounds, so an update
+        // could sound exactly the same. Default must only see flat files and
+        // category folders; a selected pack still sees its own tree.
+        let root = tempDir()
+        let fm = FileManager.default
+        for sub in ["footsteps", "Default/footsteps", "My pack", SoundMigration.backupFolderName, "music/midi"] {
+            try fm.createDirectory(at: root.appendingPathComponent(sub), withIntermediateDirectories: true)
+        }
+        try Data("mine".utf8).write(to: root.appendingPathComponent("footsteps/step_grass_0.wav"))
+        try Data("old export".utf8).write(to: root.appendingPathComponent("Default/footsteps/step_grass_1.wav"))
+        try Data("old export".utf8).write(to: root.appendingPathComponent("Default/door_open.wav"))
+        try Data("pack".utf8).write(to: root.appendingPathComponent("My pack/step_grass_2.wav"))
+        try Data("backup".utf8).write(to: root.appendingPathComponent("\(SoundMigration.backupFolderName)/shop_bell.wav"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/mus_title.mid"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/soundfont.sf2"))
+        let idx = SoundCatalog.customIndex(root: root, pack: "Default")
+        XCTAssertNotNil(idx["step_grass_0"])
+        XCTAssertNil(idx["step_grass_1"], "exported old copy must not shadow the built-in")
+        XCTAssertNil(idx["door_open"])
+        XCTAssertNil(idx["step_grass_2"], "unselected pack must not shadow the built-in")
+        XCTAssertNil(idx["shop_bell"], "backup folder must not shadow the built-in")
+        XCTAssertNotNil(SoundCatalog.customMidiIndex(root: root, pack: "Default")["mus_title"])
+        XCTAssertEqual(SoundCatalog.customSoundFont(root: root, pack: "Default")?.lastPathComponent, "soundfont.sf2")
+        let packIdx = SoundCatalog.customIndex(root: root, pack: "My pack")
+        XCTAssertNotNil(packIdx["step_grass_2"])
+        XCTAssertNil(packIdx["step_grass_0"])
+    }
+
+    func testMigrationMovesNestedExportedOldCopies() throws {
+        let root = tempDir()
+        let fm = FileManager.default
+        let nested = root.appendingPathComponent("Default/footsteps", isDirectory: true)
+        try fm.createDirectory(at: nested, withIntermediateDirectories: true)
+        let old = oldFile("menu_select.wav")
+        try XCTSkipIf(old.isEmpty, "old sound backup not on this machine")
+        try old.write(to: nested.appendingPathComponent("menu_select.wav"))
+        let r = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
+        XCTAssertTrue(r.ran)
+        XCTAssertEqual(r.moved, ["Default/footsteps/menu_select.wav"])
+        XCTAssertFalse(fm.fileExists(atPath: nested.appendingPathComponent("menu_select.wav").path))
+    }
 }

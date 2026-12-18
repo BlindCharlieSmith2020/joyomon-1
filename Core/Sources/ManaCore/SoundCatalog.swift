@@ -83,8 +83,17 @@ public enum SoundCatalog {
 
     public static func packDirs(root: URL, pack: String) -> [URL] {
         let name = pack.trimmingCharacters(in: .whitespaces)
-        if name.isEmpty || name.lowercased() == "default" { return [root, root.appendingPathComponent("Default")] }
+        // Default is the Sounds folder itself (flat files plus category folders). The
+        // "Default" export folder, the old-sounds backup and unselected packs are NOT
+        // part of it: exported copies of earlier built-in sounds there used to shadow
+        // newer built-in sounds, so an update could sound exactly the same.
+        if name.isEmpty || name.lowercased() == "default" { return [root] }
         return [root.appendingPathComponent(name)]
+    }
+
+    public static func isDefaultPack(_ pack: String) -> Bool {
+        let name = pack.trimmingCharacters(in: .whitespaces)
+        return name.isEmpty || name.lowercased() == "default"
     }
 
     public static func listPacks(root: URL, fm: FileManager = .default) -> [String] {
@@ -105,36 +114,51 @@ public enum SoundCatalog {
 
     /// Every file under the given folders, recursively, so category folders and packs
     /// containing category folders both work. Flat files in the root keep working.
-    private static func allFiles(folders: [URL], fm: FileManager) -> [(folder: Int, url: URL)] {
+    /// With `scopedToCategories`, only flat files and files inside category folders of
+    /// the first folder count: the Default export folder, the old-sounds backup and
+    /// unselected sound packs inside Sounds are ignored, so stale copies there cannot
+    /// shadow the built-in sounds. Sorted shallowest first, so a flat file in Sounds
+    /// deterministically beats the same name inside a category folder.
+    private static func allFiles(folders: [URL], fm: FileManager, scopedToCategories: Bool = false) -> [(folder: Int, url: URL)] {
         var out = [(Int, URL)]()
         for (fi, folder) in folders.enumerated() {
             guard let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey],
                                          options: [.skipsHiddenFiles]) else { continue }
             for case let url as URL in en {
-                if (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true {
-                    out.append((fi, url))
+                guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
+                if scopedToCategories && fi == 0 {
+                    let rel = url.pathComponents.dropFirst(folder.pathComponents.count)
+                    if rel.count > 1, let top = rel.first, !categoryFolders.contains(top.lowercased()) { continue }
                 }
+                out.append((fi, url))
             }
         }
-        return out
+        return out.sorted { ($0.0, $0.1.pathComponents.count, $0.1.path) < ($1.0, $1.1.pathComponents.count, $1.1.path) }
     }
 
-    public static func index(folders: [URL], fm: FileManager = .default) -> [String: URL] {
-        var ranked = [String: (Int, Int, URL)]()  // stem -> (folder precedence, extension rank, url)
-        for (fi, url) in allFiles(folders: folders, fm: fm) {
+    public static func index(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> [String: URL] {
+        var ranked = [String: (Int, Int, Int, URL)]()  // stem -> (folder, depth, extension rank, url)
+        for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard let rank = exts.firstIndex(of: ext) else { continue }
             let stem = url.deletingPathExtension().lastPathComponent.lowercased()
-            if let cur = ranked[stem], cur.0 < fi || (cur.0 == fi && cur.1 <= rank) { continue }
-            ranked[stem] = (fi, rank, url)
+            let depth = url.pathComponents.count
+            if let cur = ranked[stem], (cur.0, cur.1, cur.2) <= (fi, depth, rank) { continue }
+            ranked[stem] = (fi, depth, rank, url)
         }
-        return ranked.mapValues { $0.2 }
+        return ranked.mapValues { $0.3 }
+    }
+
+    /// The player's replacement sounds for the chosen pack. For Default, only the
+    /// Sounds folder and its category folders count (see allFiles).
+    public static func customIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
+        index(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
     }
 
     /// Custom MIDI music by key (mus_<key>.mid), anywhere in the folder tree.
-    public static func midiIndex(folders: [URL], fm: FileManager = .default) -> [String: URL] {
+    public static func midiIndex(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> [String: URL] {
         var out = [String: URL]()
-        for (fi, url) in allFiles(folders: folders, fm: fm) {
+        for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard midiExts.contains(ext) else { continue }
             let stem = url.deletingPathExtension().lastPathComponent.lowercased()
@@ -143,12 +167,20 @@ public enum SoundCatalog {
         return out
     }
 
+    public static func customMidiIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
+        midiIndex(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+    }
+
     /// The player's own SF2 soundfont: soundfont.sf2 preferred, else the first .sf2 found.
-    public static func soundFont(folders: [URL], fm: FileManager = .default) -> URL? {
-        let fonts = allFiles(folders: folders, fm: fm)
+    public static func soundFont(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> URL? {
+        let fonts = allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories)
             .filter { $0.url.pathExtension.lowercased() == "sf2" }
             .sorted { ($0.0, $0.1.lastPathComponent.lowercased()) < ($1.0, $1.1.lastPathComponent.lowercased()) }
         return fonts.first { $0.1.lastPathComponent.lowercased() == "soundfont.sf2" }?.1 ?? fonts.first?.1
+    }
+
+    public static func customSoundFont(root: URL, pack: String, fm: FileManager = .default) -> URL? {
+        soundFont(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
     }
 
     public static func soundListText(version: String, build: Int) -> String {
@@ -170,7 +202,7 @@ public enum SoundCatalog {
             "- Names starting with amb_ are background sounds and loop_ are sounds that come from a place on the map. They use the Ambience volume.",
             "- Names starting with call_ are the Joyomon calls. They use the Joyomon calls volume.",
             "- If a file is missing, the built-in sound is used. If a file is there but can't be loaded, the game tells you and uses the built-in sound.",
-            "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone.",
+            "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone. The Default folder itself never replaces a sound, so exported copies of older built-in sounds cannot hide newer ones; move a file into Sounds or a category folder to use it.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
             "",

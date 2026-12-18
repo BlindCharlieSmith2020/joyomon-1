@@ -36,6 +36,7 @@ extension GameApp {
 
     public func openOneNZ() {
         sfx("shop_bell")
+        ambience("amb_shop")
         let balance = d.iphoneBalance
         var buttons: [(String, () -> Void)] = []
         if hasIPhone {

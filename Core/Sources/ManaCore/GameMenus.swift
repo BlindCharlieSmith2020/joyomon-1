@@ -401,6 +401,7 @@ extension GameApp {
 
     public func openShop(_ kind: String, then: @escaping () -> Void = {}) {
         sfx("shop_bell")
+        ambience("amb_shop")
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
         let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : "Clinic shop"
         sfx("advert_jingle")
@@ -417,7 +418,7 @@ extension GameApp {
                 }, info: { it.desc })
             }
         }
-        m.onBack = { [unowned self] in self.popQuiet(); self.sfx("shop_bell", vol: 0.7); self.sfx("door_close", vol: 0.8); self.say("Thanks, see you again!", true); then() }
+        m.onBack = { [unowned self] in self.popQuiet(); self.sfx("shop_bell", vol: 0.7); self.sfx("door_close", vol: 0.8); self.enterMapAudio(); self.say("Thanks, see you again!", true); then() }
         push(m)
     }
 
