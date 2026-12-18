@@ -138,7 +138,7 @@ final class Haptics {
         case .weapon(let start, let end, let s):
             t.setModeWeaponWithStartPosition(Float(start), endPosition: Float(end), resistiveStrength: Float(min(1, s)))
         case .slope(let start, let end, let from, let to):
-            t.setModeSlopeFeedbackWithStartPosition(Float(start), endPosition: Float(end),
+            t.setModeSlopeFeedback(startPosition: Float(start), endPosition: Float(end),
                                                     startStrength: Float(min(1, from)), endStrength: Float(min(1, to)))
         case .vibration(let a, let f):
             t.setModeVibrationWithStartPosition(0.1, amplitude: Float(min(1, a)), frequency: Float(min(1, f)))
