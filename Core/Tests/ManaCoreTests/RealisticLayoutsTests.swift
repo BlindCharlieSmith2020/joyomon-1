@@ -112,4 +112,19 @@ final class RealisticLayoutsTests: XCTestCase {
         let left = HapticPatterns.footstep("wood", foot: 0, n: 0), right = HapticPatterns.footstep("wood", foot: 1, n: 0)
         XCTAssertGreaterThan(left[0].lo, right[0].lo)
     }
+
+    func testAdvancedHapticPatterns() {
+        // Transient rain sweeps left handle to right handle, all sharp.
+        let rain = HapticPatterns.named("advanced_rain")
+        XCTAssertGreaterThan(rain.count, 12)
+        XCTAssertGreaterThan(rain.first!.lo, rain.first!.hi)
+        XCTAssertGreaterThan(rain.last!.hi, rain.last!.lo)
+        XCTAssertTrue(rain.allSatisfy { ($0.sharp ?? 0) > 0.9 && $0.d <= 25 })
+        // Wave and heartbeat are long shaped bodies, not flat buzzes.
+        XCTAssertGreaterThan(HapticPatterns.named("advanced_wave").map { $0.t + $0.d }.max() ?? 0, 900)
+        XCTAssertTrue(HapticPatterns.named("advanced_heart").contains { $0.lo >= 0.99 })
+        for n in ["advanced_rain", "advanced_wave", "advanced_heart"] {
+            XCTAssertTrue(HapticPatterns.patternNames.contains(n), n)
+        }
+    }
 }

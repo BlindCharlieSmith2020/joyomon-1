@@ -103,7 +103,10 @@ final class SoundManager {
     func reload() -> String {
         let problem = load()
         let packName = (effectivePack.lowercased() == "default" ? "Default" : effectivePack)
-        var text = "Sounds reloaded. Joyomon version \(APP_VERSION) build \(APP_BUILD). Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder."
+        var text = "Sounds reloaded. Joyomon version \(APP_VERSION) build \(APP_BUILD), enhanced built-in sounds \(SoundMigration.builtinSoundsVersion). Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder; the rest are the enhanced built-in sounds."
+        if overridden > 0 {
+            text += " Those \(overridden) custom files replace the enhanced built-ins, so they will sound like your files, not the new sounds."
+        }
         let coverage = SoundCatalog.midiCoverage(suppliedKeys: audio.midiUrls.keys)
         // Always report MIDI and soundfont, found or not: silence here is what made
         // "still plays the defaults, not even MIDIs" impossible to diagnose by ear.

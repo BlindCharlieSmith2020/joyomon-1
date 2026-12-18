@@ -51,7 +51,7 @@ def read(path):
 def write(path, samples, peak=0.85):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     m = max((abs(s) for s in samples), default=0) or 1
-    gain = min(1.0, peak / m)
+    gain = min(2.5, peak / m)  # boost quiet sounds too: enhancement must be audible, not just different
     frames = b''.join(struct.pack('<h', int(max(-1, min(1, s * gain)) * 32767)) for s in samples)
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(frames)
@@ -114,17 +114,33 @@ def brighten(x, amount=0.6):
 def footstep(surface, variant, srcs):
     """Heel strike, a layered second recording, then a quieter toe tap."""
     factors = (0.90, 0.96, 1.03, 0.93, 1.09)
-    toe_delays = (0.055, 0.065, 0.050, 0.060, 0.045)
+    toe_delays = (0.085, 0.095, 0.075, 0.090, 0.070)  # heel and toe clearly separate
     factor = factors[variant]
     base = resample(srcs[variant % len(srcs)], factor)
-    layer = [v * 0.30 for v in resample(srcs[(variant + 1) % len(srcs)], factor * 1.04)]
-    toe = [v * 0.38 for v in resample(srcs[(variant + 2) % len(srcs)], factor * 1.12)]
+    layer = [v * 0.45 for v in resample(srcs[(variant + 1) % len(srcs)], factor * 1.04)]
+    toe = [v * 0.55 for v in resample(srcs[(variant + 2) % len(srcs)], factor * 1.12)]
     parts = [(0, base), (0.012, layer), (toe_delays[variant], toe)]
     if surface in CRUNCHY:
-        parts.append((0.010, noise(0.09, 500 + variant * 7 + len(surface), 0.12, 1)))
+        parts.append((0.010, noise(0.14, 500 + variant * 7 + len(surface), 0.34, 1)))
+    # Surface signature layer, loud enough to name the surface blind:
+    if surface == 'wood':
+        parts.append((0.0, tone(165 + variant * 9, 0.22, 0.42, 14)))       # hollow board
+    elif surface == 'metal':
+        parts.append((0.0, tone(1240 + variant * 70, 0.35, 0.30, 9)))      # clang ring
+        parts.append((0.0, tone(1870 + variant * 90, 0.28, 0.20, 11)))
+    elif surface == 'tile':
+        parts.append((0.0, tone(2300 + variant * 120, 0.10, 0.28, 30)))    # hard click ring
+    elif surface == 'water':
+        parts.append((0.02, droplets(0.30, 900 + variant, 0.30, 10)))      # splash droplets
+    elif surface == 'mud':
+        parts.append((0.16, tone(95, 0.16, 0.45, 18)))                     # suck and pop
+    elif surface in ('grass', 'tallgrass'):
+        parts.append((0.0, noise(0.22, 700 + variant, 0.26, 5)))           # swish through grass
+    elif surface == 'carpet':
+        parts.append((0.0, noise(0.16, 800 + variant, 0.10, 9)))           # muffled pad
     x = mix(parts)
-    x = smooth(x, 2) if surface in SOFT else brighten(x, 0.5)
-    thump_gain = 0.18 if surface in SOFT else 0.35
+    x = smooth(x, 3) if surface in SOFT else brighten(x, 0.9)
+    thump_gain = 0.38 if surface in SOFT else 0.65
     return mix([(0, x), (0, tone(68 + variant * 6, 0.12, thump_gain, 28))])
 
 
@@ -156,19 +172,19 @@ def main():
             made += 1
 
     if door:
-        click = mix([(0, noise(0.025, 31, 0.45, 1)), (0.015, tone(1500, 0.04, 0.15, 70))])
+        click = mix([(0, noise(0.04, 31, 0.75, 1)), (0.02, tone(1500, 0.08, 0.35, 44)), (0.05, tone(720, 0.10, 0.30, 30))])
         write(os.path.join(SOUNDS, 'life-and-home', 'door_open.wav'),
-              mix([(0, click), (0.09, door), (0.12, noise(0.5, 32, 0.08, 6))]), 0.85)
+              mix([(0, click), (0.14, [v * 0.8 for v in door]), (0.14, noise(0.7, 32, 0.22, 6)), (0.14, tone(88, 0.35, 0.35, 10))]), 0.90)
         swing = list(reversed(door))[:int(0.55 * RATE)]
-        latch = mix([(0, noise(0.03, 41, 0.5, 1)), (0.02, tone(1900, 0.05, 0.18, 60))])
+        latch = mix([(0, noise(0.05, 41, 0.85, 1)), (0.03, tone(1900, 0.09, 0.40, 40))])
         thud = [v * 0.8 for v in bump] or tone(82, 0.22, 0.6, 16)
         write(os.path.join(SOUNDS, 'life-and-home', 'door_close.wav'),
               mix([(0, swing), (0.48, latch), (0.52, thud)]), 0.85)
         made += 2
     if bell:
         write(os.path.join(SOUNDS, 'ui-and-world', 'shop_bell.wav'),
-              mix([(0, noise(0.35, 33, 0.10, 6)), (0.18, bell),
-                   (0.55, [v * 0.25 for v in bump])]), 0.85)
+              mix([(0, noise(0.35, 33, 0.26, 6)), (0.18, bell), (0.18, tone(2093, 0.4, 0.22, 10)),
+                   (0.55, [v * 0.55 for v in bump])]), 0.90)
         made += 1
 
     write(os.path.join(SOUNDS, 'ui-and-world', 'shop_till.wav'),
@@ -246,54 +262,55 @@ def enhance_one(rel, x):
     sd = seed_of(name)
     if cat == 'calls':
         # Living creature: breath before, body resonance, outdoor echo.
-        y = mix([(0, noise(min(0.12, dur), sd, 0.05, 6)), (0.03, x),
-                 (0.03, body(x, 0.22))])
-        y = brighten(y, 0.35)
-        return echo(y), 0.88
+        y = mix([(0, noise(min(0.12, dur), sd, 0.14, 6)), (0.03, [v * 0.72 for v in x]),
+                 (0.03, body(x, 0.50)),
+                 (0.03, [v * 0.28 for v in resample(x, 1.5)])])
+        y = brighten(y, 0.7)
+        return echo(y, (0.11, 0.23), (0.34, 0.17)), 0.90
     if cat == 'battle':
-        parts = [(0, x), (0, body(x, 0.30))]
+        parts = [(0, [v * 0.75 for v in x]), (0, body(x, 0.55))]
         if stem.startswith('move_') or stem.startswith('hit_') or stem == 'crit':
-            parts.append((0, noise(min(0.25, dur), sd, 0.16, 3)))       # whoosh
-            parts.append((0.02, tone(58, 0.18, 0.35, 22)))              # impact
+            parts.append((0, noise(min(0.25, dur), sd, 0.34, 3)))       # whoosh
+            parts.append((0.02, tone(54, 0.28, 0.65, 16)))              # impact
         if any(k in stem for k in ('water', 'steam')):
-            parts.append((0, droplets(dur, sd, 0.12)))
+            parts.append((0, droplets(dur, sd, 0.30)))
         if any(k in stem for k in ('frost', 'ancient', 'evolve', 'learn',
                                    'level_up', 'encourage', 'type_change')):
             for i, f in enumerate((1318, 1760, 2349)):
-                parts.append((0.05 * i, tone(f, 0.25, 0.10, 12)))       # sparkle
+                parts.append((0.05 * i, tone(f, 0.35, 0.24, 9)))       # sparkle
         if any(k in stem for k in ('storm', 'earth', 'stone', 'volcanic')):
-            parts.append((0, noise(min(0.5, dur), sd + 1, 0.20, 10)))   # rumble
+            parts.append((0, noise(min(0.5, dur), sd + 1, 0.42, 10)))   # rumble
         if stem.startswith('pod_'):
             parts.append((0, noise(0.02, sd, 0.30, 1)))                 # mechanism click
             parts.append((0.03, tone(2100, 0.05, 0.12, 55)))
         if stem.startswith('status_'):
             parts.append((0.04, [v * 0.4 for v in resample(x, 0.8)]))    # queasy double
-        y = brighten(mix(parts), 0.4)
-        return (echo(y, (0.07,), (0.12,)) if dur > 0.3 else y), 0.90
+        y = brighten(mix(parts), 0.8)
+        return (echo(y, (0.09,), (0.26,)) if dur > 0.3 else y), 0.90
     if cat in ('ui-and-world', 'ipad'):
         # Soft glassy tick over the original, less harsh, a touch of body.
-        y = mix([(0, smooth(x, 1)), (0, body(x, 0.15)),
-                 (0, tone(2600, 0.03, 0.06, 80))])
-        return brighten(y, 0.3), 0.80
+        y = mix([(0, [v * 0.62 for v in smooth(x, 1)]), (0, body(x, 0.35)),
+                 (0, tone(2600, 0.09, 0.30, 34)), (0.012, tone(3900, 0.06, 0.18, 44))])
+        return brighten(y, 0.7), 0.86
     if cat == 'life-and-home':
-        parts = [(0, x), (0, body(x, 0.20))]
+        parts = [(0, [v * 0.72 for v in x]), (0, body(x, 0.45))]
         if any(k in stem for k in ('splash', 'wash', 'rinse', 'shower', 'flush',
                                    'bowl', 'gulp', 'sip', 'fizz', 'water', 'bathe')):
-            parts.append((0, droplets(dur, sd, 0.14)))
+            parts.append((0, droplets(dur, sd, 0.32)))
             parts.append((0, noise(min(dur, 0.6), sd + 2, 0.07, 5)))
         if any(k in stem for k in ('chew', 'munch', 'crunch', 'brush', 'scrub',
                                    'groom', 'clothes', 'towel', 'paste', 'shampoo')):
             for i in range(5):
-                parts.append((dur * i / 5, noise(0.05, sd + i, 0.13, 2)))
+                parts.append((dur * i / 5, noise(0.07, sd + i, 0.30, 2)))
         if any(k in stem for k in ('bus', 'ferry', 'plane', 'garage', 'speed_bump')):
-            parts.append((0, noise(min(dur, 1.2), sd + 3, 0.10, 12)))   # engine rumble
+            parts.append((0, noise(min(dur, 1.2), sd + 3, 0.26, 12)))   # engine rumble
             parts.append((0, tone(52, min(dur, 1.0), 0.16, 3)))
         if any(k in stem for k in ('bump', 'toy', 'pat', 'bed', 'toilet')):
-            parts.append((0.01, tone(74, 0.16, 0.30, 24)))              # soft thud
-        return brighten(mix(parts), 0.35), 0.88
+            parts.append((0.01, tone(68, 0.24, 0.55, 16)))              # soft thud
+        return brighten(mix(parts), 0.7), 0.90
     if cat == 'ambience':
         # Deepen and give it slow movement; keep loops seamless.
-        y = mix([(0, x), (0, body(x, 0.28))])
+        y = mix([(0, [v * 0.78 for v in x]), (0, body(x, 0.52))])
         y = [v * (0.9 + 0.1 * math.sin(2 * math.pi * 0.13 * i / RATE))
              for i, v in enumerate(y)]
         if 'loops' in rel or stem.startswith('amb_'):
@@ -305,8 +322,8 @@ def enhance_one(rel, x):
                 y = y[:len(y) - fade]
         return y, 0.62
     # attractions, music jingles, anything else: fuller, gentle echo.
-    y = brighten(mix([(0, x), (0, body(x, 0.22))]), 0.35)
-    return (echo(y, (0.08, 0.16), (0.14, 0.06)) if dur > 0.4 else y), 0.85
+    y = brighten(mix([(0, [v * 0.72 for v in x]), (0, body(x, 0.48))]), 0.7)
+    return (echo(y, (0.10, 0.21), (0.30, 0.15)) if dur > 0.4 else y), 0.85
 
 
 def decode_m4a(path):

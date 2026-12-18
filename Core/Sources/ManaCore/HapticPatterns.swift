@@ -104,7 +104,18 @@ public enum HapticPatterns {
         case "eat": return [HS(0, 40, 0.3, 0.2), HS(200, 40, 0.3, 0.2), HS(400, 40, 0.3, 0.2)]
         case "sleep": return ramp(0, 1500, 0.3, 0.0, 0.0, 0.0, 100)
         case "travel": return ramp(0, 1500, 0.1, 0.4, 0.05, 0.1, 50) + ramp(1500, 1500, 0.4, 0.05, 0.1, 0.0, 50)
-        case "near": return [HS(0, 30, 0.0, 0.3)]
+        case "near": return [HS(0, 30, 0.0, 0.3, 0.9)]
+        // Advanced-haptics showcase: transient rain sweeping left to right,
+        // a rolling wave through both handles, then a deep heartbeat. Short
+        // sharp steps render as transients, long ones as shaped bodies.
+        case "advanced_rain": return (0..<16).map { i in
+            let f = Double(i) / 15
+            return HS(Double(i * 55), 18, 0.9 * (1 - f), 0.9 * f, 0.95)
+        }
+        case "advanced_wave": return ramp(0, 500, 0.05, 1.0, 1.0, 0.05, 25) + ramp(500, 500, 1.0, 0.05, 0.05, 1.0, 25)
+        case "advanced_heart": return [HS(0, 90, 1.0, 0.25, 0.2), HS(150, 70, 0.75, 0.15, 0.2),
+                                       HS(520, 90, 1.0, 0.25, 0.2), HS(670, 70, 0.75, 0.15, 0.2),
+                                       HS(1040, 220, 1.0, 0.6, 0.35)]
         case "grass_rustle": return ramp(0, 160, 0.05, 0.02, 0.35, 0.05, 20)
         // Up and over a speed bump: a lift, the hump under your feet, and a firm step down.
         case "speed_bump": return ramp(0, 160, 0.2, 0.7, 0.05, 0.2, 20) + [HS(170, 60, 0.9, 0.3)] + ramp(240, 140, 0.6, 0.15, 0.2, 0.05, 20) + [HS(400, 70, 1.0, 0.5)]
@@ -133,7 +144,7 @@ public enum HapticPatterns {
     public static let patternNames = ["bump", "door", "encounter", "legend", "hit_foe", "hit_foe_big", "hit_me", "hit_me_big", "faint_foe", "faint_me",
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
                                       "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "kerb", "trade",
-                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan"]
+                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart"]
 }
 
 public enum TriggerProfile {

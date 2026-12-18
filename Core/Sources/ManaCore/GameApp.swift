@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.5"
-public let APP_BUILD = 10
+public let APP_VERSION = "1.3.6"
+public let APP_BUILD = 12
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -299,16 +299,18 @@ public final class GameApp {
     /// Settings preview: handle thumps left then right, then each adaptive-trigger feel in turn,
     /// with spoken cues to squeeze L2 and R2 slowly. Restores the exploring profile at the end.
     public func dualSensePreview() {
-        say("DualSense PS5 test. \(host?.hapticsStateText() ?? "") First the handles: left, then right, then both.", true)
+        say("DualSense PS5 advanced haptics test. \(host?.hapticsStateText() ?? "") First the handles: left, then right, then both.", true)
         haptic("shake_left")
         after(0.7) { [weak self] in self?.haptic("shake_right") }
-        after(1.4) { [weak self] in self?.haptic("encounter") }
+        after(1.4) { [weak self] in self?.say("Advanced haptics: rain sweeping from your left hand to your right.", true); self?.haptic("advanced_rain") }
+        after(2.6) { [weak self] in self?.say("A wave rolling through both handles.", true); self?.haptic("advanced_wave") }
+        after(3.9) { [weak self] in self?.say("A deep heartbeat in the handles.", true); self?.haptic("advanced_heart") }
         let stages: [(Double, String, String)] = [
-            (2.6, "pod", "Now squeeze R2 slowly: a hard wall part-way down, like throwing a pod. L2 has steady resistance."),
-            (6.0, "battle", "Battle: squeeze both triggers slowly. Resistance rises the further you pull."),
-            (9.4, "struggle", "Struggle: keep holding both triggers. They buzz hard."),
-            (12.4, "gravel", "Gravel: a finer, faster buzz under both triggers."),
-            (15.4, "mud", "Mud: heavy steady resistance on both triggers."),
+            (5.6, "pod", "Now squeeze R2 slowly: a hard wall part-way down, like throwing a pod. L2 has steady resistance."),
+            (9.0, "battle", "Battle: squeeze both triggers slowly. Resistance rises the further you pull."),
+            (12.4, "struggle", "Struggle: keep holding both triggers. They buzz hard."),
+            (15.4, "gravel", "Gravel: a finer, faster buzz under both triggers."),
+            (18.4, "mud", "Mud: heavy steady resistance on both triggers."),
         ]
         for (delay, kind, text) in stages {
             after(delay) { [weak self] in
@@ -318,7 +320,7 @@ public final class GameApp {
                 self.haptic("bump")
             }
         }
-        after(18.6) { [weak self] in
+        after(21.6) { [weak self] in
             guard let self else { return }
             self.lastTriggerProfile = nil
             self.host?.triggerProfile(nil)
