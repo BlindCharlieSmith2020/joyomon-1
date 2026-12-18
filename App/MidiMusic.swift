@@ -20,6 +20,8 @@ final class MidiMusic {
     private var active = 0
     private(set) var currentKey: String?
     private(set) var soundFontURL: URL?
+    /// Why the last MIDI attempt fell back to built-in music, for Reload diagnostics.
+    private(set) var lastError: String?
     private var baseVolume: Float = 0.6
     private var duckFactor: Float = 1
     private var fadeTimer: Timer?
@@ -65,27 +67,37 @@ final class MidiMusic {
     /// Play mus_<key>.mid looping, crossfading from the current deck. False = caller falls back to audio.
     @discardableResult
     func play(key: String, midiURL: URL) -> Bool {
-        guard let sf = soundFontURL else { return false }
+        guard let sf = soundFontURL else { lastError = "no soundfont was found"; return false }
         if key == currentKey, decks[active].sequencer?.isPlaying == true { return true }
         let next = 1 - active
         let deck = decks[next]
         stop(deck)
         let seq = AVAudioSequencer(audioEngine: engine)
-        do { try seq.load(from: midiURL, options: []) } catch { return false }
+        do { try seq.load(from: midiURL, options: []) } catch { lastError = "\(midiURL.lastPathComponent) could not be read as a MIDI file"; return false }
         let trackInfo = Self.trackInfo(in: midiURL)
+        var loaded = 0
         for (i, track) in seq.tracks.enumerated() {
             let info = i < trackInfo.count ? trackInfo[i] : (channel: min(i, 15), program: 0)
             let ch = max(0, min(15, info.channel))
             track.destinationAudioUnit = deck.samplers[ch]
             let msb: UInt8 = ch == 9 ? 0x78 : 0x79  // percussion bank vs melodic bank
-            try? deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(max(0, min(127, info.program))),
-                                                           bankMSB: msb, bankLSB: 0)
+            do {
+                try deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(max(0, min(127, info.program))),
+                                                              bankMSB: msb, bankLSB: 0)
+                loaded += 1
+            } catch { /* counted below; one missing preset must not silence the track */ }
+        }
+        if loaded == 0 && !seq.tracks.isEmpty {
+            lastError = "no instruments could be loaded from \(sf.lastPathComponent)"
+            stop(deck)
+            return false
         }
         seq.prepareToPlay()
         deck.sequencer = seq
         deck.key = key
         seq.currentPositionInBeats = 0
-        do { try seq.start() } catch { stop(deck); return false }
+        do { try seq.start() } catch { lastError = "the MIDI player could not start"; stop(deck); return false }
+        lastError = nil
         scheduleLoop(deck)
         let old = decks[active]
         active = next

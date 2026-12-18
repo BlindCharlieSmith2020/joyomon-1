@@ -149,4 +149,44 @@ final class SoundMigrationTests: XCTestCase {
         XCTAssertEqual(r.moved, ["Default/footsteps/menu_select.wav"])
         XCTAssertFalse(fm.fileExists(atPath: nested.appendingPathComponent("menu_select.wav").path))
     }
+
+    func testMidiAndSoundFontFoundAnywhereWhateverPackIsChosen() throws {
+        // Charlie, 1.3.3 build 9: "still plays the defaults, not even MIDIs",
+        // Reload 0 of 353. The category scoping hid MIDIs outside category
+        // folders, and choosing a pack cut off music/midi entirely.
+        let root = tempDir()
+        let fm = FileManager.default
+        for sub in ["midi", "music/midi", "My pack", "Default"] {
+            try fm.createDirectory(at: root.appendingPathComponent(sub), withIntermediateDirectories: true)
+        }
+        try Data("x".utf8).write(to: root.appendingPathComponent("midi/mus_title.mid"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("midi/soundfont.sf2"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/mus_home.mid"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("My pack/mus_clinic.mid"))
+        try Data("x".utf8).write(to: root.appendingPathComponent("Default/step_grass_0.wav"))
+        for pack in ["Default", "My pack"] {
+            let midis = SoundCatalog.customMidiIndex(root: root, pack: pack)
+            XCTAssertNotNil(midis["mus_title"], "Sounds/midi must be found, pack \(pack)")
+            XCTAssertNotNil(midis["mus_home"], "music/midi must survive choosing a pack")
+            XCTAssertNotNil(midis["mus_clinic"])
+            XCTAssertEqual(SoundCatalog.customSoundFont(root: root, pack: pack)?.lastPathComponent, "soundfont.sf2")
+        }
+        // music/midi wins over Sounds/midi for the same track.
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/mus_title.mid"))
+        XCTAssertTrue(SoundCatalog.customMidiIndex(root: root, pack: "Default")["mus_title"]!.path.contains("music/midi"))
+        // Ignored replacement audio is counted for the Reload report.
+        XCTAssertEqual(SoundCatalog.ignoredCustomCount(root: root, pack: "Default"), 1)
+    }
+
+    func testMissingChosenPackFallsBackToDefaultLoudly() throws {
+        let root = tempDir()
+        let fm = FileManager.default
+        try fm.createDirectory(at: root.appendingPathComponent("music/midi"), withIntermediateDirectories: true)
+        try Data("x".utf8).write(to: root.appendingPathComponent("music/midi/mus_title.mid"))
+        let gone = SoundCatalog.resolvedPack(root: root, pack: "Deleted pack")
+        XCTAssertEqual(gone.pack, "default")
+        XCTAssertTrue(gone.missing)
+        XCTAssertFalse(SoundCatalog.resolvedPack(root: root, pack: "Default").missing)
+        XCTAssertNotNil(SoundCatalog.customMidiIndex(root: root, pack: gone.pack)["mus_title"])
+    }
 }

@@ -167,8 +167,52 @@ public enum SoundCatalog {
         return out
     }
 
+    /// MIDI music is searched in the WHOLE Sounds tree, whatever pack is chosen.
+    /// The 1.3.2 category scoping (right for replacement audio, so stale Default
+    /// exports cannot shadow built-ins) silently hid MIDIs put in Sounds/midi, in a
+    /// pack folder, or anywhere else that is not a category folder, and choosing
+    /// any sound pack cut off the MIDIs in music/midi entirely: the game fell back
+    /// to built-in music with no explanation. Preference order: the chosen pack,
+    /// then music/midi, then a midi folder, then shallowest.
     public static func customMidiIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
-        midiIndex(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+        var best = [String: (Int, Int, Int, String, URL)]()
+        for (_, url) in allFiles(folders: [root], fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard midiExts.contains(ext) else { continue }
+            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            let rel = url.pathComponents.dropFirst(root.pathComponents.count).map { $0.lowercased() }
+            let inPack = !isDefaultPack(pack) && rel.first == pack.trimmingCharacters(in: .whitespaces).lowercased() ? 0 : 1
+            let place = rel.dropLast().suffix(2) == ["music", "midi"] ? 0 : (rel.dropLast().last == "midi" ? 1 : 2)
+            let score = (inPack, place, url.pathComponents.count, url.path, url)
+            if let cur = best[stem], (cur.0, cur.1, cur.2, cur.3) <= (score.0, score.1, score.2, score.3) { continue }
+            best[stem] = score
+        }
+        return best.mapValues { $0.4 }
+    }
+
+    /// The pack that will actually be used. A chosen pack whose folder was deleted
+    /// or renamed used to index an empty folder: every sound and all MIDI silently
+    /// fell back to built-ins. Now it falls back to Default, and says so.
+    public static func resolvedPack(root: URL, pack: String, fm: FileManager = .default) -> (pack: String, missing: Bool) {
+        if isDefaultPack(pack) { return ("default", false) }
+        var isDir: ObjCBool = false
+        let dir = root.appendingPathComponent(pack.trimmingCharacters(in: .whitespaces))
+        if fm.fileExists(atPath: dir.path, isDirectory: &isDir), isDir.boolValue { return (pack, false) }
+        return ("default", true)
+    }
+
+    /// Replacement-audio files sitting in folders the chosen pack ignores (the
+    /// Default export, the old-sounds backup, unselected packs). They do not play;
+    /// Reload reports the count so "my sounds are right there" has an answer.
+    public static func ignoredCustomCount(root: URL, pack: String, fm: FileManager = .default) -> Int {
+        let used = Set(customIndex(root: root, pack: pack, fm: fm).values.map { $0.path })
+        var n = 0
+        for (_, url) in allFiles(folders: [root], fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard exts.contains(ext), byKey[url.deletingPathExtension().lastPathComponent.lowercased()] != nil else { continue }
+            if !used.contains(url.path) { n += 1 }
+        }
+        return n
     }
 
     /// The player's own SF2 soundfont: soundfont.sf2 preferred, else the first .sf2 found.
@@ -179,8 +223,23 @@ public enum SoundCatalog {
         return fonts.first { $0.1.lastPathComponent.lowercased() == "soundfont.sf2" }?.1 ?? fonts.first?.1
     }
 
+    /// Like the MIDIs, the soundfont is searched in the whole Sounds tree whatever
+    /// pack is chosen, preferring soundfont.sf2, then the chosen pack, then
+    /// music/midi. A soundfont the scoping could not see meant silent fallback to
+    /// built-in music even with every MIDI file present.
     public static func customSoundFont(root: URL, pack: String, fm: FileManager = .default) -> URL? {
-        soundFont(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+        let fonts = allFiles(folders: [root], fm: fm)
+            .filter { $0.url.pathExtension.lowercased() == "sf2" }
+            .map { entry -> (Int, Int, Int, Int, String, URL) in
+                let url = entry.url
+                let rel = url.pathComponents.dropFirst(root.pathComponents.count).map { $0.lowercased() }
+                let named = url.lastPathComponent.lowercased() == "soundfont.sf2" ? 0 : 1
+                let inPack = !isDefaultPack(pack) && rel.first == pack.trimmingCharacters(in: .whitespaces).lowercased() ? 0 : 1
+                let place = rel.dropLast().suffix(2) == ["music", "midi"] ? 0 : (rel.dropLast().last == "midi" ? 1 : 2)
+                return (named, inPack, place, url.pathComponents.count, url.path, url)
+            }
+            .sorted { ($0.0, $0.1, $0.2, $0.3, $0.4) < ($1.0, $1.1, $1.2, $1.3, $1.4) }
+        return fonts.first?.5
     }
 
     public static func soundListText(version: String, build: Int) -> String {
@@ -192,7 +251,7 @@ public enum SoundCatalog {
             "Where to put your files",
             "- Open the Files app, choose On My iPad (or On My iPhone), then Joyomon, then the Sounds folder. This file is in that folder.",
 "- Put your sound files straight into the Sounds folder, or into category folders such as music, calls or battle. Both work.",
-            "- For MIDI music, put your own soundfont file named soundfont.sf2 and MIDI files named like the music, for example mus_battle_wild.mid, in Sounds, music, midi. A MIDI file replaces that music track and plays through your soundfont; tracks without a MIDI file keep their built-in music. If there is no soundfont, the built-in music is used.",
+            "- For MIDI music, put your own soundfont file named soundfont.sf2 and MIDI files named like the music, for example mus_battle_wild.mid, in Sounds, music, midi. MIDI files and the soundfont are also found anywhere else in the Sounds folder, and they keep working whichever sound pack is chosen; Reload sounds says where they were found. A MIDI file replaces that music track and plays through your soundfont; tracks without a MIDI file keep their built-in music. If there is no soundfont, the built-in music is used.",
             "",
             "How to replace a sound",
             "- Use the exact name from the list below, with any of these extensions: .wav, .m4a, .mp3, .aac, .caf, .aiff or .flac.",
