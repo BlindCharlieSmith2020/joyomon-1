@@ -119,12 +119,16 @@ extension GameApp {
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
             MenuItem("Type chart", { [unowned self] in self.openTypeChart() }),
+            MenuItem("NorthAble, Lynkz day programme", { [unowned self] in self.openNorthAble() }),
+            MenuItem(label: { [unowned self] in "Customise \(self.d.name) and my devices" }, { [unowned self] in self.customiseCharacter { self.openPauseMenu() } }),
             MenuItem("Save game", { [unowned self] in self.saveGame() }),
             MenuItem("Settings", { [unowned self] in self.openSettings() }),
             MenuItem("Controls and help", { [unowned self] in self.showHelp() }),
             MenuItem("Save and go to the title screen", { [unowned self] in self.save(); self.stack = []; self.push(self.titleMenu()) }),
         ]
         if hasIPad { items.insert(MenuItem(label: { [unowned self] in self.d.flags.contains("ipad_setup") ? "iPad" + (self.updateAvailable ? ", software update available" : "") : "iPad, not set up yet" }, { [unowned self] in self.openIPad() }), at: 2) }
+        items.insert(MenuItem(label: { [unowned self] in self.hasIPhone ? (self.d.flags.contains("iphone_setup") ? "iPhone 18 Pro" : "iPhone 18 Pro, not set up yet") : "One NZ shop, buy an iPhone 18 Pro" },
+                              { [unowned self] in self.hasIPhone ? self.openIPhone() : self.openOneNZ() }), at: 3)
         push(menu("Game menu", items, intro: "It's \(d.timeText)."))
     }
 
@@ -276,7 +280,7 @@ extension GameApp {
         switch it.kind {
         case .pod: say("Nest Pods are for wild Joyomon. Use them in a battle.", true)
         case .key:
-            if it.id == Extras.ipadID { openIPad() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
+            if it.id == Extras.ipadID { openIPad() } else if it.id == OneNZ.phoneID { openIPhone() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
         case .levelUp(let n):
             withTarget { [unowned self] c in
                 guard c.level < 100 else { self.say("\(c.name) is already level 100.", true); return }
@@ -408,12 +412,12 @@ extension GameApp {
                     guard self.d.money >= it.price else { self.sfx("menu_edge"); self.say("You can't afford that. You have $\(self.d.money).", true); return }
                     self.d.money -= it.price
                     self.d.add(id, 1)
-                    self.sfx("buy")
+                    self.sfx("shop_till"); self.sfx("shop_bag", vol: 0.7)
                     self.say("Bought \(it.name). You have $\(self.d.money) left.", true)
                 }, info: { it.desc })
             }
         }
-        m.onBack = { [unowned self] in self.popQuiet(); self.say("Thanks, see you again!", true); then() }
+        m.onBack = { [unowned self] in self.popQuiet(); self.sfx("shop_bell", vol: 0.7); self.sfx("door_close", vol: 0.8); self.say("Thanks, see you again!", true); then() }
         push(m)
     }
 

@@ -395,8 +395,8 @@ extension GameApp {
     func footstep(_ surface: String) {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
-        sfx("step_\(s)_\(n % 3)", vol: 0.8)
-        if currentMap.echo { echoes.append((now + 0.14, "step_\(s)_\(n % 3)", 0.35)); echoes.append((now + 0.30, "step_\(s)_\((n + 1) % 3)", 0.15)) }
+        sfx("step_\(s)_\(n % 5)", vol: 0.8)
+        if currentMap.echo { echoes.append((now + 0.14, "step_\(s)_\(n % 5)", 0.35)); echoes.append((now + 0.30, "step_\(s)_\((n + 1) % 5)", 0.15)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -421,7 +421,7 @@ extension GameApp {
                 break
             }
         }
-        if t == "\"" { sfx("step_tallgrass_\(d.steps % 3)", vol: 0.4) }
+        if t == "\"" { sfx("step_tallgrass_\(d.steps % 5)", vol: 0.4) }
         checkHiddenItem()
         if runTriggers() { return }
         if trainerSpots() { return }
@@ -432,7 +432,7 @@ extension GameApp {
     public func passTime(_ minutes: Int, quiet: Bool = true) {
         let wasNight = d.night
         d.minutes += minutes
-        while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1 }
+        while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1; oneNZBillIfDue() }
         if !quiet && wasNight != d.night && explore != nil {
             say(d.night ? "The sun has set. Night-time Joyomon are out now." : "The sun is up. Mōrena, it's morning.", false)
         }
@@ -489,7 +489,10 @@ extension GameApp {
         guard let dest = World.maps[mapId] else { return }
         let from = currentMap
         let garage = (from.id == "raumanga" && mapId == "totara7_garage") || (from.id == "totara7_garage" && mapId == "raumanga")
-        if !silent { sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
+        if !silent {
+            sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door")
+            if !garage && from.indoor != dest.indoor { echoes.append((now + 0.75, "door_close", 0.65)) }
+        }
         lastStreet = nil; lastStreetName = nil
         let spots = dest.warpPositions
         let p = at ?? (index < spots.count ? spots[index] : P(1, 1))

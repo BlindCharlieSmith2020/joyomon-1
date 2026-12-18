@@ -358,3 +358,37 @@ attractions/zoo/zoo_alligator.m4a,Auckland Zoo: the alligator lagoon,once,Synthe
 attractions/zoo/zoo_tortoise.m4a,Auckland Zoo: the giant tortoise yard,once,Synthesised for this game,tools/rides.py and tools/gen_sounds13.py,Joyomon 1 project (original),GPL-2.0-or-later (own work),synthesised,,,generated; AAC m4a
 life-and-home/park_gate.m4a,The Rainbow's End entrance turnstile,once,Synthesised for this game,tools/rides.py and tools/gen_sounds13.py,Joyomon 1 project (original),GPL-2.0-or-later (own work),synthesised,,,generated; AAC m4a
 life-and-home/lab_scanner.m4a,A research lab scanner reading a Joyomon,once,Synthesised for this game,tools/rides.py and tools/gen_sounds13.py,Joyomon 1 project (original),GPL-2.0-or-later (own work),synthesised,,,generated; AAC m4a
+ambience/amb_shop.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_carpet_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_carpet_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_concrete_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_concrete_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_driveway_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_driveway_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_grass_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_grass_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_gravel_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_gravel_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_metal_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_metal_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_mud_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_mud_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_ramp_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_ramp_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_rock_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_rock_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_sand_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_sand_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_snow_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_snow_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_tallgrass_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_tallgrass_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_tile_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_tile_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_water_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_water_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_wood_3.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+footsteps/step_wood_4.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+life-and-home/door_close.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+ui-and-world/shop_bag.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0
+ui-and-world/shop_till.wav,Derived in tools/enhance_sounds.py from bundled CC0 recordings (Kenney/Freesound) plus synthesis,CC0-1.0

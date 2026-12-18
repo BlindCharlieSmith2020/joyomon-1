@@ -93,8 +93,27 @@ public struct SaveData: Codable {
     public var ipadPasscode = ""
     public var ipadOS = 0                  // index into ExtrasData.ipadOS of the installed iPadOS version
     public var ipadCheckedDay = 0          // the in-game day the last update was installed (or the iPad set up)
+    // One NZ iPhone 18 Pro bought in-game. Older saves load with these defaults.
+    public var iphoneName = ""
+    public var iphonePasscode = ""
+    public var iphoneStorage = ""
+    public var iphoneColour = ""
+    public var iphonePlan = ""
+    public var iphonePlanMonthly = 0
+    public var iphoneBalance = 0
+    public var iphoneTermMonths = 0
+    public var iphoneNextBillDay = 0
+    public var appleIDEmail = ""
+    public var outfitColour = "blue"
+    public var caneColour = "white and red"
+    public var hatStyle = "no hat"
+    public var backpackStyle = "plain"
+    public var wallpaper = "Whangārei Falls"
+    public var ringtone = "Opening"
+    public var darkMode = false
+    public var textSize = "default"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -130,6 +149,24 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: ipadPasscode), forKey: .ipadPasscode) { ipadPasscode = v }
         if let v = try c.decodeIfPresent(type(of: ipadOS), forKey: .ipadOS) { ipadOS = v }
         if let v = try c.decodeIfPresent(type(of: ipadCheckedDay), forKey: .ipadCheckedDay) { ipadCheckedDay = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneName), forKey: .iphoneName) { iphoneName = v }
+        if let v = try c.decodeIfPresent(type(of: iphonePasscode), forKey: .iphonePasscode) { iphonePasscode = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneStorage), forKey: .iphoneStorage) { iphoneStorage = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneColour), forKey: .iphoneColour) { iphoneColour = v }
+        if let v = try c.decodeIfPresent(type(of: iphonePlan), forKey: .iphonePlan) { iphonePlan = v }
+        if let v = try c.decodeIfPresent(type(of: iphonePlanMonthly), forKey: .iphonePlanMonthly) { iphonePlanMonthly = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneBalance), forKey: .iphoneBalance) { iphoneBalance = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneTermMonths), forKey: .iphoneTermMonths) { iphoneTermMonths = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneNextBillDay), forKey: .iphoneNextBillDay) { iphoneNextBillDay = v }
+        if let v = try c.decodeIfPresent(type(of: appleIDEmail), forKey: .appleIDEmail) { appleIDEmail = v }
+        if let v = try c.decodeIfPresent(type(of: outfitColour), forKey: .outfitColour) { outfitColour = v }
+        if let v = try c.decodeIfPresent(type(of: caneColour), forKey: .caneColour) { caneColour = v }
+        if let v = try c.decodeIfPresent(type(of: hatStyle), forKey: .hatStyle) { hatStyle = v }
+        if let v = try c.decodeIfPresent(type(of: backpackStyle), forKey: .backpackStyle) { backpackStyle = v }
+        if let v = try c.decodeIfPresent(type(of: wallpaper), forKey: .wallpaper) { wallpaper = v }
+        if let v = try c.decodeIfPresent(type(of: ringtone), forKey: .ringtone) { ringtone = v }
+        if let v = try c.decodeIfPresent(type(of: darkMode), forKey: .darkMode) { darkMode = v }
+        if let v = try c.decodeIfPresent(type(of: textSize), forKey: .textSize) { textSize = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

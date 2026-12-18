@@ -68,6 +68,43 @@ public enum Items {
         Item(id: "growth_tonic", name: "Kawakawa Growth Tonic", price: 3000, kind: .levelUp(1), desc: "A bitter-sweet tonic brewed from kawakawa leaves. Raises a Joyomon by one level."),
         Item(id: "big_growth_tonic", name: "Big Growth Tonic", price: 12000, kind: .levelUp(5), desc: "A big bottle of growth tonic. Raises a Joyomon by five levels."),
         Item(id: "ipad_air3", name: "iPad Air", price: 0, kind: .key, desc: "Your iPad Air, third generation, a gift from Charlie. Open it from the game menu."),
+        Item(id: "iphone_18_pro", name: "iPhone 18 Pro", price: 2549, kind: .key, desc: "Your iPhone 18 Pro from One NZ. Open it from the game menu."),
+
+        // Realistic everyday shopping
+        Item(id: "bread_loaf", name: "Loaf of bread", price: 3, kind: .meal(hunger: 25, thirst: 0, mood: 3, drink: false), desc: "Fresh white bread from the dairy."),
+        Item(id: "eggs_dozen", name: "Dozen eggs", price: 8, kind: .meal(hunger: 30, thirst: 0, mood: 4, drink: false), desc: "Free-range eggs, handle with care."),
+        Item(id: "cheese_block", name: "Block of cheese", price: 11, kind: .meal(hunger: 25, thirst: -3, mood: 5, drink: false), desc: "Tasty cheddar, 500 grams."),
+        Item(id: "baked_beans", name: "Tin of baked beans", price: 2, kind: .meal(hunger: 30, thirst: 5, mood: 4, drink: false), desc: "Beans in tomato sauce. On toast, obviously."),
+        Item(id: "weetbix", name: "Box of wheat biscuits", price: 6, kind: .meal(hunger: 35, thirst: -5, mood: 5, drink: false), desc: "Breakfast of champions, with milk and banana."),
+        Item(id: "bananas", name: "Bunch of bananas", price: 4, kind: .meal(hunger: 20, thirst: 5, mood: 6, drink: false), desc: "Just ripe, not too spotty."),
+        Item(id: "apples_bag", name: "Bag of apples", price: 5, kind: .meal(hunger: 18, thirst: 8, mood: 6, drink: false), desc: "Crisp Hawke's Bay apples."),
+        Item(id: "chocolate_bar", name: "Chocolate bar", price: 3, kind: .meal(hunger: 12, thirst: -3, mood: 14, drink: false), desc: "Milk chocolate, breaks into squares."),
+        Item(id: "chips_packet", name: "Packet of chips", price: 3, kind: .meal(hunger: 15, thirst: -8, mood: 10, drink: false), desc: "Salt and vinegar, extra tangy."),
+        Item(id: "orange_juice", name: "Orange juice", price: 5, kind: .meal(hunger: 5, thirst: 45, mood: 7, drink: true), desc: "No bits, extra cold."),
+        Item(id: "tea_box", name: "Box of tea bags", price: 4, kind: .meal(hunger: 0, thirst: 30, mood: 8, drink: true), desc: "Strong gumboot tea."),
+        Item(id: "coffee_jar", name: "Jar of instant coffee", price: 9, kind: .meal(hunger: 0, thirst: 25, mood: 10, drink: true), desc: "Eeffoc for home emergencies."),
+        Item(id: "toothpaste", name: "Toothpaste", price: 4, kind: .key, desc: "Minty fresh. Your teeth say thanks."),
+        Item(id: "shampoo", name: "Shampoo", price: 7, kind: .key, desc: "Smells like kawakawa and rain."),
+        Item(id: "soap_bar", name: "Bar of soap", price: 2, kind: .key, desc: "Plain, gentle, gets the mud off."),
+        Item(id: "sunscreen", name: "Sunscreen SPF 50", price: 14, kind: .key, desc: "Slip, slop, slap. Aotearoa sun is no joke."),
+        Item(id: "plasters", name: "Box of plasters", price: 5, kind: .key, desc: "For blisters from long walks."),
+        Item(id: "pain_relief", name: "Pain relief tablets", price: 6, kind: .key, desc: "For headaches. Follow the packet directions."),
+        Item(id: "aa_batteries", name: "AA batteries, 8 pack", price: 12, kind: .key, desc: "For torches, remotes and talking gadgets."),
+        Item(id: "usb_cable", name: "USB-C charging cable", price: 19, kind: .key, desc: "Braided, two metres, charges the iPhone and iPad."),
+        Item(id: "phone_case", name: "iPhone 18 Pro case", price: 49, kind: .key, desc: "Clear, grippy, drop-tested. Fits your new phone."),
+        Item(id: "earbuds", name: "Wireless earbuds", price: 129, kind: .key, desc: "For music, audiobooks and VoiceOver in private."),
+        Item(id: "power_bank", name: "Power bank", price: 59, kind: .key, desc: "10,000 milliamp hours. Be ready for anything."),
+        Item(id: "tshirt", name: "T-shirt", price: 25, kind: .key, desc: "Soft cotton, your choice of colour."),
+        Item(id: "gumboots", name: "Gumboots", price: 45, kind: .key, desc: "Essential Whangārei footwear."),
+        Item(id: "rain_jacket", name: "Rain jacket", price: 79, kind: .key, desc: "Waterproof, hood, pockets for pods."),
+        Item(id: "notebook", name: "Notebook and pen", price: 8, kind: .key, desc: "For lists, lyrics and Joyomon notes."),
+        Item(id: "birthday_card", name: "Birthday card", price: 6, kind: .key, desc: "Blank inside, kiwi on the front."),
+        Item(id: "dog_treats", name: "Dog treats", price: 9, kind: .key, desc: "For Akira, Nala and every heart-thieving dog."),
+        Item(id: "flat_white_large", name: "Large flat white", price: 6, kind: .meal(hunger: 5, thirst: 30, mood: 12, drink: true), desc: "Double shot, silky milk."),
+        Item(id: "hot_chocolate", name: "Hot chocolate", price: 5, kind: .meal(hunger: 10, thirst: 30, mood: 12, drink: true), desc: "With marshmallows on the side."),
+        Item(id: "muffin", name: "Blueberry muffin", price: 5, kind: .meal(hunger: 25, thirst: -3, mood: 10, drink: false), desc: "Warm, bursting with berries."),
+        Item(id: "scone", name: "Cheese scone", price: 5, kind: .meal(hunger: 28, thirst: -3, mood: 9, drink: false), desc: "Buttered, café style."),
+        Item(id: "sandwich", name: "Club sandwich", price: 9, kind: .meal(hunger: 40, thirst: 0, mood: 8, drink: false), desc: "Chicken, egg and salad, cut in triangles."),
         Item(id: "care_kit", name: "Care kit", price: 0, kind: .key, desc: "A water bowl, a soft brush, a bathing tub and a flax ball, for looking after your Joyomon."),
         Item(id: "bus_pass", name: "Coach pass", price: 0, kind: .key, desc: "Lets you take the coach between towns you have visited."),
         Item(id: "ferry_ticket", name: "Ferry pass", price: 0, kind: .key, desc: "Lets you sail across Cook Strait and Foveaux Strait."),
@@ -88,18 +125,18 @@ public enum Shops {
     public static func stock(_ kind: String, badges: Int, town: String = "", cleared: Bool = false) -> [String] {
         switch kind {
         case "dairy":
-            return ["pie", "fish_chips", "lp", "water_bottle", "milk", "kumara_chips", "sausage_sizzle", "feijoas", "lolly_cake", "hokey_pokey"]
+            return ["pie", "fish_chips", "lp", "water_bottle", "milk", "kumara_chips", "sausage_sizzle", "feijoas", "lolly_cake", "hokey_pokey", "bread_loaf", "eggs_dozen", "cheese_block", "baked_beans", "weetbix", "bananas", "apples_bag", "chocolate_bar", "chips_packet", "orange_juice", "tea_box", "coffee_jar", "toothpaste", "shampoo", "soap_bar", "sunscreen", "plasters", "aa_batteries", "notebook", "birthday_card", "dog_treats"]
         case "trading":
-            var s = ["nest_pod", "great_pod", "manuka_salve", "spring_water", "berry_mix", "insect_mix", "seed_mix", "fresh_fish", "earthworms"]
+            var s = ["nest_pod", "great_pod", "manuka_salve", "spring_water", "berry_mix", "insect_mix", "seed_mix", "fresh_fish", "earthworms", "usb_cable", "phone_case", "earbuds", "power_bank", "tshirt", "gumboots", "rain_jacket", "aa_batteries", "sunscreen", "plasters", "pain_relief", "dog_treats", "notebook"]
             if badges >= 2 { s.append("geyser_pebble") }
             if badges >= 3 { s.append("storm_feather") }
             if badges >= 4 { s.append("paua_shell") }
             if badges >= 5 { s.append("frost_crystal") }
             return s
         case "cafe":
-            return ["flat_white", "pavlova", "afghan", "lolly_cake", "water_bottle", "hokey_pokey"]
+            return ["flat_white", "flat_white_large", "hot_chocolate", "muffin", "scone", "sandwich", "pavlova", "afghan", "lolly_cake", "water_bottle", "hokey_pokey", "coffee_jar", "tea_box"]
         default:
-            var s = ["nest_pod", "manuka_salve", "spring_water", "nectar_pot", "insect_mix", "berry_mix", "seed_mix", "leafy_greens",
+            var s = ["nest_pod", "manuka_salve", "spring_water", "nectar_pot", "insect_mix", "berry_mix", "seed_mix", "leafy_greens", "plasters", "pain_relief", "sunscreen", "soap_bar", "toothpaste",
                      "fresh_fish", "earthworms", "krill_pack", "lean_meat"]
             if badges >= 1 { s += ["great_pod", "super_salve", "revive_herb"] }
             if badges >= 2 { s.append("geyser_pebble") }

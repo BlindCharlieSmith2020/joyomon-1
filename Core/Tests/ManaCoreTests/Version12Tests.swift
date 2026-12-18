@@ -91,7 +91,7 @@ final class Version12Tests: XCTestCase {
         a.openIPad()
         XCTAssertFalse(a.d.flags.contains("ipad_setup"))
         // Walk through the setup screens by pressing the first button, answering typed prompts in order.
-        d.host.textAnswers = [ExtrasData.wifiPassword, "123456", "123456", "Charlie's iPad"]
+        d.host.textAnswers = [ExtrasData.wifiPassword, "123456", "123456", "charlie@example.nz", "password1", "123456", "Charlie's iPad"]
         var guardN = 0
         while !a.d.flags.contains("ipad_setup") && guardN < 200 {
             guardN += 1
