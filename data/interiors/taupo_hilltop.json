@@ -4,12 +4,12 @@
 "entrances":[
 {
 "map":"taupo_hilltop",
-"x":38,
+"x":39,
 "y":24,
 "to":"taupo_hilltop_b1",
 "index":0,
 "front":[
-37,
+38,
 24
 ],
 "name":"Kingdom Hall of Jehovah's Witnesses, Hilltop, Taupō"
@@ -29,59 +29,59 @@
 {
 "map":"taupo_hilltop",
 "x":35,
-"y":10,
+"y":11,
 "to":"taupo_hilltop_b3",
 "index":15,
 "front":[
 35,
-9
+10
 ],
 "name":"Tahara Primary School"
 },
 {
 "map":"taupo_hilltop",
-"x":33,
-"y":6,
+"x":31,
+"y":7,
 "to":"taupo_hilltop_b4",
 "index":0,
 "front":[
 32,
-6
+7
 ],
 "name":"Four Square"
 },
 {
 "map":"taupo_hilltop",
-"x":29,
+"x":30,
 "y":28,
 "to":"taupo_hilltop_b5",
 "index":0,
 "front":[
-28,
+29,
 28
 ],
 "name":"Taupo Hospital"
 },
 {
 "map":"taupo_hilltop",
-"x":43,
+"x":42,
 "y":10,
 "to":"taupo_hilltop_b6",
 "index":0,
 "front":[
-44,
+43,
 10
 ],
 "name":"Advance Church"
 },
 {
 "map":"taupo_hilltop",
-"x":19,
+"x":20,
 "y":33,
 "to":"taupo_hilltop_b7",
 "index":0,
 "front":[
-18,
+19,
 33
 ],
 "name":"Hilltop School"
@@ -100,24 +100,24 @@
 },
 {
 "map":"taupo_hilltop",
-"x":44,
+"x":43,
 "y":23,
 "to":"taupo_hilltop_b9",
 "index":0,
 "front":[
-45,
+44,
 23
 ],
 "name":"Tauhara College"
 },
 {
 "map":"taupo_hilltop",
-"x":28,
+"x":29,
 "y":24,
 "to":"taupo_hilltop_b10",
 "index":0,
 "front":[
-27,
+28,
 24
 ],
 "name":"Taupo Intermediate School"
@@ -129,8 +129,8 @@
 "to":"taupo_hilltop_b11",
 "index":0,
 "front":[
-7,
-16
+6,
+17
 ],
 "name":"New Apostolic Church"
 },
@@ -148,13 +148,13 @@
 },
 {
 "map":"taupo_hilltop",
-"x":28,
-"y":6,
+"x":30,
+"y":5,
 "to":"taupo_hilltop_b13",
 "index":0,
 "front":[
-28,
-5
+30,
+6
 ],
 "name":"Taupo Seventh-Day Adventist Church"
 },
@@ -177,8 +177,8 @@
 "to":"taupo_hilltop_b15",
 "index":0,
 "front":[
-4,
-26
+3,
+27
 ],
 "name":"Baycrest Thermal Lodge"
 },
@@ -196,12 +196,24 @@
 },
 {
 "map":"taupo_hilltop",
-"x":5,
-"y":26,
+"x":2,
+"y":25,
 "to":"taupo_hilltop_b17",
+"index":2,
+"front":[
+2,
+26
+],
+"name":"Gables Lakefront Motel and 1 more, Lake Terrace"
+},
+{
+"map":"taupo_hilltop",
+"x":6,
+"y":26,
+"to":"taupo_hilltop_b18",
 "index":0,
 "front":[
-5,
+6,
 27
 ],
 "name":"Lakefront Motor Lodge"
@@ -209,47 +221,23 @@
 {
 "map":"taupo_hilltop",
 "x":48,
-"y":12,
-"to":"taupo_hilltop_b18",
+"y":11,
+"to":"taupo_hilltop_b19",
 "index":0,
 "front":[
 48,
-13
+12
 ],
 "name":"Peak Strength"
 },
 {
 "map":"taupo_hilltop",
-"x":2,
-"y":26,
-"to":"taupo_hilltop_b19",
-"index":0,
-"front":[
-2,
-27
-],
-"name":"Sails Motel"
-},
-{
-"map":"taupo_hilltop",
 "x":3,
-"y":24,
+"y":21,
 "to":"taupo_hilltop_b20",
 "index":0,
 "front":[
 3,
-23
-],
-"name":"The Black Bach"
-},
-{
-"map":"taupo_hilltop",
-"x":4,
-"y":21,
-"to":"taupo_hilltop_b21",
-"index":0,
-"front":[
-4,
 22
 ],
 "name":"The Lake Motel"
@@ -258,130 +246,118 @@
 "map":"taupo_hilltop",
 "x":15,
 "y":22,
-"to":"taupo_hilltop_b22",
-"index":0,
+"to":"taupo_hilltop_b21",
+"index":3,
 "front":[
 15,
 23
 ],
-"name":"Asian restaurant"
+"name":"Asian restaurant and 2 more, Taharepa Road"
 },
 {
 "map":"taupo_hilltop",
-"x":14,
-"y":22,
-"to":"taupo_hilltop_b23",
-"index":2,
-"front":[
-14,
-23
-],
-"name":"Grasshopper Chip Bar and 1 more, Taharepa Road"
-},
-{
-"map":"taupo_hilltop",
-"x":14,
-"y":21,
-"to":"taupo_hilltop_b24",
+"x":35,
+"y":6,
+"to":"taupo_hilltop_b22",
 "index":0,
 "front":[
-14,
-20
-],
-"name":"Hilltop Super Foodmarket"
-},
-{
-"map":"taupo_hilltop",
-"x":32,
-"y":8,
-"to":"taupo_hilltop_b25",
-"index":0,
-"front":[
-32,
+35,
 7
 ],
 "name":"KY takeaways"
 },
 {
 "map":"taupo_hilltop",
-"x":34,
-"y":7,
-"to":"taupo_hilltop_b26",
+"x":12,
+"y":23,
+"to":"taupo_hilltop_b23",
 "index":0,
 "front":[
-34,
-8
+12,
+24
+],
+"name":"Mole & Chicken restaurant and Bar"
+},
+{
+"map":"taupo_hilltop",
+"x":31,
+"y":10,
+"to":"taupo_hilltop_b24",
+"index":0,
+"front":[
+31,
+9
 ],
 "name":"Tauhara bakery"
 },
 {
 "map":"taupo_hilltop",
 "x":32,
-"y":21,
-"to":"taupo_hilltop_b27",
+"y":22,
+"to":"taupo_hilltop_b25",
 "index":0,
 "front":[
 32,
-20
+21
 ],
 "name":"Taupo Educational Preschool"
 },
 {
 "map":"taupo_hilltop",
-"x":31,
-"y":7,
-"to":"taupo_hilltop_b28",
+"x":35,
+"y":4,
+"to":"taupo_hilltop_b26",
 "index":0,
 "front":[
-32,
-7
+35,
+3
 ],
 "name":"Murphys Liquor"
 },
 {
 "map":"taupo_hilltop",
 "x":51,
-"y":13,
-"to":"taupo_hilltop_b29",
+"y":12,
+"to":"taupo_hilltop_b27",
 "index":0,
 "front":[
 51,
-14
+13
 ],
 "name":"Haimes Building"
 },
 {
 "map":"taupo_hilltop",
 "x":27,
-"y":30,
-"to":"taupo_hilltop_b30",
+"y":31,
+"to":"taupo_hilltop_b28",
 "index":0,
 "front":[
 27,
-29
+30
 ],
 "name":"Liston Heights Retirement Village & Care Home"
 },
 {
 "map":"taupo_hilltop",
 "x":9,
-"y":5,
-"to":"taupo_hilltop_b31",
+"y":6,
+"to":"taupo_hilltop_b29",
 "index":0,
 "front":[
 9,
-4
+7
 ],
 "name":"Taupō telephone exchange"
 },
 {
 "map":"taupo_hilltop",
-"x":49,
+"x":50,
 "y":6,
-"to":"taupo_hilltop_b32",
+"to":"taupo_hilltop_b30",
 "index":0,
 "front":[
-48,
+49,
 6
 ],
 "name":"Team Global Express"
@@ -412,7 +388,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-37,
+38,
 24
 ],
 "name":"the door out to Kiddle Drive"
@@ -564,21 +540,21 @@
 "rows":[
 "#####",
 "D...D",
-"#..1#",
+"#O.1#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"concrete",
@@ -666,7 +642,7 @@
 "to":"taupo_hilltop",
 "at":[
 35,
-9
+10
 ],
 "name":"the door out to Crown Road"
 }
@@ -691,7 +667,12 @@
 ]
 }
 },
-"fixtures":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+},
 "indoor":false
 },
 {
@@ -1831,27 +1812,31 @@
 "id":"taupo_hilltop_b4",
 "name":"Four Square, Taharepa Road",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#######",
+"#.....#",
+"#G.G.2#",
+"#G.G..#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#G.G..E",
+"#....Z#",
+"#G.G..#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_plateau",
 "amb":"amb_town",
 "town":"taupo",
-"intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
+"intro":"A big store with long aisles, a cross-aisle, and checkouts by the door. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
 32,
-6
+7
 ],
 "name":"the door out to Taharepa Road"
 }
@@ -1909,24 +1894,28 @@
 "id":"taupo_hilltop_b5",
 "name":"Taupo Hospital, Kōtare Street",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#O...R#",
+"#O....#",
+"#O...R#",
+"#..####",
+"E....R#",
+"#.....#",
+"#2.1.R#",
+"#O....#",
+"#O....#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-28,
+29,
 28
 ],
 "name":"the door out to Kōtare Street"
@@ -1981,26 +1970,28 @@
 "id":"taupo_hilltop_b6",
 "name":"Advance Church, Mānuka Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#.O.O.J#",
+"#.O.O.J#",
+"#.O.O..#",
+"#U.....#",
+"#U..12.E",
+"#U.....#",
+"#.O.O..#",
+"#.O.O.J#",
+"#.O.O.J#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-44,
+43,
 10
 ],
 "name":"the door out to Mānuka Street"
@@ -2055,13 +2046,17 @@
 "id":"taupo_hilltop_b7",
 "name":"Hilltop School, Rokino Road",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#O.O.R#",
+"#O.O.R#",
+"#O.O..#",
+"#O.O..#",
+"E....1#",
+"#2.O..#",
+"#O.O..#",
+"#O.O.J#",
+"#O.O.J#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
@@ -2072,7 +2067,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-18,
+19,
 33
 ],
 "name":"the door out to Rokino Road"
@@ -2131,13 +2126,17 @@
 "id":"taupo_hilltop_b8_1",
 "name":"Lake Taupo Christian School, Kiddle Drive",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#J.O.O#",
+"#J.O.O#",
+"#..O.O#",
+"#..O.2#",
+"#1....E",
+"#..O.O#",
+"#..O.O#",
+"#R.O.O#",
+"#R.O.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
@@ -2204,21 +2203,23 @@
 "id":"taupo_hilltop_b8_2",
 "name":"Open Christian Fellowship, Kiddle Drive",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#J.O.O.#",
+"#J.O.O.#",
+"#..O.O.#",
+"#.....U#",
+"E.21..U#",
+"#.....U#",
+"#..O.O.#",
+"#J.O.O.#",
+"#J.O.O.#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop_b8",
@@ -2277,7 +2278,7 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -2306,19 +2307,28 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"taupo_hilltop_b9",
 "name":"Tauhara College, Invergarry Road",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#J.O.O#",
+"#J.O.O#",
+"#..O.O#",
+"#..O.2#",
+"#1....E",
+"#..O.O#",
+"#..O.O#",
+"#R.O.O#",
+"#R.O.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
@@ -2329,7 +2339,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-45,
+44,
 23
 ],
 "name":"the door out to Invergarry Road"
@@ -2388,13 +2398,17 @@
 "id":"taupo_hilltop_b10",
 "name":"Taupo Intermediate School, Kōtare Street",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#O.O.R#",
+"#O.O.R#",
+"#O.O..#",
+"#O.O..#",
+"E....1#",
+"#2.O..#",
+"#O.O..#",
+"#O.O.J#",
+"#O.O.J#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
@@ -2405,7 +2419,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-27,
+28,
 24
 ],
 "name":"the door out to Kōtare Street"
@@ -2462,7 +2476,7 @@
 },
 {
 "id":"taupo_hilltop_b11",
-"name":"New Apostolic Church, Rokino Road",
+"name":"New Apostolic Church, Mere Road",
 "rows":[
 "###########",
 "#...UUU...#",
@@ -2483,10 +2497,10 @@
 {
 "to":"taupo_hilltop",
 "at":[
-7,
-16
+6,
+17
 ],
-"name":"the door out to Rokino Road"
+"name":"the door out to Mere Road"
 }
 ],
 "npcs":{
@@ -2614,25 +2628,24 @@
 "rows":[
 "###########",
 "#...UUU...#",
+"#OOO...OOO#",
 "#.........#",
 "#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
 "#....2....#",
-"#OOO...OOO#",
+"#JJ.....JJ#",
 "#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-28,
-5
+30,
+6
 ],
 "name":"the door out to Hinemoa Avenue"
 }
@@ -2758,28 +2771,28 @@
 },
 {
 "id":"taupo_hilltop_b15",
-"name":"Baycrest Thermal Lodge, Mere Road",
+"name":"Baycrest Thermal Lodge, Lake Terrace",
 "rows":[
 "###########",
-"#ZZZ1...OO#",
+"#J.J.J.J.J#",
 "#.........#",
-"#.A..A..OO#",
-"#..2......#",
+"#ZZZ1...OO#",
+"#......2..#",
 "#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-4,
-26
+3,
+27
 ],
-"name":"the door out to Mere Road"
+"name":"the door out to Lake Terrace"
 }
 ],
 "npcs":{
@@ -2795,7 +2808,7 @@
 ],
 [
 "say",
-"This is a motel, right here on Mere Road."
+"This is a motel, right here on Lake Terrace."
 ]
 ]
 }
@@ -2835,18 +2848,23 @@
 "id":"taupo_hilltop_b16_1",
 "name":"Colonial Lodge Motel, Lake Terrace",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"######",
+"#J.O.#",
+"#..O.#",
+"#J..2#",
+"#....#",
+"#J...E",
+"#..1.#",
+"#J.Z.#",
+"#..Z.#",
+"#J.Z.#",
+"######"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop_b16",
@@ -2905,24 +2923,148 @@
 },
 {
 "id":"taupo_hilltop_b16_2",
-"name":"Gables Lakefront Motel, Lake Terrace",
+"name":"Sails Motel, Lake Terrace",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"######",
+"#.Z.J#",
+"#.Z..#",
+"#.Z.J#",
+"#.1..#",
+"E...J#",
+"#....#",
+"#2..J#",
+"#.O..#",
+"#.O.J#",
+"######"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop_b16",
 "index":1,
+"name":"the door back to the hall on Lake Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Ana",
+"what":"Ana, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Sails Motel! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a motel, right here on Lake Terrace."
+]
+]
+}
+]
+},
+"2":{
+"name":"Emma",
+"what":"Emma, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"taupo_hilltop_b16",
+"name":"Shops and offices on Lake Terrace: Colonial Lodge Motel and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_plateau",
+"amb":"amb_indoor",
+"town":"taupo",
+"intro":"A shared entrance hall on Lake Terrace, with 2 doors. Walking away from the way out, the doors on your left are: Colonial Lodge Motel, a motel. On your right: Sails Motel, a motel. The way out is at the end you came in.",
+"warps":[
+{
+"to":"taupo_hilltop_b16_1",
+"index":0,
+"name":"Colonial Lodge Motel, a motel"
+},
+{
+"to":"taupo_hilltop_b16_2",
+"index":0,
+"name":"Sails Motel, a motel"
+},
+{
+"to":"taupo_hilltop",
+"at":[
+1,
+26
+],
+"name":"the door out to Lake Terrace"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"taupo_hilltop_b17_1",
+"name":"Gables Lakefront Motel, Lake Terrace",
+"rows":[
+"######",
+"#J.O.#",
+"#..O.#",
+"#J..2#",
+"#....#",
+"#J...E",
+"#..1.#",
+"#J.Z.#",
+"#..Z.#",
+"#J.Z.#",
+"######"
+],
+"ground":"carpet",
+"music":"mus_plateau",
+"amb":"amb_indoor",
+"town":"taupo",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
+"warps":[
+{
+"to":"taupo_hilltop_b17",
+"index":0,
 "name":"the door back to the hall on Lake Terrace"
 }
 ],
@@ -2976,44 +3118,126 @@
 }
 },
 {
-"id":"taupo_hilltop_b16",
-"name":"Shops and offices on Lake Terrace: Colonial Lodge Motel and 1 more",
+"id":"taupo_hilltop_b17_2",
+"name":"The Black Bach, Lake Terrace",
+"rows":[
+"######",
+"#.Z.J#",
+"#.Z..#",
+"#.Z.J#",
+"#.1..#",
+"E...J#",
+"#....#",
+"#2..J#",
+"#.O..#",
+"#.O.J#",
+"######"
+],
+"ground":"carpet",
+"music":"mus_plateau",
+"amb":"amb_indoor",
+"town":"taupo",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
+"warps":[
+{
+"to":"taupo_hilltop_b17",
+"index":1,
+"name":"the door back to the hall on Lake Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Black Bach! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a motel, right here on Lake Terrace."
+]
+]
+}
+]
+},
+"2":{
+"name":"Daniel",
+"what":"Daniel, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"taupo_hilltop_b17",
+"name":"Shops and offices on Lake Terrace: Gables Lakefront Motel and 1 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"A shared entrance hall on Lake Terrace, with 2 doors. Walking away from the way out, the doors on your left are: Colonial Lodge Motel, a motel. On your right: Gables Lakefront Motel, a motel. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Lake Terrace, with 2 doors. Walking away from the way out, the doors on your left are: Gables Lakefront Motel, a motel. On your right: The Black Bach, a motel. The way out is at the end you came in.",
 "warps":[
 {
-"to":"taupo_hilltop_b16_1",
-"index":0,
-"name":"Colonial Lodge Motel, a motel"
-},
-{
-"to":"taupo_hilltop_b16_2",
+"to":"taupo_hilltop_b17_1",
 "index":0,
 "name":"Gables Lakefront Motel, a motel"
 },
 {
+"to":"taupo_hilltop_b17_2",
+"index":0,
+"name":"The Black Bach, a motel"
+},
+{
 "to":"taupo_hilltop",
 "at":[
-1,
+2,
 26
 ],
 "name":"the door out to Lake Terrace"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
-"id":"taupo_hilltop_b17",
+"id":"taupo_hilltop_b18",
 "name":"Lakefront Motor Lodge, Taharepa Road",
 "rows":[
 "###########",
@@ -3032,7 +3256,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-5,
+6,
 27
 ],
 "name":"the door out to Taharepa Road"
@@ -3088,7 +3312,7 @@
 }
 },
 {
-"id":"taupo_hilltop_b18",
+"id":"taupo_hilltop_b19",
 "name":"Peak Strength, Māhoe Street",
 "rows":[
 "###########",
@@ -3108,7 +3332,7 @@
 "to":"taupo_hilltop",
 "at":[
 48,
-13
+12
 ],
 "name":"the door out to Māhoe Street"
 }
@@ -3159,157 +3383,7 @@
 }
 },
 {
-"id":"taupo_hilltop_b19",
-"name":"Sails Motel, Lake Terrace",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_plateau",
-"amb":"amb_indoor",
-"town":"taupo",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"taupo_hilltop",
-"at":[
-2,
-27
-],
-"name":"the door out to Lake Terrace"
-}
-],
-"npcs":{
-"1":{
-"name":"Ana",
-"what":"Ana, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Sails Motel! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a motel, right here on Lake Terrace."
-]
-]
-}
-]
-},
-"2":{
-"name":"Emma",
-"what":"Emma, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
 "id":"taupo_hilltop_b20",
-"name":"The Black Bach, Pātaka Road",
-"rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_plateau",
-"amb":"amb_indoor",
-"town":"taupo",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"taupo_hilltop",
-"at":[
-3,
-23
-],
-"name":"the door out to Pātaka Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Black Bach! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a motel, right here on Pātaka Road."
-]
-]
-}
-]
-},
-"2":{
-"name":"Daniel",
-"what":"Daniel, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"taupo_hilltop_b21",
 "name":"The Lake Motel, Mere Road",
 "rows":[
 "###########",
@@ -3328,7 +3402,7 @@
 {
 "to":"taupo_hilltop",
 "at":[
-4,
+3,
 22
 ],
 "name":"the door out to Mere Road"
@@ -3384,30 +3458,31 @@
 }
 },
 {
-"id":"taupo_hilltop_b22",
+"id":"taupo_hilltop_b21_1",
 "name":"Asian restaurant, Taharepa Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_plateau",
 "amb":"amb_cafe",
 "town":"taupo",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"taupo_hilltop",
-"at":[
-15,
-23
-],
-"name":"the door out to Taharepa Road"
+"to":"taupo_hilltop_b21",
+"index":0,
+"name":"the door back to the hall on Taharepa Road"
 }
 ],
 "npcs":{
@@ -3448,29 +3523,42 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"taupo_hilltop_b23_1",
+"id":"taupo_hilltop_b21_2",
 "name":"Grasshopper Chip Bar, Taharepa Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_plateau",
 "amb":"amb_cafe",
 "town":"taupo",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
-"to":"taupo_hilltop_b23",
-"index":0,
+"to":"taupo_hilltop_b21",
+"index":1,
 "name":"the door back to the hall on Taharepa Road"
 }
 ],
@@ -3496,32 +3584,200 @@
 ]
 }
 ]
+}
 },
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taupo_hilltop_b21_3",
+"name":"Hilltop Super Foodmarket, Taharepa Road",
+"rows":[
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
+],
+"ground":"wood",
+"music":"mus_plateau",
+"amb":"amb_indoor",
+"town":"taupo",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"taupo_hilltop_b21",
+"index":2,
+"name":"the door back to the hall on Taharepa Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Liam",
+"what":"Liam, the dairy owner",
 "talks":[
 {
 "acts":[
 [
 "say",
-"I come here every morning. Same table, same flat white."
+"Kia ora, welcome to Hilltop Super Foodmarket! What can I get you?"
+],
+[
+"say",
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
+[
+"shop",
+"dairy"
 ]
 ]
 }
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
-"id":"taupo_hilltop_b23_2",
+"id":"taupo_hilltop_b21",
+"name":"Shops and offices on Taharepa Road: Asian restaurant and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"D...#",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_plateau",
+"amb":"amb_indoor",
+"town":"taupo",
+"intro":"A shared entrance hall on Taharepa Road, with 3 doors. Walking away from the way out, the doors on your left are: Asian restaurant, a restaurant and Hilltop Super Foodmarket, a dairy. On your right: Grasshopper Chip Bar, a takeaway shop. The way out is at the end you came in.",
+"warps":[
+{
+"to":"taupo_hilltop_b21_1",
+"index":0,
+"name":"Asian restaurant, a restaurant"
+},
+{
+"to":"taupo_hilltop_b21_2",
+"index":0,
+"name":"Grasshopper Chip Bar, a takeaway shop"
+},
+{
+"to":"taupo_hilltop_b21_3",
+"index":0,
+"name":"Hilltop Super Foodmarket, a dairy"
+},
+{
+"to":"taupo_hilltop",
+"at":[
+15,
+23
+],
+"name":"the door out to Taharepa Road"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"taupo_hilltop_b22",
+"name":"KY takeaways, Fleet Street",
+"rows":[
+"###########",
+"#ttttttttt#",
+"#tt1..tttt#",
+"##QQQQQQ.##",
+"#.........#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_plateau",
+"amb":"amb_cafe",
+"town":"taupo",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
+"warps":[
+{
+"to":"taupo_hilltop",
+"at":[
+35,
+7
+],
+"name":"the door out to Fleet Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Raj",
+"what":"Raj, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to KY takeaways! What can I get for you today?"
+],
+[
+"say",
+"This is a takeaway shop, right here on Fleet Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taupo_hilltop_b23",
 "name":"Mole & Chicken restaurant and Bar, Taharepa Road",
 "rows":[
 "###########",
 "#LK#..QQ..#",
 "#tt#..1...#",
-"##t#.A..A.#",
+"##t#......#",
+"#......A..#",
 "#.......2.#",
 "#.A.....A.#",
 "#####E#####"
@@ -3530,12 +3786,15 @@
 "music":"mus_plateau",
 "amb":"amb_cafe",
 "town":"taupo",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"taupo_hilltop_b23",
-"index":1,
-"name":"the door back to the hall on Taharepa Road"
+"to":"taupo_hilltop",
+"at":[
+12,
+24
+],
+"name":"the door out to Taharepa Road"
 }
 ],
 "npcs":{
@@ -3576,188 +3835,41 @@
 ]
 }
 },
-"fixtures":{}
-},
-{
-"id":"taupo_hilltop_b23",
-"name":"Shops and offices on Taharepa Road: Grasshopper Chip Bar and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
 ],
-"ground":"tile",
-"music":"mus_plateau",
-"amb":"amb_indoor",
-"town":"taupo",
-"intro":"A shared entrance hall on Taharepa Road, with 2 doors. Walking away from the way out, the doors on your left are: Grasshopper Chip Bar, a takeaway shop. On your right: Mole & Chicken restaurant and Bar, a restaurant. The way out is at the end you came in.",
-"warps":[
-{
-"to":"taupo_hilltop_b23_1",
-"index":0,
-"name":"Grasshopper Chip Bar, a takeaway shop"
-},
-{
-"to":"taupo_hilltop_b23_2",
-"index":0,
-"name":"Mole & Chicken restaurant and Bar, a restaurant"
-},
-{
-"to":"taupo_hilltop",
-"at":[
-14,
-23
-],
-"name":"the door out to Taharepa Road"
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
 }
-],
-"npcs":{},
-"fixtures":{}
 },
 {
 "id":"taupo_hilltop_b24",
-"name":"Hilltop Super Foodmarket, Ngamotu Road",
+"name":"Tauhara bakery, Hinemoa Avenue",
 "rows":[
-"#########",
-"#G.G.G.G#",
+"####E####",
+"#....1ZZ#",
 "#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#G.....G#",
+"#G.....G#",
+"#########"
 ],
 "ground":"wood",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-14,
-20
+31,
+9
 ],
-"name":"the door out to Ngamotu Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Liam",
-"what":"Liam, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Hilltop Super Foodmarket! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taupo_hilltop_b25",
-"name":"KY takeaways, Taharepa Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_plateau",
-"amb":"amb_cafe",
-"town":"taupo",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taupo_hilltop",
-"at":[
-32,
-7
-],
-"name":"the door out to Taharepa Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Raj",
-"what":"Raj, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to KY takeaways! What can I get for you today?"
-],
-[
-"say",
-"This is a takeaway shop, right here on Taharepa Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Charlotte",
-"what":"Charlotte, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taupo_hilltop_b26",
-"name":"Tauhara bakery, Crown Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_plateau",
-"amb":"amb_indoor",
-"town":"taupo",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
-"warps":[
-{
-"to":"taupo_hilltop",
-"at":[
-34,
-8
-],
-"name":"the door out to Crown Road"
+"name":"the door out to Hinemoa Avenue"
 }
 ],
 "npcs":{
@@ -3796,16 +3908,16 @@
 }
 },
 {
-"id":"taupo_hilltop_b27",
+"id":"taupo_hilltop_b25",
 "name":"Taupo Educational Preschool, Kiddle Drive",
 "rows":[
-"#########",
-"#GG.GG.G#",
-"#.......#",
-"#.A.1.A.#",
-"#.2.....#",
+"####E####",
 "#.A...A.#",
-"####E####"
+"#.....2.#",
+"#.A.1.A.#",
+"#.......#",
+"#G.GG.GG#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
@@ -3817,7 +3929,7 @@
 "to":"taupo_hilltop",
 "at":[
 32,
-20
+21
 ],
 "name":"the door out to Kiddle Drive"
 }
@@ -3868,30 +3980,30 @@
 }
 },
 {
-"id":"taupo_hilltop_b28",
-"name":"Murphys Liquor, Taharepa Road",
+"id":"taupo_hilltop_b26",
+"name":"Murphys Liquor, Elizabeth Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
+"#####E#####",
+"#.2....1ZZ#",
 "#.........#",
-"#GGG.GGG.G#",
+"#G.G...G.G#",
 "#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#G.G.G.G.G#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-32,
-7
+35,
+3
 ],
-"name":"the door out to Taharepa Road"
+"name":"the door out to Elizabeth Street"
 }
 ],
 "npcs":{
@@ -3940,7 +4052,7 @@
 }
 },
 {
-"id":"taupo_hilltop_b29",
+"id":"taupo_hilltop_b27",
 "name":"Haimes Building, Māhoe Street",
 "rows":[
 "#########",
@@ -3960,7 +4072,7 @@
 "to":"taupo_hilltop",
 "at":[
 51,
-14
+13
 ],
 "name":"the door out to Māhoe Street"
 }
@@ -3997,16 +4109,16 @@
 }
 },
 {
-"id":"taupo_hilltop_b30",
+"id":"taupo_hilltop_b28",
 "name":"Liston Heights Retirement Village & Care Home, Liston Avenue",
 "rows":[
-"#########",
-"#R.R.R.J#",
+"####E####",
+"#.....OO#",
 "#.......#",
-"#RR1....#",
+"#....1RR#",
 "#.......#",
-"#OO.....#",
-"####E####"
+"#J.R.R.R#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
@@ -4018,7 +4130,7 @@
 "to":"taupo_hilltop",
 "at":[
 27,
-29
+30
 ],
 "name":"the door out to Liston Avenue"
 }
@@ -4059,8 +4171,8 @@
 }
 },
 {
-"id":"taupo_hilltop_b31",
-"name":"Taupō telephone exchange, Whakaipo Avenue",
+"id":"taupo_hilltop_b29",
+"name":"Taupō telephone exchange, Tamamutu Street",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -4080,9 +4192,9 @@
 "to":"taupo_hilltop",
 "at":[
 9,
-4
+7
 ],
-"name":"the door out to Whakaipo Avenue"
+"name":"the door out to Tamamutu Street"
 }
 ],
 "npcs":{
@@ -4121,27 +4233,31 @@
 }
 },
 {
-"id":"taupo_hilltop_b32",
+"id":"taupo_hilltop_b30",
 "name":"Team Global Express, Mānuka Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_plateau",
 "amb":"amb_indoor",
 "town":"taupo",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"taupo_hilltop",
 "at":[
-48,
+49,
 6
 ],
 "name":"the door out to Mānuka Street"

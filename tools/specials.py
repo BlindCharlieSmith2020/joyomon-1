@@ -419,7 +419,7 @@ def railway_bridge(t, street='Browns Road', fallback_lon=174.8756):
                 n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) * 3) + 1
                 for i in range(n + 1):
                     cells.add((int(a[0] + (b[0] - a[0]) * i / n), int(a[1] + (b[1] - a[1]) * i / n)))
-    road = [(x, y) for y in range(t.H) for x in range(t.W) if t.street_at(x, y) == street]
+    road = [(x, y) for y in range(t.H) for x in range(t.W) if t.street_at(x, y) == street and t.rows[y][x] in 'rpk']
     cross = [c for c in road if c in cells]
     if not cross:
         fx, _ = t.xy(-37.0136, fallback_lon)
@@ -433,7 +433,7 @@ def railway_bridge(t, street='Browns Road', fallback_lon=174.8756):
         for dx in (-1, 1):
             if (x + dx, y) in road: span.add((x + dx, y))
     for (x, y) in span:
-        if t.rows[y][x] == 'r': t.rows[y][x] = 'b'
+        if t.rows[y][x] in 'rpk': t.rows[y][x] = 'b'
     span = sorted(span)
     t.o['notes'].append(dict(x=span[0][0], y=span[0][1], text="The railway bridge on Browns Road. Your footsteps ring hollow, and you can feel a faint hum: the railway line runs underneath.", sound='step_metal_1', haptic='ramp'))
     t.o['notes'].append(dict(x=span[-1][0], y=span[-1][1], text="The railway bridge on Browns Road. Below you, the tracks run north to Manurewa and south to Papakura.", sound='step_metal_1', haptic='ramp'))

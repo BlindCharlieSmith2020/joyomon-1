@@ -219,6 +219,8 @@ extension GameApp {
         if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { return "Ahead: \(currentMap.warps[wi].name)." }
         if t.isNumber { return "Ahead: \(GameMap.tileName(currentMap.indoor ? "." : ",", indoor: currentMap.indoor))." }
         if t == "r" || t == "u", let st = currentMap.streetTown?.label(at: p) { return "Ahead: \(st)\(t == "u" ? ", a speed bump" : "")." }
+        if t == "p", let st = currentMap.streetTown?.street(at: p) { return "Ahead: the footpath, \(st)." }
+        if t == "k", let st = currentMap.streetTown?.street(at: p) { return "Ahead: a kerb crossing, \(st)." }
         return "Ahead: \(fixtureName(t, at: p))."
     }
 
@@ -377,9 +379,17 @@ extension GameApp {
         let street = st.street(at: pos)
         if label != lastStreet && (st.corner(at: pos) != nil || street != lastStreetName) {
             sfx("street_name", vol: 0.5)
-            haptic("street")
-            say(label + ".", true)
+            haptic(t == "k" ? "kerb" : "street")
+            var text = label
+            if t == "p" { text = "Footpath, " + label }
+            if t == "k" { text = "Kerb crossing, " + label }
+            if street != lastStreetName, let kind = st.kind(at: pos) { text += ", " + kind }
+            say(text + ".", true)
+        } else if t == "k" && lastTile != "k" {
+            haptic("kerb")
+            say("Kerb crossing.", true)
         }
+        lastTile = t
         lastStreet = label
         lastStreetName = street
     }
@@ -395,12 +405,13 @@ extension GameApp {
     func footstep(_ surface: String) {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
-        sfx("step_\(s)_\(n % 3)", vol: 0.8)
-        if currentMap.echo { echoes.append((now + 0.14, "step_\(s)_\(n % 3)", 0.35)); echoes.append((now + 0.30, "step_\(s)_\((n + 1) % 3)", 0.15)) }
+        let soundSurface = (s == "footpath" || s == "kerb") ? "concrete" : s
+        sfx("step_\(soundSurface)_\(n % 3)", vol: 0.8)
+        if currentMap.echo { echoes.append((now + 0.14, "step_\(soundSurface)_\(n % 3)", 0.35)); echoes.append((now + 0.30, "step_\(soundSurface)_\((n + 1) % 3)", 0.15)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
-        let prof: String? = ["mud", "snow", "tallgrass", "ramp"].contains(s) ? s : nil
+        let prof: String? = ["mud", "snow", "tallgrass", "ramp", "gravel", "sand", "water", "kerb"].contains(s) ? s : nil
         if set.haptic_triggers && prof != lastTriggerProfile { host?.triggerProfile(prof); lastTriggerProfile = prof }
     }
 

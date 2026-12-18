@@ -4,12 +4,12 @@
 "entrances":[
 {
 "map":"whau_valley",
-"x":34,
+"x":35,
 "y":15,
 "to":"whau_valley_b1",
 "index":0,
 "front":[
-33,
+34,
 15
 ],
 "name":"People Potential Kensington Campus"
@@ -17,35 +17,35 @@
 {
 "map":"whau_valley",
 "x":27,
-"y":16,
+"y":17,
 "to":"whau_valley_b2",
 "index":0,
 "front":[
 27,
-15
+16
 ],
 "name":"Saint Francis Xavier Catholic School"
 },
 {
 "map":"whau_valley",
-"x":30,
+"x":29,
 "y":17,
 "to":"whau_valley_b3",
 "index":0,
 "front":[
-31,
+30,
 17
 ],
 "name":"St. Francis Xavier Catholic Church"
 },
 {
 "map":"whau_valley",
-"x":33,
+"x":32,
 "y":7,
 "to":"whau_valley_b4",
 "index":0,
 "front":[
-34,
+33,
 7
 ],
 "name":"Whau Valley School"
@@ -53,95 +53,95 @@
 {
 "map":"whau_valley",
 "x":32,
-"y":15,
+"y":14,
 "to":"whau_valley_b5",
 "index":0,
 "front":[
 33,
-15
+14
 ],
 "name":"Askew Denture Services"
 },
 {
 "map":"whau_valley",
-"x":35,
-"y":29,
+"x":34,
+"y":30,
 "to":"whau_valley_b6",
 "index":0,
 "front":[
-35,
-28
+34,
+31
 ],
 "name":"Trigg Arena"
 },
 {
 "map":"whau_valley",
 "x":38,
-"y":21,
+"y":20,
 "to":"whau_valley_b7",
 "index":0,
 "front":[
 38,
-22
+21
 ],
 "name":"Burgundy Rose Motel"
 },
 {
 "map":"whau_valley",
 "x":21,
-"y":8,
+"y":9,
 "to":"whau_valley_b8",
 "index":0,
 "front":[
 21,
-7
+10
 ],
 "name":"Motel Sierra"
 },
 {
 "map":"whau_valley",
 "x":35,
-"y":5,
+"y":4,
 "to":"whau_valley_b9",
 "index":0,
 "front":[
 35,
-6
+5
 ],
 "name":"Busy Bees Whau Valley"
 },
 {
 "map":"whau_valley",
 "x":38,
-"y":24,
+"y":26,
 "to":"whau_valley_b10",
 "index":0,
 "front":[
-38,
-23
+39,
+26
 ],
 "name":"Charlies Bakery"
 },
 {
 "map":"whau_valley",
-"x":37,
+"x":36,
 "y":23,
 "to":"whau_valley_b11",
 "index":0,
 "front":[
-37,
-22
+36,
+24
 ],
 "name":"Patel Foodmarket"
 },
 {
 "map":"whau_valley",
-"x":33,
+"x":32,
 "y":10,
 "to":"whau_valley_b12",
 "index":0,
 "front":[
-33,
+32,
 11
 ],
 "name":"Seed Sprouts Childcare"
@@ -149,35 +149,35 @@
 {
 "map":"whau_valley",
 "x":28,
-"y":13,
+"y":14,
 "to":"whau_valley_b13",
 "index":0,
 "front":[
 28,
-12
+15
 ],
 "name":"The Vegie Twins"
 },
 {
 "map":"whau_valley",
-"x":27,
+"x":26,
 "y":11,
 "to":"whau_valley_b14",
 "index":0,
 "front":[
-28,
+27,
 11
 ],
 "name":"Morris & Morris Funerals"
 },
 {
 "map":"whau_valley",
-"x":34,
+"x":35,
 "y":17,
 "to":"whau_valley_b15",
 "index":0,
 "front":[
-34,
+35,
 18
 ],
 "name":"Newberrys Funeral Home"
@@ -188,13 +188,17 @@
 "id":"whau_valley_b1",
 "name":"People Potential Kensington Campus, Moody Avenue",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#O.O.R#",
+"#O.O.R#",
+"#O.O..#",
+"#O.O..#",
+"E....1#",
+"#2.O..#",
+"#O.O..#",
+"#O.O.J#",
+"#O.O.J#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -205,7 +209,7 @@
 {
 "to":"whau_valley",
 "at":[
-33,
+34,
 15
 ],
 "name":"the door out to Moody Avenue"
@@ -264,25 +268,25 @@
 "id":"whau_valley_b2",
 "name":"Saint Francis Xavier Catholic School, Percy Street",
 "rows":[
-"###########",
-"#RR..1..JJ#",
+"#####E#####",
+"#JJ2....RR#",
 "#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#..1..#...#",
+"#.....#...#",
+"#..A.A#A.A#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
 27,
-15
+16
 ],
 "name":"the door out to Percy Street"
 }
@@ -340,15 +344,17 @@
 "id":"whau_valley_b3",
 "name":"St. Francis Xavier Catholic Church, Kamo Road",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"#########",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#U......#",
+"#U.1..2.E",
+"#U......#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
@@ -359,7 +365,7 @@
 {
 "to":"whau_valley",
 "at":[
-31,
+30,
 17
 ],
 "name":"the door out to Kamo Road"
@@ -414,13 +420,17 @@
 "id":"whau_valley_b4",
 "name":"Whau Valley School, Moody Avenue",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#J.O.O#",
+"#J.O.O#",
+"#..O.O#",
+"#..O.2#",
+"#1....E",
+"#..O.O#",
+"#..O.O#",
+"#R.O.O#",
+"#R.O.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -431,7 +441,7 @@
 {
 "to":"whau_valley",
 "at":[
-34,
+33,
 7
 ],
 "name":"the door out to Moody Avenue"
@@ -490,25 +500,29 @@
 "id":"whau_valley_b5",
 "name":"Askew Denture Services, Moody Avenue",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
 33,
-15
+14
 ],
 "name":"the door out to Moody Avenue"
 }
@@ -579,8 +593,8 @@
 {
 "to":"whau_valley",
 "at":[
-35,
-28
+34,
+31
 ],
 "name":"the door out to Park Avenue"
 }
@@ -637,7 +651,7 @@
 "to":"whau_valley",
 "at":[
 38,
-22
+21
 ],
 "name":"the door out to Kamo Road"
 }
@@ -693,7 +707,7 @@
 },
 {
 "id":"whau_valley_b8",
-"name":"Motel Sierra, John McGill Place",
+"name":"Motel Sierra, Western Hills Drive",
 "rows":[
 "###########",
 "#ZZZ1...OO#",
@@ -712,9 +726,9 @@
 "to":"whau_valley",
 "at":[
 21,
-7
+10
 ],
-"name":"the door out to John McGill Place"
+"name":"the door out to Western Hills Drive"
 }
 ],
 "npcs":{
@@ -730,7 +744,7 @@
 ],
 [
 "say",
-"This is a motel, right here on John McGill Place."
+"This is a motel, right here on Western Hills Drive."
 ]
 ]
 }
@@ -788,7 +802,7 @@
 "to":"whau_valley",
 "at":[
 35,
-6
+5
 ],
 "name":"the door out to Moody Avenue"
 }
@@ -842,24 +856,27 @@
 "id":"whau_valley_b10",
 "name":"Charlies Bakery, Kamo Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
-38,
-23
+39,
+26
 ],
 "name":"the door out to Kamo Road"
 }
@@ -901,28 +918,28 @@
 },
 {
 "id":"whau_valley_b11",
-"name":"Patel Foodmarket, Kamo Road",
+"name":"Patel Foodmarket, Corns Street",
 "rows":[
 "#########",
-"#G.G.G.G#",
+"#G.....G#",
+"#G.....G#",
 "#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
+"#ZZ1....#",
 "####E####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
-37,
-22
+36,
+24
 ],
-"name":"the door out to Kamo Road"
+"name":"the door out to Corns Street"
 }
 ],
 "npcs":{
@@ -949,7 +966,16 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
 "id":"whau_valley_b12",
@@ -972,7 +998,7 @@
 {
 "to":"whau_valley",
 "at":[
-33,
+32,
 11
 ],
 "name":"the door out to Moody Avenue"
@@ -1025,28 +1051,28 @@
 },
 {
 "id":"whau_valley_b13",
-"name":"The Vegie Twins, Kamo Road",
+"name":"The Vegie Twins, Percy Street",
 "rows":[
 "#########",
-"#G.G.G.G#",
+"#G.....G#",
+"#G.....G#",
 "#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
+"#ZZ1....#",
 "####E####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
 28,
-12
+15
 ],
-"name":"the door out to Kamo Road"
+"name":"the door out to Percy Street"
 }
 ],
 "npcs":{
@@ -1088,23 +1114,28 @@
 "id":"whau_valley_b14",
 "name":"Morris & Morris Funerals, Kamo Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"whau_valley",
 "at":[
-28,
+27,
 11
 ],
 "name":"the door out to Kamo Road"
@@ -1159,13 +1190,12 @@
 "id":"whau_valley_b15",
 "name":"Newberrys Funeral Home, Kamo Road",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..12.#",
+"####E####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -1176,7 +1206,7 @@
 {
 "to":"whau_valley",
 "at":[
-34,
+35,
 18
 ],
 "name":"the door out to Kamo Road"

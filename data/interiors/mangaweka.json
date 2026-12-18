@@ -5,72 +5,72 @@
 {
 "map":"mangaweka",
 "x":24,
-"y":21,
+"y":22,
 "to":"mangaweka_b1",
 "index":0,
 "front":[
 23,
-21
+22
 ],
 "name":"Mangaweka Hall"
 },
 {
 "map":"mangaweka",
-"x":23,
+"x":24,
 "y":13,
 "to":"mangaweka_b2",
 "index":0,
 "front":[
-22,
+23,
 13
 ],
 "name":"Mangaweka Fire Station"
 },
 {
 "map":"mangaweka",
-"x":28,
+"x":29,
 "y":12,
 "to":"mangaweka_b3",
 "index":0,
 "front":[
-27,
+28,
 12
 ],
 "name":"Mangaweka School"
 },
 {
 "map":"mangaweka",
-"x":30,
+"x":31,
 "y":16,
 "to":"mangaweka_b4",
 "index":0,
 "front":[
-29,
+30,
 16
 ],
 "name":"St. Patricks Church"
 },
 {
 "map":"mangaweka",
-"x":20,
-"y":22,
+"x":22,
+"y":20,
 "to":"mangaweka_b5",
 "index":0,
 "front":[
-21,
-22
+23,
+20
 ],
 "name":"The Dukes Roadhouse"
 },
 {
 "map":"mangaweka",
 "x":18,
-"y":22,
+"y":23,
 "to":"mangaweka_b6",
 "index":0,
 "front":[
 18,
-21
+24
 ],
 "name":"Mangaweka Retro Gasoline Station"
 }
@@ -80,13 +80,17 @@
 "id":"mangaweka_b1",
 "name":"Mangaweka Hall, Koraenui Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.1.......#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO..OOO#",
-"#####E#####"
+"#######",
+"#O.O..#",
+"#O.O1.#",
+"#O.O..#",
+"#O.O.U#",
+"E....U#",
+"#..O.U#",
+"#O.O..#",
+"#O.O..#",
+"#O.O..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -98,7 +102,7 @@
 "to":"mangaweka",
 "at":[
 23,
-21
+22
 ],
 "name":"the door out to Koraenui Street"
 }
@@ -138,24 +142,28 @@
 "id":"mangaweka_b2",
 "name":"Mangaweka Fire Station, Broadway",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"mangaweka",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"mangaweka",
 "at":[
-22,
+23,
 13
 ],
 "name":"the door out to Broadway"
@@ -200,13 +208,17 @@
 "id":"mangaweka_b3",
 "name":"Mangaweka School, Raumaewa Road",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#O.O.R#",
+"#O.O.R#",
+"#O.O..#",
+"#O.O..#",
+"E....1#",
+"#2.O..#",
+"#O.O..#",
+"#O.O.J#",
+"#O.O.J#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -217,7 +229,7 @@
 {
 "to":"mangaweka",
 "at":[
-27,
+28,
 12
 ],
 "name":"the door out to Raumaewa Road"
@@ -274,17 +286,19 @@
 },
 {
 "id":"mangaweka_b4",
-"name":"St. Patricks Church, Raumaewa Road",
+"name":"St. Patricks Church, Mangawharariki Road",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"#########",
+"#O.O.O..#",
+"#O.O.O..#",
+"#O.O.O..#",
+"#......U#",
+"E.2..1.U#",
+"#......U#",
+"#O.O.O..#",
+"#O.O.O..#",
+"#O.O.O..#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -295,10 +309,10 @@
 {
 "to":"mangaweka",
 "at":[
-29,
+30,
 16
 ],
-"name":"the door out to Raumaewa Road"
+"name":"the door out to Mangawharariki Road"
 }
 ],
 "npcs":{
@@ -350,13 +364,17 @@
 "id":"mangaweka_b5",
 "name":"The Dukes Roadhouse, Koraenui Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -367,8 +385,8 @@
 {
 "to":"mangaweka",
 "at":[
-21,
-22
+23,
+20
 ],
 "name":"the door out to Koraenui Street"
 }
@@ -411,18 +429,28 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"mangaweka_b6",
-"name":"Mangaweka Retro Gasoline Station, Mangawharariki Road",
+"name":"Mangaweka Retro Gasoline Station, Bank Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -434,9 +462,9 @@
 "to":"mangaweka",
 "at":[
 18,
-21
+24
 ],
-"name":"the door out to Mangawharariki Road"
+"name":"the door out to Bank Street"
 }
 ],
 "npcs":{

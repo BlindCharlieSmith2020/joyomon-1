@@ -4,13 +4,13 @@
 "entrances":[
 {
 "map":"opunake",
-"x":22,
-"y":11,
+"x":20,
+"y":16,
 "to":"opunake_b1",
 "index":0,
 "front":[
-22,
-12
+21,
+16
 ],
 "name":"Everybody's Theatre"
 },
@@ -28,273 +28,465 @@
 },
 {
 "map":"opunake",
-"x":20,
+"x":19,
 "y":9,
 "to":"opunake_b3",
 "index":0,
 "front":[
-21,
+20,
 9
 ],
 "name":"Four Square"
 },
 {
 "map":"opunake",
-"x":19,
-"y":15,
+"x":16,
+"y":14,
 "to":"opunake_b4",
 "index":0,
 "front":[
-20,
-15
+17,
+14
 ],
 "name":"Town Hall"
 },
 {
 "map":"opunake",
-"x":18,
-"y":9,
+"x":21,
+"y":7,
 "to":"opunake_b5",
 "index":0,
 "front":[
-17,
-9
+22,
+7
 ],
 "name":"Opunake police station"
 },
 {
 "map":"opunake",
-"x":24,
+"x":25,
 "y":9,
 "to":"opunake_b6",
 "index":0,
 "front":[
-23,
+24,
 9
 ],
 "name":"Opunake Fire Station"
 },
 {
 "map":"opunake",
-"x":16,
-"y":22,
+"x":17,
+"y":24,
 "to":"opunake_b7",
 "index":0,
 "front":[
-17,
-22
+18,
+24
 ],
 "name":"Opunake Surf Life Saving Club"
 },
 {
 "map":"opunake",
-"x":25,
-"y":15,
+"x":24,
+"y":18,
 "to":"opunake_b8",
-"index":5,
+"index":0,
 "front":[
-25,
-14
+24,
+19
 ],
-"name":"Colour plus and 4 more, Tasman Street"
+"name":"Colour plus"
 },
 {
 "map":"opunake",
-"x":15,
-"y":1,
+"x":30,
+"y":15,
 "to":"opunake_b9",
 "index":0,
 "front":[
-15,
+30,
+16
+],
+"name":"Guthrie Bowron Opunake"
+},
+{
+"map":"opunake",
+"x":16,
+"y":1,
+"to":"opunake_b10",
+"index":0,
+"front":[
+16,
 2
 ],
 "name":"Opunake School"
 },
 {
 "map":"opunake",
-"x":21,
+"x":22,
 "y":1,
-"to":"opunake_b10",
+"to":"opunake_b11",
 "index":0,
 "front":[
-20,
+23,
 1
 ],
 "name":"Saint Josephs School"
 },
 {
 "map":"opunake",
-"x":27,
-"y":13,
-"to":"opunake_b11",
-"index":2,
-"front":[
-27,
-12
-],
-"name":"Costal Vets and 1 more, King Street"
-},
-{
-"map":"opunake",
-"x":17,
-"y":14,
+"x":28,
+"y":11,
 "to":"opunake_b12",
 "index":0,
 "front":[
-17,
-15
+28,
+12
 ],
-"name":"Opunake Health Centre"
+"name":"Costal Vets"
 },
 {
 "map":"opunake",
-"x":23,
-"y":11,
+"x":14,
+"y":16,
 "to":"opunake_b13",
-"index":3,
+"index":2,
 "front":[
-23,
-10
+14,
+17
 ],
-"name":"Opunake Medical Centre and 2 more, King Street"
+"name":"Opunake Health Centre and 1 more, Dorset Street"
 },
 {
 "map":"opunake",
 "x":26,
-"y":1,
+"y":6,
 "to":"opunake_b14",
 "index":0,
 "front":[
 26,
+7
+],
+"name":"Opunake Medical Centre"
+},
+{
+"map":"opunake",
+"x":27,
+"y":1,
+"to":"opunake_b15",
+"index":0,
+"front":[
+27,
 2
 ],
 "name":"Our Lady Star of the Sea"
 },
 {
 "map":"opunake",
-"x":10,
+"x":11,
 "y":5,
-"to":"opunake_b15",
+"to":"opunake_b16",
 "index":0,
 "front":[
-10,
+11,
 6
 ],
 "name":"St. Barnabas Anglican Church"
 },
 {
 "map":"opunake",
-"x":15,
-"y":16,
-"to":"opunake_b16",
+"x":28,
+"y":7,
+"to":"opunake_b17",
 "index":0,
 "front":[
-15,
-17
+28,
+8
 ],
-"name":"Headlands Hotel and Restaurant Opunake"
+"name":"Opunake Pharmacy"
 },
 {
 "map":"opunake",
 "x":25,
-"y":13,
-"to":"opunake_b17",
-"index":7,
-"front":[
-25,
-14
-],
-"name":"Opunake Pharmacy and 6 more, Tasman Street"
-},
-{
-"map":"opunake",
-"x":8,
-"y":1,
+"y":19,
 "to":"opunake_b18",
 "index":0,
 "front":[
+25,
+20
+],
+"name":"TSB"
+},
+{
+"map":"opunake",
+"x":7,
+"y":1,
+"to":"opunake_b19",
+"index":0,
+"front":[
 8,
-2
+1
 ],
 "name":"Ōpunake Baths"
 },
 {
 "map":"opunake",
-"x":21,
-"y":13,
-"to":"opunake_b19",
-"index":6,
-"front":[
-21,
-12
-],
-"name":"Arty Tarts Café and 5 more, Tasman Street"
-},
-{
-"map":"opunake",
-"x":17,
-"y":11,
+"x":29,
+"y":8,
 "to":"opunake_b20",
 "index":0,
 "front":[
-17,
-10
+29,
+9
 ],
-"name":"Allied Petroleum"
+"name":"59 Tasman Street"
 },
 {
 "map":"opunake",
-"x":21,
-"y":11,
+"x":19,
+"y":6,
 "to":"opunake_b21",
 "index":0,
 "front":[
-21,
-12
+19,
+7
 ],
-"name":"Citizen Leather"
+"name":"Arty Tarts Café"
 },
 {
 "map":"opunake",
-"x":21,
-"y":14,
+"x":31,
+"y":16,
 "to":"opunake_b22",
 "index":0,
 "front":[
-21,
-15
+31,
+17
+],
+"name":"Sugar Juice Café"
+},
+{
+"map":"opunake",
+"x":30,
+"y":18,
+"to":"opunake_b23",
+"index":0,
+"front":[
+30,
+19
+],
+"name":"Surf Inn"
+},
+{
+"map":"opunake",
+"x":27,
+"y":6,
+"to":"opunake_b24",
+"index":0,
+"front":[
+27,
+7
+],
+"name":"Village Market"
+},
+{
+"map":"opunake",
+"x":15,
+"y":7,
+"to":"opunake_b25",
+"index":2,
+"front":[
+15,
+8
+],
+"name":"Allied Petroleum and 1 more, Tasman Street"
+},
+{
+"map":"opunake",
+"x":32,
+"y":13,
+"to":"opunake_b26",
+"index":0,
+"front":[
+32,
+14
+],
+"name":"Black Bull"
+},
+{
+"map":"opunake",
+"x":14,
+"y":10,
+"to":"opunake_b27",
+"index":0,
+"front":[
+14,
+11
 ],
 "name":"Country Connections"
 },
 {
 "map":"opunake",
-"x":18,
-"y":11,
-"to":"opunake_b23",
+"x":13,
+"y":9,
+"to":"opunake_b28",
 "index":0,
 "front":[
-18,
+13,
 10
 ],
 "name":"Dreamtime Surf Shop"
 },
 {
 "map":"opunake",
-"x":26,
-"y":16,
-"to":"opunake_b24",
+"x":23,
+"y":21,
+"to":"opunake_b29",
 "index":0,
 "front":[
-26,
-17
+23,
+22
+],
+"name":"Farm Source"
+},
+{
+"map":"opunake",
+"x":27,
+"y":21,
+"to":"opunake_b30",
+"index":0,
+"front":[
+27,
+20
+],
+"name":"First National"
+},
+{
+"map":"opunake",
+"x":34,
+"y":17,
+"to":"opunake_b31",
+"index":0,
+"front":[
+34,
+18
+],
+"name":"Guthrie Bowron Ōpunake"
+},
+{
+"map":"opunake",
+"x":24,
+"y":5,
+"to":"opunake_b32",
+"index":0,
+"front":[
+24,
+6
+],
+"name":"Hairazor"
+},
+{
+"map":"opunake",
+"x":28,
+"y":21,
+"to":"opunake_b33",
+"index":0,
+"front":[
+28,
+20
+],
+"name":"Karam's"
+},
+{
+"map":"opunake",
+"x":22,
+"y":4,
+"to":"opunake_b34",
+"index":0,
+"front":[
+22,
+5
+],
+"name":"Kete Aronui"
+},
+{
+"map":"opunake",
+"x":30,
+"y":8,
+"to":"opunake_b35",
+"index":0,
+"front":[
+30,
+9
+],
+"name":"McDonald Real Estate"
+},
+{
+"map":"opunake",
+"x":29,
+"y":21,
+"to":"opunake_b36",
+"index":0,
+"front":[
+29,
+20
 ],
 "name":"Sinclair"
 },
 {
 "map":"opunake",
+"x":26,
+"y":22,
+"to":"opunake_b37",
+"index":0,
+"front":[
+26,
+21
+],
+"name":"St. Pauls Op Shop"
+},
+{
+"map":"opunake",
+"x":25,
+"y":5,
+"to":"opunake_b38",
+"index":0,
+"front":[
+25,
+6
+],
+"name":"Surf Highway Laundromat"
+},
+{
+"map":"opunake",
+"x":23,
+"y":4,
+"to":"opunake_b39",
+"index":0,
+"front":[
+23,
+5
+],
+"name":"Treasure Cove"
+},
+{
+"map":"opunake",
+"x":16,
+"y":5,
+"to":"opunake_b40",
+"index":0,
+"front":[
+16,
+6
+],
+"name":"Turn Heads"
+},
+{
+"map":"opunake",
 "x":19,
 "y":22,
-"to":"opunake_b25",
+"to":"opunake_b41",
 "index":0,
 "front":[
 19,
@@ -306,31 +498,33 @@
 "maps":[
 {
 "id":"opunake_b1",
-"name":"Everybody's Theatre, Tasman Street",
+"name":"Everybody's Theatre, Domett Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#.O.O.J#",
+"#.O.O.J#",
+"#.O.O..#",
+"#U.....#",
+"#U..1..E",
+"#U.....#",
+"#.O.O..#",
+"#.O.O.J#",
+"#.O.O.J#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"Rows of seats slope down towards the stage. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
 "at":[
-22,
-12
+21,
+16
 ],
-"name":"the door out to Tasman Street"
+"name":"the door out to Domett Street"
 }
 ],
 "npcs":{
@@ -346,7 +540,7 @@
 ],
 [
 "say",
-"This is a cinema, right here on Tasman Street."
+"This is a cinema, right here on Domett Street."
 ]
 ]
 }
@@ -368,19 +562,23 @@
 "id":"opunake_b2",
 "name":"Ōpunake LibraryPlus, Ihaia Road",
 "rows":[
-"###########",
-"#JJJ.JJJ.J#",
-"#.........#",
-"#JJJ.JJJ.A#",
-"#.........#",
-"#RR1....2.#",
-"#####E#####"
+"#######",
+"#J.J..#",
+"#J.J.2#",
+"#J.J..#",
+"#J....#",
+"#J..A.E",
+"#.....#",
+"#J.J.1#",
+"#J.J.R#",
+"#J.J.R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's quiet. Bookcases stand in rows, and the issues desk is near the door. The way out is behind you.",
+"intro":"The issues desk is by the door, bookcase stacks behind it, and a reading table in the middle. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
@@ -444,15 +642,19 @@
 "id":"opunake_b3",
 "name":"Four Square, King Street",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#.......#",
+"#......2#",
+"#G.G.G..#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#G.G.G..E",
+"#......Z#",
+"#G.G.G..#",
+"#G.G.G.1#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_taranaki",
@@ -463,7 +665,7 @@
 {
 "to":"opunake",
 "at":[
-21,
+20,
 9
 ],
 "name":"the door out to King Street"
@@ -522,25 +724,29 @@
 "id":"opunake_b4",
 "name":"Town Hall, Domett Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
 "at":[
-20,
-15
+17,
+14
 ],
 "name":"the door out to Domett Street"
 }
@@ -582,15 +788,17 @@
 },
 {
 "id":"opunake_b5",
-"name":"Opunake police station, Tasman Street",
+"name":"Opunake police station, Havelock Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -601,10 +809,10 @@
 {
 "to":"opunake",
 "at":[
-17,
-9
+22,
+7
 ],
-"name":"the door out to Tasman Street"
+"name":"the door out to Havelock Street"
 }
 ],
 "npcs":{
@@ -620,7 +828,7 @@
 ],
 [
 "say",
-"This is a police station, right here on Tasman Street."
+"This is a police station, right here on Havelock Street."
 ]
 ]
 }
@@ -646,13 +854,15 @@
 "id":"opunake_b6",
 "name":"Opunake Fire Station, King Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#O.R.R#",
+"#O.R..#",
+"#..1.R#",
+"E.....#",
+"#....R#",
+"#.....#",
+"#....J#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -663,7 +873,7 @@
 {
 "to":"opunake",
 "at":[
-23,
+24,
 9
 ],
 "name":"the door out to King Street"
@@ -708,12 +918,17 @@
 "id":"opunake_b7",
 "name":"Opunake Surf Life Saving Club, Beach Road",
 "rows":[
-"###########",
-"#GG.GG.GG.#",
-"#.........#",
-"#.........#",
-"#RR1...2..#",
-"#####E#####"
+"#######",
+"#..O.O#",
+"#..O.O#",
+"#..O.O#",
+"#U.O.2#",
+"#U....E",
+"#U.O.O#",
+"#..O.O#",
+"#.1O.O#",
+"#..O.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -724,8 +939,8 @@
 {
 "to":"opunake",
 "at":[
-17,
-22
+18,
+24
 ],
 "name":"the door out to Beach Road"
 }
@@ -776,15 +991,13 @@
 }
 },
 {
-"id":"opunake_b8_1",
-"name":"Colour plus, Tasman Street",
+"id":"opunake_b8",
+"name":"Colour plus, Fox Street",
 "rows":[
 "#############",
-"#GGGG.GGGG..#",
+"#GGGG.GGGGG.#",
 "#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
+"#GGGG.GGGGG.#",
 "#...........#",
 "#ZZ1.Z.ZZ.2.#",
 "######E######"
@@ -793,12 +1006,15 @@
 "music":"mus_taranaki",
 "amb":"amb_town",
 "town":"opunake",
-"intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
+"intro":"A big store with long aisles, a cross-aisle, and checkouts by the door. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b8",
-"index":0,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+24,
+19
+],
+"name":"the door out to Fox Street"
 }
 ],
 "npcs":{
@@ -847,15 +1063,13 @@
 }
 },
 {
-"id":"opunake_b8_2",
+"id":"opunake_b9",
 "name":"Guthrie Bowron Opunake, Tasman Street",
 "rows":[
 "#############",
-"#GGGG.GGGG..#",
+"#GGGG.GGGGG.#",
 "#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
+"#GGGG.GGGGG.#",
 "#...........#",
 "#ZZ1.Z.ZZ.2.#",
 "######E######"
@@ -864,12 +1078,15 @@
 "music":"mus_taranaki",
 "amb":"amb_town",
 "town":"opunake",
-"intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
+"intro":"A big store with long aisles, a cross-aisle, and checkouts by the door. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b8",
-"index":1,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+30,
+16
+],
+"name":"the door out to Tasman Street"
 }
 ],
 "npcs":{
@@ -918,274 +1135,27 @@
 }
 },
 {
-"id":"opunake_b8_3",
-"name":"First National, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b8",
-"index":2,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Olivia",
-"what":"Olivia, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to First National! Have a look around."
-],
-[
-"say",
-"This is an estate agent shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Jin",
-"what":"Jin, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b8_4",
-"name":"Guthrie Bowron Ōpunake, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b8",
-"index":3,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hana",
-"what":"Hana, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Guthrie Bowron Ōpunake! Have a look around."
-],
-[
-"say",
-"This is a curtain shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Aroha",
-"what":"Aroha, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b8_5",
-"name":"Karam's, Tasman Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b8",
-"index":4,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Fetu",
-"what":"Fetu, the shop assistant by the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Karam's! Just browsing? Let me know if you need a hand."
-],
-[
-"say",
-"The fitting rooms are at the back. Let me know if you need a different size."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"racks of clothes",
-"Racks of clothes. The fabric is soft, and the hangers clack together."
-],
-"Z":[
-"the counter",
-"The counter, with a pile of paper bags."
-]
-}
-},
-{
-"id":"opunake_b8",
-"name":"Shops and offices on Tasman Street: Colour plus and 4 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A shared entrance hall on Tasman Street, with 5 doors. Walking away from the way out, the doors on your left are: Colour plus, a hardware store, First National, an estate agent shop and Karam's, a clothing shop. On your right: Guthrie Bowron Opunake, a hardware store and Guthrie Bowron Ōpunake, a curtain shop. The way out is at the end you came in.",
-"warps":[
-{
-"to":"opunake_b8_1",
-"index":0,
-"name":"Colour plus, a hardware store"
-},
-{
-"to":"opunake_b8_2",
-"index":0,
-"name":"Guthrie Bowron Opunake, a hardware store"
-},
-{
-"to":"opunake_b8_3",
-"index":0,
-"name":"First National, an estate agent shop"
-},
-{
-"to":"opunake_b8_4",
-"index":0,
-"name":"Guthrie Bowron Ōpunake, a curtain shop"
-},
-{
-"to":"opunake_b8_5",
-"index":0,
-"name":"Karam's, a clothing shop"
-},
-{
-"to":"opunake",
-"at":[
-25,
-14
-],
-"name":"the door out to Tasman Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"opunake_b9",
+"id":"opunake_b10",
 "name":"Opunake School, Gisborne Terrace",
 "rows":[
 "###########",
-"#RR..1..JJ#",
+"#A.A#A.A..#",
+"#...#.....#",
+"#...#..1..#",
 "#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
+"#RR....2JJ#",
 "#####E#####"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
 "at":[
-15,
+16,
 2
 ],
 "name":"the door out to Gisborne Terrace"
@@ -1241,16 +1211,20 @@
 }
 },
 {
-"id":"opunake_b10",
-"name":"Saint Josephs School, Allison Street",
+"id":"opunake_b11",
+"name":"Saint Josephs School, Whitcombe Road",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#J.O.O#",
+"#J.O.O#",
+"#..O.O#",
+"#..O.2#",
+"#1....E",
+"#..O.O#",
+"#..O.O#",
+"#R.O.O#",
+"#R.O.O#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -1261,10 +1235,10 @@
 {
 "to":"opunake",
 "at":[
-20,
+23,
 1
 ],
-"name":"the door out to Allison Street"
+"name":"the door out to Whitcombe Road"
 }
 ],
 "npcs":{
@@ -1317,27 +1291,30 @@
 }
 },
 {
-"id":"opunake_b11_1",
+"id":"opunake_b12",
 "name":"Costal Vets, King Street",
 "rows":[
 "###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
+"#R.R#R.R..#",
+"#...#.....#",
+"#...#..1..#",
 "#.........#",
-"#OOO..2OOO#",
+"#OOO...2OO#",
 "#####E#####"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b11",
-"index":0,
-"name":"the door back to the hall on King Street"
+"to":"opunake",
+"at":[
+28,
+12
+],
+"name":"the door out to King Street"
 }
 ],
 "npcs":{
@@ -1386,135 +1363,31 @@
 }
 },
 {
-"id":"opunake_b11_2",
-"name":"Black Bull, King Street",
+"id":"opunake_b13_1",
+"name":"Opunake Health Centre, Dorset Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b11",
-"index":1,
-"name":"the door back to the hall on King Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Rangi",
-"what":"Rangi, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Black Bull! Have a look around."
-],
-[
-"say",
-"ID please if you're buying. Soft drinks are in the fridge by the door."
-]
-]
-}
-]
-},
-"2":{
-"name":"Kiri",
-"what":"Kiri, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b11",
-"name":"Shops and offices on King Street: Costal Vets and 1 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A shared entrance hall on King Street, with 2 doors. Walking away from the way out, the doors on your left are: Costal Vets, a vet clinic. On your right: Black Bull, a bottle store. The way out is at the end you came in.",
-"warps":[
-{
-"to":"opunake_b11_1",
-"index":0,
-"name":"Costal Vets, a vet clinic"
-},
-{
-"to":"opunake_b11_2",
-"index":0,
-"name":"Black Bull, a bottle store"
-},
-{
-"to":"opunake",
-"at":[
-27,
-12
-],
-"name":"the door out to King Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"opunake_b12",
-"name":"Opunake Health Centre, Havelock Street",
-"rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
-"to":"opunake",
-"at":[
-17,
-15
-],
-"name":"the door out to Havelock Street"
+"to":"opunake_b13",
+"index":0,
+"name":"the door back to the hall on Dorset Street"
 }
 ],
 "npcs":{
@@ -1563,8 +1436,127 @@
 }
 },
 {
-"id":"opunake_b13_1",
-"name":"Opunake Medical Centre, King Street",
+"id":"opunake_b13_2",
+"name":"Headlands Hotel and Restaurant Opunake, Dorset Street",
+"rows":[
+"######",
+"#.Z.J#",
+"#.Z..#",
+"#.Z.J#",
+"#.1..#",
+"E...J#",
+"#....#",
+"#2..J#",
+"#.O..#",
+"#.O.J#",
+"######"
+],
+"ground":"carpet",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
+"warps":[
+{
+"to":"opunake_b13",
+"index":1,
+"name":"the door back to the hall on Dorset Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Noah",
+"what":"Noah, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Headlands Hotel and Restaurant Opunake! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a hotel, right here on Dorset Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Sione",
+"what":"Sione, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"opunake_b13",
+"name":"Shops and offices on Dorset Street: Opunake Health Centre and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"A shared entrance hall on Dorset Street, with 2 doors. Walking away from the way out, the doors on your left are: Opunake Health Centre, a medical centre. On your right: Headlands Hotel and Restaurant Opunake, a hotel. The way out is at the end you came in.",
+"warps":[
+{
+"to":"opunake_b13_1",
+"index":0,
+"name":"Opunake Health Centre, a medical centre"
+},
+{
+"to":"opunake_b13_2",
+"index":0,
+"name":"Headlands Hotel and Restaurant Opunake, a hotel"
+},
+{
+"to":"opunake",
+"at":[
+14,
+17
+],
+"name":"the door out to Dorset Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"opunake_b14",
+"name":"Opunake Medical Centre, Gisborne Terrace",
 "rows":[
 "###########",
 "#LK#.R.R..#",
@@ -1581,9 +1573,12 @@
 "intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b13",
-"index":0,
-"name":"the door back to the hall on King Street"
+"to":"opunake",
+"at":[
+26,
+7
+],
+"name":"the door out to Gisborne Terrace"
 }
 ],
 "npcs":{
@@ -1632,190 +1627,28 @@
 }
 },
 {
-"id":"opunake_b13_2",
-"name":"59 Tasman Street, King Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b13",
-"index":1,
-"name":"the door back to the hall on King Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Emma",
-"what":"Emma, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to 59 Tasman Street! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"opunake_b13_3",
-"name":"Surf Highway Laundromat, King Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b13",
-"index":2,
-"name":"the door back to the hall on King Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Kahu",
-"what":"Kahu, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Surf Highway Laundromat! Have a look around."
-],
-[
-"say",
-"Machines take coins or card. The dryers on the end are the hottest."
-]
-]
-}
-]
-},
-"2":{
-"name":"Liam",
-"what":"Liam, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b13",
-"name":"Shops and offices on King Street: Opunake Medical Centre and 2 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A shared entrance hall on King Street, with 3 doors. Walking away from the way out, the doors on your left are: Opunake Medical Centre, a clinic and Surf Highway Laundromat, a laundromat. On your right: 59 Tasman Street, a dairy. The way out is at the end you came in.",
-"warps":[
-{
-"to":"opunake_b13_1",
-"index":0,
-"name":"Opunake Medical Centre, a clinic"
-},
-{
-"to":"opunake_b13_2",
-"index":0,
-"name":"59 Tasman Street, a dairy"
-},
-{
-"to":"opunake_b13_3",
-"index":0,
-"name":"Surf Highway Laundromat, a laundromat"
-},
-{
-"to":"opunake",
-"at":[
-23,
-10
-],
-"name":"the door out to King Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"opunake_b14",
+"id":"opunake_b15",
 "name":"Our Lady Star of the Sea, Whitcombe Road",
 "rows":[
 "###########",
 "#...UUU...#",
+"#OOO...OOO#",
 "#.........#",
 "#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
 "#....2....#",
-"#OOO...OOO#",
+"#JJ.....JJ#",
 "#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
 "at":[
-26,
+27,
 2
 ],
 "name":"the door out to Whitcombe Road"
@@ -1867,7 +1700,7 @@
 }
 },
 {
-"id":"opunake_b15",
+"id":"opunake_b16",
 "name":"St. Barnabas Anglican Church, Tasman Street",
 "rows":[
 "###########",
@@ -1889,7 +1722,7 @@
 {
 "to":"opunake",
 "at":[
-10,
+11,
 6
 ],
 "name":"the door out to Tasman Street"
@@ -1941,102 +1774,30 @@
 }
 },
 {
-"id":"opunake_b16",
-"name":"Headlands Hotel and Restaurant Opunake, Bowen Crescent",
+"id":"opunake_b17",
+"name":"Opunake Pharmacy, Gisborne Terrace",
 "rows":[
 "###########",
-"#ZZZ1...OO#",
+"#ZZZ1..GGG#",
 "#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
-],
-"ground":"carpet",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
-"warps":[
-{
-"to":"opunake",
-"at":[
-15,
-17
-],
-"name":"the door out to Bowen Crescent"
-}
-],
-"npcs":{
-"1":{
-"name":"Noah",
-"what":"Noah, the receptionist",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Headlands Hotel and Restaurant Opunake! Checking in? Our rooms are just through the back."
-],
-[
-"say",
-"This is a hotel, right here on Bowen Crescent."
-]
-]
-}
-]
-},
-"2":{
-"name":"Sione",
-"what":"Sione, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
-]
-}
-},
-{
-"id":"opunake_b17_1",
-"name":"Opunake Pharmacy, Tasman Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
+"#GGG...GGG#",
 "#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
+"#GGG......#",
 "#####E#####"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
+"intro":"Shelves of medicines at the front, and the prescription counter right at the back. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b17",
-"index":0,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+28,
+8
+],
+"name":"the door out to Gisborne Terrace"
 }
 ],
 "npcs":{
@@ -2075,8 +1836,8 @@
 }
 },
 {
-"id":"opunake_b17_2",
-"name":"TSB, Tasman Street",
+"id":"opunake_b18",
+"name":"TSB, Fox Street",
 "rows":[
 "#########",
 "#R.R.R.J#",
@@ -2093,9 +1854,12 @@
 "intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b17",
-"index":1,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+25,
+20
+],
+"name":"the door out to Fox Street"
 }
 ],
 "npcs":{
@@ -2111,7 +1875,7 @@
 ],
 [
 "say",
-"This is a bank, right here on Tasman Street."
+"This is a bank, right here on Fox Street."
 ]
 ]
 }
@@ -2134,384 +1898,20 @@
 }
 },
 {
-"id":"opunake_b17_3",
-"name":"Sugar Juice Café, Tasman Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_cafe",
-"town":"opunake",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b17",
-"index":2,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ben",
-"what":"Ben, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Sugar Juice Café! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Tasman Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Mia",
-"what":"Mia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"opunake_b17_4",
-"name":"Surf Inn, Tasman Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_cafe",
-"town":"opunake",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b17",
-"index":3,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Mia",
-"what":"Mia, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Surf Inn! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a bar, right here on Tasman Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Ben",
-"what":"Ben, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Great fish and chips. Proper battered, none of that crumbed stuff."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"opunake_b17_5",
-"name":"Village Market, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b17",
-"index":4,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Jin",
-"what":"Jin, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Village Market! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"opunake_b17_6",
-"name":"McDonald Real Estate, Tasman Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b17",
-"index":5,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Arjun",
-"what":"Arjun, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to McDonald Real Estate! Have a look around."
-],
-[
-"say",
-"This is an estate agent shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Mere",
-"what":"Mere, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b17_7",
-"name":"St. Pauls Op Shop, Tasman Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b17",
-"index":6,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the shop assistant by the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to St. Pauls Op Shop! Just browsing? Let me know if you need a hand."
-],
-[
-"say",
-"Everything here is donated, and every sale helps the community."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"racks of clothes",
-"Racks of clothes. The fabric is soft, and the hangers clack together."
-],
-"Z":[
-"the counter",
-"The counter, with a pile of paper bags."
-]
-}
-},
-{
-"id":"opunake_b17",
-"name":"Shops and offices on Tasman Street: Opunake Pharmacy and 6 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A shared entrance hall on Tasman Street, with 7 doors. Walking away from the way out, the doors on your left are: Opunake Pharmacy, a pharmacy, Sugar Juice Café, a café, Village Market, a dairy and St. Pauls Op Shop, an op shop. On your right: TSB, a bank, Surf Inn, a bar and McDonald Real Estate, an estate agent shop. The way out is at the end you came in.",
-"warps":[
-{
-"to":"opunake_b17_1",
-"index":0,
-"name":"Opunake Pharmacy, a pharmacy"
-},
-{
-"to":"opunake_b17_2",
-"index":0,
-"name":"TSB, a bank"
-},
-{
-"to":"opunake_b17_3",
-"index":0,
-"name":"Sugar Juice Café, a café"
-},
-{
-"to":"opunake_b17_4",
-"index":0,
-"name":"Surf Inn, a bar"
-},
-{
-"to":"opunake_b17_5",
-"index":0,
-"name":"Village Market, a dairy"
-},
-{
-"to":"opunake_b17_6",
-"index":0,
-"name":"McDonald Real Estate, an estate agent shop"
-},
-{
-"to":"opunake_b17_7",
-"index":0,
-"name":"St. Pauls Op Shop, an op shop"
-},
-{
-"to":"opunake",
-"at":[
-25,
-14
-],
-"name":"the door out to Tasman Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"opunake_b18",
+"id":"opunake_b19",
 "name":"Ōpunake Baths, Longfellow Road",
 "rows":[
-"###########",
-"#GG.GG.GG.#",
-"#.........#",
-"#.........#",
-"#RR1...2..#",
-"#####E#####"
+"######",
+"#....#",
+"#G...#",
+"#G..2#",
+"#....#",
+"#G...E",
+"#G...#",
+"#...1#",
+"#G..R#",
+"#G..R#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -2523,7 +1923,7 @@
 "to":"opunake",
 "at":[
 8,
-2
+1
 ],
 "name":"the door out to Longfellow Road"
 }
@@ -2574,27 +1974,91 @@
 }
 },
 {
-"id":"opunake_b19_1",
-"name":"Arty Tarts Café, Tasman Street",
+"id":"opunake_b20",
+"name":"59 Tasman Street, Gisborne Terrace",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#########",
+"#G.....G#",
+"#G.....G#",
+"#.......#",
+"#ZZ1....#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+29,
+9
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Emma",
+"what":"Emma, the dairy owner",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to 59 Tasman Street! What can I get you?"
+],
+[
+"say",
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
+},
+{
+"id":"opunake_b21",
+"name":"Arty Tarts Café, King Street",
+"rows":[
+"#########",
+"#LK#.QQ.#",
+"#tt#.1..#",
+"##t#....#",
+"#....A..#",
+"#.....2.#",
+"####E####"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
 "amb":"amb_cafe",
 "town":"opunake",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b19",
-"index":0,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+19,
+7
+],
+"name":"the door out to King Street"
 }
 ],
 "npcs":{
@@ -2610,7 +2074,7 @@
 ],
 [
 "say",
-"This is a café, right here on Tasman Street."
+"This is a café, right here on King Street."
 ],
 [
 "shop",
@@ -2635,59 +2099,214 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"opunake_b19_2",
-"name":"Farm Source, Tasman Street",
+"id":"opunake_b22",
+"name":"Sugar Juice Café, Tasman Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#.A..A.#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_cafe",
+"town":"opunake",
+"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+31,
+17
+],
+"name":"the door out to Tasman Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ben",
+"what":"Ben, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Sugar Juice Café! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Tasman Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"opunake_b23",
+"name":"Surf Inn, Domett Street",
+"rows":[
+"###########",
+"#LK#..QQ..#",
+"#tt#..1...#",
+"##t#......#",
+"#......A..#",
+"#.......2.#",
+"#.A.....A.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_cafe",
+"town":"opunake",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+30,
+19
+],
+"name":"the door out to Domett Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Mia",
+"what":"Mia, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Surf Inn! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a bar, right here on Domett Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Ben",
+"what":"Ben, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Great fish and chips. Proper battered, none of that crumbed stuff."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the bar",
+"The bar counter."
+],
+"A":[
+"a pub table",
+"A pub table with coasters."
+]
+}
+},
+{
+"id":"opunake_b24",
+"name":"Village Market, Gisborne Terrace",
 "rows":[
 "#########",
-"#G.G.G.G#",
+"#G.....G#",
+"#G.....G#",
 "#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
+"#ZZ1....#",
 "####E####"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
-"to":"opunake_b19",
-"index":1,
-"name":"the door back to the hall on Tasman Street"
+"to":"opunake",
+"at":[
+27,
+7
+],
+"name":"the door out to Gisborne Terrace"
 }
 ],
 "npcs":{
 "1":{
 "name":"Jin",
-"what":"Jin, the shopkeeper behind the counter",
+"what":"Jin, the dairy owner",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Farm Source! Have a look around."
+"Kia ora, welcome to Village Market! What can I get you?"
 ],
 [
 "say",
-"This is an agrarian shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Olivia",
-"what":"Olivia, a customer",
-"talks":[
-{
-"acts":[
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
 [
-"say",
-"I always find something I didn't know I needed in here."
+"shop",
+"dairy"
 ]
 ]
 }
@@ -2697,331 +2316,27 @@
 "fixtures":{
 "G":[
 "shelves",
-"Shelves of things for sale. You run your hand along them."
+"Shelves of groceries."
 ],
 "Z":[
 "the counter",
-"The shop counter, with a card reader on it."
+"The dairy counter, with the pie warmer beside it."
 ]
 }
 },
 {
-"id":"opunake_b19_3",
-"name":"Hairazor, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b19",
-"index":2,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Moana",
-"what":"Moana, the stylist with a comb",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Hairazor! Take a seat if you'd like."
-],
-[
-"say",
-"Take a seat. A trim, or something new today?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
-],
-"Z":[
-"the counter",
-"The front counter, with a booking book."
-]
-}
-},
-{
-"id":"opunake_b19_4",
-"name":"Kete Aronui, Tasman Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b19",
-"index":3,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Daniel",
-"what":"Daniel, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Kete Aronui! Have a look around."
-],
-[
-"say",
-"This is an art shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Manu",
-"what":"Manu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b19_5",
-"name":"Treasure Cove, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b19",
-"index":4,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Rangi",
-"what":"Rangi, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Treasure Cove! Have a look around."
-],
-[
-"say",
-"This is a homeware shop, right here on Tasman Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Kiri",
-"what":"Kiri, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"opunake_b19_6",
-"name":"Turn Heads, Tasman Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"opunake_b19",
-"index":5,
-"name":"the door back to the hall on Tasman Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Sione",
-"what":"Sione, the stylist with a comb",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Turn Heads! Take a seat if you'd like."
-],
-[
-"say",
-"Take a seat. A trim, or something new today?"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
-],
-"Z":[
-"the counter",
-"The front counter, with a booking book."
-]
-}
-},
-{
-"id":"opunake_b19",
-"name":"Shops and offices on Tasman Street: Arty Tarts Café and 5 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_taranaki",
-"amb":"amb_indoor",
-"town":"opunake",
-"intro":"A shared entrance hall on Tasman Street, with 6 doors. Walking away from the way out, the doors on your left are: Arty Tarts Café, a café, Hairazor, a hairdresser and Treasure Cove, a homeware shop. On your right: Farm Source, an agrarian shop, Kete Aronui, an art shop and Turn Heads, a hairdresser. The way out is at the end you came in.",
-"warps":[
-{
-"to":"opunake_b19_1",
-"index":0,
-"name":"Arty Tarts Café, a café"
-},
-{
-"to":"opunake_b19_2",
-"index":0,
-"name":"Farm Source, an agrarian shop"
-},
-{
-"to":"opunake_b19_3",
-"index":0,
-"name":"Hairazor, a hairdresser"
-},
-{
-"to":"opunake_b19_4",
-"index":0,
-"name":"Kete Aronui, an art shop"
-},
-{
-"to":"opunake_b19_5",
-"index":0,
-"name":"Treasure Cove, a homeware shop"
-},
-{
-"to":"opunake_b19_6",
-"index":0,
-"name":"Turn Heads, a hairdresser"
-},
-{
-"to":"opunake",
-"at":[
-21,
-12
-],
-"name":"the door out to Tasman Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"opunake_b20",
+"id":"opunake_b25_1",
 "name":"Allied Petroleum, Tasman Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -3030,12 +2345,9 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"opunake",
-"at":[
-17,
-10
-],
-"name":"the door out to Tasman Street"
+"to":"opunake_b25",
+"index":0,
+"name":"the door back to the hall on Tasman Street"
 }
 ],
 "npcs":{
@@ -3088,16 +2400,20 @@
 }
 },
 {
-"id":"opunake_b21",
+"id":"opunake_b25_2",
 "name":"Citizen Leather, Tasman Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -3106,12 +2422,9 @@
 "intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"opunake",
-"at":[
-21,
-12
-],
-"name":"the door out to Tasman Street"
+"to":"opunake_b25",
+"index":1,
+"name":"the door back to the hall on Tasman Street"
 }
 ],
 "npcs":{
@@ -3146,27 +2459,142 @@
 }
 },
 {
-"id":"opunake_b22",
-"name":"Country Connections, Domett Street",
+"id":"opunake_b25",
+"name":"Shops and offices on Tasman Street: Allied Petroleum and 1 more",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"A shared entrance hall on Tasman Street, with 2 doors. Walking away from the way out, the doors on your left are: Allied Petroleum, a petrol station. On your right: Citizen Leather, a bag shop. The way out is at the end you came in.",
+"warps":[
+{
+"to":"opunake_b25_1",
+"index":0,
+"name":"Allied Petroleum, a petrol station"
+},
+{
+"to":"opunake_b25_2",
+"index":0,
+"name":"Citizen Leather, a bag shop"
+},
+{
+"to":"opunake",
+"at":[
+15,
+8
+],
+"name":"the door out to Tasman Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"opunake_b26",
+"name":"Black Bull, King Street",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
 "amb":"amb_indoor",
 "town":"opunake",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"opunake",
 "at":[
-21,
-15
+32,
+14
+],
+"name":"the door out to King Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Rangi",
+"what":"Rangi, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Black Bull! Have a look around."
+],
+[
+"say",
+"ID please if you're buying. Soft drinks are in the fridge by the door."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kiri",
+"what":"Kiri, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b27",
+"name":"Country Connections, Domett Street",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+14,
+11
 ],
 "name":"the door out to Domett Street"
 }
@@ -3217,8 +2645,8 @@
 }
 },
 {
-"id":"opunake_b23",
-"name":"Dreamtime Surf Shop, Tasman Street",
+"id":"opunake_b28",
+"name":"Dreamtime Surf Shop, Domett Street",
 "rows":[
 "###########",
 "#GGG.GGG.G#",
@@ -3237,10 +2665,10 @@
 {
 "to":"opunake",
 "at":[
-18,
+13,
 10
 ],
-"name":"the door out to Tasman Street"
+"name":"the door out to Domett Street"
 }
 ],
 "npcs":{
@@ -3256,7 +2684,7 @@
 ],
 [
 "say",
-"This is a water sports shop, right here on Tasman Street."
+"This is a water sports shop, right here on Domett Street."
 ]
 ]
 }
@@ -3289,15 +2717,491 @@
 }
 },
 {
-"id":"opunake_b24",
+"id":"opunake_b29",
+"name":"Farm Source, Bowen Crescent",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+23,
+22
+],
+"name":"the door out to Bowen Crescent"
+}
+],
+"npcs":{
+"1":{
+"name":"Jin",
+"what":"Jin, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Farm Source! Have a look around."
+],
+[
+"say",
+"This is an agrarian shop, right here on Bowen Crescent."
+]
+]
+}
+]
+},
+"2":{
+"name":"Olivia",
+"what":"Olivia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b30",
+"name":"First National, Layard Street",
+"rows":[
+"#####E#####",
+"#.2....1ZZ#",
+"#.........#",
+"#G.GGG.GGG#",
+"#.........#",
+"#G.GGG.GGG#",
+"###########"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+27,
+20
+],
+"name":"the door out to Layard Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Olivia",
+"what":"Olivia, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to First National! Have a look around."
+],
+[
+"say",
+"This is an estate agent shop, right here on Layard Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Jin",
+"what":"Jin, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b31",
+"name":"Guthrie Bowron Ōpunake, Tasman Street",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+34,
+18
+],
+"name":"the door out to Tasman Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Hana",
+"what":"Hana, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Guthrie Bowron Ōpunake! Have a look around."
+],
+[
+"say",
+"This is a curtain shop, right here on Tasman Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Aroha",
+"what":"Aroha, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b32",
+"name":"Hairazor, Gisborne Terrace",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1......#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+24,
+6
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Moana",
+"what":"Moana, the stylist with a comb",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Hairazor! Take a seat if you'd like."
+],
+[
+"say",
+"Take a seat. A trim, or something new today?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+],
+"Z":[
+"the counter",
+"The front counter, with a booking book."
+]
+}
+},
+{
+"id":"opunake_b33",
+"name":"Karam's, Domett Street",
+"rows":[
+"#####E#####",
+"#......1ZZ#",
+"#G.G......#",
+"#.....#...#",
+"#..A..#G.G#",
+"#.....#G.G#",
+"###########"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+28,
+20
+],
+"name":"the door out to Domett Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Fetu",
+"what":"Fetu, the shop assistant by the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Karam's! Just browsing? Let me know if you need a hand."
+],
+[
+"say",
+"The fitting rooms are at the back. Let me know if you need a different size."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"racks of clothes",
+"Racks of clothes. The fabric is soft, and the hangers clack together."
+],
+"Z":[
+"the counter",
+"The counter, with a pile of paper bags."
+]
+}
+},
+{
+"id":"opunake_b34",
+"name":"Kete Aronui, Gisborne Terrace",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+22,
+5
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Daniel",
+"what":"Daniel, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Kete Aronui! Have a look around."
+],
+[
+"say",
+"This is an art shop, right here on Gisborne Terrace."
+]
+]
+}
+]
+},
+"2":{
+"name":"Manu",
+"what":"Manu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b35",
+"name":"McDonald Real Estate, Gisborne Terrace",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+30,
+9
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Arjun",
+"what":"Arjun, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to McDonald Real Estate! Have a look around."
+],
+[
+"say",
+"This is an estate agent shop, right here on Gisborne Terrace."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mere",
+"what":"Mere, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b36",
 "name":"Sinclair, Domett Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
+"####E####",
+"#..1..ZZ#",
 "#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#.......#",
+"#G.G.G.G#",
+"#########"
 ],
 "ground":"wood",
 "music":"mus_taranaki",
@@ -3308,8 +3212,8 @@
 {
 "to":"opunake",
 "at":[
-26,
-17
+29,
+20
 ],
 "name":"the door out to Domett Street"
 }
@@ -3346,7 +3250,266 @@
 }
 },
 {
-"id":"opunake_b25",
+"id":"opunake_b37",
+"name":"St. Pauls Op Shop, Layard Street",
+"rows":[
+"#####E#####",
+"#......1ZZ#",
+"#.........#",
+"#G.GGG.GGG#",
+"#.........#",
+"#G.GGG.GGG#",
+"###########"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+26,
+21
+],
+"name":"the door out to Layard Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the shop assistant by the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to St. Pauls Op Shop! Just browsing? Let me know if you need a hand."
+],
+[
+"say",
+"Everything here is donated, and every sale helps the community."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"racks of clothes",
+"Racks of clothes. The fabric is soft, and the hangers clack together."
+],
+"Z":[
+"the counter",
+"The counter, with a pile of paper bags."
+]
+}
+},
+{
+"id":"opunake_b38",
+"name":"Surf Highway Laundromat, Gisborne Terrace",
+"rows":[
+"#########",
+"#G.G.G.G#",
+"#.......#",
+"#.G...G.#",
+"#ZZ..12.#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+25,
+6
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Kahu",
+"what":"Kahu, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Surf Highway Laundromat! Have a look around."
+],
+[
+"say",
+"Machines take coins or card. The dryers on the end are the hottest."
+]
+]
+}
+]
+},
+"2":{
+"name":"Liam",
+"what":"Liam, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b39",
+"name":"Treasure Cove, Gisborne Terrace",
+"rows":[
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+23,
+5
+],
+"name":"the door out to Gisborne Terrace"
+}
+],
+"npcs":{
+"1":{
+"name":"Rangi",
+"what":"Rangi, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Treasure Cove! Have a look around."
+],
+[
+"say",
+"This is a homeware shop, right here on Gisborne Terrace."
+]
+]
+}
+]
+},
+"2":{
+"name":"Kiri",
+"what":"Kiri, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"opunake_b40",
+"name":"Turn Heads, King Street",
+"rows":[
+"###########",
+"#G.G.G.G.G#",
+"#.........#",
+"#G.G...G.G#",
+"#.........#",
+"#ZZ1......#",
+"#####E#####"
+],
+"ground":"wood",
+"music":"mus_taranaki",
+"amb":"amb_indoor",
+"town":"opunake",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"opunake",
+"at":[
+16,
+6
+],
+"name":"the door out to King Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Sione",
+"what":"Sione, the stylist with a comb",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Turn Heads! Take a seat if you'd like."
+],
+[
+"say",
+"Take a seat. A trim, or something new today?"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+],
+"Z":[
+"the counter",
+"The front counter, with a booking book."
+]
+}
+},
+{
+"id":"opunake_b41",
 "name":"Taranaki Iwi History Opunake Beach, Beach Road",
 "rows":[
 "#########",

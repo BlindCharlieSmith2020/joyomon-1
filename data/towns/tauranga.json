@@ -10,41 +10,41 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrrrrYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\",\"rrYYrrr=rYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr,\"\"rrrrrrrrrYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrr=~~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhhr\",\"rrrYrYr=~~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrrrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrrrhYrYrYrrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrhhrYrYrYYrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrrhrhrrYrYrDrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrhrrrrYYrYrYrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrhrrrYYrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrYrYrYrrrYrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrrrrrYrYrYrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrhYrrrrrrrrDr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrrrrrrrrDY3YYrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrhrYYYrrrrrr1rY2hhhhhhhhhhhhh",
-  "hhhhhhhhhhhrrhrrrrrrrYYYrrrrYhhhhhhhhhhhhh",
-  "hhhhhhhhhhrrrrrrYYYrrrrrDrYYhhhhhhhhhhhhhh",
-  "hhhhhhhhhrrrhhhrrrrrYYYrrrrrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrrrrrhhhYrrrrYhYrYrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrhhhrrrrrrrYrrrrrhhhhhhhhhhhhhhhh",
-  "hhhhhhhrr,hrrrhrYrrrrYhYrhhhhhhhhhhhhhhhhh",
-  "hhhhhhhr,\"hhrrrrYrrYrrrrrhhhhhhhhhhhhhhhhh",
-  "hhhhhhrrrhrrrhrrrrrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hhhhhhr\"rrrrrrhrrrYhrrrrhhhhhhhhhhhhhhhhhh",
-  "hhhhhrrrrhrrrrrrrrrrhhrhhhhhhhhhhhhhhhhhhh",
-  "hhhhhr\"hrrrhrrYrrrYrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhhhrrrrrrrrhrrrYrrrhrrYhhhhhhhhhhhhhhhhhh",
-  "hhhhr,rhrrhrrrrrrrYrrrhhhhhhhhhhhhhhhhhhhh",
-  "hhhrr\"hYrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
-  "hYrr\"\",hrhrrrrYrrrhrrrhhhhhhhhhhhhhhhhhhhh",
-  "hrrr\",\"rrYrYrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
-  "hrr\",\"rrrrrrrYYrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\"\",rrrrrrrrrpYhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\",\"rrpYrrr=rpYhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr,\"\"rrrrrrrrrpYhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\"\",rrrrrrr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhpr\",\"rrrYrYr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprrrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprrrkYrYrYrrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprprrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprpYrYrYrpYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprrYrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprrprYrrprprkrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprYrrrrpYrYrDrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhprrrprrrpprrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhprrrYrYrYrrrprpr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhprrrrrrrrkrYrYrDr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhprrrrp3rrrrrrrrkr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhprrrrrrrrrkDYDkrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhprrYrkYprrrrrrYrpp2hhhhhhhhhhhh",
+  "hhhhhhhhhhprrYrrrrrrrpYprrrrpYhhhhhhhhhhhh",
+  "hhhhhhhhhprrrrrrpYkrrrrr1rkYYhhhhhhhhhhhhh",
+  "hhhhhhhhprrrphkrrrrrpYprrrrrpYhhhhhhhhhhhh",
+  "hhhhhhhprrrrrrkYYkrrrrpYkrprpYhhhhhhhhhhhh",
+  "hhhhhhhprrkhkrrrrrrrYrrrrrppYhhhhhhhhhhhhh",
+  "hhhhhhprr,hrrrYrkrrrrpYkrpYYhhhhhhhhhhhhhh",
+  "hhhhhhpr,\"phrrrrYrrYrrrrrkYhhhhhhhhhhhhhhh",
+  "hhhhhprrrhrrrhrrrrrrrpYrkYhhhhhhhhhhhhhhhh",
+  "hhhhhpr\"rrrrrrhrrrkYrrrrkhhhhhhhhhhhhhhhhh",
+  "hhhhprrrrhrrrrrrrrrrpYrkhhhhhhhhhhhhhhhhhh",
+  "hhhhpr\"hrrrhrrYrrrYrrrrkhhhhhhhhhhhhhhhhhh",
+  "hhhprrrrrrrrhrrrYrrrhrrphhhhhhhhhhhhhhhhhh",
+  "hhhpr,rkrrhrrrrrrrYrrrkYhhhhhhhhhhhhhhhhhh",
+  "hYprr\"hprrrrhrrrhrrrrrrphhhhhhhhhhhhhhhhhh",
+  "hprr\"\",YrkrrrrYrrrhrrrphhhhhhhhhhhhhhhhhhh",
+  "hrrr\",\"rrYrYrrrrhrrrprphhhhhhhhhhhhhhhhhhh",
+  "hrr\",\"rrrrrrrkYrrrrphhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -86,44 +86,83 @@
   "Anson Street",
   "Jordan Street"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "..........................................",
-  ".................0...22rr7r554............",
-  ".................0...22..7z5.4............",
-  ".................0...22qq7q544............",
-  ".................0...2268785..............",
-  ".................0...286.7.5..............",
-  "................00hhh2h6h7h55.............",
-  "................00h..2.6.77.5.............",
-  "................0.hhn2n6nn7n5.............",
-  "................0..m.2.6..7.5.............",
-  "...............00.kk22k6kk733.............",
-  "...............00.m.22.6.p.35.............",
-  "...............0.ymy2..6.p.35.............",
-  "..............001.my2..6pp335.............",
-  "..............001.m.2.66p.3.5.............",
-  ".............00011111.6.p.3.5.............",
-  ".............00oo..11111111.5.............",
-  "............000ouuj22.....115.............",
-  "............00.o...22jjjj.3...............",
-  "...........00.oovvi22...j33j..............",
-  "..........000ggg...2iiii.3................",
-  ".........000...gggg2...ii3ii..............",
-  "........000ddd....22gg...3.i..............",
-  "........00...aaddd22.ggg33................",
-  ".......00..99a.w.22dd...3.................",
-  ".......0....999w.22.ddd33.................",
-  "......00b.caa.9922lll..3..................",
-  "......0.bbbacc.922..ll33..................",
-  ".....00ee.aabcc22999..3...................",
-  ".....0..eea.bb.22c.9933...................",
-  "....00Affaae.b22.ccc.3t...................",
-  "....0.A.fa.eee22bb.c33....................",
-  "...00...aaff.22e.bb33cc...................",
-  "..00....a.sff2.eee.3bb....................",
-  ".000...aa.s.22ff.e33.b....................",
-  ".00...aaxss22..fff3.......................",
+  "................00...22rr7r5544...........",
+  "................00...222.7z5.44...........",
+  "................00...22qq7q5444...........",
+  "................00...2268785..............",
+  "................00...286.7.5..............",
+  "...............000hhh2h6h7h55.............",
+  "...............000hh.2.6.77.5.............",
+  "...............000hhn2n6nn7n5.............",
+  "...............000.m.2.66.7.5.............",
+  "..............000.kk22k6kk733.............",
+  "..............0000m.22266p335.............",
+  "..............00.ymy22.6.p.35.............",
+  ".............00011my2266pp335.............",
+  ".............0001.m.2.66p3335.............",
+  "............00001111116.p.3.5.............",
+  "............000oo1.1111111115.............",
+  "...........0000ouuj221...1115.............",
+  "...........000.oo.222jjjj.315.............",
+  "..........000.oovvi222.ij33jj.............",
+  ".........0000gggg.22iiii.33...............",
+  "........00000.ggggg22.iii3iii.............",
+  ".......0000ddda..222ggg.333ii.............",
+  ".......0000.9aaddd22.ggg333i..............",
+  "......000..99a.w222ddd.333................",
+  "......00..c.999w.22.ddd333................",
+  ".....000b.caa.9922llld.33.................",
+  ".....00.bbbacc.9222.ll333.................",
+  "....000ee.aabcc229999.33..................",
+  "....00..eea.bb.22c.99333..................",
+  "...000Affaae.b22.ccc.3tt..................",
+  "...00.Affa.eee22bb.c333...................",
+  "..000..aaaff.22e.bb33ccc..................",
+  ".000....aasff2.eee.3bbb...................",
+  ".000...aa.s.22ff.e333bb...................",
+  ".00...aaxss222.fff33......................",
   ".........................................."
  ],
  "corners": [
@@ -790,10 +829,10 @@
    "what": "a view across Tauranga Harbour to Mauao, the mountain at the harbour entrance, on The Strand"
   },
   {
-   "x": 30,
-   "y": 1,
+   "x": 24,
+   "y": 2,
    "name": "Monmouth Redoubt",
-   "what": "Monmouth Redoubt, a historic hilltop site, on Dive Crescent"
+   "what": "Monmouth Redoubt, a historic hilltop site, on Willow Street"
   },
   {
    "x": 24,
@@ -814,7 +853,7 @@
    "what": "a giant street mural by Owen Dippie, on Cameron Road"
   },
   {
-   "x": 13,
+   "x": 14,
    "y": 35,
    "name": "PAK'nSAVE",
    "what": "PAK'nSAVE, a supermarket, on Cameron Road",
@@ -822,16 +861,16 @@
   },
   {
    "x": 25,
-   "y": 15,
+   "y": 18,
    "name": "Farmers",
    "what": "Farmers, a department store, on Elizabeth Street",
    "enter": true
   },
   {
-   "x": 27,
-   "y": 14,
+   "x": 25,
+   "y": 15,
    "name": "Tauranga City Council",
-   "what": "Tauranga City Council, a council building, on The Strand",
+   "what": "Tauranga City Council, a council building, on Devonport Road",
    "enter": true
   },
   {
@@ -863,7 +902,7 @@
   },
   {
    "x": 24,
-   "y": 11,
+   "y": 12,
    "name": "Rialto Cinemas",
    "what": "Rialto Cinemas, a cinema, on Grey Street",
    "enter": true
@@ -876,8 +915,8 @@
    "enter": true
   },
   {
-   "x": 30,
-   "y": 3,
+   "x": 31,
+   "y": 2,
    "name": "Te Awanui",
    "what": "Te Awanui, an attraction, on Dive Crescent"
   },
@@ -904,7 +943,7 @@
   },
   {
    "x": 1,
-   "y": 33,
+   "y": 32,
    "name": "Kingdom Hall, Judea, Tauranga",
    "what": "the Kingdom Hall of Jehovah's Witnesses, Judea, Tauranga (in real life it's a little further out; here it's at the edge of the map), on Takitimu Drive",
    "enter": true
@@ -912,22 +951,22 @@
   {
    "x": 16,
    "y": 25,
-   "name": "Guthrie Bowron Tauranga and 1 more",
-   "what": "a building with 2 businesses: Guthrie Bowron Tauranga and Family Store, on Cameron Road",
+   "name": "Guthrie Bowron Tauranga and 2 more",
+   "what": "a building with 3 businesses: Guthrie Bowron Tauranga, Salvation Army Tauranga Corps and Family Store, on Cameron Road",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 9,
+   "x": 22,
+   "y": 7,
    "name": "Tauranga Library & Community Hub / He Puna Manawa and 9 more",
-   "what": "a building with 10 businesses: Tauranga Library & Community Hub / He Puna Manawa, TSB, Cobb & Co and 7 more, on Spring Street",
+   "what": "a building with 10 businesses: Tauranga Library & Community Hub / He Puna Manawa, Clarence Hotel, Durham Court Motor Inn and 7 more, on Wharf Street",
    "enter": true
   },
   {
-   "x": 18,
+   "x": 19,
    "y": 27,
-   "name": "Tauranga Primary School and 1 more",
-   "what": "a building with 2 businesses: Tauranga Primary School and Fifth Avenue Family Practice, on Fifth Avenue",
+   "name": "Tauranga Primary School",
+   "what": "Tauranga Primary School, a school, on Fifth Avenue",
    "enter": true
   },
   {
@@ -939,34 +978,34 @@
   },
   {
    "x": 21,
-   "y": 13,
-   "name": "Toi Ohomai Institute of Technology Bongard Centre",
-   "what": "Toi Ohomai Institute of Technology Bongard Centre, a campus, on Cameron Road",
+   "y": 14,
+   "name": "Toi Ohomai Institute of Technology Bongard Centre and 9 more",
+   "what": "a building with 10 businesses: Toi Ohomai Institute of Technology Bongard Centre, Banana Blossom Cafe, Gengy's Restaurant and 7 more, on Elizabeth Street",
    "enter": true
   },
   {
-   "x": 21,
-   "y": 12,
-   "name": "Tauranga City Fire Station",
-   "what": "Tauranga City Fire Station, a fire station, on Cameron Road",
+   "x": 20,
+   "y": 9,
+   "name": "Tauranga City Fire Station and 9 more",
+   "what": "a building with 10 businesses: Tauranga City Fire Station, Robert Harris, Rosscos Cafe and Bar and 7 more, on Cameron Road",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 2,
-   "name": "Tauranga District Court",
-   "what": "Tauranga District Court, a courthouse, on McLean Street",
+   "x": 20,
+   "y": 7,
+   "name": "Tauranga District Court and 5 more",
+   "what": "a building with 6 businesses: Tauranga District Court, Rye American Kitchen and Spirits, Thai Thani 2 and 3 more, on Wharf Street",
    "enter": true
   },
   {
    "x": 22,
-   "y": 7,
+   "y": 9,
    "name": "Baycourt Community and Arts Centre and 9 more",
-   "what": "a building with 10 businesses: Baycourt Community and Arts Centre, Durham Court Motor Inn, Kingsview Resort & Towers and 7 more, on Wharf Street",
+   "what": "a building with 10 businesses: Baycourt Community and Arts Centre, Venue Finder, Bank of New Zealand and 7 more, on Spring Street",
    "enter": true
   },
   {
-   "x": 17,
+   "x": 16,
    "y": 22,
    "name": "Beyond Physiotherapy",
    "what": "Beyond Physiotherapy, a physiotherapy clinic, on Fourth Avenue",
@@ -974,7 +1013,7 @@
   },
   {
    "x": 7,
-   "y": 32,
+   "y": 33,
    "name": "Ear Health Tauranga",
    "what": "Ear Health Tauranga, a clinic, on Edgecumbe Road",
    "enter": true
@@ -987,66 +1026,59 @@
    "enter": true
   },
   {
-   "x": 23,
-   "y": 24,
+   "x": 16,
+   "y": 30,
+   "name": "Fifth Avenue Family Practice and 2 more",
+   "what": "a building with 3 businesses: Fifth Avenue Family Practice, South City Medical Centre and Ride Bikes, on Seventh Avenue",
+   "enter": true
+  },
+  {
+   "x": 22,
+   "y": 26,
    "name": "Holy Trinity Anglican Church",
    "what": "Holy Trinity Anglican Church, a church, on Devonport Road",
    "enter": true
   },
   {
-   "x": 22,
+   "x": 19,
    "y": 11,
-   "name": "New Zealand Blood Service Donor Centre and 1 more",
-   "what": "a building with 2 businesses: New Zealand Blood Service Donor Centre and Saint Peters in the City, on Spring Street",
+   "name": "New Zealand Blood Service Donor Centre and 2 more",
+   "what": "a building with 3 businesses: New Zealand Blood Service Donor Centre, Paper Plus and The Sugaring Room, on Williams Street",
    "enter": true
   },
   {
-   "x": 22,
+   "x": 23,
    "y": 17,
-   "name": "Saint Mary Immaculate Catholic Church and 1 more",
-   "what": "a building with 2 businesses: Saint Mary Immaculate Catholic Church and mtf Finance, on First Avenue",
+   "name": "Saint Mary Immaculate Catholic Church and 9 more",
+   "what": "a building with 10 businesses: Saint Mary Immaculate Catholic Church, Quest Tauranga Central, Dam Da and 7 more, on First Avenue",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 24,
-   "name": "Salvation Army Tauranga Corps",
-   "what": "Salvation Army Tauranga Corps, a church, on Fourth Avenue",
+   "x": 18,
+   "y": 9,
+   "name": "Saint Peters in the City",
+   "what": "Saint Peters in the City, a church, on Spring Street",
    "enter": true
   },
   {
-   "x": 24,
+   "x": 23,
    "y": 22,
    "name": "Second Avenue Health Centre",
-   "what": "Second Avenue Health Centre, a medical centre, on Devonport Road",
+   "what": "Second Avenue Health Centre, a medical centre, on Third Avenue",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 30,
-   "name": "South City Medical Centre and 1 more",
-   "what": "a building with 2 businesses: South City Medical Centre and Ride Bikes, on Seventh Avenue",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 12,
-   "name": "Specsavers and 9 more",
-   "what": "a building with 10 businesses: Specsavers, ASB Bank, Bank of New Zealand and 7 more, on Devonport Road",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 15,
-   "name": "St Thomas Aquinas Parish and 3 more",
-   "what": "a building with 4 businesses: St Thomas Aquinas Parish, Kathmandu, Number One Shoes and 1 more, on Elizabeth Street",
+   "x": 29,
+   "y": 19,
+   "name": "Specsavers and 3 more",
+   "what": "a building with 4 businesses: Specsavers, Harbourside Restaurant, Sammies and 1 more, on First Avenue",
    "enter": true
   },
   {
    "x": 17,
    "y": 14,
-   "name": "Tauranga Art and Craft Centre",
-   "what": "Tauranga Art and Craft Centre, a community centre, on Elizabeth Street",
+   "name": "St Thomas Aquinas Parish and 3 more",
+   "what": "a building with 4 businesses: St Thomas Aquinas Parish, Tauranga Art and Craft Centre, Toyota and 1 more, on Elizabeth Street",
    "enter": true
   },
   {
@@ -1057,10 +1089,10 @@
    "enter": true
   },
   {
-   "x": 23,
+   "x": 22,
    "y": 19,
-   "name": "Team Dental and 2 more",
-   "what": "a building with 3 businesses: Team Dental, Alimento and Grindz Cafe, on Second Avenue",
+   "name": "Team Dental and 9 more",
+   "what": "a building with 10 businesses: Team Dental, The Gym, Alimento and 7 more, on Second Avenue",
    "enter": true
   },
   {
@@ -1071,94 +1103,80 @@
    "enter": true
   },
   {
-   "x": 22,
-   "y": 9,
-   "name": "Venue Finder and 1 more",
-   "what": "a building with 2 businesses: Venue Finder and Moxie Hair Studio, on Spring Street",
+   "x": 17,
+   "y": 10,
+   "name": "ANZ",
+   "what": "ANZ, a bank, on Takitimu Drive",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 12,
-   "name": "ANZ and 9 more",
-   "what": "a building with 10 businesses: ANZ, KiwiPost, Banana Blossom Cafe and 7 more, on Grey Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 20,
-   "name": "Beyond Fitness",
-   "what": "Beyond Fitness, a gym, on Third Avenue",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 19,
-   "name": "Chemist Warehouse",
-   "what": "Chemist Warehouse, a pharmacy, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 20,
-   "name": "CitySide Hotel",
-   "what": "CitySide Hotel, a hotel, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 2,
-   "name": "Clarence Hotel and 1 more",
-   "what": "a building with 2 businesses: Clarence Hotel and Ajna Cafe, on McLean Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 30,
-   "name": "Harbour View Motel",
-   "what": "Harbour View Motel, a motel, on Fifth Avenue East",
-   "enter": true
-  },
-  {
-   "x": 25,
-   "y": 14,
-   "name": "Life Pharmacy and 7 more",
-   "what": "a building with 8 businesses: Life Pharmacy, Quest Tauranga Central, Mudan Tearoom And Eatery and 5 more, on Grey Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 15,
-   "name": "Loft 109 Backpackers Hostel and 8 more",
-   "what": "a building with 9 businesses: Loft 109 Backpackers Hostel, Golden Rice Thai Cuisine, H2O Gaming and Sports Bar and 6 more, on The Strand",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 2,
-   "name": "Strand Motel and 2 more",
-   "what": "a building with 3 businesses: Strand Motel, Bobby's Fresh Fish Market and Cafe on The Strand, on Dive Crescent",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 22,
-   "name": "Tauranga on the Waterfront",
-   "what": "Tauranga on the Waterfront, a motel, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 19,
-   "name": "The Gym and 1 more",
-   "what": "a building with 2 businesses: The Gym and Repco, on Second Avenue",
+   "x": 31,
+   "y": 3,
+   "name": "ASB Bank and 9 more",
+   "what": "a building with 10 businesses: ASB Bank, Brooklyn Patio Eatery, Cafe on The Strand and 7 more, on Dive Crescent",
    "enter": true
   },
   {
    "x": 20,
+   "y": 23,
+   "name": "Beyond Fitness and 1 more",
+   "what": "a building with 2 businesses: Beyond Fitness and Novelty Indian, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
    "y": 21,
-   "name": "Unichem",
-   "what": "Unichem, a pharmacy, on Third Avenue",
+   "name": "Chemist Warehouse and 5 more",
+   "what": "a building with 6 businesses: Chemist Warehouse, Unichem, PB Tech and 3 more, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 20,
+   "name": "CitySide Hotel and 4 more",
+   "what": "a building with 5 businesses: CitySide Hotel, Tauranga on the Waterfront, Sushi Queen and 2 more, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 31,
+   "name": "Harbour View Motel",
+   "what": "Harbour View Motel, a motel, on Sixth Avenue",
+   "enter": true
+  },
+  {
+   "x": 28,
+   "y": 20,
+   "name": "Hotel on Devonport",
+   "what": "Hotel on Devonport, a hotel, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 16,
+   "y": 12,
+   "name": "KiwiPost",
+   "what": "KiwiPost, a post shop, on Elizabeth Street",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 21,
+   "name": "Life Pharmacy",
+   "what": "Life Pharmacy, a pharmacy, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 29,
+   "y": 22,
+   "name": "Loft 109 Backpackers Hostel",
+   "what": "Loft 109 Backpackers Hostel, a hotel, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "name": "Strand Motel and 3 more",
+   "what": "a building with 4 businesses: Strand Motel, Bobby's Fresh Fish Market, Oscar & Otto and 1 more, on Dive Crescent",
    "enter": true
   },
   {
@@ -1169,10 +1187,10 @@
    "enter": true
   },
   {
-   "x": 25,
-   "y": 17,
-   "name": "Abrakebabra and 5 more",
-   "what": "a building with 6 businesses: Abrakebabra, Picnicka Bar & Grill, Subway and 3 more, on Elizabeth Street",
+   "x": 28,
+   "y": 23,
+   "name": "Abrakebabra",
+   "what": "Abrakebabra, a takeaway shop, on Second Avenue",
    "enter": true
   },
   {
@@ -1183,10 +1201,10 @@
    "enter": true
   },
   {
-   "x": 24,
-   "y": 17,
-   "name": "But First Dessert and 2 more",
-   "what": "a building with 3 businesses: But First Dessert, Dam Da and Eastern Ocean Restaurant, on First Avenue",
+   "x": 26,
+   "y": 24,
+   "name": "But First Dessert",
+   "what": "But First Dessert, a restaurant, on Devonport Road",
    "enter": true
   },
   {
@@ -1197,204 +1215,212 @@
    "enter": true
   },
   {
-   "x": 20,
-   "y": 7,
-   "name": "Cafe Alfresco",
-   "what": "Cafe Alfresco, a café, on Wharf Street",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 18,
-   "name": "Chicken Fryday",
-   "what": "Chicken Fryday, a restaurant, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 16,
-   "name": "Elizabeth Street Café and Eatery and 1 more",
-   "what": "a building with 2 businesses: Elizabeth Street Café and Eatery and Brain-Watkins House, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 14,
-   "name": "Gengy's Restaurant",
-   "what": "Gengy's Restaurant, a restaurant, on Durham Street",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 13,
-   "name": "Good Vibes Cafe and Lunch Bar",
-   "what": "Good Vibes Cafe and Lunch Bar, a bakery, on Durham Street",
-   "enter": true
-  },
-  {
    "x": 26,
-   "y": 20,
-   "name": "Me & You",
-   "what": "Me & You, a café, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 23,
-   "name": "Novelty Indian",
-   "what": "Novelty Indian, a restaurant, on Fourth Avenue",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 24,
-   "name": "Pizza Hut",
-   "what": "Pizza Hut, a restaurant, on Fourth Avenue",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 19,
-   "name": "Ramen Chidori - Japanese Noodle Restaurant",
-   "what": "Ramen Chidori - Japanese Noodle Restaurant, a restaurant, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 9,
-   "name": "Rosscos Cafe and Bar and 2 more",
-   "what": "a building with 3 businesses: Rosscos Cafe and Bar, Bay City Mitsubishi and Ebbett Tauranga - Hyundai, Isuzu & Holden, on Cameron Road",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 21,
-   "name": "The Cottage and 2 more",
-   "what": "a building with 3 businesses: The Cottage, PB Tech and Tauranga Commercial Laundry, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 18,
-   "name": "Animates",
-   "what": "Animates, a pet shop, on Second Avenue",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 33,
-   "name": "Elliots Funeral Services",
-   "what": "Elliots Funeral Services, a funeral directors shop, on Ninth Avenue",
-   "enter": true
-  },
-  {
-   "x": 21,
-   "y": 21,
-   "name": "Honda",
-   "what": "Honda, a car yard, on Third Avenue",
+   "y": 25,
+   "name": "Chicken Fryday",
+   "what": "Chicken Fryday, a restaurant, on Devonport Road",
    "enter": true
   },
   {
    "x": 17,
    "y": 18,
-   "name": "Kitchen Studio",
-   "what": "Kitchen Studio, a kitchen shop, on Second Avenue West",
+   "name": "Elizabeth Street Café and Eatery and 1 more",
+   "what": "a building with 2 businesses: Elizabeth Street Café and Eatery and Bathurst Panel & Paint, on Second Avenue West",
+   "enter": true
+  },
+  {
+   "x": 27,
+   "y": 24,
+   "name": "Golden Rice Thai Cuisine",
+   "what": "Golden Rice Thai Cuisine, a restaurant, on Second Avenue",
    "enter": true
   },
   {
    "x": 22,
+   "y": 24,
+   "name": "Martys Bar",
+   "what": "Martys Bar, a bar, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 15,
    "y": 22,
-   "name": "Noel Leeming",
-   "what": "Noel Leeming, an electronics shop, on Third Avenue",
+   "name": "Pizza Hut",
+   "what": "Pizza Hut, a restaurant, on Fourth Avenue",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 26,
+   "name": "Ramen Chidori - Japanese Noodle Restaurant",
+   "what": "Ramen Chidori - Japanese Noodle Restaurant, a restaurant, on Devonport Road",
    "enter": true
   },
   {
    "x": 14,
-   "y": 35,
-   "name": "PAK'nSAVE Fuel",
-   "what": "PAK'nSAVE Fuel, a petrol station, on Ninth Avenue",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 20,
-   "name": "Pristine Drycleaners & Laundry",
-   "what": "Pristine Drycleaners & Laundry, a dry cleaner, on Third Avenue",
-   "enter": true
-  },
-  {
-   "x": 16,
    "y": 18,
-   "name": "Bathurst Panel & Paint",
-   "what": "Bathurst Panel & Paint, a car repair workshop, on Second Avenue West",
+   "name": "Animates",
+   "what": "Animates, a pet shop, on Glasgow Street",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 33,
+   "name": "Elliots Funeral Services and 1 more",
+   "what": "a building with 2 businesses: Elliots Funeral Services and PAK'nSAVE Fuel, on Ninth Avenue",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 28,
+   "name": "Honda",
+   "what": "Honda, a car yard, on Devonport Road",
+   "enter": true
+  },
+  {
+   "x": 13,
+   "y": 19,
+   "name": "Kitchen Studio",
+   "what": "Kitchen Studio, a kitchen shop, on Third Avenue",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 24,
+   "name": "Pristine Drycleaners & Laundry",
+   "what": "Pristine Drycleaners & Laundry, a dry cleaner, on Fifth Avenue",
    "enter": true
   }
  ],
  "doors": [
   {
    "x": 26,
-   "y": 11,
+   "y": 12,
    "to": "dairy",
    "name": "the dairy, Willow Street"
   },
   {
    "x": 27,
-   "y": 16,
+   "y": 15,
    "to": "cafe",
    "name": "the café, The Strand"
   },
   {
-   "x": 21,
+   "x": 22,
    "y": 17,
    "to": "gym",
    "name": "the Champion Arena, Cameron Road"
   },
   {
    "x": 24,
-   "y": 20,
+   "y": 17,
    "to": "clinic",
    "name": "the Joyomon Clinic, Devonport Road"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 6,
+   "y": 31,
+   "text": "The end of Jordan Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 35,
+   "text": "The end of Edgecumbe Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 24,
+   "text": "The end of Fifth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "text": "The end of Takitimu Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "text": "The end of Williams Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 34,
+   "text": "The end of Seventh Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 32,
+   "text": "The end of Sixth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 19,
+   "text": "The end of First Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "text": "The end of Second Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrrrrYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\",\"rrhhrrr=rhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr,\"\"rrrrrrrrrYhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhr\"\",rrrrrrr=~~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhhr\",\"rrrYrYr=~~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrrrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrrrhhrhrYrrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhhrhhrhrhrhYrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrrhrrrrrrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrrhrhrrhrYrDrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhhrhrrrrhYrhrhrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrhrrrhhrrrrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhhrrrhrYrhrrrhrYr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrrrrrhrYrYrhr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhhrrrrhhrrrrrrrrDr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrrrrrrrrDh3hhrrr=~~~~~~~~~~~h",
-  "hhhhhhhhhhhhrrhrhhhrrrrrr1rh2hhhhhhhhhhhhh",
-  "hhhhhhhhhhhrrhrrrrrrrhhhrrrrhhhhhhhhhhhhhh",
-  "hhhhhhhhhhrrrrrrhhhrrrrrDrhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhrrrhhhrrrrrhhhrrrrrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrrrrrhhhhrrrrhhhrhrhhhhhhhhhhhhhh",
-  "hhhhhhhhrrhhhrrrrrrrhrrrrrhhhhhhhhhhhhhhhh",
-  "hhhhhhhrr,hrrrhrhrrrrhhhrhhhhhhhhhhhhhhhhh",
-  "hhhhhhhr,\"hhrrrrhrrhrrrrrhhhhhhhhhhhhhhhhh",
-  "hhhhhhrrrhrrrhrrrrrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hhhhhhr\"rrrrrrhrrrhhrrrrhhhhhhhhhhhhhhhhhh",
-  "hhhhhrrrrhrrrrrrrrrrhhrhhhhhhhhhhhhhhhhhhh",
-  "hhhhhr\"hrrrhrrhrrrhrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhhhrrrrrrrrhrrrhrrrhrrhhhhhhhhhhhhhhhhhhh",
-  "hhhhr,rhrrhrrrrrrrhrrrhhhhhhhhhhhhhhhhhhhh",
-  "hhhrr\"hhrrrrhrrrhrrrrrrhhhhhhhhhhhhhhhhhhh",
-  "hhrr\"\",hrhrrrrhrrrhrrrhhhhhhhhhhhhhhhhhhhh",
-  "hrrr\",\"rrhrhrrrrhrrrhrhhhhhhhhhhhhhhhhhhhh",
-  "hrr\",\"rrrrrrrYhrrrrhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\"\",rrrrrrrrrphhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\",\"rrpYrrr=rpYhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr,\"\"rrrrrrrrrphhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhpr\"\",rrrrrrr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhhpr\",\"rrrYrYr=~~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprrrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprrrkhrhrYrrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprprrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhhprphrhrhrpYrYr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprrhrrrrrrrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprrprhrrprprkrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhhprhrrrrpYrYrDrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhprrrprrrpprrrrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhhprrrhrYrhrrrprpr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhprrrrrrrrkrYrYrDr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhhprrrrp3rrrrrrrrkr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhprrrrrrrrrkDhDkrrr=~~~~~~~~~~~h",
+  "hhhhhhhhhhhprrhrkhprrrrrrYrpp2hhhhhhhhhhhh",
+  "hhhhhhhhhhprrhrrrrrrrphprrrrphhhhhhhhhhhhh",
+  "hhhhhhhhhprrrrrrphkrrrrr1rkhhhhhhhhhhhhhhh",
+  "hhhhhhhhprrrphkrrrrrphprrrrrphhhhhhhhhhhhh",
+  "hhhhhhhprrrrrrkhhkrrrrphkrprphhhhhhhhhhhhh",
+  "hhhhhhhprrkhkrrrrrrrhrrrrrpphhhhhhhhhhhhhh",
+  "hhhhhhprr,hrrrhrkrrrrphkrphhhhhhhhhhhhhhhh",
+  "hhhhhhpr,\"phrrrrhrrhrrrrrkhhhhhhhhhhhhhhhh",
+  "hhhhhprrrhrrrhrrrrrrrphrkhhhhhhhhhhhhhhhhh",
+  "hhhhhpr\"rrrrrrhrrrkhrrrrkhhhhhhhhhhhhhhhhh",
+  "hhhhprrrrhrrrrrrrrrrphrkhhhhhhhhhhhhhhhhhh",
+  "hhhhpr\"hrrrhrrhrrrhrrrrkhhhhhhhhhhhhhhhhhh",
+  "hhhprrrrrrrrhrrrhrrrhrrphhhhhhhhhhhhhhhhhh",
+  "hhhpr,rkrrhrrrrrrrhrrrkhhhhhhhhhhhhhhhhhhh",
+  "hhprr\"hprrrrhrrrhrrrrrrphhhhhhhhhhhhhhhhhh",
+  "hprr\"\",hrkrrrrhrrrhrrrphhhhhhhhhhhhhhhhhhh",
+  "hrrr\",\"rrhrhrrrrhrrrprphhhhhhhhhhhhhhhhhhh",
+  "hrr\",\"rrrrrrrkYrrrrphhhhhhhhhhhhhhhhhhhhhh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
@@ -1405,10 +1431,10 @@
    "what": "a view across Tauranga Harbour to Mauao, the mountain at the harbour entrance, on The Strand"
   },
   {
-   "x": 30,
-   "y": 1,
+   "x": 24,
+   "y": 2,
    "name": "Monmouth Redoubt",
-   "what": "Monmouth Redoubt, a historic hilltop site, on Dive Crescent"
+   "what": "Monmouth Redoubt, a historic hilltop site, on Willow Street"
   },
   {
    "x": 24,
@@ -1429,22 +1455,22 @@
    "what": "a giant street mural by Owen Dippie, on Cameron Road"
   },
   {
-   "x": 13,
+   "x": 14,
    "y": 35,
    "name": "PAK'nSAVE",
    "what": "PAK'nSAVE, a supermarket, on Cameron Road"
   },
   {
    "x": 25,
-   "y": 15,
+   "y": 18,
    "name": "Farmers",
    "what": "Farmers, a department store, on Elizabeth Street"
   },
   {
-   "x": 27,
-   "y": 14,
+   "x": 25,
+   "y": 15,
    "name": "Tauranga City Council",
-   "what": "Tauranga City Council, a council building, on The Strand"
+   "what": "Tauranga City Council, a council building, on Devonport Road"
   },
   {
    "x": 22,
@@ -1472,7 +1498,7 @@
   },
   {
    "x": 24,
-   "y": 11,
+   "y": 12,
    "name": "Rialto Cinemas",
    "what": "Rialto Cinemas, a cinema, on Grey Street"
   },
@@ -1483,8 +1509,8 @@
    "what": "Tauranga Art Gallery, a gallery, on Willow Street"
   },
   {
-   "x": 30,
-   "y": 3,
+   "x": 31,
+   "y": 2,
    "name": "Te Awanui",
    "what": "Te Awanui, an attraction, on Dive Crescent"
   },
@@ -1510,5 +1536,69 @@
    "walk": true
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 6,
+   "y": 31,
+   "text": "The end of Jordan Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 35,
+   "text": "The end of Edgecumbe Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 24,
+   "text": "The end of Fifth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "text": "The end of Takitimu Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "text": "The end of Williams Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 34,
+   "text": "The end of Seventh Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 32,
+   "text": "The end of Sixth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 19,
+   "text": "The end of First Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 22,
+   "text": "The end of Second Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }

@@ -10,43 +10,43 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhrhhhhhhhhhhhhhhhrhrrhhhrrhhhhhhhh",
-  "hhhhhhhhrrYhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
-  "hhhhhhhhhrhhhhhhhhhhhhhrhhrhhhrrrhrrhhhhh",
-  "hhhhhhhhhrrhhhhhhhhhhhhrhhrrhhrrhhrrhhhhh",
-  "hhhhhhhhhYrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
-  "hhhhhhhhhhhrhhhhhhhhhhhrrhhhrrhhhrrhhhhhh",
-  "hhhhhhhhhhYrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
-  "hhhhhhhhhhhYrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
-  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhYrhhhhhhhhhh",
-  "hhhhhhhhhhhhhrrYhhrrrrrhhrrrhhrrhhhhhhhhh",
-  "hhhhhhhhhhhhhhrrrYrhhrrhhrrhhhhrhhhhhhhhh",
-  "hrrrrrrrrrrhhhhhrrrhhrhhrrhhhhhrhhhhhhhhh",
-  "hrhhhhhhhhrhrrhhhrrrrrhhrhhhhrrrhhhhhhhhh",
-  "hrrhhhhhhhrrrrrhhh2rrrYYrYhrrrhYhhhhhhhhh",
-  "hhrrhhhhhhhrrrrrrrrrrrrrrYrrrrhhhhhhhhhhh",
-  "hhhrrrrrhhhrhhhhhhhrrr1rrrrhhrhhhhhhhhhhh",
-  "hhhrrhhrrrrrhhrhhhrrhrrrrYYhhrrhhhhhhhhhh",
-  "hhhrhhhhhhhrhhrhhhrrhrDrrYYhrrrhhhhhhhhhh",
-  "hhrrhhhhhhhrhhrhhhrrhrrDrYrrrhrrhhhhhhhhh",
-  "hrrhhhhhrrrrrrrrrhrrhrrYrrrYhhYrhhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhhrrhrrrrrYYhrrrrhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhrrrYrrYYrrrrrhhrhhhhhhhh",
-  "hrrrrrrrrrhhhhrrrrhrhYrDYrrrYYhhrrhhhhhhh",
-  "hrrhhhhhrrrrhhrhhhhrYYrrrrrrYYrrrhhhhhhhh",
-  "hrhhhrrrrhhrrrrhhhhrh3rrhYYrrrrhhhhhhhhhh",
-  "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
-  "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
-  "hrhhhhhhrrhhrrhhYrhrrhrhhrhhrhhhhhhhhhhhh",
-  "hrhhrrrhhrhhhhhhhrhhrrrhrrhhrhhhhhhhhhhhh",
-  "hrrrrhrhhrhhhhhhhrhrrhhhrrrhrrhhhhhhhhhhh",
-  "hhrhhhrhhrhhhhhhhrrrhhhhhhhhhrhhhhrrh\"hhh",
-  "hhrrhrrrrrrrrrrrrrrhhhhhhhhhhrhhhrr\"\",\"hh",
-  "hhhrrrhhhhhrhhhhhhhhhhhhhhhhhrhhrr\"\",\"\",h",
-  "hhrrrhhhhhhrhhhhhhhhhhhhhhhhhrhrr\"\",\"\",\"h",
-  "hhrrhhhhhhhrrrrrrrhhhhhhhhhhhrrr\"\",\"\",\"\"h",
-  "hhrrhhhhhrrrhhhhhhhhhhhhhhhhhr,\"\",\"\",\"\",h",
-  "hhhhhhhhrrhhhhhhhhhhhhhhhhhhhr\"\",\"\",\"\",\"h",
+  "hhhhhhhprphhhhhhhhhhhhhprhrrphprrphhhhhhh",
+  "hhhhhhhprrpYhhhhhhhhhYprrhrphhprrrrphhhhh",
+  "hhhhhhhhprphhhhhhhhhhhprphrphprrrprrphhhh",
+  "hhhhhhhhprrphhhhhhhhhhprphrrphrrphrrphhhh",
+  "hhhhhhhhYprrphhhhhhhhhprrpprrrrkhrrphhhhh",
+  "hhhhhhhhhhprphhhhhhhhhprrphprrkhprrphhhhh",
+  "hhhhhhhhhhprrphhhhhhhhprphprrrphhprrpppph",
+  "hhhhhhhhhhYprpYhhhhpphrrpprrrrrphhprrrrrh",
+  "hhhhhhhhhhYprrpYhhprrkrrrrrrpprphhhppppph",
+  "hhhhhhhhhhhhprrppYrrrrrkkrrrpYrrphhhhhhhh",
+  "hpppppppppphhprrrkrpprrphrrphhprphhhhhhhh",
+  "hrrrrrrrrrrpphpprrrphrpYrrphhphrphhhhhhhh",
+  "hrpppppppprhrrphkrrrrrpYrpYpkrrrphhhhhhhh",
+  "hrrphhhhhprrrrrph2prrrpkrpprrrpphhhhhhhhh",
+  "hprrpppphhkrrrrrrrrrrrrrrYrrrrpYhhhhhhhhh",
+  "hhprrrrrpphrpphppphrrr1rrrrpprkhhhhhhhhhh",
+  "hhkrrpprrrrrkhrphprrkrrrrppYprrkhhhhhhhhh",
+  "hhprphhpppprphrphkrrYrDrrpYprrrkhhhhhhhhh",
+  "hprrphhhhhprpkrpphrrYrrprYrrrprrphhhhhhhh",
+  "hrrphhhprrrrrrrrrhrrYrrDrrrppYkrkhhhhhhhh",
+  "hpphhhhprppkprkppprrYrrrrrpYprrrrphhhhhhh",
+  "hhhpppphrkhhprphprrrYrrkprrrrrpkrkhhhhhhh",
+  "hrrrrrrrrrkphprrrrprpprpDrrrppYkrrkhhhhhh",
+  "hrrpphhprrrrphrpppYrpYrrrrrrkYrrrkhhhhhhh",
+  "hrkhprrrrkprrrrphhprp3rrpYprrrrpphhhhhhhh",
+  "hrphhppprphpprphhhprpYrpYrrrrkpYhhhhhhhhh",
+  "hrphhhhprphhprphYphrphrpYrpprphhhhhhhhhhh",
+  "hrphppphrrphrrphprhrrkrpprpYrphhhhhhhhhhh",
+  "hrpprrrpprphpphhprphrrrhrrkhrphhhhhhhhhhh",
+  "hrrrrprphrphhhhhprhrrkphrrrhrrphhhpphhhhh",
+  "hprpphrpprpkpppphrrrphhhppphprphhprrh\"hhh",
+  "hhrrhrrrrrrrrrrrrrrkhhhhhhhhprphprr\"\",\"hh",
+  "hhprrrkppkprppppppkhhhhhhhhhprpprr\"\",\"\",h",
+  "hhrrrphhhhprphhhhhhhhhhhhhhhprhrr\"\",\"\",\"h",
+  "hhrrphhhhphrrrrrrrphhhhhhhhhkrrr\"\",\"\",\"\"h",
+  "hhrrphhhprrrpppppphhhhhhhhhhpr,\"\",\"\",\"\",h",
+  "hhhhhhhprrphhhhhhhhhhhhhhhhhpr\"\",\"\",\"\",\"h",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -86,46 +86,83 @@
   "Fantail Place",
   "Kakapo Place"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a state highway",
+  "a state highway",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   ".........................................",
-  "........1...............9.jj...00........",
-  "........11.............99.j....0888......",
-  ".........1.............9..j...008.88.....",
-  ".........11............9..jj..08..88.....",
-  "..........11...........99..jj00..88......",
-  "...........1...........99...j0...88......",
-  "...........11..........9...000....88.....",
-  "............1.........99..00555....88888.",
-  "............11.....ii.9uuu05..5..........",
-  ".............11...iiii9..005..55.........",
-  "..............111.i..99..05....5.........",
-  ".6666666666.....11i..9..00.....5.........",
-  ".3........6.66...11199..0....555.........",
-  ".33.......66666....111..0..555...........",
-  "..33.......6dd66666641100.55bb...........",
-  "...3dddd...s.......444.0555..b...........",
-  "...3d..ddddd..w...64.4505....bb..........",
-  "...3.......s..w...44.m.00...eeb..........",
-  "..33.......s..w...4a.mm.0.eee.bb.........",
-  ".33.....fffffffff.4a.mm.00e....b.........",
-  "........f....x....4a.meee0...ccbb........",
-  "........f....x...44a.me..00ccc..b........",
-  ".344444444....4444.a..n..c0c....bb.......",
-  ".34.....h444..4....a..nccc00..ooo........",
-  ".3...vvvh..4444....a..cc...00oo..........",
-  ".3......h....t.....a..n..lll0............",
-  ".3......h....t.....a..n..l..2............",
-  ".3......hh..tt...r.aa.n..l..2............",
-  ".3..ppp..h.......r..77n.yl..2............",
-  ".33pp.p..h.......r.77...yll.22...........",
-  "..3...p..h.......r77.........2....gg.....",
-  "..33.77777777777777..........2...gg......",
-  "...377.....k.................2..gg.......",
-  "..337......k.................2.gg........",
-  "..37.......kkkkkkk...........2gg.........",
-  "..77.....qqq.................2...........",
-  "........qq...................2...........",
+  ".......111.............99.jjj.0000.......",
+  ".......1111...........999.jj..008888.....",
+  "........111...........999.jj.00088888....",
+  "........1111..........999.jjj.088.888....",
+  ".........1111.........9999jjj000.888.....",
+  "..........111.........9999.0j00.8888.....",
+  "..........1111........999.00000..8888888.",
+  "...........111.....ii.9990005555..888888.",
+  "...........1111...iii99uuu055555...88888.",
+  "............11111.iiii9900055.555........",
+  ".6666666666..11111ii9999.055..555........",
+  ".666666666666.1111i1.99.000..5.55........",
+  ".3366666666.666.1111999.00.555555........",
+  ".333.....6666666..11111000555555.........",
+  ".3333ddd..66dd66666641100.55bbb..........",
+  "..33dddddd.sdd.666.444.05555bbb..........",
+  "..33ddddddddd.ww.6644450555.bbbb.........",
+  "..333..ddddss.ww.444.m.000.eeebb.........",
+  ".3333.....fsffwff.4a.mm00.eeebbbb........",
+  ".333...ffffffffff.4a.mm.00eee.bbb........",
+  ".33....ffffffxfff44a.meee00.cccbbb.......",
+  "...4444.f4..xx4.444a.mee000ccccbbb.......",
+  ".34444444444.444444aamnc.c0ccc.bbbb......",
+  ".3444..4h4444.4444.aa.nccc000.ooob.......",
+  ".33.vvvvh4444444..aaa.ccc.000oooo........",
+  ".33..vvhhh.44t4...aaa.nc.lll00o..........",
+  ".33....hhh..ttt..r.aa.nn.ll222...........",
+  ".33.ppp.hhh.ttt.rr.aa7nnlll.22...........",
+  ".33ppppphhh.tt..rrr.77n.yll.22...........",
+  ".33ppppp.hh.....rr.777n.yll.222...gg.....",
+  ".333p.p77h777777.r777...yll.222..ggg.....",
+  "..33.777777777777777........222.ggg......",
+  "..337777777k7777777.........222ggg.......",
+  "..3377....kkk...............22.gg........",
+  "..377....q.kkkkkkkk.........22gg.........",
+  "..777...qqqqkkkkkk..........22...........",
+  ".......qqqq.................22...........",
   "........................................."
  ],
  "corners": [
@@ -492,35 +529,35 @@
  ],
  "places": [
   {
-   "x": 24,
-   "y": 22,
+   "x": 25,
+   "y": 25,
    "name": "the giant gumboot",
    "what": "the giant corrugated-iron gumboot. Taihape is the Gumboot Capital of the World, on Hautapu Street"
   },
   {
-   "x": 21,
-   "y": 23,
+   "x": 20,
+   "y": 21,
    "name": "The Majestic",
-   "what": "The Majestic, a theatre, on Robin Street",
+   "what": "The Majestic, a theatre, on Outback Road",
    "enter": true
   },
   {
    "x": 25,
-   "y": 18,
+   "y": 19,
    "name": "New World",
-   "what": "New World, a supermarket, on Hautapu Street",
+   "what": "New World, a supermarket, on Tui Street",
    "enter": true
   },
   {
-   "x": 26,
-   "y": 17,
+   "x": 25,
+   "y": 15,
    "name": "Museum",
    "what": "Museum, a museum, on Huia Street",
    "enter": true
   },
   {
    "x": 16,
-   "y": 28,
+   "y": 27,
    "name": "Taihape Health Centre",
    "what": "Taihape Health Centre, a hospital, on Hospital Road",
    "enter": true
@@ -533,40 +570,40 @@
    "enter": true
   },
   {
-   "x": 28,
-   "y": 23,
+   "x": 29,
+   "y": 24,
    "name": "Visitor Information Centre",
-   "what": "Visitor Information Centre, a visitor centre, on Kuku Street",
+   "what": "Visitor Information Centre, a visitor centre, on Weka Street",
    "enter": true
   },
   {
    "x": 20,
-   "y": 22,
+   "y": 19,
    "name": "Taihape Police Station",
    "what": "Taihape Police Station, a police station, on Outback Road",
    "enter": true
   },
   {
-   "x": 20,
+   "x": 18,
    "y": 24,
    "name": "Taihape",
    "what": "Taihape, a railway station, on Eagle Road",
    "enter": true
   },
   {
-   "x": 13,
+   "x": 14,
    "y": 8,
    "name": "Tamatea Pokai Whenua",
    "what": "Tamatea Pokai Whenua, a historic place, on Mataroa Road"
   },
   {
-   "x": 22,
+   "x": 21,
    "y": 2,
    "name": "Mount Stewart",
    "what": "Mount Stewart, a hill, on Linnet Street"
   },
   {
-   "x": 30,
+   "x": 29,
    "y": 20,
    "name": "Taihape Fire Station",
    "what": "Taihape Fire Station, a fire station, on Kuku Street",
@@ -574,182 +611,161 @@
   },
   {
    "x": 31,
-   "y": 14,
+   "y": 15,
    "name": "Taihape Area School",
    "what": "Taihape Area School, a school, on Huia Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 22,
-   "name": "Community Probation",
-   "what": "Community Probation, a courthouse, on Tui Street",
+   "x": 21,
+   "y": 24,
+   "name": "Community Probation and 2 more",
+   "what": "a building with 3 businesses: Community Probation, Motel and Taihape Fitness Club, on Outback Road",
    "enter": true
   },
   {
    "x": 29,
-   "y": 9,
+   "y": 10,
    "name": "Saint Marys Church",
    "what": "Saint Marys Church, a church, on Huia Street",
    "enter": true
   },
   {
-   "x": 29,
+   "x": 30,
    "y": 23,
-   "name": "Taihape Christian Fellowship",
-   "what": "Taihape Christian Fellowship, a church, on Kuku Street",
+   "name": "Taihape Christian Fellowship and 1 more",
+   "what": "a building with 2 businesses: Taihape Christian Fellowship and McDonald's, on Weka Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 20,
-   "name": "Taihape Islamic Centre and 2 more",
-   "what": "a building with 3 businesses: Taihape Islamic Centre, Crystal Bar and Bakery and Blush Florist, on Tui Street",
+   "x": 26,
+   "y": 18,
+   "name": "Taihape Islamic Centre and 3 more",
+   "what": "a building with 4 businesses: Taihape Islamic Centre, Bank of New Zealand, Countryman Restaurant and 1 more, on Tui Street",
    "enter": true
   },
   {
-   "x": 9,
+   "x": 8,
    "y": 5,
    "name": "Aspen Court Motel",
    "what": "Aspen Court Motel, a motel, on Mataroa Road",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 19,
-   "name": "Bank of New Zealand",
-   "what": "Bank of New Zealand, a bank, on Hautapu Street",
-   "enter": true
-  },
-  {
    "x": 23,
-   "y": 14,
-   "name": "Gretna Hotel",
-   "what": "Gretna Hotel, a hotel, on Hautapu Street",
+   "y": 13,
+   "name": "Gretna Hotel and 1 more",
+   "what": "a building with 2 businesses: Gretna Hotel and High Country Clothing, on Hautapu Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 23,
-   "name": "Motel and 1 more",
-   "what": "a building with 2 businesses: Motel and Straits Kitchen, on Kuku Street",
-   "enter": true
-  },
-  {
-   "x": 10,
+   "x": 11,
    "y": 2,
    "name": "Sarafi Motel",
    "what": "Sarafi Motel, a motel, on Mataroa Road",
    "enter": true
   },
   {
-   "x": 21,
-   "y": 24,
-   "name": "Taihape Fitness Club",
-   "what": "Taihape Fitness Club, a gym, on Robin Street",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 21,
-   "name": "Westpac and 2 more",
-   "what": "a building with 3 businesses: Westpac, New Win Wah Restaurant and Soul Cafe, on Hautapu Street",
-   "enter": true
-  },
-  {
-   "x": 25,
+   "x": 27,
    "y": 17,
-   "name": "Brown Sugar Café",
-   "what": "Brown Sugar Café, a café, on Huia Street",
+   "name": "Westpac",
+   "what": "Westpac, a bank, on Tui Street",
    "enter": true
   },
   {
-   "x": 26,
+   "x": 20,
    "y": 18,
-   "name": "Countryman Restaurant",
-   "what": "Countryman Restaurant, a restaurant, on Tui Street",
+   "name": "Brown Sugar Café",
+   "what": "Brown Sugar Café, a café, on Kiwi Road",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 14,
+   "x": 20,
+   "y": 20,
+   "name": "Crystal Bar and Bakery",
+   "what": "Crystal Bar and Bakery, a bakery, on Outback Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 12,
    "name": "Four Square",
-   "what": "Four Square, a dairy, on Mataroa Road",
+   "what": "Four Square, a dairy, on Linnet Street",
    "enter": true
   },
   {
    "x": 10,
-   "y": 7,
+   "y": 8,
    "name": "Gumboot Manor",
    "what": "Gumboot Manor, a restaurant, on Mataroa Road",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 15,
+   "x": 26,
+   "y": 13,
    "name": "Le Cafe Telephonique and 1 more",
    "what": "a building with 2 businesses: Le Cafe Telephonique and Liquorland, on Huia Street",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 24,
-   "name": "McDonald's",
-   "what": "McDonald's, a takeaway shop, on Hautapu Street",
+   "x": 24,
+   "y": 26,
+   "name": "New Win Wah Restaurant and 1 more",
+   "what": "a building with 2 businesses: New Win Wah Restaurant and Gull, on Kuku Street",
+   "enter": true
+  },
+  {
+   "x": 20,
+   "y": 22,
+   "name": "Soul Cafe",
+   "what": "Soul Cafe, a café, on Eagle Road",
+   "enter": true
+  },
+  {
+   "x": 24,
+   "y": 27,
+   "name": "Straits Kitchen",
+   "what": "Straits Kitchen, a restaurant, on Achilles Drive",
    "enter": true
   },
   {
    "x": 27,
-   "y": 20,
-   "name": "Oki Sushi",
-   "what": "Oki Sushi, a restaurant, on Tui Street",
-   "enter": true
-  },
-  {
-   "x": 25,
-   "y": 25,
+   "y": 28,
    "name": "Subway",
-   "what": "Subway, a takeaway shop, on Achilles Drive",
+   "what": "Subway, a takeaway shop, on State Highway 1",
    "enter": true
   },
   {
    "x": 15,
-   "y": 10,
+   "y": 9,
    "name": "Taihape Kindergarten",
    "what": "Taihape Kindergarten, a kindergarten, on Mataroa Road",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 24,
+   "x": 31,
+   "y": 26,
    "name": "BP",
    "what": "BP, a petrol station, on Weka Street",
    "enter": true
   },
   {
-   "x": 26,
-   "y": 25,
-   "name": "Gull",
-   "what": "Gull, a petrol station, on Achilles Drive",
-   "enter": true
-  },
-  {
-   "x": 25,
-   "y": 14,
-   "name": "High Country Clothing",
-   "what": "High Country Clothing, a clothing shop, on Hautapu Street",
+   "x": 21,
+   "y": 26,
+   "name": "Blush Florist",
+   "what": "Blush Florist, a florist, on Robin Street",
    "enter": true
   },
   {
    "x": 17,
-   "y": 11,
+   "y": 10,
    "name": "Mobil",
    "what": "Mobil, a petrol station, on Mataroa Road",
    "enter": true
   },
   {
-   "x": 11,
-   "y": 8,
+   "x": 10,
+   "y": 9,
    "name": "The Bottle-O",
    "what": "The Bottle-O, a bottle store, on Mataroa Road",
    "enter": true
@@ -764,88 +780,208 @@
   },
   {
    "x": 23,
-   "y": 19,
+   "y": 20,
    "to": "cafe",
    "name": "the café, Hautapu Street"
   },
   {
-   "x": 23,
+   "x": 24,
    "y": 23,
    "to": "dairy",
    "name": "the dairy, Kuku Street"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 20,
+   "text": "The end of Ruru Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 5,
+   "y": 25,
+   "text": "The end of Missel Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "text": "The end of Mataroa Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 37,
+   "text": "The end of Gibbs Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 28,
+   "text": "The end of Korimako Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 22,
+   "text": "The end of Fantail Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 14,
+   "y": 17,
+   "text": "The end of Whio Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "text": "The end of Titi Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 28,
+   "text": "The end of Hospital Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 35,
+   "text": "The end of Wren Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 1,
+   "text": "The end of Linnet Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 26,
+   "y": 30,
+   "text": "The end of Achilles Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 1,
+   "text": "The end of Moa Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 37,
+   "text": "The end of State Highway 1, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 33,
+   "y": 23,
+   "text": "The end of Kokako Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 31,
+   "text": "The end of Manu Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 8,
+   "text": "The end of Papakai Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhrhhhhhhhhhhhhhhhrhrrhhhrrhhhhhhhh",
-  "hhhhhhhhrrhhhhhhhhhhhhYrrhrhhhhrrrrhhhhhh",
-  "hhhhhhhhhrhhhhhhhhhhhhhrhhrhhhrrrhrrhhhhh",
-  "hhhhhhhhhrrhhhhhhhhhhhhrhhrrhhrrhhrrhhhhh",
-  "hhhhhhhhhhrrhhhhhhhhhhhrrhhrrrrhhrrhhhhhh",
-  "hhhhhhhhhhhrhhhhhhhhhhhrrhhhrrhhhrrhhhhhh",
-  "hhhhhhhhhhhrrhhhhhhhhhhrhhhrrrhhhhrrhhhhh",
-  "hhhhhhhhhhhhrYhhhhhhhhrrhhrrrrrhhhhrrrrrh",
-  "hhhhhhhhhhhhrrhhhhhrrhrrrrrrhhrhhhhhhhhhh",
-  "hhhhhhhhhhhhhrrhhhrrrrrhhrrrhhrrhhhhhhhhh",
-  "hhhhhhhhhhhhhhrrrhrhhrrhhrrhhhhrhhhhhhhhh",
-  "hrrrrrrrrrrhhhhhrrrhhrhhrrhhhhhrhhhhhhhhh",
-  "hrhhhhhhhhrhrrhhhrrrrrhhrhhhhrrrhhhhhhhhh",
-  "hrrhhhhhhhrrrrrhhh2rrrhhrhhrrrhhhhhhhhhhh",
-  "hhrrhhhhhhhrrrrrrrrrrrrrrhrrrrhhhhhhhhhhh",
-  "hhhrrrrrhhhrhhhhhhhrrr1rrrrhhrhhhhhhhhhhh",
-  "hhhrrhhrrrrrhhrhhhrrhrrrrhYhhrrhhhhhhhhhh",
-  "hhhrhhhhhhhrhhrhhhrrhrDrrYhhrrrhhhhhhhhhh",
-  "hhrrhhhhhhhrhhrhhhrrhrrDrhrrrhrrhhhhhhhhh",
-  "hrrhhhhhrrrrrrrrrhrrhrrhrrrhhhYrhhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhhrrhrrrrrhYhrrrrhhhhhhhh",
-  "hhhhhhhhrhhhhrhhhrrrYrrhYrrrrrhhrhhhhhhhh",
-  "hrrrrrrrrrhhhhrrrrhrhYrDhrrrYhhhrrhhhhhhh",
-  "hrrhhhhhrrrrhhrhhhhrYhrrrrrrhhrrrhhhhhhhh",
-  "hrhhhrrrrhhrrrrhhhhrh3rrhhhrrrrhhhhhhhhhh",
-  "hrhhhhhhrhhhhrhhhhhrhhrhhrrrrhhhhhhhhhhhh",
-  "hrhhhhhhrhhhhrhhhhhrhhrhhrhhrhhhhhhhhhhhh",
-  "hrhhhhhhrrhhrrhhYrhrrhrhhrhhrhhhhhhhhhhhh",
-  "hrhhrrrhhrhhhhhhhrhhrrrhrrhhrhhhhhhhhhhhh",
-  "hrrrrhrhhrhhhhhhhrhrrhhhrrrhrrhhhhhhhhhhh",
-  "hhrhhhrhhrhhhhhhhrrrhhhhhhhhhrhhhhrrh\"hhh",
-  "hhrrhrrrrrrrrrrrrrrhhhhhhhhhhrhhhrr\"\",\"hh",
-  "hhhrrrhhhhhrhhhhhhhhhhhhhhhhhrhhrr\"\",\"\",h",
-  "hhrrrhhhhhhrhhhhhhhhhhhhhhhhhrhrr\"\",\"\",\"h",
-  "hhrrhhhhhhhrrrrrrrhhhhhhhhhhhrrr\"\",\"\",\"\"h",
-  "hhrrhhhhhrrrhhhhhhhhhhhhhhhhhr,\"\",\"\",\"\",h",
-  "hhhhhhhhrrhhhhhhhhhhhhhhhhhhhr\"\",\"\",\"\",\"h",
+  "hhhhhhhprphhhhhhhhhhhhhprhrrphprrphhhhhhh",
+  "hhhhhhhprrphhhhhhhhhhYprrhrphhprrrrphhhhh",
+  "hhhhhhhhprphhhhhhhhhhhprphrphprrrprrphhhh",
+  "hhhhhhhhprrphhhhhhhhhhprphrrphrrphrrphhhh",
+  "hhhhhhhhhprrphhhhhhhhhprrpprrrrkhrrphhhhh",
+  "hhhhhhhhhhprphhhhhhhhhprrphprrkhprrphhhhh",
+  "hhhhhhhhhhprrphhhhhhhhprphprrrphhprrpppph",
+  "hhhhhhhhhhhprpYhhhhpphrrpprrrrrphhprrrrrh",
+  "hhhhhhhhhhhprrphhhprrkrrrrrrpprphhhppppph",
+  "hhhhhhhhhhhhprrpphrrrrrkkrrrphrrphhhhhhhh",
+  "hpppppppppphhprrrkrpprrphrrphhprphhhhhhhh",
+  "hrrrrrrrrrrpphpprrrphrphrrphhphrphhhhhhhh",
+  "hrpppppppprhrrphkrrrrrphrphpkrrrphhhhhhhh",
+  "hrrphhhhhprrrrrph2prrrpkrpprrrpphhhhhhhhh",
+  "hprrpppphhkrrrrrrrrrrrrrrYrrrrphhhhhhhhhh",
+  "hhprrrrrpphrpphppphrrr1rrrrpprkhhhhhhhhhh",
+  "hhkrrpprrrrrkhrphprrkrrrrpphprrkhhhhhhhhh",
+  "hhprphhpppprphrphkrrhrDrrphprrrkhhhhhhhhh",
+  "hprrphhhhhprpkrpphrrYrrprYrrrprrphhhhhhhh",
+  "hrrphhhprrrrrrrrrhrrhrrDrrrppYkrkhhhhhhhh",
+  "hpphhhhprppkprkppprrYrrrrrpYprrrrphhhhhhh",
+  "hhhpppphrkhhprphprrrhrrkprrrrrpkrkhhhhhhh",
+  "hrrrrrrrrrkphprrrrprpprpDrrrpphkrrkhhhhhh",
+  "hrrpphhprrrrphrpppYrphrrrrrrkYrrrkhhhhhhh",
+  "hrkhprrrrkprrrrphhprp3rrpYprrrrpphhhhhhhh",
+  "hrphhppprphpprphhhprphrphrrrrkphhhhhhhhhh",
+  "hrphhhhprphhprphYphrphrphrpprphhhhhhhhhhh",
+  "hrphppphrrphrrphprhrrkrpprphrphhhhhhhhhhh",
+  "hrpprrrpprphpphhprphrrrhrrkhrphhhhhhhhhhh",
+  "hrrrrprphrphhhhhprhrrkphrrrhrrphhhpphhhhh",
+  "hprpphrpprpkpppphrrrphhhppphprphhprrh\"hhh",
+  "hhrrhrrrrrrrrrrrrrrkhhhhhhhhprphprr\"\",\"hh",
+  "hhprrrkppkprppppppkhhhhhhhhhprpprr\"\",\"\",h",
+  "hhrrrphhhhprphhhhhhhhhhhhhhhprhrr\"\",\"\",\"h",
+  "hhrrphhhhphrrrrrrrphhhhhhhhhkrrr\"\",\"\",\"\"h",
+  "hhrrphhhprrrpppppphhhhhhhhhhpr,\"\",\"\",\"\",h",
+  "hhhhhhhprrphhhhhhhhhhhhhhhhhpr\"\",\"\",\"\",\"h",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
   {
-   "x": 24,
-   "y": 22,
+   "x": 25,
+   "y": 25,
    "name": "the giant gumboot",
    "what": "the giant corrugated-iron gumboot. Taihape is the Gumboot Capital of the World, on Hautapu Street"
   },
   {
-   "x": 21,
-   "y": 23,
+   "x": 20,
+   "y": 21,
    "name": "The Majestic",
-   "what": "The Majestic, the old picture theatre, on Robin Street"
+   "what": "The Majestic, the old picture theatre, on Outback Road"
   },
   {
    "x": 25,
-   "y": 18,
+   "y": 19,
    "name": "New World",
-   "what": "New World, a supermarket, on Hautapu Street"
+   "what": "New World, a supermarket, on Tui Street"
   },
   {
-   "x": 26,
-   "y": 17,
+   "x": 25,
+   "y": 15,
    "name": "Museum",
    "what": "Museum, a museum, on Huia Street"
   },
   {
    "x": 16,
-   "y": 28,
+   "y": 27,
    "name": "Taihape Health Centre",
    "what": "Taihape Health Centre, a hospital, on Hospital Road"
   },
@@ -856,41 +992,161 @@
    "what": "Town hall, a library, on Kuku Street"
   },
   {
-   "x": 28,
-   "y": 23,
+   "x": 29,
+   "y": 24,
    "name": "Visitor Information Centre",
-   "what": "Visitor Information Centre, a visitor centre, on Kuku Street"
+   "what": "Visitor Information Centre, a visitor centre, on Weka Street"
   },
   {
    "x": 20,
-   "y": 22,
+   "y": 19,
    "name": "Taihape Police Station",
    "what": "Taihape Police Station, a police station, on Outback Road"
   },
   {
-   "x": 20,
+   "x": 18,
    "y": 24,
    "name": "Taihape",
    "what": "Taihape, a railway station, on Eagle Road"
   },
   {
-   "x": 13,
+   "x": 14,
    "y": 8,
    "name": "Tamatea Pokai Whenua",
    "what": "Tamatea Pokai Whenua, a historic place, on Mataroa Road"
   },
   {
-   "x": 22,
+   "x": 21,
    "y": 2,
    "name": "Mount Stewart",
    "what": "Mount Stewart, a hill, on Linnet Street"
   },
   {
-   "x": 30,
+   "x": 29,
    "y": 20,
    "name": "Taihape Fire Station",
    "what": "Taihape Fire Station, a fire station, on Kuku Street"
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 20,
+   "text": "The end of Ruru Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 5,
+   "y": 25,
+   "text": "The end of Missel Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "text": "The end of Mataroa Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 37,
+   "text": "The end of Gibbs Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 28,
+   "text": "The end of Korimako Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 13,
+   "y": 22,
+   "text": "The end of Fantail Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 14,
+   "y": 17,
+   "text": "The end of Whio Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "text": "The end of Titi Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 28,
+   "text": "The end of Hospital Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 35,
+   "text": "The end of Wren Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 1,
+   "text": "The end of Linnet Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 26,
+   "y": 30,
+   "text": "The end of Achilles Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 1,
+   "text": "The end of Moa Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 37,
+   "text": "The end of State Highway 1, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 33,
+   "y": 23,
+   "text": "The end of Kokako Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 31,
+   "text": "The end of Manu Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 8,
+   "text": "The end of Papakai Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }

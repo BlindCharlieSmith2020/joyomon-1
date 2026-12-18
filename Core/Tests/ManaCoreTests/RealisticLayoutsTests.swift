@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Realistic streets and buildings: footpaths and kerb crossings beside the roads, road kinds,
+// varied building interiors whose entrance faces the street, and PS5-style DualSense trigger profiles.
+import XCTest
+@testable import ManaCore
+
+final class RealisticLayoutsTests: XCTestCase {
+    func testStreetTownsHaveFootpathsAndKerbCrossings() {
+        var footpaths = 0, crossings = 0
+        for (id, m) in World.maps where m.streetTown != nil && !m.indoor {
+            footpaths += m.positions(of: ["p"]).count
+            crossings += m.positions(of: ["k"]).count
+            // every footpath and crossing belongs to a named street
+            for p in m.positions(of: ["p", "k"]) {
+                XCTAssertNotNil(m.streetTown!.street(at: p), "\(id) footpath at \(p) has no street")
+            }
+            // buildings front a footpath, a crossing, or the road itself
+            for (p, e) in m.entrances {
+                XCTAssertTrue(["p", "k", "r", "u", "b", "v"].contains(m.tile(e.front)),
+                              "\(id): \(e.name) fronts \(m.tile(e.front))")
+                _ = p
+            }
+        }
+        XCTAssertGreaterThan(footpaths, 1000)
+        XCTAssertGreaterThan(crossings, 100)
+    }
+
+    func testRoadKindsAreKnown() {
+        let city = World.map("whangarei_city").streetTown!
+        XCTAssertEqual(city.roadKinds.count, city.streets.count)
+        XCTAssertTrue(city.roadKinds.contains("a main road") || city.roadKinds.contains("a quiet street"))
+        let raumanga = World.map("raumanga").streetTown!
+        XCTAssertTrue(raumanga.roadKinds.contains("a state highway"))
+    }
+
+    func testBuildingInteriorsAreVaried() {
+        var patterns = Set<String>()
+        var units = 0
+        for (id, m) in World.maps where id.contains("_b") && m.streetTown == nil && m.warpPositions.count == 1 {
+            patterns.insert(m.rows.map { String($0) }.joined(separator: "/"))
+            units += 1
+        }
+        XCTAssertGreaterThan(units, 1000)
+        XCTAssertGreaterThan(patterns.count, 60, "interiors should not all be the same few rooms")
+    }
+
+    func testEntranceFacesTheStreet() {
+        // For a solo building, the exit warp sits on the wall facing the footpath square outside:
+        // front south of the building means the exit is on the south wall, and so on.
+        var checked = 0
+        for (id, m) in World.maps where !m.entrances.isEmpty {
+            for (p, e) in m.entrances {
+                guard let inside = World.maps[e.to], inside.warpPositions.count == 1,
+                      e.index == 0,
+                      // hand-built specials keep their authored entrances
+                      !e.name.contains("Kingdom Hall"), !e.name.contains("Blind Low Vision"),
+                      !e.name.contains("Rātana") else { continue }
+                let exit = inside.warpPositions[0]
+                let dx = e.front.x - p.x, dy = e.front.y - p.y
+                if dy == 1 { XCTAssertEqual(exit.y, inside.height - 1, "\(id) \(e.name)") }
+                if dy == -1 { XCTAssertEqual(exit.y, 0, "\(id) \(e.name)") }
+                if dx == -1 { XCTAssertEqual(exit.x, 0, "\(id) \(e.name)") }
+                if dx == 1 { XCTAssertEqual(exit.x, inside.width - 1, "\(id) \(e.name)") }
+                checked += 1
+            }
+        }
+        XCTAssertGreaterThan(checked, 100)
+    }
+
+    func testDualSenseTriggerProfiles() {
+        let (_, pod) = TriggerProfile.profile("pod", strength: 0.75)
+        guard case .weapon = pod else { return XCTFail("pod throw should be a weapon wall, got \(pod)") }
+        let (rampL, _) = TriggerProfile.profile("ramp", strength: 0.75)
+        guard case .slope = rampL else { return XCTFail("ramp should be a slope, got \(rampL)") }
+        let (_, struggle) = TriggerProfile.profile("struggle", strength: 0.75)
+        guard case .vibration = struggle else { return XCTFail("struggle should buzz, got \(struggle)") }
+        let (offL, offR) = TriggerProfile.profile(nil, strength: 0.75)
+        XCTAssertEqual(offL, .off); XCTAssertEqual(offR, .off)
+        XCTAssertNotEqual(TriggerProfile.light("battle").red, TriggerProfile.light(nil).red)
+        // fine textures: gravel is sharp, carpet is soft, footpath slabs tick
+        XCTAssertTrue(HapticPatterns.footstep("gravel", foot: 0, n: 0).allSatisfy { ($0.sharp ?? 0) > 0.8 })
+        XCTAssertTrue(HapticPatterns.footstep("carpet", foot: 0, n: 0).allSatisfy { ($0.sharp ?? 1) < 0.2 })
+        XCTAssertFalse(HapticPatterns.named("kerb").isEmpty)
+    }
+}

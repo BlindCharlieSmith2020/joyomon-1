@@ -11,6 +11,23 @@ line of dialogue, sound effect and piece of music is original. The sounds and mu
 
 Licence: GPL-2.0-or-later. Uses Apple frameworks only.
 
+## Realistic streets, buildings and DualSense feel (unreleased)
+
+- **Footpaths and kerb crossings.** Streets now have a footpath on the building side of the kerb, and a
+  kerb crossing where the footpath meets a corner. Buildings front onto the footpath (in tight city blocks
+  the shopfront fronts the street directly, as in a real CBD). Footpath slabs and the kerb drop have their
+  own footstep haptics, streets are announced with what sort of street they are ("Bank Street, a main
+  road", "Totara Place, a quiet street"), and cul-de-sac ends are spoken.
+- **Building layouts.** Interiors are chosen by what the business is — a dairy is long and narrow, a
+  pharmacy keeps its prescription counter at the back, cafés and restaurants differ, health centres have
+  consulting rooms, motels have a corridor of bedroom doors — varied from building to building, and turned
+  so the entrance faces the street you came in from. Shared entrance halls have foyer seating.
+- **DualSense, more PS5-like.** Adaptive triggers use the real modes: a weapon-style wall of resistance
+  for a pod throw, a rising slope up a ramp, buzzing triggers in a struggle and on gravel, heavy
+  resistance in mud. Haptic steps carry fine sharpness (gravel ticks, carpet thuds), footsteps stay
+  directional left/right, and the light bar changes colour — teal exploring, red in battle, amber
+  throwing a pod. Turn triggers on in Settings, "DualSense adaptive triggers".
+
 ## Version 1.1: real streets
 
 Whangārei city centre, Raumanga Valley Road, Taupō, Waitahanui, Te Puke, Tauranga, Taihape, Mangaweka, Ōpunake, Nelson

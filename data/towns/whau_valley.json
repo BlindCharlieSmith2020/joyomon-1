@@ -10,38 +10,38 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhrrrrhhrrrrrrhhhrhhhhrrrrh",
-  "hhhhhhhhhhhhhhhrrhhhhhrrrrhrrrrrhhhhhhhrh",
-  "hhhhhhhhhhhhhhrrhhhhhhhrrhhhrrhhhhhhhhhrh",
-  "hhhhhhhhhhhhhhrhhhhhhhhrrrrrrhhhhhhhhhhrh",
-  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhYhhhrh",
-  "hhhhhhhhhhhhhrrrrrrrrhhrrrrhhhhhhhhrhhrrh",
-  "hhhhhhhhhhhhhrhhhhhhrrhrhhrrhhhhhYrrhhrhh",
-  "hhhhhhhhhhhhhrrrrhhhhYhrhhhrhhhhhhrhhrrhh",
-  "hhhhhhhhhhhhrrhhhhhhhhhrhhhrrhhhhhrrrrhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhYrhhhhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrhhhhYrhhhhrrhhhhhh",
-  "hhhhhhhhhhhhrrrhhhhhhhrhhhhDrrhhhrhhhhhhh",
-  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhYrhhhrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrrrrrrrh2rrhhrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhDr1hhhrrrrrhYrYhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhrhhhhhYhhrrrrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrYhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhrrrhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhrrhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrYhh",
-  "hhhhhhhhhhhhhhhrrrhrrhhhhhhhhhhrrrhhhrrhh",
-  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhYrrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhYrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhhrhhhrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrrhhhhhhrh",
-  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhrrhrhhhrh",
-  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhrrrrhhrh",
-  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhYrhhrh",
-  "hhhhhhhhhhrrrrrrrrrhhhhhhhhhhhhhhhhhrrrrh",
-  "hhhhhhhhhrrrhhhhhrrhhhhhhhhhhhhhhhhrrrhrh",
-  "hhhhhhhhhrhrhhhhhrhhhhhhhhhhhhhhhhhrhhhrh",
+  "hhhhhhhhhhhhhhhprrrrphrrrrrrphprphhprrrrh",
+  "hhhhhhhhhhhhhhprrppphkrrrrprrrrrphhhppprh",
+  "hhhhhhhhhhhhhprrphhhhhkrrkhkrrpphhhhhhprh",
+  "hhhhhhhhhhhhhprphhhhhhprrrrrrphhhhhYhhprh",
+  "hhhhhhhhhhhhhkrrppppphprrrrpphhhhhhphhprh",
+  "hhhhhhhhhhhhprrrrrrrrphrrrrkhhhhhhprphrrh",
+  "hhhhhhhhhhhhprphhppprrhrkprrphhhYprrpprph",
+  "hhhhhhhhhhhhkrrrrphhpphrkhprphhhhprphrrhh",
+  "hhhhhhhhhhhprrppphhhhYkrkhprrphhhkrrrrphh",
+  "hhhhhhhhhhhprphhhhhhhprrphhprphhYprppphhh",
+  "hhhhhhhhhhhprpphhhhhhprphhYprphhprrphhhhh",
+  "hhhhhhhhhhhkrrrpppppphrphhDprrphprphhhhhh",
+  "hhhhhhhhhhhhkprrrrrrrkrpppp2prphprphhhhhh",
+  "hhhhhhhhhhhhhhpppppprrrrrrrpYrrpYrphhhhhh",
+  "hhhhhhhhhhhhhhhhhhhDprkppprrrrrkprpYhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhprp1hhpppprrrrphhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhprphhhhYhYprrrpYhhhhh",
+  "hhhhhhhhhhhhhhhhhhhprrphhhhhhhhprrrphhhhh",
+  "hhhhhhhhhhhhhhhhhhhprphhhhhhhhhprkrrphhhh",
+  "hhhhhhhhhhhhhhhhhhhprphhhhhhhhhprpprrpYhh",
+  "hhhhhhhhhhhhhhhppphprphhhhhhhhprrphprrphh",
+  "hhhhhhhhhhhhhhprrrprrphhhhhhhhkrrrphprrph",
+  "hhhhhhhhhhhhhhhpprrrkhhhhhhhhhprprrpYprrh",
+  "hhhhhhhhhhhhhhhhhpprphhhhhhhhhprpprrphprh",
+  "hhhhhhhhhhhhhhhhhhprphhhhhhhhhprphprphYrh",
+  "hhhhhhhhhhhhhhhhhhprphhhhhhhhhprrphhhhYrh",
+  "hhhhhhhhhhhhhhhhhprrphhhhhhhhhhprrprphhrh",
+  "hhhhhhhhhhhhhhhhhprphhhhhhhhhhhhprrrrphrh",
+  "hhhhhhhhhhkkppppphrphhhhhhhhhhhhhppprpprh",
+  "hhhhhhhhhkrrrrrrrrrkhhhhhhhhhhhhhhYkrrrrh",
+  "hhhhhhhhprrrppppprrphhhhhhhhhhhhhhprrrprh",
+  "hhhhhhhhprhrphhhprphhhhhhhhhhhhhhhprkhhrh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEh"
  ],
  "streets": [
@@ -65,41 +65,62 @@
   "Steadman Street",
   "Arthur Street"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a state highway",
+  "a main road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   ".........................................",
-  "................5555..2h10ee...8....6666.",
-  "...............55.....2200.ee888.......6.",
-  "..............55.......20...88.........6.",
-  "..............5........102888..........6.",
-  "..............59.......1028............6.",
-  ".............55999999..0022........7..66.",
-  ".............5......99.0..22......77..6..",
-  ".............5fff......0...2......7..66..",
-  "............55.........0...22.....6666...",
-  "............5.........00....2.....7......",
-  "............5.........0.....2....77......",
-  "............444.......0.....22...7.......",
-  "..............4444444.0......2...7.......",
-  "....................4004444..22..7.......",
-  ".....................0....44442..7.......",
-  ".....................0........2277.......",
-  ".....................0.........222.......",
-  "....................00..........322......",
-  "....................0...........3.22.....",
-  "....................0...........3..22....",
-  "....................0..........33...22...",
-  "...............ccc.00..........3bb...22..",
-  ".................cc0...........3.bb...22.",
-  "...................0...........3..bb...2.",
-  "...................0...........3...b...2.",
-  "...................0...........33......2.",
-  "..................00............33.3...2.",
-  "..................0..............3333..2.",
-  "..................0.................3..2.",
-  "..........aaaaaaaa0.................3dd2.",
-  ".........ggi.....00................33d.2.",
-  ".........g.i.....0.................3...2.",
+  "...............555555.2h10eee.888..66666.",
+  "..............555555.222000ee8888...6666.",
+  ".............5555.....2200.88888......66.",
+  ".............555......11028888........66.",
+  ".............55999999.1102888......7..66.",
+  "............5559999999.00222......777.66.",
+  "............555..99999.002222....7777666.",
+  "............55ffff..99.00.222....776.66..",
+  "...........5555ff.....000.2222...666666..",
+  "...........555.......0000..222...77666...",
+  "...........5544......000...222..7777.....",
+  "...........4444444444.00...2222.777......",
+  "............444444444000444.222.777......",
+  "..............44444440044444.222.77......",
+  "....................000444444422777......",
+  "....................000...444222777......",
+  "....................000.......22222......",
+  "...................0000........23222.....",
+  "...................000.........332222....",
+  "...................000.........3332222...",
+  "...............ccc.000........3333.2222..",
+  "..............cccc0000........33bbb.2222.",
+  "...............cccc00.........333bbb.222.",
+  ".................c000.........333bbbb.22.",
+  "..................000.........333.bbb..2.",
+  "..................000.........3333.....2.",
+  ".................0000..........333333..2.",
+  ".................000............333333.2.",
+  "..........aaaaaaa.00.............33333d2.",
+  ".........aaaaaaaaa00...............33dd2.",
+  "........gggiaaaa0000..............333dd2.",
+  "........gg.ii...000...............333..2.",
   "........................................."
  ],
  "corners": [
@@ -292,13 +313,13 @@
  ],
  "places": [
   {
-   "x": 39,
+   "x": 38,
    "y": 25,
    "name": "Charlie's Bakery",
    "what": "Charlie's Bakery, a bakery, on Kamo Road"
   },
   {
-   "x": 34,
+   "x": 35,
    "y": 15,
    "name": "People Potential Kensington Campus",
    "what": "People Potential Kensington Campus, a campus, on Moody Avenue",
@@ -306,20 +327,20 @@
   },
   {
    "x": 27,
-   "y": 16,
+   "y": 17,
    "name": "Saint Francis Xavier Catholic School",
    "what": "Saint Francis Xavier Catholic School, a school, on Percy Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 29,
    "y": 17,
    "name": "St. Francis Xavier Catholic Church",
    "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 32,
    "y": 7,
    "name": "Whau Valley School",
    "what": "Whau Valley School, a school, on Moody Avenue",
@@ -327,55 +348,55 @@
   },
   {
    "x": 32,
-   "y": 15,
+   "y": 14,
    "name": "Askew Denture Services",
    "what": "Askew Denture Services, a dental clinic, on Moody Avenue",
    "enter": true
   },
   {
-   "x": 35,
-   "y": 29,
+   "x": 34,
+   "y": 30,
    "name": "Trigg Arena",
    "what": "Trigg Arena, an events venue, on Park Avenue",
    "enter": true
   },
   {
    "x": 38,
-   "y": 21,
+   "y": 20,
    "name": "Burgundy Rose Motel",
    "what": "Burgundy Rose Motel, a motel, on Kamo Road",
    "enter": true
   },
   {
    "x": 21,
-   "y": 8,
+   "y": 9,
    "name": "Motel Sierra",
-   "what": "Motel Sierra, a motel, on John McGill Place",
+   "what": "Motel Sierra, a motel, on Western Hills Drive",
    "enter": true
   },
   {
    "x": 35,
-   "y": 5,
+   "y": 4,
    "name": "Busy Bees Whau Valley",
    "what": "Busy Bees Whau Valley, a kindergarten, on Moody Avenue",
    "enter": true
   },
   {
    "x": 38,
-   "y": 24,
+   "y": 26,
    "name": "Charlies Bakery",
    "what": "Charlies Bakery, a bakery, on Kamo Road",
    "enter": true
   },
   {
-   "x": 37,
+   "x": 36,
    "y": 23,
    "name": "Patel Foodmarket",
-   "what": "Patel Foodmarket, a dairy, on Kamo Road",
+   "what": "Patel Foodmarket, a dairy, on Corns Street",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 32,
    "y": 10,
    "name": "Seed Sprouts Childcare",
    "what": "Seed Sprouts Childcare, a kindergarten, on Moody Avenue",
@@ -383,20 +404,20 @@
   },
   {
    "x": 28,
-   "y": 13,
+   "y": 14,
    "name": "The Vegie Twins",
-   "what": "The Vegie Twins, a fruit and vegetable shop, on Kamo Road",
+   "what": "The Vegie Twins, a fruit and vegetable shop, on Percy Street",
    "enter": true
   },
   {
-   "x": 27,
+   "x": 26,
    "y": 11,
    "name": "Morris & Morris Funerals",
    "what": "Morris & Morris Funerals, a funeral directors shop, on Kamo Road",
    "enter": true
   },
   {
-   "x": 34,
+   "x": 35,
    "y": 17,
    "name": "Newberrys Funeral Home",
    "what": "Newberrys Funeral Home, a funeral directors shop, on Kamo Road",
@@ -411,13 +432,13 @@
    "name": "north up Kamo Road to Blind Low Vision NZ and Tikipunga"
   },
   {
-   "x": 27,
+   "x": 26,
    "y": 12,
    "to": "dairy",
    "name": "the dairy, Kamo Road"
   },
   {
-   "x": 20,
+   "x": 19,
    "y": 15,
    "to": "urology",
    "name": "the urology centre, Percy Street"
@@ -429,81 +450,265 @@
    "name": "south down Kamo Road and Hatea Drive to the city centre"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 9,
+   "y": 32,
+   "text": "The end of Russell Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 32,
+   "text": "The end of Arthur Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 22,
+   "text": "The end of Titoki Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "text": "The end of Beauzami Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 32,
+   "text": "The end of Western Hills Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "text": "The end of Bedlington Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "text": "The end of John McGill Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "text": "The end of McClintock Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 6,
+   "text": "The end of Moody Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 25,
+   "text": "The end of Corns Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 27,
+   "text": "The end of Park Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 32,
+   "text": "The end of Park Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 1,
+   "text": "The end of Weaver Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhEhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhrrrrhhrrrrrrhhhrhhhhrrrrh",
-  "hhhhhhhhhhhhhhhrrhhhhhrrrrhrrrrrhhhhhhhrh",
-  "hhhhhhhhhhhhhhrrhhhhhhhrrhhhrrhhhhhhhhhrh",
-  "hhhhhhhhhhhhhhrhhhhhhhhrrrrrrhhhhhhhhhhrh",
-  "hhhhhhhhhhhhhhrrhhhhhhhrrrrhhhhhhhhhhhhrh",
-  "hhhhhhhhhhhhhrrrrrrrrhhrrrrhhhhhhhhrhhrrh",
-  "hhhhhhhhhhhhhrhhhhhhrrhrhhrrhhhhhYrrhhrhh",
-  "hhhhhhhhhhhhhrrrrhhhhhhrhhhrhhhhhhrhhrrhh",
-  "hhhhhhhhhhhhrrhhhhhhhhhrhhhrrhhhhhrrrrhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrrhhhhrhhhhhrhhhhhh",
-  "hhhhhhhhhhhhrhhhhhhhhhrhhhhhrhhhhrrhhhhhh",
-  "hhhhhhhhhhhhrrrhhhhhhhrhhhhDrrhhhrhhhhhhh",
-  "hhhhhhhhhhhhhhrrrrrrrhrhhhhhhrhhhrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrrrrrrrh2rrhhrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhDr1hhhrrrrrhYrYhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhrhhhhhYhhrrrrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhrhhhhhhhhYrrrhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrrhhhhhhhhhhrrrhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhrrhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhh",
-  "hhhhhhhhhhhhhhhhhhhhrhhhhhhhhhhrrhhhrrhhh",
-  "hhhhhhhhhhhhhhhrrrhrrhhhhhhhhhhrrrhhhrrhh",
-  "hhhhhhhhhhhhhhhhhrrrhhhhhhhhhhhrhrrhhhrrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhrrhhhrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrhhhrhhhrh",
-  "hhhhhhhhhhhhhhhhhhhrhhhhhhhhhhhrrhhhhhhrh",
-  "hhhhhhhhhhhhhhhhhhrrhhhhhhhhhhhhrrhrhhhrh",
-  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhrrrrhhrh",
-  "hhhhhhhhhhhhhhhhhhrhhhhhhhhhhhhhhhhhrhhrh",
-  "hhhhhhhhhhrrrrrrrrrhhhhhhhhhhhhhhhhhrrrrh",
-  "hhhhhhhhhrrrhhhhhrrhhhhhhhhhhhhhhhhrrrhrh",
-  "hhhhhhhhhrhrhhhhhrhhhhhhhhhhhhhhhhhrhhhrh",
+  "hhhhhhhhhhhhhhhprrrrphrrrrrrphprphhprrrrh",
+  "hhhhhhhhhhhhhhprrppphkrrrrprrrrrphhhppprh",
+  "hhhhhhhhhhhhhprrphhhhhkrrkhkrrpphhhhhhprh",
+  "hhhhhhhhhhhhhprphhhhhhprrrrrrphhhhhhhhprh",
+  "hhhhhhhhhhhhhkrrppppphprrrrpphhhhhhphhprh",
+  "hhhhhhhhhhhhprrrrrrrrphrrrrkhhhhhhprphrrh",
+  "hhhhhhhhhhhhprphhppprrhrkprrphhhYprrpprph",
+  "hhhhhhhhhhhhkrrrrphhpphrkhprphhhhprphrrhh",
+  "hhhhhhhhhhhprrppphhhhhkrkhprrphhhkrrrrphh",
+  "hhhhhhhhhhhprphhhhhhhprrphhprphhhprppphhh",
+  "hhhhhhhhhhhprpphhhhhhprphhhprphhprrphhhhh",
+  "hhhhhhhhhhhkrrrpppppphrphhDprrphprphhhhhh",
+  "hhhhhhhhhhhhkprrrrrrrkrpppp2prphprphhhhhh",
+  "hhhhhhhhhhhhhhpppppprrrrrrrphrrpYrphhhhhh",
+  "hhhhhhhhhhhhhhhhhhhDprkppprrrrrkprpYhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhprp1hhpppprrrrphhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhprphhhhYhYprrrphhhhhh",
+  "hhhhhhhhhhhhhhhhhhhprrphhhhhhhhprrrphhhhh",
+  "hhhhhhhhhhhhhhhhhhhprphhhhhhhhhprkrrphhhh",
+  "hhhhhhhhhhhhhhhhhhhprphhhhhhhhhprpprrphhh",
+  "hhhhhhhhhhhhhhhppphprphhhhhhhhprrphprrphh",
+  "hhhhhhhhhhhhhhprrrprrphhhhhhhhkrrrphprrph",
+  "hhhhhhhhhhhhhhhpprrrkhhhhhhhhhprprrphprrh",
+  "hhhhhhhhhhhhhhhhhpprphhhhhhhhhprpprrphprh",
+  "hhhhhhhhhhhhhhhhhhprphhhhhhhhhprphprphYrh",
+  "hhhhhhhhhhhhhhhhhhprphhhhhhhhhprrphhhhhrh",
+  "hhhhhhhhhhhhhhhhhprrphhhhhhhhhhprrprphhrh",
+  "hhhhhhhhhhhhhhhhhprphhhhhhhhhhhhprrrrphrh",
+  "hhhhhhhhhhkkppppphrphhhhhhhhhhhhhppprpprh",
+  "hhhhhhhhhkrrrrrrrrrkhhhhhhhhhhhhhhhkrrrrh",
+  "hhhhhhhhprrrppppprrphhhhhhhhhhhhhhprrrprh",
+  "hhhhhhhhprhrphhhprphhhhhhhhhhhhhhhprkhhrh",
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhEh"
  ],
  "basePlaces": [
   {
-   "x": 39,
+   "x": 38,
    "y": 25,
    "name": "Charlie's Bakery",
    "what": "Charlie's Bakery, a bakery, on Kamo Road"
   },
   {
-   "x": 34,
+   "x": 35,
    "y": 15,
    "name": "People Potential Kensington Campus",
    "what": "People Potential Kensington Campus, a campus, on Moody Avenue"
   },
   {
    "x": 27,
-   "y": 16,
+   "y": 17,
    "name": "Saint Francis Xavier Catholic School",
    "what": "Saint Francis Xavier Catholic School, a school, on Percy Street"
   },
   {
-   "x": 30,
+   "x": 29,
    "y": 17,
    "name": "St. Francis Xavier Catholic Church",
    "what": "St. Francis Xavier Catholic Church, a church, on Kamo Road"
   },
   {
-   "x": 33,
+   "x": 32,
    "y": 7,
    "name": "Whau Valley School",
    "what": "Whau Valley School, a school, on Moody Avenue"
   },
   {
    "x": 32,
-   "y": 15,
+   "y": 14,
    "name": "Askew Denture Services",
    "what": "Askew Denture Services, a health service, on Moody Avenue"
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 9,
+   "y": 32,
+   "text": "The end of Russell Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 32,
+   "text": "The end of Arthur Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 15,
+   "y": 22,
+   "text": "The end of Titoki Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "text": "The end of Beauzami Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 17,
+   "y": 32,
+   "text": "The end of Western Hills Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "text": "The end of Bedlington Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "text": "The end of John McGill Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "text": "The end of McClintock Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 6,
+   "text": "The end of Moody Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 25,
+   "text": "The end of Corns Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 27,
+   "text": "The end of Park Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 32,
+   "text": "The end of Park Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 1,
+   "text": "The end of Weaver Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }

@@ -81,8 +81,8 @@
 "to":"raumanga_b7",
 "index":0,
 "front":[
-46,
-12
+47,
+11
 ],
 "name":"Church in Whangarei"
 },
@@ -93,8 +93,8 @@
 "to":"raumanga_b8",
 "index":0,
 "front":[
-45,
-12
+44,
+13
 ],
 "name":"NorthTec Raumanga Campus"
 }
@@ -104,19 +104,23 @@
 "id":"raumanga_b1",
 "name":"Whangārei i-SITE, Otaika Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"raumanga",
@@ -166,13 +170,17 @@
 "id":"raumanga_b2",
 "name":"The Press café, Otaika Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#A.ttK#",
+"#..####",
+"#.....#",
+"E..A..#",
+"#...1Q#",
+"#....Q#",
+"#A2A..#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -227,21 +235,34 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"raumanga_b3",
 "name":"Four Square, Otaika Road",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#1.G.G.G#",
+"#..G.G.G#",
+"#Z......#",
+"E..G.G.G#",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#..G.G.G#",
+"#2......#",
+"#.......#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_whangarei_city",
@@ -311,18 +332,21 @@
 "id":"raumanga_b4",
 "name":"Otaika Dairy, Otaika Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z.GG#",
+"#Z...#",
+"#1...#",
+"E....#",
+"#....#",
+"#....#",
+"#..GG#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"raumanga",
@@ -357,25 +381,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
 "id":"raumanga_b5",
 "name":"Otaika Pharmacy, Otaika Road",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#G.G..#",
+"#G.G..#",
+"#.....#",
+"#.....E",
+"#1....#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
+"intro":"Shelves of medicines at the front, and the prescription counter right at the back. The way out is behind you.",
 "warps":[
 {
 "to":"raumanga",
@@ -425,13 +462,17 @@
 "id":"raumanga_b6",
 "name":"Raumanga Medical Centre, Otaika Road",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R...O#",
+"#..1.2#",
+"#R....E",
+"#.....#",
+"####.O#",
+"#Ktt.O#",
+"#Lt#.O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
@@ -497,15 +538,17 @@
 "id":"raumanga_b7",
 "name":"Church in Whangarei, Raumanga Valley Road",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"#########",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#U......#",
+"#U.1..2.E",
+"#U......#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
@@ -516,8 +559,8 @@
 {
 "to":"raumanga",
 "at":[
-46,
-12
+47,
+11
 ],
 "name":"the door out to Raumanga Valley Road"
 }
@@ -571,25 +614,29 @@
 "id":"raumanga_b8",
 "name":"NorthTec Raumanga Campus, Raumanga Valley Road",
 "rows":[
-"###########",
-"#RR..1..JJ#",
-"#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#######",
+"#R...A#",
+"#R....#",
+"#....A#",
+"#..####",
+"E....A#",
+"#.....#",
+"#2.1.A#",
+"#J....#",
+"#J....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"raumanga",
 "at":[
-45,
-12
+44,
+13
 ],
 "name":"the door out to Raumanga Valley Road"
 }
