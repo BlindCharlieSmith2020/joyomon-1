@@ -15,6 +15,7 @@ final class SoundManager {
     private(set) var packMissing = false
     private(set) var ignoredCustom = 0
     private(set) var soundFontFound: URL?
+    private(set) var soundMap = SoundMapResult()
     /// Set when the previous session never marked itself finished: a crash,
     /// a jetsam kill, or a force-close. Spoken once at launch and in Reload.
     private(set) var previousSessionReport: String?
@@ -81,7 +82,9 @@ final class SoundManager {
         // Scoped for Default: exported old built-ins in Sounds/Default, the backup
         // folder and unselected packs must not shadow the current built-in sounds.
         // MIDI files and the soundfont are searched in the whole Sounds tree.
-        let idx = SoundCatalog.customIndex(root: root, pack: effectivePack)
+        let withMap = SoundCatalog.customIndexWithMap(root: root, pack: effectivePack)
+        let idx = withMap.index
+        soundMap = withMap.map
         audio.midiUrls = SoundCatalog.customMidiIndex(root: root, pack: effectivePack)
         soundFontFound = SoundCatalog.customSoundFont(root: root, pack: effectivePack)
         let sfError = audio.midi.setSoundFont(soundFontFound)
@@ -143,6 +146,10 @@ final class SoundManager {
         } else if soundFontFound == nil {
             text += " No soundfont file found anywhere in the Sounds folder."
         }
+        if !soundMap.report.isEmpty { text += " " + soundMap.report }
+        if SoundCatalog.lastScanTruncated {
+            text += " The Sounds folder holds more than \(SoundMapping.scanLimit) files, so the name scan stopped early; mapped files are still found by their exact path. Copy only the files you use, not a whole library."
+        }
         if ignoredCustom > 0 {
             text += " \(ignoredCustom) replacement sound file\(ignoredCustom == 1 ? "" : "s") in the Default export, the old-sounds backup or unselected packs are being ignored, so they cannot hide the built-in sounds."
         }
@@ -167,6 +174,7 @@ final class SoundManager {
             return "Your MIDI music: \(relative(mid)), through \(audio.midi.soundFontURL.map { relative($0) } ?? "your soundfont")."
         }
         guard let u = custom[key] else { return "Built-in sound: the CC0 sound pack that came with the game." }
+        if soundMap.files[key.lowercased()] == u { return "Your mapped sound: \(relative(u)), chosen in sound-map.txt." }
         let folder = u.deletingLastPathComponent()
         if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
         if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent)." }
@@ -194,6 +202,6 @@ final class SoundManager {
     }
 
     func folderText() -> String {
-        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks, grouped by category folder. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. For MIDI music, put your soundfont.sf2 and mus_ MIDI files in Sounds, music, midi. A subfolder that is not a category folder is a sound pack you can choose in Settings. MIDI files and the soundfont are found anywhere in the Sounds folder, whichever pack is chosen. \(overridden) are custom right now. Reload sounds reports the version, pack, MIDI count, soundfont and where they were found."
+        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks, grouped by category folder. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. For MIDI music, put your soundfont.sf2 and mus_ MIDI files in Sounds, music, midi. A subfolder that is not a category folder is a sound pack you can choose in Settings. MIDI files and the soundfont are found anywhere in the Sounds folder, whichever pack is chosen. \(overridden) are custom right now. Reload sounds reports the version, pack, MIDI count, soundfont and where they were found. To use your own library without renaming files, copy only the files you choose and add sound-map.txt lines like step_grass_0 = Footsteps/Grass Walk 01.wav; Sound list.txt and docs/OWN-SOUNDS.md explain the mapping tool for a huge library."
     }
 }

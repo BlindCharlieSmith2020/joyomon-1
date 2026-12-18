@@ -119,12 +119,18 @@ public enum SoundCatalog {
     /// unselected sound packs inside Sounds are ignored, so stale copies there cannot
     /// shadow the built-in sounds. Sorted shallowest first, so a flat file in Sounds
     /// deterministically beats the same name inside a category folder.
+    /// Names and paths only: scanning never opens or decodes an audio file, and
+    /// it stops at SoundMapping.scanLimit entries so a huge library copied into
+    /// Sounds cannot hang or exhaust the game. Mapped files are looked up
+    /// directly by path and are not affected by the limit.
+    private(set) public static var lastScanTruncated = false
     private static func allFiles(folders: [URL], fm: FileManager, scopedToCategories: Bool = false) -> [(folder: Int, url: URL)] {
         var out = [(Int, URL)]()
         for (fi, folder) in folders.enumerated() {
             guard let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey],
                                          options: [.skipsHiddenFiles]) else { continue }
             for case let url as URL in en {
+                if out.count >= SoundMapping.scanLimit { lastScanTruncated = true; break }
                 guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
                 if scopedToCategories && fi == 0 {
                     let rel = url.pathComponents.dropFirst(folder.pathComponents.count)
@@ -152,7 +158,19 @@ public enum SoundCatalog {
     /// The player's replacement sounds for the chosen pack. For Default, only the
     /// Sounds folder and its category folders count (see allFiles).
     public static func customIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
-        index(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+        customIndexWithMap(root: root, pack: pack, fm: fm).index
+    }
+
+    /// Replacement sounds with sound-map.txt applied: a mapped file wins over a
+    /// same-named file, because the map is the player's explicit choice for
+    /// that slot. The report names every map line that could not be used.
+    public static func customIndexWithMap(root: URL, pack: String, fm: FileManager = .default)
+        -> (index: [String: URL], map: SoundMapResult) {
+        lastScanTruncated = false
+        var idx = index(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+        let map = SoundMapping.resolve(root: root, pack: pack, fm: fm)
+        for (key, url) in map.files { idx[key] = url }
+        return (idx, map)
     }
 
     /// Custom MIDI music by key (mus_<key>.mid), anywhere in the folder tree.
@@ -264,6 +282,13 @@ public enum SoundCatalog {
             "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone. The Default folder itself never replaces a sound, so exported copies of older built-in sounds cannot hide newer ones; move a file into Sounds or a category folder to use it.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
+            "",
+            "Using your own sound library (sound-map.txt)",
+            "- You do not need to rename your files, and you must not copy a whole huge library into Sounds. Copy only the files you choose, then tell the game which file plays for which sound.",
+            "- Make a plain text file named sound-map.txt in the Sounds folder, or inside a sound pack folder. One line per sound: the Joyomon sound name, an equals sign, then the path to your file inside Sounds. For example: step_grass_0 = Footsteps/Grass Walk 01.wav",
+            "- Paths are relative to the folder holding sound-map.txt and must stay inside Sounds. A mapped file wins over a file with the same name as the sound. Lines starting with # are comments. Reload sounds reports how many files are mapped and names any line that could not be used, with its line number.",
+            "- On a computer, tools/sound_map_tool.py in the Joyomon repository indexes a library of any size by file name only, without reading the audio, suggests matches for every sound by category, and copies only the mapped files into a pack folder ready for Sounds. See docs/OWN-SOUNDS.md.",
+            "- Preview sounds and music in Settings is grouped by category (footsteps, calls, battle, background, music and more) and says whether each sound is yours or built-in.",
             "",
             "Sound packs",
 "- A folder inside Sounds is a sound pack, except the category folders (music, ambience, calls, footsteps, battle, ui-and-world, life-and-home, attractions, ipad), which just organise sounds. Choose a pack in Settings, Sound pack. Default uses the files in the Sounds folder and its category folders.",

@@ -566,10 +566,15 @@ extension GameApp {
     }
 
     func previewMenu() -> MenuScreen {
-        let items = SoundCatalog.rows.map { row in
-            MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
+        let items = SoundMapping.previewCategories.map { cat in
+            MenuItem("\(cat.title), \(cat.rows.count) sounds", { [unowned self] in
+                let sounds = cat.rows.map { row in
+                    MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
+                }
+                self.push(self.menu(cat.title, sounds, intro: "Enter plays a sound and says whether it is yours, mapped in sound-map.txt, from a sound pack, or built-in."))
+            })
         }
-        return menu("Preview sounds", items, intro: "Enter plays a sound and says where it comes from: the built-in CC0 sound pack, your Sounds folder, the Default export, or a sound pack.")
+        return menu("Preview sounds", items, intro: "Sounds are grouped by category. Enter a category, then Enter plays a sound and says where it comes from: your mapped file, your Sounds folder, a sound pack, or the built-in CC0 sound pack.")
     }
 }
 
