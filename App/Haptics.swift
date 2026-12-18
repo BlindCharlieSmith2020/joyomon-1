@@ -20,6 +20,10 @@ final class Haptics {
     private var bothEngine: CHHapticEngine?
     private weak var controller: GCController?
     private var deviceEngine: CHHapticEngine?
+    /// One live pattern player per engine. Creating a fresh player for every
+    /// footstep on five engines and dropping the reference left Core Haptics
+    /// holding finished players; now the previous player is stopped first.
+    private var players: [ObjectIdentifier: CHHapticPatternPlayer] = [:]
     let deviceSupports = CHHapticEngine.capabilitiesForHardware().supportsHaptics
 
     init() {
@@ -32,6 +36,8 @@ final class Haptics {
     }
 
     func attach(_ c: GCController?) {
+        for player in players.values { try? player.stop(atTime: CHHapticTimeImmediate) }
+        players = [:]
         leftEngine?.stop(); rightEngine?.stop(); bothEngine?.stop()
         leftTriggerEngine?.stop(); rightTriggerEngine?.stop()
         leftEngine = nil; rightEngine = nil; bothEngine = nil
@@ -151,12 +157,19 @@ final class Haptics {
 
     private func run(_ engine: CHHapticEngine?, _ evs: [CHHapticEvent]) {
         guard let e = engine, !evs.isEmpty, let p = try? CHHapticPattern(events: evs, parameters: []) else { return }
+        let id = ObjectIdentifier(e)
+        try? players[id]?.stop(atTime: CHHapticTimeImmediate)
+        players[id] = nil
         do {
             let player = try e.makePlayer(with: p)
+            players[id] = player
             try player.start(atTime: CHHapticTimeImmediate)
         } catch {
             try? e.start()
-            if let player = try? e.makePlayer(with: p) { try? player.start(atTime: CHHapticTimeImmediate) }
+            if let player = try? e.makePlayer(with: p) {
+                players[id] = player
+                try? player.start(atTime: CHHapticTimeImmediate)
+            }
         }
     }
 
@@ -179,6 +192,8 @@ final class Haptics {
     }
 
     func stopAll() {
+        for player in players.values { try? player.stop(atTime: CHHapticTimeImmediate) }
+        players = [:]
         for e in [leftEngine, rightEngine, bothEngine, leftTriggerEngine, rightTriggerEngine].compactMap({ $0 }) {
             e.stop(completionHandler: nil)
             try? e.start()

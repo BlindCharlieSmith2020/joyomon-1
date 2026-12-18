@@ -12,6 +12,10 @@ final class MidiMusic {
         var sequencer: AVAudioSequencer?
         var loopWork: DispatchWorkItem?
         var key: String?
+        /// channel -> "soundfont|program|bank" already loaded into that sampler.
+        /// Reloading a preset from a large SF2 on every track change churns
+        /// memory in the sampler audio units; only reload what changed.
+        var loadedPresets: [Int: String] = [:]
     }
 
     private let engine: AVAudioEngine
@@ -26,6 +30,9 @@ final class MidiMusic {
     private var duckFactor: Float = 1
     private var fadeTimer: Timer?
     private var duckTimer: Timer?
+    private(set) var presetLoads = 0
+    private(set) var tracksPlayed = 0
+    private var trackInfoCache: [String: [(channel: Int, program: Int)]] = [:]
 
     init(engine: AVAudioEngine) {
         self.engine = engine
@@ -52,6 +59,7 @@ final class MidiMusic {
     /// Validate + remember the player's SF2 (RIFF/sfbk header). Returns a spoken error or nil.
     @discardableResult
     func setSoundFont(_ url: URL?) -> String? {
+        if url != soundFontURL { decks.forEach { $0.loadedPresets = [:] }; trackInfoCache = [:] }
         guard let url else { soundFontURL = nil; return nil }
         guard let h = try? FileHandle(forReadingFrom: url).read(upToCount: 12),
               h.count == 12, String(bytes: h[0..<4], encoding: .ascii) == "RIFF",
@@ -74,18 +82,26 @@ final class MidiMusic {
         stop(deck)
         let seq = AVAudioSequencer(audioEngine: engine)
         do { try seq.load(from: midiURL, options: []) } catch { lastError = "\(midiURL.lastPathComponent) could not be read as a MIDI file"; return false }
-        let trackInfo = Self.trackInfo(in: midiURL)
+        let trackInfo = cachedTrackInfo(midiURL)
         var loaded = 0
+        var wanted: [Int: String] = [:]  // channel -> preset identity for this track
         for (i, track) in seq.tracks.enumerated() {
             let info = i < trackInfo.count ? trackInfo[i] : (channel: min(i, 15), program: 0)
             let ch = max(0, min(15, info.channel))
             track.destinationAudioUnit = deck.samplers[ch]
             let msb: UInt8 = ch == 9 ? 0x78 : 0x79  // percussion bank vs melodic bank
+            let program = max(0, min(127, info.program))
+            let identity = "\(sf.path)|\(program)|\(msb)"
+            if wanted[ch] == identity { loaded += 1; continue }
+            wanted[ch] = identity
+            if deck.loadedPresets[ch] == identity { loaded += 1; continue }  // already in the sampler
             do {
-                try deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(max(0, min(127, info.program))),
+                try deck.samplers[ch].loadSoundBankInstrument(at: sf, program: UInt8(program),
                                                               bankMSB: msb, bankLSB: 0)
+                deck.loadedPresets[ch] = identity
+                presetLoads += 1
                 loaded += 1
-            } catch { /* counted below; one missing preset must not silence the track */ }
+            } catch { deck.loadedPresets[ch] = nil /* one missing preset must not silence the track */ }
         }
         if loaded == 0 && !seq.tracks.isEmpty {
             lastError = "no instruments could be loaded from \(sf.lastPathComponent)"
@@ -98,6 +114,7 @@ final class MidiMusic {
         seq.currentPositionInBeats = 0
         do { try seq.start() } catch { lastError = "the MIDI player could not start"; stop(deck); return false }
         lastError = nil
+        tracksPlayed += 1
         scheduleLoop(deck)
         let old = decks[active]
         active = next
@@ -152,13 +169,13 @@ final class MidiMusic {
         // AVAudioUnitSampler has no stop(): silence explicitly per channel
         // (sampler index == MIDI channel) with all-sound-off + all-notes-off,
         // then stop every note so nothing rings into the next track.
+        // All-sound-off + all-notes-off per channel is enough; the old extra
+        // 128 stopNote calls per channel (2,048 audio-unit calls per stop, on
+        // the main thread, at every track change) were pure churn.
         for (channel, sampler) in deck.samplers.enumerated() {
             let ch = UInt8(channel)
             sampler.sendController(120, withValue: 0, onChannel: ch)  // all sound off
             sampler.sendController(123, withValue: 0, onChannel: ch)  // all notes off
-            for note in UInt8(0)...UInt8(127) {
-                sampler.stopNote(note, onChannel: ch)
-            }
         }
     }
 
@@ -189,6 +206,21 @@ final class MidiMusic {
     }
 
     private func applyVolume() { mixer.outputVolume = baseVolume * duckFactor }
+
+    func diagnosticsText() -> String {
+        let presets = decks.reduce(0) { $0 + $1.loadedPresets.count }
+        return "MIDI: \(tracksPlayed) tracks played this session, \(presetLoads) soundfont presets loaded, \(presets) held in the samplers."
+    }
+
+    private func cachedTrackInfo(_ url: URL) -> [(channel: Int, program: Int)] {
+        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
+        let stamp = "\(url.path)|\((attrs?[.size] as? NSNumber)?.intValue ?? 0)|\((attrs?[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0)"
+        if let hit = trackInfoCache[stamp] { return hit }
+        let info = Self.trackInfo(in: url)
+        if trackInfoCache.count > 32 { trackInfoCache = [:] }
+        trackInfoCache[stamp] = info
+        return info
+    }
 
     /// Minimal Standard MIDI File scan: per track, the first channel used and its first
     /// program change. Handles running status, meta and sysex events. Mid-track program

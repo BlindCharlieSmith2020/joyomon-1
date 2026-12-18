@@ -131,6 +131,7 @@ final class SoundManager {
                 text += " The current music, \(m), is the built-in track; no MIDI file for it was found."
             }
         }
+        text += " " + audio.diagnosticsText()
         if let p = problem { text += " " + p }
         return text
     }

@@ -3,6 +3,7 @@
 // ambience loop and a few looping sounds placed in the world. Short sounds are loaded up front; music and
 // ambience are decoded when first needed and a few are kept in memory.
 import AVFoundation
+import UIKit
 import ManaCore
 
 final class AudioEngine {
@@ -17,6 +18,14 @@ final class AudioEngine {
     private var buffers: [String: AVAudioPCMBuffer] = [:]
     private var lazyCache: [String: AVAudioPCMBuffer] = [:]
     private var lazyOrder: [String] = []
+    /// Decoded music/ambience is big: a 3-minute track is ~16 MB as float PCM.
+    /// A count-only cache (the old "keep 6") could hold ~90 MB beside a large
+    /// SF2 and the preloaded effects, which is how the game died after a while
+    /// of playing (jetsam). Budget by bytes, keep only a few, never evict what
+    /// is playing.
+    static let lazyByteBudget = 28 * 1024 * 1024
+    static let lazyMaxEntries = 4
+    private(set) var memoryWarnings = 0
     var urls: [String: URL] = [:]
     var midiUrls: [String: URL] = [:]
     private(set) var midi: MidiMusic!
@@ -38,6 +47,11 @@ final class AudioEngine {
         midi = MidiMusic(engine: engine)
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             self?.restart()
+        }
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            self.memoryWarnings += 1
+            self.purgeCaches()
         }
     }
 
@@ -94,25 +108,71 @@ final class AudioEngine {
         return true
     }
 
+    static func bytes(_ b: AVAudioPCMBuffer) -> Int { Int(b.frameLength) * 4 }  // mono float32
+
+    var lazyBytes: Int { lazyCache.values.reduce(0) { $0 + Self.bytes($1) } }
+
     func buffer(_ key: String) -> AVAudioPCMBuffer? {
         if let b = buffers[key] { return b }
-        if let b = lazyCache[key] { return b }
+        if let b = lazyCache[key] {
+            // Touch: most-recently-used goes last.
+            lazyOrder.removeAll { $0 == key }
+            lazyOrder.append(key)
+            return b
+        }
         guard let u = urls[key], let b = Self.readMono(u, format: format) else { return nil }
         lazyCache[key] = b
         lazyOrder.append(key)
-        // Keep the music and ambience that are playing, and a few recent ones.
-        while lazyOrder.count > 6 {
-            let old = lazyOrder.removeFirst()
-            if old != musicKey && old != ambKey { lazyCache[old] = nil } else { lazyOrder.append(old) ; if lazyOrder.count > 12 { break } }
-        }
+        evictLazy(keeping: key)
         return b
+    }
+
+    private func evictLazy(keeping keep: String? = nil) {
+        // Evict least-recently-used first, but never what is playing or just loaded.
+        while lazyCache.count > Self.lazyMaxEntries || lazyBytes > Self.lazyByteBudget {
+            guard let victim = lazyOrder.first(where: { $0 != musicKey && $0 != ambKey && $0 != keep }) else { break }
+            lazyOrder.removeAll { $0 == victim }
+            lazyCache[victim] = nil
+        }
+    }
+
+    /// Memory warning: drop every decoded track except the music and ambience
+    /// actually playing. They re-decode on next use.
+    func purgeCaches() {
+        for k in Array(lazyCache.keys) where k != musicKey && k != ambKey { lazyCache[k] = nil }
+        lazyOrder = lazyOrder.filter { lazyCache[$0] != nil }
+    }
+
+    /// Spoken by Reload sounds, so a crash-after-a-while can be diagnosed by ear.
+    func diagnosticsText() -> String {
+        let bufMB = buffers.values.reduce(0) { $0 + Self.bytes($1) } / 1_048_576
+        let lazyMB = lazyBytes / 1_048_576
+        var s = "Memory: game using about \(Self.footprintMB()) megabytes. Short sounds \(buffers.count) loaded, \(bufMB) megabytes. Music and ambience cache \(lazyCache.count) tracks, \(lazyMB) megabytes."
+        s += " " + midi.diagnosticsText()
+        if memoryWarnings > 0 { s += " iOS sent \(memoryWarnings) memory warning\(memoryWarnings == 1 ? "" : "s") this session; caches were trimmed each time." }
+        return s
+    }
+
+    static func footprintMB() -> Int {
+        var info = mach_task_basic_info()
+        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
+        let kr = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
+            }
+        }
+        guard kr == KERN_SUCCESS else { return 0 }
+        return Int(info.resident_size / 1_048_576)
     }
 
     static func readMono(_ url: URL, format: AVAudioFormat) -> AVAudioPCMBuffer? {
         guard let file = try? AVAudioFile(forReading: url) else { return nil }
         let src = file.processingFormat
         let frames = AVAudioFrameCount(file.length)
-        guard frames > 0, let inBuf = AVAudioPCMBuffer(pcmFormat: src, frameCapacity: frames) else { return nil }
+        // Refuse absurd files (a huge custom replacement must not OOM the game
+        // while decoding): 12 minutes at the file's own rate is far beyond any
+        // sound or track in the game.
+        guard frames > 0, Double(frames) / src.sampleRate <= 720, let inBuf = AVAudioPCMBuffer(pcmFormat: src, frameCapacity: frames) else { return nil }
         do { try file.read(into: inBuf) } catch { return nil }
         if src.sampleRate == format.sampleRate && src.channelCount == 1 && src.commonFormat == .pcmFormatFloat32 { return inBuf }
         guard let conv = AVAudioConverter(from: src, to: format) else { return nil }
