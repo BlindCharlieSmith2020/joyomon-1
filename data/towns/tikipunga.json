@@ -10,41 +10,41 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrrhhhhhrrhhhhhrrYhhrrrrYrhhrrrYhhh",
-  "hhhhhhhhh\",hhhhhhhhhhhhhhhhrrrhhhhhhhhrrhhhhhrrrrrhhrrrrhrrrhhhh",
-  "hhhhhhhhh,\"hhhhhhhhhhhhhhhhrrrrhhhhhhhhrhhhhrrrhhhhrrrhrrrrrYhhh",
-  "hrhhhhhhhhhhhhhhhhhhhhhhhhhYhhrhhhhhhhhrrhhrrhrrhhrrhrrhrrrrhhhh",
-  "hrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhhYhhhrrrrrrhrrhhrhhrhrrrYhhhh",
-  "hhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhrhhYYrrhhrhhrrhrrhrrhrrhhhhh",
-  "hhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhrhrrhrrrrYhrrhhrrhhhhrhYrYhhhh",
-  "hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrrYYrhhhrhhhrrhhhrrhrhhhhh",
-  "hhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhrrhhYrhhhrrrhhrrh,hrrrhhhhh",
-  "hhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrh\"hYrhhhrhrrhhrrh\"hrhhhhhh",
-  "h,\"hhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhh\"\"hhrhhhrhhrhhhrrhhrhhhhhh",
-  "h\"hhhhhrhhhhhhhhhhhhhhhhhhhYhhhhhrrrhhrrhhrhhrrhhrhhhhrrhrhhhhhh",
-  "hhhhhhhrrhhhhhhhhhhhhhrrrrrrhhhrrrrrrrrhhhrrrrrhhrhhrhhrrrrhhhhh",
-  "hhhhhhhhrhhhhhhhhhhhhrrhhhhrrrrrhrrrrrhhhhrYhhrhhrhhrrhrrrrrhhhh",
-  "hhhhhhhhrhhhhhhhhhhhrrhhhhhhhhhhhhhrhrrrhhrYhhrrhrhhhrrrrhhhhrrh",
-  "hhhhhhhhrhhhhhhhhhhrrhhhhhhhhhhhhhhrhrrhhhrhhrrrhrhhhrhhrrhhrrhh",
-  "hhhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhhrrhhrhhhhrhrhhhrhhhrrrrhhh",
-  "hhhhhhhrrhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhrh2rrhhhhhhhhhh",
-  "hhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhrhhhhhrhhhrrrrrrrrhhhhhhhhhh",
-  "hhhrrhhrrhhhhhhhhrhrrrrrrrrrhhhhhhhhrrhhhYrrrrrhhrhhhrhhhhhhhhhh",
-  "hhrrhhhhrhhhhhhhrrrrhrhhrhhrrrrrhhhhhrrhhhrh\"hrhhrhhhrhhhhhhhhhh",
-  "hrrhhhhhrhhhhhhhrhrhhrhhrhhhhhhrhhrhhhrrhhrh,hrhhrhhhrrhhhhhhhhh",
-  "hhrrrhhhrrhhhhhrrrrhhrhhrhhrrrrrhhrrhrrrhhrh\"hrhhrrrhhrhhhhhhhhh",
-  "hhrrrrYhrrhhhhrrrrhhrrrrrhhrhhhrhhhrrr\"rrrrrhhrhhrhrhhrhhhhhhhhh",
-  "hhrrhrr1hrhhrrrhrhhhhhhhrhhrhhhrhhhhhr,hrrhrrrrhhrhrrhrrhhhhhhhh",
-  "hhrhhhrhhrrrrhhrrrrhhhhhY,\"rrrrrrhhhhrrhrrhhrrhhhrhhrhhrhhhhhhhh",
-  "hhhhhhrhhhrhrrrrhhrrrrr\",\"\"hhhhhrhhhhhhhrhhhhrhhhrhhrhhrhhhhhhhh",
-  "hhhhhhrhhhrrrhhrhhrhhhrh\"\"hhhhhhrrhhhhhrrhhhhrrhhrhhrrhrhhhhhhhh",
-  "hhhhhhrrYhhrrhhrhhrhhhrhhhhhhhhrrrhhhhhrhhhhhhrhhh\"\"hrhrhhhhhhhh",
-  "hhhhhhhrhhhrrhhrrhhhhhrrrhhYhhhhhrhhhhhrhhhrhrrrh\"\",hrrrhhhhhhhh",
-  "hhhhhhhrhhhrrrhhrhhhrrrhrrrrrhhhrrhhhhhrhhhrrrhrrhhYrrhhhhhhhhhh",
-  "hhhhhhYrrhhhrrrhhhhrrrrhhrhhrrrrrhhhhhhrhhhhhrhhrhhrrhhhhhhhhhhh",
-  "hhhhhhhhrhhhhrrhYhhhhhrhhrhhrhhrrhhhhhhrhhhhhrrhrrrrhhhhhhhhhhhh",
-  "hhhhhhhhrrrrhrrrrhhhhhrhhrhhrhhhhhhhhhhrrhhhhrrhrrhhhhhhhhhhhhhh",
-  "hhhhhhhhrhhrrrhhrrrrhhhhhrhhhhhhhhhhhhhhrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhprrrrrrphhhprrphhhprrpYprrrrYrphrrrpYhh",
+  "hhhhhhhhh\",hhhhhhhhhhhhhhhprrrkphhhhhprrphhhprrrrrphrrrrprrrphhh",
+  "hphhhhhhh,\"hhhhhhhhhhhhhhhprrrrphhhhhhprphhkrrrkpphrrrhrrrrrpYhh",
+  "hrphhhhhhhhhhhhhhhhhhhhhhhhppprpphhhYhprrpkrrhrrphrrkrrprrrrkhhh",
+  "hrrphhhhhhhhhhhhhhhhhhhhhhhYhprrrphhphhprrrrrrprrpkrpprhrrrkYhhh",
+  "hprrphhhhhhhhhhhhhhhhhhhhhhhhhkrrpphrphYkrrpprpprrhrrhrrprrkhhhh",
+  "hhprrphhhhhhhhhhhhhhhhhhhhhhhhprrhrhrrkrrrrphrrpprrpphprpkrkYhhh",
+  "hhhprrphhhhhhhhhhhhhhhhhhhhhhhhprrrpprrrpkrphprphprrphprrYrphhhh",
+  "hhhhprrphhhhhhhhhhhhhhhhhhhhhhhhprphprrkYprphkrrrpprrp,hrrrphhhh",
+  "hhhhhprrphhhhhhhhhhhhhhhhhhhhhhhprrrrrh\"Yprphkrkrrpprrh\"prphhhhh",
+  "h,\"hhhprphhhhhhhhhhhhhhhhhhYhhhhhkrrkp\"\"hprphkrpprphprrphrphhhhh",
+  "h\"hhhhprphhhhhhhhhhhhhpppppphhhpkrrrphrrphrpkrrphrphhprrprphhhhh",
+  "hhhhhhprrphhhhhhhhhhhprrrrrrppprrrrrrrrphkrrrrrphrphrpprrrrphhhh",
+  "hhhhhhhprphhhhhhhhhhprrpppprrrrrkrrrrrkhhprppkrphrphrrhrrrrrppph",
+  "hhhhhhhprphhhhhhhhhprrphhhhppppphpkrkrrrpYrpYprrhrphkrrrrkpphrrh",
+  "hhhhhhhprphhhhhhhhprrphhhhhhhhhhhhprhrrkhprphrrrhrphprpprrphrrph",
+  "hhhhhhhprphhhhhhhprrphhhhhhhhhhhhhhphprrphrphpprhrp2prphprrrrphh",
+  "hhhhhhprrphhhhhhhprphhhhhhhhhhhhhhhhphprrrrkhhkrprpprrphhpppphhh",
+  "hhhpphprphhhhhhhprrppkppkppphhhhhhhprphppprppkrrrrrrrrphhhhhhhhh",
+  "hhprrphrrphhhhhhkrhrrrrrrrrrpppphhhprrphYkrrrrrkprppkrphhhhhhhhh",
+  "hprrphhprphhhhhprrrrkrpprpprrrrrphphprrphprp\"prphrphprphhhhhhhhh",
+  "hrrkhhhprphhhhhprhrkhrphrphhhhprphrphprrphrh,hrphrpphrrphhhhhhhh",
+  "hprrrkhprrphhhprrrrpprpprphrrrrrkhrrprrrkprp\"hrphrrrpprphhhhhhhh",
+  "hhrrrrpYrrphpprrrrphrrrrrphrppprphprrr\"rrrrrpprphrprphrphhhhhhhh",
+  "hhrrprrpprkprrrhrkhhpppprphrphprphhppr,prrkrrrrphrhrrhrrphhhhhhh",
+  "hhrphprp1rrrrphrrrrphhhhY,\"rrrrrrphhprrhrrpkrrkhprpprpkrphhhhhhh",
+  "hhphhprphkrhrrrrkkrrrrr\",\"\"ppppkrkhhhppprphhkrphprphrphrphhhhhhh",
+  "hhhhhprphprrrkprphrppprh\"\"hhhhhprrkhhhprrphhprrphrphrrhrphhhhhhh",
+  "hhhhhprrpYprrphrphrphprphhhYhhprrrkhhhprphhphkrkhh\"\"prkrphhhhhhh",
+  "hhhhhhprphprrkhrrpphphrrrkkpphhphrphhhprphprprrrp\"\"Yhrrrphhhhhhh",
+  "hhhhhhprphprrrpprphprrrprrrrrkphrrphhhprphprrrkrrphprrkphhhhhhhh",
+  "hhhhhhprrphprrrpphprrrrpprkkrrrrrphhhhprphhpprpprkprrphhhhhhhhhh",
+  "hhhhhhYprpphprrphYhppprphrphrkprrphhhhprphhhprrhrrrrphhhhhhhhhhh",
+  "hhhhhhhkrrrrhrrrrpphhprphrphrphpphhhhhprrphhprrhrrkphhhhhhhhhhhh",
+  "hhhhhhhprphrrrphrrrrphhhprphhhhhhhhhhhhprphhhhhprkhhhhhhhhhhhhhh",
   "hhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -110,44 +110,107 @@
   "Thompson Place",
   "Papa Totara Loop"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a shared street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "................................................................",
-  "..........................YYHHHH.....66.....55...1111.C..K88....",
-  "...........................YT9........66.....51111..hhCC.KK8....",
-  "...........................TT99........6....111....DDh.CCGG8....",
-  ".0............................9........66..11.aa..DD.hh.yG88....",
-  ".00...........................99R.......6611ee.aa..F..h.yy8.....",
-  "..00...........................9R...z....11..e..aa.FF.hh.y8.....",
-  "...00..........................99.V.zz.4411..ee..aa....h..8.....",
-  "....00..........................99V..z44..1...e...aa...hh.8.....",
-  ".....00..........................9...44...1...egg..aa...h88.....",
-  "......00.........................99444....1...e.gg..aa...8......",
-  ".......0..........................24......1...e..g...aa..8......",
-  ".......0.........................229..vv..1..ee..g....aa.8......",
-  ".......00.............222222...222s99vv...1eeeo..g..Q..aa8J.....",
-  "........0............22....22222.Oss99....1...o..g..QQ.888JJ....",
-  "........0...........22.............s.9SS..1...oo.g...888j....jj.",
-  "........0..........22..............s.99...1..XXo.g...8..jj..jj..",
-  "........0.........22..................99..1....o.g...8...jjjj...",
-  ".......00.........2....................9991....o.g..88..........",
-  ".......0.........22.................k.....1...llldll88..........",
-  "...BB..00........2.777777777........kk....1llll..d...8..........",
-  "..BB....0.......2277.i..i..77777.....kk...1...p..d...8..........",
-  ".33.....0.......2.7..i..i......7..q...kk..1...p..d...88.........",
-  "..333...00.....2277..i..i..nnnn7..qq.qqk..1...p..ddd..8.........",
-  "..tt33..00....2277..iiiii..n...7...qqq.kk11c..p..u.d..8.........",
-  "..tt.33..0..222.7.......i..n...7.....I..k1.ccpp..u.dd.8b........",
-  "..t...3..0022..77mm........nnnn77....II.11..cc...u..d..b........",
-  "......3...0.xxx7..mmmmm.........7.......1....c...u..d..b........",
-  "......3...00f..7..U...m.........77.....11....cc..u..dd.b........",
-  "......33...0f..7..U...m........NN7.....1......c......d.b........",
-  ".......3...00..77.....777........7.....1...M.rcc.....bbb........",
-  ".......3...00f..7...777.77777...77.....1...MMr.cc...bb..........",
-  ".......33...00f....77EE..w..77777......1.....r..c..bb...........",
-  "........3....0f.......E..w..L..WW......1.....rr.cbbb............",
-  "........3AAA.0fff.....E..w..L..........11....rr.bb..............",
-  "........3..AA0..ffff.....w..............1.......b...............",
+  ".........................YYYHHHHH...6666...5551.11111.CC.K888...",
+  "..........................YYT99H.....6666...1511111.hhCCCKK88...",
+  ".0........................TTT999......666..1111111.DDh.CCGG88...",
+  ".00........................TT999R.....6666111.aaa.DDhhhhyG888...",
+  ".000.........................999RR..z..66611eeaaaaDFFhh.yy88....",
+  ".0000.........................99RRV.zz..1111eeeaaa.FF.hhhy88....",
+  "..0000........................999.V.zz444111.eeeaaaaF.hhh888....",
+  "...0000........................999VVzz444111.eee.aaaa.hhh.88....",
+  "....0000........................999.4444.111.eegggaaaa..h888....",
+  ".....0000.......................999444...111.eeegggaaa..888.....",
+  "......000........................22444...111.eeeggg.aaaa.88.....",
+  "......000.............222222...222299.vvv.11eeee.gg..aaa888.....",
+  "......0000...........2222222222222s99vvv.11eeeoo.gg.QQaaa8JJ....",
+  ".......000..........2222222222222Oss999..111eeoo.gg.QQ.888JJJjj.",
+  ".......000.........2222....22222.Oss99SSS.11.ooo.gg.8888j8JJ.jj.",
+  ".......000........2222............ss.999.111.XXo.gg.8888jjj.jjj.",
+  ".......000.......2222..............s.9999.11.Xoo.gg.888.jjjjjj..",
+  "......0000.......222................k.999911..loggg8888..jjjj...",
+  "...BB.000.......222277777777.......kkk.99111llllldll888.........",
+  "..BBBB.000......22.7777777777777...kkkk..11llllldddl888.........",
+  ".3BBB..000.....222777i77i77777777.q.kkkk.111.lpp.dd.888.........",
+  ".333...000.....22.77.ii.ii....777.qq.kkkk.1...pp.ddd.888........",
+  ".33333.0000...222777iiiiii.nnnn77.qqqqqkk111..pp.dddd888........",
+  "..tt333.000.2222777.iiiiii.nnn777.qqqq.kk11ccppp.uddd.88........",
+  "..tt33330002222.77..iiiiii.nn.777..qqI.kk11ccppp.u.dd.8bb.......",
+  "..tt.333.00222.77mmm.......nnnn777..III.111cccc.uuuddd8bb.......",
+  "..t..333.00.xxx77mmmmmm....nnnn777...II111..ccc.uuu.dd.bb.......",
+  ".....333.000ff777.Ummmm........7777...1111..cccc.uu.dd.bb.......",
+  ".....3333.00ff.77.UU.mm7......NNN77...111..M.ccc....ddbbb.......",
+  "......333.0000.777U.7.7777777..N.77...111.MMrrccc....bbbb.......",
+  "......333.000ff777.777777777777.777...111.MMMrcccc.bbbbb........",
+  "......3333.000ff7.777EEE7w77777777....111..Mrrrccbbbbb..........",
+  ".......333A.00ff...77EEE.ww.L77WWW....111...rrr.cbbbb...........",
+  ".......33AAA.0fffff..EEE.ww.LL.WW.....1111..rrr.bbbb............",
+  ".......333.AA00.fffff...www............111.....bbb..............",
   "................................................................"
  ],
  "corners": [
@@ -730,21 +793,21 @@
  ],
  "places": [
   {
-   "x": 8,
+   "x": 9,
    "y": 29,
    "name": "Puriri Court Rest Home and Hospital",
-   "what": "Puriri Court Rest Home and Hospital, a hospital, on Kamo Road",
+   "what": "Puriri Court Rest Home and Hospital, a hospital, on Te Rauponga",
    "enter": true
   },
   {
-   "x": 60,
+   "x": 61,
    "y": 1,
    "name": "Hatea River Walk",
    "what": "Hatea River Walk, a visitor centre, on Boundary Road",
    "enter": true
   },
   {
-   "x": 60,
+   "x": 61,
    "y": 3,
    "name": "Hātea - journey of our awa",
    "what": "Hātea - journey of our awa, a visitor centre, on Boundary Road",
@@ -752,12 +815,12 @@
   },
   {
    "x": 51,
-   "y": 31,
+   "y": 30,
    "name": "Beazley Park",
    "what": "Beazley Park, a park, on Takahe Street"
   },
   {
-   "x": 59,
+   "x": 60,
    "y": 5,
    "name": "Nikkalas John Morgan",
    "what": "Nikkalas John Morgan, a historic place, on Boundary Road"
@@ -770,13 +833,13 @@
   },
   {
    "x": 27,
-   "y": 4,
+   "y": 5,
    "name": "Summmerset Mount Denby",
    "what": "Summmerset Mount Denby, a community service, on Par Lane",
    "enter": true
   },
   {
-   "x": 59,
+   "x": 60,
    "y": 7,
    "name": "The Falls Estate",
    "what": "The Falls Estate, a community service, on Boundary Road",
@@ -784,100 +847,79 @@
   },
   {
    "x": 6,
-   "y": 32,
+   "y": 33,
    "name": "Blind Low Vision NZ, 277 Kamo Road",
    "what": "Blind Low Vision NZ, the Whangārei office at 277 Kamo Road, on Kamo Road",
    "enter": true
   },
   {
    "x": 57,
-   "y": 7,
+   "y": 8,
    "name": "Forget Me Not Adult Day Centre, 119 Boundary Road",
    "what": "Forget Me Not Adult Day Centre, 119 Boundary Road. Up the driveway and over the speed bump, on Boundary Road",
    "enter": true
   },
   {
    "x": 27,
-   "y": 30,
+   "y": 29,
    "name": "Te Kura o Otangarei",
    "what": "Te Kura o Otangarei, a school, on William Jones Drive",
    "enter": true
   },
   {
    "x": 36,
-   "y": 5,
+   "y": 4,
    "name": "Tikipunga Primary School",
    "what": "Tikipunga Primary School, a school, on Tania Place",
    "enter": true
   },
   {
-   "x": 43,
-   "y": 14,
+   "x": 44,
+   "y": 15,
    "name": "Seventh-Day Adventist Church Tikipunga Company",
    "what": "Seventh-Day Adventist Church Tikipunga Company, a church, on Otuhiwai Crescent",
    "enter": true
   },
   {
-   "x": 41,
+   "x": 40,
    "y": 9,
-   "name": "Te Whareora o Tikipunga and 1 more",
-   "what": "a building with 2 businesses: Te Whareora o Tikipunga and The Bottle-O, on Kiripaka Road",
+   "name": "Te Whareora o Tikipunga and 8 more",
+   "what": "a building with 9 businesses: Te Whareora o Tikipunga, De Bauchery, Denby Dairy and 6 more, on Spedding Road",
    "enter": true
   },
   {
-   "x": 43,
+   "x": 41,
    "y": 15,
    "name": "Trinity Church / Whangarei Uniting Trinity",
    "what": "Trinity Church / Whangarei Uniting Trinity, a church, on Kiripaka Road",
    "enter": true
   },
   {
-   "x": 6,
+   "x": 7,
    "y": 24,
    "name": "Kingswood Manor Motel",
    "what": "Kingswood Manor Motel, a motel, on Kamo Road",
    "enter": true
   },
   {
-   "x": 41,
+   "x": 40,
    "y": 10,
-   "name": "Unichem",
-   "what": "Unichem, a pharmacy, on Kiripaka Road",
-   "enter": true
-  },
-  {
-   "x": 41,
-   "y": 8,
-   "name": "Banh Mi House and 6 more",
-   "what": "a building with 7 businesses: Banh Mi House, The Baker's Crust Tikipunga, TikiSushi and 4 more, on Kiripaka Road",
-   "enter": true
-  },
-  {
-   "x": 40,
-   "y": 8,
-   "name": "De Bauchery",
-   "what": "De Bauchery, a butcher, on Spedding Road",
-   "enter": true
-  },
-  {
-   "x": 40,
-   "y": 6,
-   "name": "Denby Dairy",
-   "what": "Denby Dairy, a dairy, on Spedding Road",
+   "name": "Unichem and 1 more",
+   "what": "a building with 2 businesses: Unichem and Banh Mi House, on Kiripaka Road",
    "enter": true
   },
   {
    "x": 39,
    "y": 6,
-   "name": "Diamond Takeaways",
-   "what": "Diamond Takeaways, a takeaway shop, on Spedding Road",
+   "name": "Diamond Takeaways and 2 more",
+   "what": "a building with 3 businesses: Diamond Takeaways, Black Scissor Barber and Tikipunga Laundromat, on Spedding Road",
    "enter": true
   },
   {
-   "x": 41,
+   "x": 40,
    "y": 20,
    "name": "Educare Tikipunga",
-   "what": "Educare Tikipunga, a kindergarten, on Kiripaka Road",
+   "what": "Educare Tikipunga, a kindergarten, on Denby Crescent",
    "enter": true
   },
   {
@@ -888,21 +930,14 @@
    "enter": true
   },
   {
-   "x": 43,
-   "y": 7,
-   "name": "Black Scissor Barber",
-   "what": "Black Scissor Barber, a hairdresser, on Kiripaka Road",
-   "enter": true
-  },
-  {
-   "x": 46,
+   "x": 47,
    "y": 1,
    "name": "Mobil",
    "what": "Mobil, a petrol station, on Kiripaka Road",
    "enter": true
   },
   {
-   "x": 16,
+   "x": 17,
    "y": 33,
    "name": "Cairnfield House",
    "what": "Cairnfield House, a building, on Jack Street",
@@ -910,7 +945,7 @@
   },
   {
    "x": 27,
-   "y": 12,
+   "y": 11,
    "name": "Summmerset Mount Denby",
    "what": "Summmerset Mount Denby, a community service, on Puna Rere Drive",
    "enter": true
@@ -924,77 +959,341 @@
    "name": "south down Kamo Road to Whau Valley and the city"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 4,
+   "text": "The end of Te Rauponga, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "text": "The end of Kamo Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 26,
+   "text": "The end of Kentia Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 20,
+   "text": "The end of Adams Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 35,
+   "text": "The end of Kamo Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 31,
+   "text": "The end of William Jones Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 29,
+   "text": "The end of Pompallier Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 32,
+   "text": "The end of William Jones Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 35,
+   "text": "The end of Jack Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 20,
+   "y": 24,
+   "text": "The end of Taraire Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 34,
+   "text": "The end of Brake Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 25,
+   "text": "The end of Taraire Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 35,
+   "text": "The end of Holmes Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 26,
+   "y": 1,
+   "text": "The end of Papa Totara Loop, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 28,
+   "y": 34,
+   "text": "The end of Rata Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "text": "The end of Wanaka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 29,
+   "text": "The end of Rimu Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 7,
+   "text": "The end of Rishworth Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 22,
+   "text": "The end of Amy Kate Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 16,
+   "text": "The end of Abba Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 6,
+   "text": "The end of Tania Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 19,
+   "text": "The end of Briden Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 1,
+   "text": "The end of Paramount Parade, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 38,
+   "y": 26,
+   "text": "The end of Eileen Stephens Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "text": "The end of Cobham Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 15,
+   "text": "The end of Mathew Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 35,
+   "text": "The end of Kiripaka Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 43,
+   "y": 30,
+   "text": "The end of Raupo Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 44,
+   "y": 1,
+   "text": "The end of Corks Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 45,
+   "y": 16,
+   "text": "The end of Thompson Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 48,
+   "y": 35,
+   "text": "The end of Takahe Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 49,
+   "y": 28,
+   "text": "The end of Avon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 50,
+   "y": 4,
+   "text": "The end of Belmont Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 52,
+   "y": 6,
+   "text": "The end of Garden Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 52,
+   "y": 13,
+   "text": "The end of Wessex Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 54,
+   "y": 1,
+   "text": "The end of Aratiatia Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 59,
+   "y": 14,
+   "text": "The end of Jeeves Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 62,
+   "y": 15,
+   "text": "The end of Awa Glade Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrrhhhhhrrhhhhhrrhhhrrrrhrhhrrrYhhh",
-  "hhhhhhhhh\",hhhhhhhhhhhhhhhhrrrhhhhhhhhrrhhhhhrrrrrhhrrrrhrrrhhhh",
-  "hhhhhhhhh,\"hhhhhhhhhhhhhhhhrrrrhhhhhhhhrhhhhrrrhhhhrrrhrrrrrYhhh",
-  "hrhhhhhhhhhhhhhhhhhhhhhhhhhYhhrhhhhhhhhrrhhrrhrrhhrrhrrhrrrrhhhh",
-  "hrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhhhhhhrrrrrrhrrhhrhhrhrrrYhhhh",
-  "hhrrhhhhhhhhhhhhhhhhhhhhhhhhhhhrrhhhrhhhhrrhhrhhrrhrrhrrhrrhhhhh",
-  "hhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhrhrrhrrrrhhrrhhrrhhhhrhhrYhhhh",
-  "hhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrrhhrhhhrhhhrrhhhrrhrhhhhh",
-  "hhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhhrhhhrrhhhrhhhrrrhhrrh,hrrrhhhhh",
-  "hhhhhhrrhhhhhhhhhhhhhhhhhhhhhhhhhrrrrrh\"hhrhhhrhrrhhrrh\"hrhhhhhh",
-  "h,\"hhhhrhhhhhhhhhhhhhhhhhhhhhhhhhhrrhh\"\"hhrhhhrhhrhhhrrhhrhhhhhh",
-  "h\"hhhhhrhhhhhhhhhhhhhhhhhhhhhhhhhrrrhhrrhhrhhrrhhrhhhhrrhrhhhhhh",
-  "hhhhhhhrrhhhhhhhhhhhhhrrrrrrhhhrrrrrrrrhhhrrrrrhhrhhrhhrrrrhhhhh",
-  "hhhhhhhhrhhhhhhhhhhhhrrhhhhrrrrrhrrrrrhhhhrhhhrhhrhhrrhrrrrrhhhh",
-  "hhhhhhhhrhhhhhhhhhhhrrhhhhhhhhhhhhhrhrrrhhrhhhrrhrhhhrrrrhhhhrrh",
-  "hhhhhhhhrhhhhhhhhhhrrhhhhhhhhhhhhhhrhrrhhhrhhrrrhrhhhrhhrrhhrrhh",
-  "hhhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhhrrhhrhhhhrhrhhhrhhhrrrrhhh",
-  "hhhhhhhrrhhhhhhhhhrhhhhhhhhhhhhhhhhhhhhrrrrhhhhrhrh2rrhhhhhhhhhh",
-  "hhhhhhhrhhhhhhhhhrrhhhhhhhhhhhhhhhhhrhhhhhrhhhrrrrrrrrhhhhhhhhhh",
-  "hhhrrhhrrhhhhhhhhrhrrrrrrrrrhhhhhhhhrrhhhhrrrrrhhrhhhrhhhhhhhhhh",
-  "hhrrhhhhrhhhhhhhrrrrhrhhrhhrrrrrhhhhhrrhhhrh\"hrhhrhhhrhhhhhhhhhh",
-  "hrrhhhhhrhhhhhhhrhrhhrhhrhhhhhhrhhrhhhrrhhrh,hrhhrhhhrrhhhhhhhhh",
-  "hhrrrhhhrrhhhhhrrrrhhrhhrhhrrrrrhhrrhrrrhhrh\"hrhhrrrhhrhhhhhhhhh",
-  "hhrrrrhhrrhhhhrrrrhhrrrrrhhrhhhrhhhrrr\"rrrrrhhrhhrhrhhrhhhhhhhhh",
-  "hhrrhrr1hrhhrrrhrhhhhhhhrhhrhhhrhhhhhr,hrrhrrrrhhrhrrhrrhhhhhhhh",
-  "hhrhhhrhhrrrrhhrrrrhhhhhY,\"rrrrrrhhhhrrhrrhhrrhhhrhhrhhrhhhhhhhh",
-  "hhhhhhrhhhrhrrrrhhrrrrr\",\"\"hhhhhrhhhhhhhrhhhhrhhhrhhrhhrhhhhhhhh",
-  "hhhhhhrhhhrrrhhrhhrhhhrh\"\"hhhhhhrrhhhhhrrhhhhrrhhrhhrrhrhhhhhhhh",
-  "hhhhhhrrYhhrrhhrhhrhhhrhhhhhhhhrrrhhhhhrhhhhhhrhhh\"\"hrhrhhhhhhhh",
-  "hhhhhhhrhhhrrhhrrhhhhhrrrhhhhhhhhrhhhhhrhhhrhrrrh\"\",hrrrhhhhhhhh",
-  "hhhhhhhrhhhrrrhhrhhhrrrhrrrrrhhhrrhhhhhrhhhrrrhrrhhYrrhhhhhhhhhh",
-  "hhhhhhhrrhhhrrrhhhhrrrrhhrhhrrrrrhhhhhhrhhhhhrhhrhhrrhhhhhhhhhhh",
-  "hhhhhhhhrhhhhrrhhhhhhhrhhrhhrhhrrhhhhhhrhhhhhrrhrrrrhhhhhhhhhhhh",
-  "hhhhhhhhrrrrhrrrrhhhhhrhhrhhrhhhhhhhhhhrrhhhhrrhrrhhhhhhhhhhhhhh",
-  "hhhhhhhhrhhrrrhhrrrrhhhhhrhhhhhhhhhhhhhhrhhhhhhhrhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhprrrrrrphhhprrphhhprrphprrrrhrphrrrpYhh",
+  "hhhhhhhhh\",hhhhhhhhhhhhhhhprrrkphhhhhprrphhhprrrrrphrrrrprrrphhh",
+  "hphhhhhhh,\"hhhhhhhhhhhhhhhprrrrphhhhhhprphhkrrrkpphrrrhrrrrrpYhh",
+  "hrphhhhhhhhhhhhhhhhhhhhhhhhppprpphhhhhprrpkrrhrrphrrkrrprrrrkhhh",
+  "hrrphhhhhhhhhhhhhhhhhhhhhhhYhprrrphhphhprrrrrrprrpkrpprhrrrkYhhh",
+  "hprrphhhhhhhhhhhhhhhhhhhhhhhhhkrrpphrphhkrrpprpprrhrrhrrprrkhhhh",
+  "hhprrphhhhhhhhhhhhhhhhhhhhhhhhprrhrhrrkrrrrphrrpprrpphprpkrkYhhh",
+  "hhhprrphhhhhhhhhhhhhhhhhhhhhhhhprrrpprrrpkrphprphprrphprrhrphhhh",
+  "hhhhprrphhhhhhhhhhhhhhhhhhhhhhhhprphprrkhprphkrrrpprrp,hrrrphhhh",
+  "hhhhhprrphhhhhhhhhhhhhhhhhhhhhhhprrrrrh\"hprphkrkrrpprrh\"prphhhhh",
+  "h,\"hhhprphhhhhhhhhhhhhhhhhhhhhhhhkrrkp\"\"hprphkrpprphprrphrphhhhh",
+  "h\"hhhhprphhhhhhhhhhhhhpppppphhhpkrrrphrrphrpkrrphrphhprrprphhhhh",
+  "hhhhhhprrphhhhhhhhhhhprrrrrrppprrrrrrrrphkrrrrrphrphrpprrrrphhhh",
+  "hhhhhhhprphhhhhhhhhhprrpppprrrrrkrrrrrkhhprppkrphrphrrhrrrrrppph",
+  "hhhhhhhprphhhhhhhhhprrphhhhppppphpkrkrrrphrphprrhrphkrrrrkpphrrh",
+  "hhhhhhhprphhhhhhhhprrphhhhhhhhhhhhprhrrkhprphrrrhrphprpprrphrrph",
+  "hhhhhhhprphhhhhhhprrphhhhhhhhhhhhhhphprrphrphpprhrp2prphprrrrphh",
+  "hhhhhhprrphhhhhhhprphhhhhhhhhhhhhhhhphprrrrkhhkrprpprrphhpppphhh",
+  "hhhpphprphhhhhhhprrppkppkppphhhhhhhprphppprppkrrrrrrrrphhhhhhhhh",
+  "hhprrphrrphhhhhhkrhrrrrrrrrrpppphhhprrphhkrrrrrkprppkrphhhhhhhhh",
+  "hprrphhprphhhhhprrrrkrpprpprrrrrphphprrphprp\"prphrphprphhhhhhhhh",
+  "hrrkhhhprphhhhhprhrkhrphrphhhhprphrphprrphrh,hrphrpphrrphhhhhhhh",
+  "hprrrkhprrphhhprrrrpprpprphrrrrrkhrrprrrkprp\"hrphrrrpprphhhhhhhh",
+  "hhrrrrphrrphpprrrrphrrrrrphrppprphprrr\"rrrrrpprphrprphrphhhhhhhh",
+  "hhrrprrpprkprrrhrkhhpppprphrphprphhppr,prrkrrrrphrhrrhrrphhhhhhh",
+  "hhrphprp1rrrrphrrrrphhhhY,\"rrrrrrphhprrhrrpkrrkhprpprpkrphhhhhhh",
+  "hhphhprphkrhrrrrkkrrrrr\",\"\"ppppkrkhhhppprphhkrphprphrphrphhhhhhh",
+  "hhhhhprphprrrkprphrppprh\"\"hhhhhprrkhhhprrphhprrphrphrrhrphhhhhhh",
+  "hhhhhprrpYprrphrphrphprphhhhhhprrrkhhhprphhphkrkhh\"\"prkrphhhhhhh",
+  "hhhhhhprphprrkhrrpphphrrrkkpphhphrphhhprphprprrrp\"\"Yhrrrphhhhhhh",
+  "hhhhhhprphprrrpprphprrrprrrrrkphrrphhhprphprrrkrrphprrkphhhhhhhh",
+  "hhhhhhprrphprrrpphprrrrpprkkrrrrrphhhhprphhpprpprkprrphhhhhhhhhh",
+  "hhhhhhhprpphprrphhhppprphrphrkprrphhhhprphhhprrhrrrrphhhhhhhhhhh",
+  "hhhhhhhkrrrrhrrrrpphhprphrphrphpphhhhhprrphhprrhrrkphhhhhhhhhhhh",
+  "hhhhhhhprphrrrphrrrrphhhprphhhhhhhhhhhhprphhhhhprkhhhhhhhhhhhhhh",
   "hhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
   {
-   "x": 8,
+   "x": 9,
    "y": 29,
    "name": "Puriri Court Rest Home and Hospital",
-   "what": "Puriri Court Rest Home and Hospital, a hospital, on Kamo Road",
-   "enter": true
+   "what": "Puriri Court Rest Home and Hospital, a hospital, on Te Rauponga"
   },
   {
-   "x": 60,
+   "x": 61,
    "y": 1,
    "name": "Hatea River Walk",
-   "what": "Hatea River Walk, a visitor centre, on Boundary Road",
-   "enter": true
+   "what": "Hatea River Walk, a visitor centre, on Boundary Road"
   },
   {
-   "x": 60,
+   "x": 61,
    "y": 3,
    "name": "Hātea - journey of our awa",
-   "what": "Hātea - journey of our awa, a visitor centre, on Boundary Road",
-   "enter": true
+   "what": "Hātea - journey of our awa, a visitor centre, on Boundary Road"
   },
   {
    "x": 51,
-   "y": 31,
+   "y": 30,
    "name": "Beazley Park",
    "what": "Beazley Park, a park, on Takahe Street"
   },
   {
-   "x": 59,
+   "x": 60,
    "y": 5,
    "name": "Nikkalas John Morgan",
    "what": "Nikkalas John Morgan, a historic place, on Boundary Road"
@@ -1007,18 +1306,283 @@
   },
   {
    "x": 27,
-   "y": 4,
+   "y": 5,
    "name": "Summmerset Mount Denby",
-   "what": "Summmerset Mount Denby, a community service, on Par Lane",
-   "enter": true
+   "what": "Summmerset Mount Denby, a community service, on Par Lane"
+  },
+  {
+   "x": 60,
+   "y": 7,
+   "name": "The Falls Estate",
+   "what": "The Falls Estate, a community service, on Boundary Road"
+  }
+ ],
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 4,
+   "text": "The end of Te Rauponga, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "text": "The end of Kamo Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 26,
+   "text": "The end of Kentia Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 4,
+   "y": 20,
+   "text": "The end of Adams Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 8,
+   "y": 35,
+   "text": "The end of Kamo Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 31,
+   "text": "The end of William Jones Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 18,
+   "y": 29,
+   "text": "The end of Pompallier Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 32,
+   "text": "The end of William Jones Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 35,
+   "text": "The end of Jack Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 20,
+   "y": 24,
+   "text": "The end of Taraire Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 22,
+   "y": 34,
+   "text": "The end of Brake Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 24,
+   "y": 25,
+   "text": "The end of Taraire Crescent, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 25,
+   "y": 35,
+   "text": "The end of Holmes Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 26,
+   "y": 1,
+   "text": "The end of Papa Totara Loop, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 28,
+   "y": 34,
+   "text": "The end of Rata Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "text": "The end of Wanaka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 31,
+   "y": 29,
+   "text": "The end of Rimu Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 7,
+   "text": "The end of Rishworth Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 22,
+   "text": "The end of Amy Kate Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 16,
+   "text": "The end of Abba Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 6,
+   "text": "The end of Tania Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 36,
+   "y": 19,
+   "text": "The end of Briden Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 1,
+   "text": "The end of Paramount Parade, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 38,
+   "y": 26,
+   "text": "The end of Eileen Stephens Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "text": "The end of Cobham Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 39,
+   "y": 15,
+   "text": "The end of Mathew Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 35,
+   "text": "The end of Kiripaka Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 43,
+   "y": 30,
+   "text": "The end of Raupo Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 44,
+   "y": 1,
+   "text": "The end of Corks Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 45,
+   "y": 16,
+   "text": "The end of Thompson Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 48,
+   "y": 35,
+   "text": "The end of Takahe Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 49,
+   "y": 28,
+   "text": "The end of Avon Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 50,
+   "y": 4,
+   "text": "The end of Belmont Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 52,
+   "y": 6,
+   "text": "The end of Garden Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 52,
+   "y": 13,
+   "text": "The end of Wessex Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 54,
+   "y": 1,
+   "text": "The end of Aratiatia Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
   },
   {
    "x": 59,
-   "y": 7,
-   "name": "The Falls Estate",
-   "what": "The Falls Estate, a community service, on Boundary Road",
-   "enter": true
+   "y": 14,
+   "text": "The end of Jeeves Place, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 62,
+   "y": 15,
+   "text": "The end of Awa Glade Lane, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
   }
- ],
- "baseNotes": []
+ ]
 }

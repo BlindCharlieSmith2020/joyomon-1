@@ -5,59 +5,59 @@
 {
 "map":"tikipunga",
 "x":6,
-"y":32,
+"y":33,
 "to":"tikipunga_b1",
 "index":0,
 "front":[
 7,
-32
+33
 ],
 "name":"Blind Low Vision NZ, 277 Kamo Road"
 },
 {
 "map":"tikipunga",
 "x":57,
-"y":7,
+"y":8,
 "to":"tikipunga_b2",
 "index":1,
 "front":[
 58,
-7
+8
 ],
 "name":"Forget Me Not Adult Day Centre, 119 Boundary Road"
 },
 {
 "map":"tikipunga",
-"x":8,
+"x":9,
 "y":29,
 "to":"tikipunga_b3",
 "index":0,
 "front":[
-7,
+10,
 29
 ],
 "name":"Puriri Court Rest Home and Hospital"
 },
 {
 "map":"tikipunga",
-"x":60,
+"x":61,
 "y":1,
 "to":"tikipunga_b4",
 "index":0,
 "front":[
-59,
+60,
 1
 ],
 "name":"Hatea River Walk"
 },
 {
 "map":"tikipunga",
-"x":60,
+"x":61,
 "y":3,
 "to":"tikipunga_b5",
 "index":0,
 "front":[
-59,
+60,
 3
 ],
 "name":"Hātea - journey of our awa"
@@ -65,23 +65,23 @@
 {
 "map":"tikipunga",
 "x":27,
-"y":4,
+"y":5,
 "to":"tikipunga_b6",
 "index":0,
 "front":[
 27,
-3
+4
 ],
 "name":"Summmerset Mount Denby"
 },
 {
 "map":"tikipunga",
-"x":59,
+"x":60,
 "y":7,
 "to":"tikipunga_b7",
 "index":0,
 "front":[
-58,
+59,
 7
 ],
 "name":"The Falls Estate"
@@ -89,144 +89,108 @@
 {
 "map":"tikipunga",
 "x":27,
-"y":30,
+"y":29,
 "to":"tikipunga_b8",
 "index":0,
 "front":[
 27,
-31
+30
 ],
 "name":"Te Kura o Otangarei"
 },
 {
 "map":"tikipunga",
 "x":36,
-"y":5,
+"y":4,
 "to":"tikipunga_b9",
 "index":0,
 "front":[
 36,
-6
+5
 ],
 "name":"Tikipunga Primary School"
 },
 {
 "map":"tikipunga",
-"x":43,
-"y":14,
+"x":44,
+"y":15,
 "to":"tikipunga_b10",
 "index":0,
 "front":[
-43,
-13
+44,
+14
 ],
 "name":"Seventh-Day Adventist Church Tikipunga Company"
 },
 {
 "map":"tikipunga",
-"x":41,
+"x":40,
 "y":9,
 "to":"tikipunga_b11",
-"index":2,
+"index":9,
 "front":[
-42,
-9
+40,
+8
 ],
-"name":"Te Whareora o Tikipunga and 1 more, Kiripaka Road"
+"name":"Te Whareora o Tikipunga and 8 more, Spedding Road"
 },
 {
 "map":"tikipunga",
-"x":43,
+"x":41,
 "y":15,
 "to":"tikipunga_b12",
 "index":0,
 "front":[
-42,
-15
+41,
+16
 ],
 "name":"Trinity Church / Whangarei Uniting Trinity"
 },
 {
 "map":"tikipunga",
-"x":6,
+"x":7,
 "y":24,
 "to":"tikipunga_b13",
 "index":0,
 "front":[
-6,
+7,
 25
 ],
 "name":"Kingswood Manor Motel"
 },
 {
 "map":"tikipunga",
-"x":41,
+"x":40,
 "y":10,
 "to":"tikipunga_b14",
-"index":0,
-"front":[
-42,
-10
-],
-"name":"Unichem"
-},
-{
-"map":"tikipunga",
-"x":41,
-"y":8,
-"to":"tikipunga_b15",
-"index":7,
+"index":2,
 "front":[
 41,
-7
+10
 ],
-"name":"Banh Mi House and 6 more, Kiripaka Road"
-},
-{
-"map":"tikipunga",
-"x":40,
-"y":8,
-"to":"tikipunga_b16",
-"index":0,
-"front":[
-40,
-7
-],
-"name":"De Bauchery"
-},
-{
-"map":"tikipunga",
-"x":40,
-"y":6,
-"to":"tikipunga_b17",
-"index":0,
-"front":[
-40,
-7
-],
-"name":"Denby Dairy"
+"name":"Unichem and 1 more, Kiripaka Road"
 },
 {
 "map":"tikipunga",
 "x":39,
 "y":6,
-"to":"tikipunga_b18",
-"index":0,
+"to":"tikipunga_b15",
+"index":3,
 "front":[
 39,
 7
 ],
-"name":"Diamond Takeaways"
+"name":"Diamond Takeaways and 2 more, Spedding Road"
 },
 {
 "map":"tikipunga",
-"x":41,
+"x":40,
 "y":20,
-"to":"tikipunga_b19",
+"to":"tikipunga_b16",
 "index":0,
 "front":[
-42,
-20
+40,
+19
 ],
 "name":"Educare Tikipunga"
 },
@@ -234,7 +198,7 @@
 "map":"tikipunga",
 "x":53,
 "y":1,
-"to":"tikipunga_b20",
+"to":"tikipunga_b17",
 "index":0,
 "front":[
 53,
@@ -244,36 +208,24 @@
 },
 {
 "map":"tikipunga",
-"x":43,
-"y":7,
-"to":"tikipunga_b21",
-"index":0,
-"front":[
-42,
-7
-],
-"name":"Black Scissor Barber"
-},
-{
-"map":"tikipunga",
-"x":46,
+"x":47,
 "y":1,
-"to":"tikipunga_b22",
+"to":"tikipunga_b18",
 "index":0,
 "front":[
-46,
+47,
 2
 ],
 "name":"Mobil"
 },
 {
 "map":"tikipunga",
-"x":16,
+"x":17,
 "y":33,
-"to":"tikipunga_b23",
+"to":"tikipunga_b19",
 "index":0,
 "front":[
-16,
+17,
 34
 ],
 "name":"Cairnfield House"
@@ -281,12 +233,12 @@
 {
 "map":"tikipunga",
 "x":27,
-"y":12,
-"to":"tikipunga_b24",
+"y":11,
+"to":"tikipunga_b20",
 "index":0,
 "front":[
 27,
-13
+12
 ],
 "name":"Summmerset Mount Denby"
 }
@@ -314,7 +266,7 @@
 "to":"tikipunga",
 "at":[
 7,
-32
+33
 ],
 "name":"the door out to Kamo Road"
 }
@@ -488,7 +440,7 @@
 "to":"tikipunga",
 "at":[
 58,
-7
+8
 ],
 "name":"the door out to Boundary Road"
 }
@@ -992,29 +944,33 @@
 },
 {
 "id":"tikipunga_b3",
-"name":"Puriri Court Rest Home and Hospital, Kamo Road",
+"name":"Puriri Court Rest Home and Hospital, Te Rauponga",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-7,
+10,
 29
 ],
-"name":"the door out to Kamo Road"
+"name":"the door out to Te Rauponga"
 }
 ],
 "npcs":{
@@ -1066,24 +1022,28 @@
 "id":"tikipunga_b4",
 "name":"Hatea River Walk, Boundary Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-59,
+60,
 1
 ],
 "name":"the door out to Boundary Road"
@@ -1128,24 +1088,28 @@
 "id":"tikipunga_b5",
 "name":"Hātea - journey of our awa, Boundary Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-59,
+60,
 3
 ],
 "name":"the door out to Boundary Road"
@@ -1190,25 +1154,25 @@
 "id":"tikipunga_b6",
 "name":"Summmerset Mount Denby, Par Lane",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#####E#####",
+"#.......RR#",
+"#.........#",
+"#..1..#...#",
+"#.....#...#",
+"#..R.R#J.J#",
+"###########"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
 27,
-3
+4
 ],
 "name":"the door out to Par Lane"
 }
@@ -1252,13 +1216,15 @@
 "id":"tikipunga_b7",
 "name":"The Falls Estate, Boundary Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#O.R.R#",
+"#O.R..#",
+"#..1.R#",
+"E.....#",
+"#....R#",
+"#.....#",
+"#....J#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
@@ -1269,7 +1235,7 @@
 {
 "to":"tikipunga",
 "at":[
-58,
+59,
 7
 ],
 "name":"the door out to Boundary Road"
@@ -1315,24 +1281,24 @@
 "name":"Te Kura o Otangarei, William Jones Drive",
 "rows":[
 "###########",
-"#RR..1..JJ#",
+"#A.A#A.A..#",
+"#...#.....#",
+"#...#..1..#",
 "#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
+"#RR....2JJ#",
 "#####E#####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
 27,
-31
+30
 ],
 "name":"the door out to William Jones Drive"
 }
@@ -1408,7 +1374,7 @@
 "to":"tikipunga",
 "at":[
 36,
-6
+5
 ],
 "name":"the door out to Tania Place"
 }
@@ -1466,27 +1432,26 @@
 "id":"tikipunga_b10",
 "name":"Seventh-Day Adventist Church Tikipunga Company, Otuhiwai Crescent",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
+"#####E#####",
+"#JJ.....JJ#",
+"#....2....#",
 "#OOO.1.OOO#",
 "#.........#",
 "#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"#...UUU...#",
+"###########"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-43,
-13
+44,
+14
 ],
 "name":"the door out to Otuhiwai Crescent"
 }
@@ -1538,26 +1503,30 @@
 },
 {
 "id":"tikipunga_b11_1",
-"name":"Te Whareora o Tikipunga, Kiripaka Road",
+"name":"Te Whareora o Tikipunga, Spedding Road",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga_b11",
 "index":0,
-"name":"the door back to the hall on Kiripaka Road"
+"name":"the door back to the hall on Spedding Road"
 }
 ],
 "npcs":{
@@ -1607,26 +1576,398 @@
 },
 {
 "id":"tikipunga_b11_2",
-"name":"The Bottle-O, Kiripaka Road",
+"name":"De Bauchery, Spedding Road",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga_b11",
 "index":1,
-"name":"the door back to the hall on Kiripaka Road"
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Ana",
+"what":"Ana, the person behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to De Bauchery! What can I get you?"
+],
+[
+"say",
+"Fresh sausages today, and the mince is lovely and lean."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of fresh food and treats."
+],
+"Z":[
+"the counter",
+"The counter, with a glass cabinet full of goodies."
+]
+}
+},
+{
+"id":"tikipunga_b11_3",
+"name":"Denby Dairy, Spedding Road",
+"rows":[
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":2,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the dairy owner",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Denby Dairy! What can I get you?"
+],
+[
+"say",
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
+},
+{
+"id":"tikipunga_b11_4",
+"name":"The Baker's Crust Tikipunga, Spedding Road",
+"rows":[
+"######",
+"#Z.GG#",
+"#Z...#",
+"#1...#",
+"E....#",
+"#....#",
+"#....#",
+"#..GG#",
+"######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":3,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the person behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Baker's Crust Tikipunga! What can I get you?"
+],
+[
+"say",
+"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of fresh food and treats."
+],
+"Z":[
+"the counter",
+"The counter, with a glass cabinet full of goodies."
+]
+}
+},
+{
+"id":"tikipunga_b11_5",
+"name":"TikiSushi, Spedding Road",
+"rows":[
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_cafe",
+"town":"whangarei",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":4,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Rawiri",
+"what":"Rawiri, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to TikiSushi! What can I get for you today?"
+],
+[
+"say",
+"This is a takeaway shop, right here on Spedding Road."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"tikipunga_b11_6",
+"name":"Tikipunga Bakehouse, Spedding Road",
+"rows":[
+"######",
+"#Z.GG#",
+"#Z...#",
+"#1...#",
+"E....#",
+"#....#",
+"#....#",
+"#..GG#",
+"######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":5,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Charlotte",
+"what":"Charlotte, the person behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Tikipunga Bakehouse! What can I get you?"
+],
+[
+"say",
+"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of fresh food and treats."
+],
+"Z":[
+"the counter",
+"The counter, with a glass cabinet full of goodies."
+]
+}
+},
+{
+"id":"tikipunga_b11_7",
+"name":"Tikipunga Foodmarket, Spedding Road",
+"rows":[
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":6,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Ruby",
+"what":"Ruby, the dairy owner",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Tikipunga Foodmarket! What can I get you?"
+],
+[
+"say",
+"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
+},
+{
+"id":"tikipunga_b11_8",
+"name":"The Bottle-O, Spedding Road",
+"rows":[
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":7,
+"name":"the door back to the hall on Spedding Road"
 }
 ],
 "npcs":{
@@ -1675,19 +2016,100 @@
 }
 },
 {
+"id":"tikipunga_b11_9",
+"name":"Tiki Vape Shop, Spedding Road",
+"rows":[
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_whangarei_city",
+"amb":"amb_indoor",
+"town":"whangarei",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"tikipunga_b11",
+"index":8,
+"name":"the door back to the hall on Spedding Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Aroha",
+"what":"Aroha, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Tiki Vape Shop! Have a look around."
+],
+[
+"say",
+"We only sell to adults, so I'll need to see ID."
+]
+]
+}
+]
+},
+"2":{
+"name":"Hana",
+"what":"Hana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
 "id":"tikipunga_b11",
-"name":"Shops and offices on Kiripaka Road: Te Whareora o Tikipunga and 1 more",
+"name":"Shops and offices on Spedding Road: Te Whareora o Tikipunga and 8 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
+"D...D",
+"#O..#",
+"D...D",
+"#O..#",
+"D...D",
+"#O..#",
+"D...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"A shared entrance hall on Kiripaka Road, with 2 doors. Walking away from the way out, the doors on your left are: Te Whareora o Tikipunga, a clinic. On your right: The Bottle-O, a bottle store. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Spedding Road, with 9 doors. Walking away from the way out, the doors on your left are: Te Whareora o Tikipunga, a clinic, Denby Dairy, a dairy, TikiSushi, a takeaway shop, Tikipunga Foodmarket, a dairy and Tiki Vape Shop, a vape shop. On your right: De Bauchery, a butcher, The Baker's Crust Tikipunga, a bakery, Tikipunga Bakehouse, a bakery and The Bottle-O, a bottle store. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tikipunga_b11_1",
@@ -1697,19 +2119,59 @@
 {
 "to":"tikipunga_b11_2",
 "index":0,
+"name":"De Bauchery, a butcher"
+},
+{
+"to":"tikipunga_b11_3",
+"index":0,
+"name":"Denby Dairy, a dairy"
+},
+{
+"to":"tikipunga_b11_4",
+"index":0,
+"name":"The Baker's Crust Tikipunga, a bakery"
+},
+{
+"to":"tikipunga_b11_5",
+"index":0,
+"name":"TikiSushi, a takeaway shop"
+},
+{
+"to":"tikipunga_b11_6",
+"index":0,
+"name":"Tikipunga Bakehouse, a bakery"
+},
+{
+"to":"tikipunga_b11_7",
+"index":0,
+"name":"Tikipunga Foodmarket, a dairy"
+},
+{
+"to":"tikipunga_b11_8",
+"index":0,
 "name":"The Bottle-O, a bottle store"
+},
+{
+"to":"tikipunga_b11_9",
+"index":0,
+"name":"Tiki Vape Shop, a vape shop"
 },
 {
 "to":"tikipunga",
 "at":[
-42,
-9
+40,
+8
 ],
-"name":"the door out to Kiripaka Road"
+"name":"the door out to Spedding Road"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"tikipunga_b12",
@@ -1734,8 +2196,8 @@
 {
 "to":"tikipunga",
 "at":[
-42,
-15
+41,
+16
 ],
 "name":"the door out to Kiripaka Road"
 }
@@ -1790,22 +2252,22 @@
 "name":"Kingswood Manor Motel, Kamo Road",
 "rows":[
 "###########",
-"#ZZZ1...OO#",
+"#J.J.J.J.J#",
 "#.........#",
-"#.A..A..OO#",
-"#..2......#",
+"#ZZZ1...OO#",
+"#......2..#",
 "#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-6,
+7,
 25
 ],
 "name":"the door out to Kamo Road"
@@ -1861,29 +2323,31 @@
 }
 },
 {
-"id":"tikipunga_b14",
+"id":"tikipunga_b14_1",
 "name":"Unichem, Kiripaka Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#G.G..#",
+"#G.G..#",
+"#.....#",
+"#.....E",
+"#1....#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
+"intro":"Shelves of medicines at the front, and the prescription counter right at the back. The way out is behind you.",
 "warps":[
 {
-"to":"tikipunga",
-"at":[
-42,
-10
-],
-"name":"the door out to Kiripaka Road"
+"to":"tikipunga_b14",
+"index":0,
+"name":"the door back to the hall on Kiripaka Road"
 }
 ],
 "npcs":{
@@ -1922,26 +2386,30 @@
 }
 },
 {
-"id":"tikipunga_b15_1",
+"id":"tikipunga_b14_2",
 "name":"Banh Mi House, Kiripaka Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_cafe",
 "town":"whangarei",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"tikipunga_b15",
-"index":0,
+"to":"tikipunga_b14",
+"index":1,
 "name":"the door back to the hall on Kiripaka Road"
 }
 ],
@@ -1983,104 +2451,101 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"tikipunga_b15_2",
-"name":"The Baker's Crust Tikipunga, Kiripaka Road",
+"id":"tikipunga_b14",
+"name":"Shops and offices on Kiripaka Road: Unichem and 1 more",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#####",
+"D...D",
+"#O..#",
+"##E##"
 ],
-"ground":"wood",
+"ground":"tile",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"A shared entrance hall on Kiripaka Road, with 2 doors. Walking away from the way out, the doors on your left are: Unichem, a pharmacy. On your right: Banh Mi House, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
-"to":"tikipunga_b15",
-"index":1,
-"name":"the door back to the hall on Kiripaka Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the person behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Baker's Crust Tikipunga! What can I get you?"
-],
-[
-"say",
-"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
+"to":"tikipunga_b14_1",
+"index":0,
+"name":"Unichem, a pharmacy"
 },
+{
+"to":"tikipunga_b14_2",
+"index":0,
+"name":"Banh Mi House, a restaurant"
+},
+{
+"to":"tikipunga",
+"at":[
+41,
+10
+],
+"name":"the door out to Kiripaka Road"
+}
+],
+"npcs":{},
 "fixtures":{
-"G":[
-"shelves",
-"Shelves of fresh food and treats."
-],
-"Z":[
-"the counter",
-"The counter, with a glass cabinet full of goodies."
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
 ]
 }
 },
 {
-"id":"tikipunga_b15_3",
-"name":"TikiSushi, Kiripaka Road",
+"id":"tikipunga_b15_1",
+"name":"Diamond Takeaways, Spedding Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_cafe",
 "town":"whangarei",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga_b15",
-"index":2,
-"name":"the door back to the hall on Kiripaka Road"
+"index":0,
+"name":"the door back to the hall on Spedding Road"
 }
 ],
 "npcs":{
 "1":{
-"name":"Rawiri",
-"what":"Rawiri, the person at the counter",
+"name":"Hemi",
+"what":"Hemi, the person at the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to TikiSushi! What can I get for you today?"
+"Kia ora, welcome to Diamond Takeaways! What can I get for you today?"
 ],
 [
 "say",
-"This is a takeaway shop, right here on Kiripaka Road."
+"This is a takeaway shop, right here on Spedding Road."
 ],
 [
 "shop",
@@ -2089,65 +2554,59 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Hoani",
-"what":"Hoani, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
 }
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"tikipunga_b15_4",
-"name":"Tikipunga Bakehouse, Kiripaka Road",
+"id":"tikipunga_b15_2",
+"name":"Black Scissor Barber, Spedding Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga_b15",
-"index":3,
-"name":"the door back to the hall on Kiripaka Road"
+"index":1,
+"name":"the door back to the hall on Spedding Road"
 }
 ],
 "npcs":{
 "1":{
-"name":"Charlotte",
-"what":"Charlotte, the person behind the counter",
+"name":"Wei",
+"what":"Wei, the stylist with a comb",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Tikipunga Bakehouse! What can I get you?"
+"Kia ora, welcome to Black Scissor Barber! Take a seat if you'd like."
 ],
 [
 "say",
-"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
-],
-[
-"shop",
-"dairy"
+"Take a seat. A trim, or something new today?"
 ]
 ]
 }
@@ -2156,74 +2615,30 @@
 },
 "fixtures":{
 "G":[
-"shelves",
-"Shelves of fresh food and treats."
+"mirrors and chairs",
+"A row of mirrors and swivel chairs. A hairdryer roars nearby."
 ],
 "Z":[
 "the counter",
-"The counter, with a glass cabinet full of goodies."
+"The front counter, with a booking book."
 ]
 }
 },
 {
-"id":"tikipunga_b15_5",
-"name":"Tikipunga Foodmarket, Kiripaka Road",
+"id":"tikipunga_b15_3",
+"name":"Tikipunga Laundromat, Spedding Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_indoor",
-"town":"whangarei",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
-"warps":[
-{
-"to":"tikipunga_b15",
-"index":4,
-"name":"the door back to the hall on Kiripaka Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Ruby",
-"what":"Ruby, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Tikipunga Foodmarket! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tikipunga_b15_6",
-"name":"Tiki Vape Shop, Kiripaka Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -2233,77 +2648,8 @@
 "warps":[
 {
 "to":"tikipunga_b15",
-"index":5,
-"name":"the door back to the hall on Kiripaka Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Aroha",
-"what":"Aroha, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Tiki Vape Shop! Have a look around."
-],
-[
-"say",
-"We only sell to adults, so I'll need to see ID."
-]
-]
-}
-]
-},
-"2":{
-"name":"Hana",
-"what":"Hana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"tikipunga_b15_7",
-"name":"Tikipunga Laundromat, Kiripaka Road",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_indoor",
-"town":"whangarei",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tikipunga_b15",
-"index":6,
-"name":"the door back to the hall on Kiripaka Road"
+"index":2,
+"name":"the door back to the hall on Spedding Road"
 }
 ],
 "npcs":{
@@ -2353,203 +2699,36 @@
 },
 {
 "id":"tikipunga_b15",
-"name":"Shops and offices on Kiripaka Road: Banh Mi House and 6 more",
+"name":"Shops and offices on Spedding Road: Diamond Takeaways and 2 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
-"D...D",
-"#...#",
-"D...D",
-"#...#",
+"#O..#",
 "D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"A shared entrance hall on Kiripaka Road, with 7 doors. Walking away from the way out, the doors on your left are: Banh Mi House, a restaurant, TikiSushi, a takeaway shop, Tikipunga Foodmarket, a dairy and Tikipunga Laundromat, a laundromat. On your right: The Baker's Crust Tikipunga, a bakery, Tikipunga Bakehouse, a bakery and Tiki Vape Shop, a vape shop. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Spedding Road, with 3 doors. Walking away from the way out, the doors on your left are: Diamond Takeaways, a takeaway shop and Tikipunga Laundromat, a laundromat. On your right: Black Scissor Barber, a hairdresser. The way out is at the end you came in.",
 "warps":[
 {
 "to":"tikipunga_b15_1",
 "index":0,
-"name":"Banh Mi House, a restaurant"
+"name":"Diamond Takeaways, a takeaway shop"
 },
 {
 "to":"tikipunga_b15_2",
 "index":0,
-"name":"The Baker's Crust Tikipunga, a bakery"
+"name":"Black Scissor Barber, a hairdresser"
 },
 {
 "to":"tikipunga_b15_3",
 "index":0,
-"name":"TikiSushi, a takeaway shop"
-},
-{
-"to":"tikipunga_b15_4",
-"index":0,
-"name":"Tikipunga Bakehouse, a bakery"
-},
-{
-"to":"tikipunga_b15_5",
-"index":0,
-"name":"Tikipunga Foodmarket, a dairy"
-},
-{
-"to":"tikipunga_b15_6",
-"index":0,
-"name":"Tiki Vape Shop, a vape shop"
-},
-{
-"to":"tikipunga_b15_7",
-"index":0,
 "name":"Tikipunga Laundromat, a laundromat"
 },
-{
-"to":"tikipunga",
-"at":[
-41,
-7
-],
-"name":"the door out to Kiripaka Road"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"tikipunga_b16",
-"name":"De Bauchery, Spedding Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_indoor",
-"town":"whangarei",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tikipunga",
-"at":[
-40,
-7
-],
-"name":"the door out to Spedding Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Ana",
-"what":"Ana, the person behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to De Bauchery! What can I get you?"
-],
-[
-"say",
-"Fresh sausages today, and the mince is lovely and lean."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of fresh food and treats."
-],
-"Z":[
-"the counter",
-"The counter, with a glass cabinet full of goodies."
-]
-}
-},
-{
-"id":"tikipunga_b17",
-"name":"Denby Dairy, Spedding Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_indoor",
-"town":"whangarei",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
-"warps":[
-{
-"to":"tikipunga",
-"at":[
-40,
-7
-],
-"name":"the door out to Spedding Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the dairy owner",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Denby Dairy! What can I get you?"
-],
-[
-"say",
-"Pies are in the warmer and the cold drinks are in the fridge. Lotto tickets at the counter."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"tikipunga_b18",
-"name":"Diamond Takeaways, Spedding Road",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_cafe",
-"town":"whangarei",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
 {
 "to":"tikipunga",
 "at":[
@@ -2559,57 +2738,25 @@
 "name":"the door out to Spedding Road"
 }
 ],
-"npcs":{
-"1":{
-"name":"Hemi",
-"what":"Hemi, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Diamond Takeaways! What can I get for you today?"
-],
-[
-"say",
-"This is a takeaway shop, right here on Spedding Road."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"tikipunga_b19",
-"name":"Educare Tikipunga, Kiripaka Road",
+"id":"tikipunga_b16",
+"name":"Educare Tikipunga, Denby Crescent",
 "rows":[
-"#########",
-"#GG.GG.G#",
-"#.......#",
-"#.A.1.A.#",
-"#.2.....#",
+"####E####",
 "#.A...A.#",
-"####E####"
+"#.....2.#",
+"#.A.1.A.#",
+"#.......#",
+"#G.GG.GG#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
@@ -2620,10 +2767,10 @@
 {
 "to":"tikipunga",
 "at":[
-42,
-20
+40,
+19
 ],
-"name":"the door out to Kiripaka Road"
+"name":"the door out to Denby Crescent"
 }
 ],
 "npcs":{
@@ -2639,7 +2786,7 @@
 ],
 [
 "say",
-"This is a kindergarten, right here on Kiripaka Road."
+"This is a kindergarten, right here on Denby Crescent."
 ]
 ]
 }
@@ -2672,21 +2819,21 @@
 }
 },
 {
-"id":"tikipunga_b20",
+"id":"tikipunga_b17",
 "name":"Meadowpark Store, Meadow Park Crescent",
 "rows":[
 "#########",
-"#G.G.G.G#",
+"#G.....G#",
+"#G.....G#",
 "#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
+"#ZZ1....#",
 "####E####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
@@ -2721,75 +2868,28 @@
 ]
 }
 },
-"fixtures":{}
-},
-{
-"id":"tikipunga_b21",
-"name":"Black Scissor Barber, Kiripaka Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_whangarei_city",
-"amb":"amb_indoor",
-"town":"whangarei",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"tikipunga",
-"at":[
-42,
-7
-],
-"name":"the door out to Kiripaka Road"
-}
-],
-"npcs":{
-"1":{
-"name":"Wei",
-"what":"Wei, the stylist with a comb",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Black Scissor Barber! Take a seat if you'd like."
-],
-[
-"say",
-"Take a seat. A trim, or something new today?"
-]
-]
-}
-]
-}
-},
 "fixtures":{
 "G":[
-"mirrors and chairs",
-"A row of mirrors and swivel chairs. A hairdryer roars nearby."
+"shelves",
+"Shelves of groceries."
 ],
 "Z":[
 "the counter",
-"The front counter, with a booking book."
+"The dairy counter, with the pie warmer beside it."
 ]
 }
 },
 {
-"id":"tikipunga_b22",
+"id":"tikipunga_b18",
 "name":"Mobil, Kiripaka Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"###########",
+"#GGG.GGG.G#",
+"#.........#",
+"#GGG.GGG.G#",
+"#.........#",
+"#ZZ1....2.#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_whangarei_city",
@@ -2800,7 +2900,7 @@
 {
 "to":"tikipunga",
 "at":[
-46,
+47,
 2
 ],
 "name":"the door out to Kiripaka Road"
@@ -2856,27 +2956,27 @@
 }
 },
 {
-"id":"tikipunga_b23",
+"id":"tikipunga_b19",
 "name":"Cairnfield House, Jack Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"###########",
+"#J.J#R.R..#",
+"#...#.....#",
+"#...#..1..#",
+"#.........#",
+"#RR.......#",
+"#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
-16,
+17,
 34
 ],
 "name":"the door out to Jack Street"
@@ -2918,28 +3018,28 @@
 }
 },
 {
-"id":"tikipunga_b24",
+"id":"tikipunga_b20",
 "name":"Summmerset Mount Denby, Puna Rere Drive",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"###########",
+"#J.J#R.R..#",
+"#...#.....#",
+"#...#..1..#",
+"#.........#",
+"#RR.......#",
+"#####E#####"
 ],
 "ground":"carpet",
 "music":"mus_whangarei_city",
 "amb":"amb_indoor",
 "town":"whangarei",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"tikipunga",
 "at":[
 27,
-13
+12
 ],
 "name":"the door out to Puna Rere Drive"
 }

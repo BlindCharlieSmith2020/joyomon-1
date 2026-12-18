@@ -10,6 +10,15 @@ final class SoundManager {
     var pack = "default"
     private(set) var overridden = 0
     private(set) var custom: [String: URL] = [:]
+    /// Diagnostics from the last load, spoken by Reload sounds.
+    private(set) var effectivePack = "default"
+    private(set) var packMissing = false
+    private(set) var ignoredCustom = 0
+    private(set) var soundFontFound: URL?
+    /// Set when the previous session never marked itself finished: a crash,
+    /// a jetsam kill, or a force-close. Spoken once at launch and in Reload.
+    private(set) var previousSessionReport: String?
+    private var sessionChecked = false
 
     init(audio: AudioEngine) { self.audio = audio }
 
@@ -35,14 +44,48 @@ final class SoundManager {
     /// Old copies of the built-in sounds left in the Sounds folder by an earlier version (sideloading keeps it).
     private(set) var movedOldCopies = 0
 
+    /// "Sounds/music/midi" style path for spoken diagnostics.
+    func relative(_ url: URL) -> String {
+        let rel = url.pathComponents.dropFirst(root.pathComponents.count)
+        return (["Sounds"] + rel).joined(separator: "/")
+    }
+
+    private var sessionFile: URL { documents.appendingPathComponent("joyomon-session.txt") }
+
+    /// Heartbeat: rewritten every minute and on Reload with footprint and
+    /// headroom, so after a crash the last numbers survive to be read aloud.
+    func heartbeat() {
+        let text = "running\nversion \(APP_VERSION) build \(APP_BUILD)\nfootprintMB \(AudioEngine.footprintMB())\nheadroomMB \(AudioEngine.headroomMB())\nmusic \(audio.musicKey ?? "none")\n"
+        try? text.data(using: .utf8)?.write(to: sessionFile, options: .atomic)
+    }
+
+    private func checkPreviousSession() {
+        guard !sessionChecked else { return }
+        sessionChecked = true
+        if let old = try? String(contentsOf: sessionFile, encoding: .utf8), old.hasPrefix("running") {
+            let lines = old.split(separator: "\n").dropFirst().joined(separator: ", ")
+            previousSessionReport = "The last Joyomon session ended unexpectedly, which usually means iOS killed the game for memory, it crashed, or it was force-closed. Last heartbeat: \(lines). For the exact reason, open iOS Settings, Privacy and Security, Analytics and Improvements, Analytics Data, and look for a JetsamEvent or LiveContainer log from that time; sharing that file tells us precisely. Reload sounds now reports memory headroom, so we can watch it shrink before it happens."
+        }
+        heartbeat()
+    }
+
     func load() -> String? {
         prepareFolder()
+        checkPreviousSession()
         let moved = SoundMigration.moveOldBuiltInCopies(soundsRoot: root)
         if moved.ran { movedOldCopies = moved.moved.count }
-        let dirs = SoundCatalog.packDirs(root: root, pack: pack)
-        let idx = SoundCatalog.index(folders: dirs)
-        audio.midiUrls = SoundCatalog.midiIndex(folders: dirs)
-        let sfError = audio.midi.setSoundFont(SoundCatalog.soundFont(folders: dirs))
+        // A chosen pack whose folder is gone must not silently mean built-ins only.
+        let resolved = SoundCatalog.resolvedPack(root: root, pack: pack)
+        effectivePack = resolved.pack
+        packMissing = resolved.missing
+        // Scoped for Default: exported old built-ins in Sounds/Default, the backup
+        // folder and unselected packs must not shadow the current built-in sounds.
+        // MIDI files and the soundfont are searched in the whole Sounds tree.
+        let idx = SoundCatalog.customIndex(root: root, pack: effectivePack)
+        audio.midiUrls = SoundCatalog.customMidiIndex(root: root, pack: effectivePack)
+        soundFontFound = SoundCatalog.customSoundFont(root: root, pack: effectivePack)
+        let sfError = audio.midi.setSoundFont(soundFontFound)
+        ignoredCustom = SoundCatalog.ignoredCustomCount(root: root, pack: effectivePack)
         var urls = [String: URL]()
         overridden = 0
         custom = [:]
@@ -50,13 +93,26 @@ final class SoundManager {
             if let u = idx[key.lowercased()] { urls[key] = u; custom[key] = u; overridden += 1 }
             else if let b = bundledURL(key) { urls[key] = b }
         }
+        let wasMusic = audio.musicKey
+        let wasAmbience = audio.ambKey
         let failed = audio.load(urls)
         var fellBack = [String]()
         var still = [String]()
         for k in failed {
             if let b = bundledURL(k), urls[k] != b, audio.replace(k, b) { fellBack.append(k); custom[k] = nil; overridden -= 1 } else { still.append(k) }
         }
+        // audio.load stops everything; restart what was playing so Reload sounds
+        // (or changing pack) immediately switches the current track to MIDI or
+        // back, instead of leaving the old source playing until the track changes.
+        if let m = wasMusic { audio.music(m) }
+        if let a = wasAmbience { audio.ambience(a) }
         var problems = [String]()
+        if packMissing {
+            problems.append("Sound pack \(pack) no longer exists in the Sounds folder, so the Default sounds are being used. Choose a sound pack in Settings, or put the folder back.")
+        }
+        if audio.midi.hasSoundFont && audio.midiUrls.isEmpty {
+            problems.append("Found your soundfont \(soundFontFound.map { relative($0) } ?? "") but no MIDI music files anywhere in the Sounds folder, so the built-in music is used.")
+        }
         if !fellBack.isEmpty {
             problems.append("Could not play \(fellBack.count) custom sound\(fellBack.count == 1 ? "" : "s"), so the built-in one is used: \(fellBack.prefix(8).joined(separator: ", ")). Use WAV, M4A, MP3, AAC, CAF, AIFF or FLAC; OGG does not work on iOS.")
         }
@@ -70,26 +126,50 @@ final class SoundManager {
 
     func reload() -> String {
         let problem = load()
-        let packName = (pack.lowercased() == "default" ? "Default" : pack)
-        var text = "Sounds reloaded. Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder."
-        let coverage = SoundCatalog.midiCoverage(suppliedKeys: audio.midiUrls.keys)
-        if audio.midi.hasSoundFont {
-            text += " " + coverage.report + " Soundfont: \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
-        } else if !audio.midiUrls.isEmpty {
-            text += " " + coverage.report
+        let packName = (effectivePack.lowercased() == "default" ? "Default" : effectivePack)
+        var text = "Sounds reloaded. Joyomon version \(APP_VERSION) build \(APP_BUILD), enhanced built-in sounds \(SoundMigration.builtinSoundsVersion). Pack: \(packName). \(overridden) of \(SoundCatalog.keys.count) sounds and music tracks come from the Sounds folder; the rest are the enhanced built-in sounds."
+        if overridden > 0 {
+            text += " Those \(overridden) custom files replace the enhanced built-ins, so they will sound like your files, not the new sounds."
         }
+        let coverage = SoundCatalog.midiCoverage(suppliedKeys: audio.midiUrls.keys)
+        // Always report MIDI and soundfont, found or not: silence here is what made
+        // "still plays the defaults, not even MIDIs" impossible to diagnose by ear.
+        text += " " + coverage.report
+        if let firstMidi = coverage.supplied.first, let u = audio.midiUrls[firstMidi] {
+            text += " MIDI files found in \(relative(u.deletingLastPathComponent()))."
+        }
+        if audio.midi.hasSoundFont, let sf = audio.midi.soundFontURL {
+            text += " Soundfont: \(relative(sf))."
+        } else if soundFontFound == nil {
+            text += " No soundfont file found anywhere in the Sounds folder."
+        }
+        if ignoredCustom > 0 {
+            text += " \(ignoredCustom) replacement sound file\(ignoredCustom == 1 ? "" : "s") in the Default export, the old-sounds backup or unselected packs are being ignored, so they cannot hide the built-in sounds."
+        }
+        if let m = audio.musicKey {
+            if audio.midi.currentKey == m {
+                text += " The current music, \(m), is playing as MIDI through your soundfont."
+            } else if audio.midiUrls[m.lowercased()] != nil {
+                text += " The current music, \(m), has a MIDI file but is playing the built-in track\(audio.midi.lastError.map { ": " + $0 } ?? ".")."
+            } else {
+                text += " The current music, \(m), is the built-in track; no MIDI file for it was found."
+            }
+        }
+        text += " " + audio.diagnosticsText()
+        heartbeat()
+        if let r = previousSessionReport { text += " " + r }
         if let p = problem { text += " " + p }
         return text
     }
 
     func describe(_ key: String) -> String {
         if let mid = audio.midiUrls[key.lowercased()], audio.midi.hasSoundFont {
-            return "Your MIDI music: \(mid.lastPathComponent), through \(audio.midi.soundFontURL?.lastPathComponent ?? "your soundfont")."
+            return "Your MIDI music: \(relative(mid)), through \(audio.midi.soundFontURL.map { relative($0) } ?? "your soundfont")."
         }
         guard let u = custom[key] else { return "Built-in sound: the CC0 sound pack that came with the game." }
         let folder = u.deletingLastPathComponent()
         if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
-        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent). Delete it from Sounds, Default to hear the built-in CC0 sound." }
+        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent)." }
         return "From the sound pack \(folder.lastPathComponent): \(u.lastPathComponent)."
     }
 
@@ -109,11 +189,11 @@ final class SoundManager {
             if (try? fm.copyItem(at: src, to: d)) != nil { n += 1 }
         }
         var t = "Exported \(n) default sounds and music tracks to Sounds, Default, in the Files app."
-        if skipped > 0 { t += " \(skipped) were already there and were left alone." }
-        return t + " Sounds are organised into category folders there. To change one, put a file with the same name in the Sounds folder or its category folder, or make a subfolder as a sound pack, then choose Reload sounds."
+        if skipped > 0 { t += " \(skipped) were already there and were left alone, so they may be from an older version; delete the Default folder and export again for fresh copies." }
+        return t + " Sounds are organised into category folders there. The Default folder is only for listening: it never replaces a sound. To change one, put a file with the same name in the Sounds folder or its category folder, or make a subfolder as a sound pack, then choose Reload sounds."
     }
 
     func folderText() -> String {
-        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks, grouped by category folder. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. For MIDI music, put your soundfont.sf2 and mus_ MIDI files in Sounds, music, midi. A subfolder that is not a category folder is a sound pack you can choose in Settings. \(overridden) are custom right now."
+        "Open the Files app, then On My iPad or On My iPhone, then Joyomon, then Sounds. Sound list.txt there names all \(SoundCatalog.keys.count) sounds and music tracks, grouped by category folder. A file named like a sound, for example call_tui.wav or mus_battle_wild.m4a, replaces it. For MIDI music, put your soundfont.sf2 and mus_ MIDI files in Sounds, music, midi. A subfolder that is not a category folder is a sound pack you can choose in Settings. MIDI files and the soundfont are found anywhere in the Sounds folder, whichever pack is chosen. \(overridden) are custom right now. Reload sounds reports the version, pack, MIDI count, soundfont and where they were found."
     }
 }

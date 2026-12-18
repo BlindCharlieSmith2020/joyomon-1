@@ -153,11 +153,11 @@
 "rows":[
 "#######",
 "D.....D",
-"#....1#",
+"#O...1#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "###E###"
 ],
 "ground":"concrete",
@@ -225,7 +225,12 @@
 ]
 }
 },
-"fixtures":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+},
 "notes":[
 {
 "x":3,
@@ -2198,11 +2203,11 @@
 "rows":[
 "#######",
 "D.....D",
-"#....1#",
+"#O...1#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....#",
-"#.....#",
+"#O....#",
 "###E###"
 ],
 "ground":"concrete",
@@ -2265,7 +2270,12 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_zoo_te_wao_nui",
@@ -2923,27 +2933,27 @@
 "rows":[
 "#######",
 "D.....D",
-"#....1#",
+"#O...1#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....D",
-"#.....#",
+"#O....#",
 "D.....#",
-"#.....#",
+"#O....#",
 "###E###"
 ],
 "ground":"tile",
@@ -3086,24 +3096,34 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w1_1",
 "name":"3 Wise Men, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3146,18 +3166,23 @@
 "id":"auckland_sylvia_park_w1_2",
 "name":"AS Colour, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3200,19 +3225,23 @@
 "id":"auckland_sylvia_park_w1_3",
 "name":"Barkers, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3255,18 +3284,23 @@
 "id":"auckland_sylvia_park_w1_4",
 "name":"Bendon Lingerie, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3309,19 +3343,23 @@
 "id":"auckland_sylvia_park_w1_5",
 "name":"Bras N Things, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3364,19 +3402,23 @@
 "id":"auckland_sylvia_park_w1_6",
 "name":"Connor, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3419,18 +3461,23 @@
 "id":"auckland_sylvia_park_w1_7",
 "name":"Converse, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3473,19 +3520,23 @@
 "id":"auckland_sylvia_park_w1_8",
 "name":"Cotton On, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3528,18 +3579,23 @@
 "id":"auckland_sylvia_park_w1_9",
 "name":"Country Road, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3582,19 +3638,23 @@
 "id":"auckland_sylvia_park_w1_10",
 "name":"Culture Kings, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3637,19 +3697,23 @@
 "id":"auckland_sylvia_park_w1_11",
 "name":"Dangerfield, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3692,19 +3756,23 @@
 "id":"auckland_sylvia_park_w1_12",
 "name":"Decjuba, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w1",
@@ -3749,17 +3817,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -3835,25 +3903,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w2_1",
 "name":"Defi’s boutique, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -3896,19 +3973,23 @@
 "id":"auckland_sylvia_park_w2_2",
 "name":"dotti, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -3951,19 +4032,23 @@
 "id":"auckland_sylvia_park_w2_3",
 "name":"Dr. Martens, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4006,19 +4091,23 @@
 "id":"auckland_sylvia_park_w2_4",
 "name":"flo & frankie, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4061,18 +4150,23 @@
 "id":"auckland_sylvia_park_w2_5",
 "name":"Foot Locker, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4115,18 +4209,23 @@
 "id":"auckland_sylvia_park_w2_6",
 "name":"General Pants Co, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4169,19 +4268,23 @@
 "id":"auckland_sylvia_park_w2_7",
 "name":"Glassons, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4224,19 +4327,23 @@
 "id":"auckland_sylvia_park_w2_8",
 "name":"H&M, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4279,19 +4386,23 @@
 "id":"auckland_sylvia_park_w2_9",
 "name":"Hallensteins, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4334,18 +4445,23 @@
 "id":"auckland_sylvia_park_w2_10",
 "name":"Hannahs, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4388,19 +4504,23 @@
 "id":"auckland_sylvia_park_w2_11",
 "name":"Huffer, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4443,19 +4563,23 @@
 "id":"auckland_sylvia_park_w2_12",
 "name":"Hype, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w2",
@@ -4500,17 +4624,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -4586,24 +4710,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w3_1",
 "name":"I love ugly, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4646,19 +4780,23 @@
 "id":"auckland_sylvia_park_w3_2",
 "name":"Jay Jays, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4701,19 +4839,23 @@
 "id":"auckland_sylvia_park_w3_3",
 "name":"JD Sports, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4756,19 +4898,23 @@
 "id":"auckland_sylvia_park_w3_4",
 "name":"Johnny Biggs, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4811,18 +4957,23 @@
 "id":"auckland_sylvia_park_w3_5",
 "name":"Just Jeans, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4865,19 +5016,23 @@
 "id":"auckland_sylvia_park_w3_6",
 "name":"Kookaï, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4920,19 +5075,23 @@
 "id":"auckland_sylvia_park_w3_7",
 "name":"Levi, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -4975,19 +5134,23 @@
 "id":"auckland_sylvia_park_w3_8",
 "name":"Lorna Jane, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -5030,18 +5193,23 @@
 "id":"auckland_sylvia_park_w3_9",
 "name":"Max, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -5084,19 +5252,23 @@
 "id":"auckland_sylvia_park_w3_10",
 "name":"Merchant, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -5139,18 +5311,23 @@
 "id":"auckland_sylvia_park_w3_11",
 "name":"merric, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -5193,19 +5370,23 @@
 "id":"auckland_sylvia_park_w3_12",
 "name":"Mi Piachi, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w3",
@@ -5250,17 +5431,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -5336,25 +5517,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w4_1",
 "name":"Mirrou, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5397,18 +5587,23 @@
 "id":"auckland_sylvia_park_w4_2",
 "name":"Nike, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5451,19 +5646,23 @@
 "id":"auckland_sylvia_park_w4_3",
 "name":"North Beach, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5506,18 +5705,23 @@
 "id":"auckland_sylvia_park_w4_4",
 "name":"NOVO, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5560,18 +5764,23 @@
 "id":"auckland_sylvia_park_w4_5",
 "name":"peteralaxander, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5614,19 +5823,23 @@
 "id":"auckland_sylvia_park_w4_6",
 "name":"Platypus, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5669,19 +5882,23 @@
 "id":"auckland_sylvia_park_w4_7",
 "name":"Postie, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5724,19 +5941,23 @@
 "id":"auckland_sylvia_park_w4_8",
 "name":"R.M.Williams, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5779,19 +6000,23 @@
 "id":"auckland_sylvia_park_w4_9",
 "name":"Rembrandt, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5834,19 +6059,23 @@
 "id":"auckland_sylvia_park_w4_10",
 "name":"Rodd & Gunn, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5889,19 +6118,23 @@
 "id":"auckland_sylvia_park_w4_11",
 "name":"San Michelle Bags, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -5944,19 +6177,23 @@
 "id":"auckland_sylvia_park_w4_12",
 "name":"Seed Heritage, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w4",
@@ -6001,17 +6238,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -6087,24 +6324,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w5_1",
 "name":"Skechers, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6147,19 +6394,23 @@
 "id":"auckland_sylvia_park_w5_2",
 "name":"Strand, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6202,19 +6453,23 @@
 "id":"auckland_sylvia_park_w5_3",
 "name":"Style Runner, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6257,12 +6512,17 @@
 "id":"auckland_sylvia_park_w5_4",
 "name":"Sunglass Style, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -6325,18 +6585,23 @@
 "id":"auckland_sylvia_park_w5_5",
 "name":"Superdry, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6379,18 +6644,23 @@
 "id":"auckland_sylvia_park_w5_6",
 "name":"Tarocash, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6433,19 +6703,23 @@
 "id":"auckland_sylvia_park_w5_7",
 "name":"The Athlete's Foot, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6488,18 +6762,23 @@
 "id":"auckland_sylvia_park_w5_8",
 "name":"Timberland, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6542,18 +6821,23 @@
 "id":"auckland_sylvia_park_w5_9",
 "name":"UGG, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6596,19 +6880,23 @@
 "id":"auckland_sylvia_park_w5_10",
 "name":"Under Armour, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6651,19 +6939,23 @@
 "id":"auckland_sylvia_park_w5_11",
 "name":"Witchery, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6706,18 +6998,23 @@
 "id":"auckland_sylvia_park_w5_12",
 "name":"yd, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w5",
@@ -6762,17 +7059,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -6848,25 +7145,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w6_1",
 "name":"YouKnow, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#...G.#",
+"#.....#",
+"#.A.G.#",
+"#.....#",
+"#.....E",
+"####..#",
+"#GG..1#",
+"#....Z#",
+"#GG..Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w6",
@@ -6909,19 +7215,23 @@
 "id":"auckland_sylvia_park_w6_2",
 "name":"Zara, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w6",
@@ -6966,7 +7276,7 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -6992,24 +7302,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w7_1",
 "name":"A&S Health and Beauty, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7052,12 +7372,15 @@
 "id":"auckland_sylvia_park_w7_2",
 "name":"Adorn, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7106,18 +7429,23 @@
 "id":"auckland_sylvia_park_w7_3",
 "name":"Allure, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7160,18 +7488,23 @@
 "id":"auckland_sylvia_park_w7_4",
 "name":"Askum - fragrance, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7228,12 +7561,15 @@
 "id":"auckland_sylvia_park_w7_5",
 "name":"Avana, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7282,13 +7618,17 @@
 "id":"auckland_sylvia_park_w7_6",
 "name":"Charm, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7351,12 +7691,15 @@
 "id":"auckland_sylvia_park_w7_7",
 "name":"Cinderella, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7405,12 +7748,15 @@
 "id":"auckland_sylvia_park_w7_8",
 "name":"everlast, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7459,12 +7805,15 @@
 "id":"auckland_sylvia_park_w7_9",
 "name":"Fans Massage, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7513,19 +7862,23 @@
 "id":"auckland_sylvia_park_w7_10",
 "name":"Glitters, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7582,18 +7935,23 @@
 "id":"auckland_sylvia_park_w7_11",
 "name":"Just Cuts, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7636,18 +7994,23 @@
 "id":"auckland_sylvia_park_w7_12",
 "name":"Kess, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w7",
@@ -7692,17 +8055,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -7778,18 +8141,28 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w8_1",
 "name":"L'0cctane, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7852,12 +8225,15 @@
 "id":"auckland_sylvia_park_w8_2",
 "name":"Laser Clinics, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7906,13 +8282,15 @@
 "id":"auckland_sylvia_park_w8_3",
 "name":"Lovisa, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -7975,18 +8353,23 @@
 "id":"auckland_sylvia_park_w8_4",
 "name":"Lush, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8043,13 +8426,15 @@
 "id":"auckland_sylvia_park_w8_5",
 "name":"MAC Cosmetics, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -8112,19 +8497,23 @@
 "id":"auckland_sylvia_park_w8_6",
 "name":"Marlit Harpa, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8181,12 +8570,15 @@
 "id":"auckland_sylvia_park_w8_7",
 "name":"Mecca, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -8249,18 +8641,23 @@
 "id":"auckland_sylvia_park_w8_8",
 "name":"Michael Hill, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8317,18 +8714,23 @@
 "id":"auckland_sylvia_park_w8_9",
 "name":"OSIM, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8371,18 +8773,23 @@
 "id":"auckland_sylvia_park_w8_10",
 "name":"Pandora, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8439,13 +8846,17 @@
 "id":"auckland_sylvia_park_w8_11",
 "name":"Pascoes, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -8508,18 +8919,23 @@
 "id":"auckland_sylvia_park_w8_12",
 "name":"Professional Nails, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w8",
@@ -8564,17 +8980,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -8650,18 +9066,26 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w9_1",
 "name":"Rodney Wayne, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -8710,12 +9134,15 @@
 "id":"auckland_sylvia_park_w9_2",
 "name":"sakura, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -8764,18 +9191,23 @@
 "id":"auckland_sylvia_park_w9_3",
 "name":"Sculpt, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w9",
@@ -8818,19 +9250,23 @@
 "id":"auckland_sylvia_park_w9_4",
 "name":"Sephora, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w9",
@@ -8887,18 +9323,23 @@
 "id":"auckland_sylvia_park_w9_5",
 "name":"Sharing Shed, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w9",
@@ -8941,13 +9382,15 @@
 "id":"auckland_sylvia_park_w9_6",
 "name":"Stewart & Daws0n, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9010,19 +9453,23 @@
 "id":"auckland_sylvia_park_w9_7",
 "name":"Sunglass Hut, Sylvia Park",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w9",
@@ -9079,12 +9526,15 @@
 "id":"auckland_sylvia_park_w9_8",
 "name":"The Cosmetic Clinic, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9133,12 +9583,15 @@
 "id":"auckland_sylvia_park_w9_9",
 "name":"The Grooming Cave, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9187,18 +9640,23 @@
 "id":"auckland_sylvia_park_w9_10",
 "name":"Tommy's Guns, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w9",
@@ -9241,12 +9699,15 @@
 "id":"auckland_sylvia_park_w9_11",
 "name":"Vivo Hair Salon, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9295,12 +9756,17 @@
 "id":"auckland_sylvia_park_w9_12",
 "name":"W Cosmetics, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9365,17 +9831,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -9451,18 +9917,28 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w10_1",
 "name":"Walker & Hall, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -9525,18 +10001,23 @@
 "id":"auckland_sylvia_park_w10_2",
 "name":"Wigs, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Music plays and scissors snip. Chairs face the mirrors, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w10",
@@ -9581,7 +10062,7 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -9607,25 +10088,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_1",
 "name":"A R O Y, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9671,25 +10161,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_2",
 "name":"baci xx, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9735,25 +10238,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_3",
 "name":"Better Burger, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9799,25 +10315,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_4",
 "name":"Biang! Biang!, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9863,24 +10392,36 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_5",
 "name":"Breadtop, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9927,19 +10468,23 @@
 "id":"auckland_sylvia_park_w11_6",
 "name":"Buns & Rolls, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -9985,25 +10530,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_7",
 "name":"Burger King, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -10033,41 +10591,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_8",
 "name":"Cafe Casablanca, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -10113,19 +10670,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_9",
 "name":"Cloud 777 Cafe, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -10177,25 +10747,36 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_10",
 "name":"Columbus coffee, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#..ttK#",
+"#..####",
+"E.....#",
+"#.A.1Q#",
+"#2...Q#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -10241,25 +10822,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_11",
 "name":"Daruma Sushi, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -10305,25 +10899,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11_12",
 "name":"Dunkin', Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w11",
@@ -10353,23 +10960,18 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Mei",
-"what":"Mei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w11",
@@ -10377,17 +10979,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -10463,25 +11065,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_1",
 "name":"Eat Indian, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10527,19 +11138,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_2",
 "name":"filly, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#A.ttK#",
+"#..####",
+"#.....#",
+"E..A..#",
+"#...1Q#",
+"#....Q#",
+"#A2A..#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -10591,25 +11215,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_3",
 "name":"Flavaboom, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10639,41 +11276,38 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Anahera",
-"what":"Anahera, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_4",
 "name":"Gong Cha, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#..ttK#",
+"#..####",
+"E.....#",
+"#.A.1Q#",
+"#2...Q#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10719,25 +11353,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_5",
 "name":"Goode Brothers, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10783,25 +11430,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_6",
 "name":"Grill, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10847,25 +11507,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_7",
 "name":"Hot Bowl, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10911,25 +11584,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_8",
 "name":"Jail, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -10975,25 +11661,36 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_9",
 "name":"K H S, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#Q...2#",
+"#Q1.A.#",
+"#.....E",
+"####..#",
+"#Ktt..#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -11039,25 +11736,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_10",
 "name":"Katsubi, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -11103,25 +11813,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_11",
 "name":"KFC, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -11151,41 +11874,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Leilani",
-"what":"Leilani, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12_12",
 "name":"Ko Ko Dak, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w12",
@@ -11231,7 +11953,16 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w12",
@@ -11239,17 +11970,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -11325,24 +12056,32 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_1",
 "name":"Lindt, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11389,19 +12128,23 @@
 "id":"auckland_sylvia_park_w13_2",
 "name":"Live Wire, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11447,19 +12190,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_3",
 "name":"Majestic Cafe, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -11511,25 +12267,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_4",
 "name":"Master Bao, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11575,25 +12344,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_5",
 "name":"Master Kong, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11639,25 +12421,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_6",
 "name":"McDonald's, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11687,41 +12482,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Lucas",
-"what":"Lucas, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_7",
 "name":"Mezze Bazaar, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11767,25 +12561,36 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_8",
 "name":"Mickey's, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#..ttK#",
+"#..####",
+"E.....#",
+"#.A.1Q#",
+"#2...Q#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11831,25 +12636,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_9",
 "name":"Miki Mono, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11879,41 +12697,38 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Isla",
-"what":"Isla, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_10",
 "name":"Muffin Break, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#..ttK#",
+"#..####",
+"E.....#",
+"#.A.1Q#",
+"#2...Q#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -11959,25 +12774,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_11",
 "name":"Mumbai Express, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -12023,25 +12851,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13_12",
 "name":"Nando's, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w13",
@@ -12087,7 +12928,16 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w13",
@@ -12095,17 +12945,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -12181,19 +13031,28 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_1",
 "name":"Nespresso, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -12256,19 +13115,23 @@
 "id":"auckland_sylvia_park_w14_2",
 "name":"Old Hong Kong, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12314,25 +13177,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_3",
 "name":"PappaRich, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12378,25 +13254,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_4",
 "name":"Poke House, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12442,25 +13331,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_5",
 "name":"Ramen Ippudo, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12506,25 +13408,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_6",
 "name":"Roll It Vietnamese, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12570,25 +13485,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_7",
 "name":"Smart Sushi, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12634,25 +13562,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_8",
 "name":"Sports & Rec, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12698,19 +13639,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_9",
 "name":"Starbucks, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -12762,25 +13716,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_10",
 "name":"Strawbabes, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12810,41 +13777,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Mei",
-"what":"Mei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_11",
 "name":"Subway, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12874,41 +13840,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14_12",
 "name":"Swirly, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w14",
@@ -12938,23 +13903,18 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Mia",
-"what":"Mia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w14",
@@ -12962,17 +13922,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -13048,25 +14008,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_1",
 "name":"Taco Bell, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w15",
@@ -13096,41 +14065,40 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Losa",
-"what":"Losa, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_2",
 "name":"Tank, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w15",
@@ -13176,19 +14144,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_3",
 "name":"Tea Talk, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -13251,13 +14232,17 @@
 "id":"auckland_sylvia_park_w15_4",
 "name":"The Coffee Club, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#A.ttK#",
+"#..####",
+"#.....#",
+"E..A..#",
+"#...1Q#",
+"#....Q#",
+"#A2A..#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -13309,25 +14294,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_5",
 "name":"Viet Flames, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w15",
@@ -13373,25 +14371,38 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_6",
 "name":"Wicked Chicken, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w15",
@@ -13421,35 +14432,34 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Mere",
-"what":"Mere, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15_7",
 "name":"Wu Cha, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -13512,19 +14522,23 @@
 "id":"auckland_sylvia_park_w15_8",
 "name":"Yumcha, Sylvia Park",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_cafe",
 "town":"auckland",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w15",
@@ -13570,7 +14584,16 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w15",
@@ -13578,13 +14601,13 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -13640,24 +14663,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w16_1",
 "name":"2degrees Sylvia Park, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w16",
@@ -13700,13 +14733,17 @@
 "id":"auckland_sylvia_park_w16_2",
 "name":"Bed Bath & Beyond, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -13769,13 +14806,17 @@
 "id":"auckland_sylvia_park_w16_3",
 "name":"Build-a-bear Workshop, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -13838,18 +14879,23 @@
 "id":"auckland_sylvia_park_w16_4",
 "name":"EGIFTS, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w16",
@@ -13892,19 +14938,23 @@
 "id":"auckland_sylvia_park_w16_5",
 "name":"Hobby Trend, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w16",
@@ -13961,15 +15011,19 @@
 "id":"auckland_sylvia_park_w16_6",
 "name":"IKEA, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#1.G.G.G#",
+"#..G.G.G#",
+"#Z......#",
+"E..G.G.G#",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#..G.G.G#",
+"#2......#",
+"#.......#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -14032,12 +15086,15 @@
 "id":"auckland_sylvia_park_w16_7",
 "name":"JB Hi-Fi, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14086,19 +15143,23 @@
 "id":"auckland_sylvia_park_w16_8",
 "name":"Lego, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w16",
@@ -14155,13 +15216,15 @@
 "id":"auckland_sylvia_park_w16_9",
 "name":"Logo Factory, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14224,12 +15287,15 @@
 "id":"auckland_sylvia_park_w16_10",
 "name":"Mobie, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14278,18 +15344,23 @@
 "id":"auckland_sylvia_park_w16_11",
 "name":"Mobile Planet, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w16",
@@ -14332,12 +15403,15 @@
 "id":"auckland_sylvia_park_w16_12",
 "name":"Noel Leeming, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14388,17 +15462,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -14474,18 +15548,26 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w17_1",
 "name":"One NZ, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#G...#",
+"#..G.#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14534,13 +15616,15 @@
 "id":"auckland_sylvia_park_w17_2",
 "name":"Origami, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14603,13 +15687,17 @@
 "id":"auckland_sylvia_park_w17_3",
 "name":"Piece Relax, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14672,18 +15760,23 @@
 "id":"auckland_sylvia_park_w17_4",
 "name":"Samsung, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Gadgets glow on the shelves and the counter is near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w17",
@@ -14726,19 +15819,23 @@
 "id":"auckland_sylvia_park_w17_5",
 "name":"Smiggle, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w17",
@@ -14781,12 +15878,15 @@
 "id":"auckland_sylvia_park_w17_6",
 "name":"Spark, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#.G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14835,12 +15935,15 @@
 "id":"auckland_sylvia_park_w17_7",
 "name":"The Baby Factory, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14903,13 +16006,17 @@
 "id":"auckland_sylvia_park_w17_8",
 "name":"Warehouse Stationery, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#.....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -14958,18 +16065,23 @@
 "id":"auckland_sylvia_park_w17_9",
 "name":"Whitcoulls, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves of books line the walls, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w17",
@@ -15014,15 +16126,15 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -15083,19 +16195,26 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w18_1",
 "name":"Acquisitions, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -15158,12 +16277,15 @@
 "id":"auckland_sylvia_park_w18_2",
 "name":"Adidas, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -15226,19 +16348,23 @@
 "id":"auckland_sylvia_park_w18_3",
 "name":"ANZ, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w18",
@@ -15285,13 +16411,15 @@
 "id":"auckland_sylvia_park_w18_4",
 "name":"Architecturo, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#O.R.R#",
+"#O.R..#",
+"#..1.R#",
+"E.....#",
+"#....R#",
+"#.....#",
+"#....J#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
@@ -15344,19 +16472,23 @@
 "id":"auckland_sylvia_park_w18_5",
 "name":"ASB Bank, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w18",
@@ -15403,19 +16535,23 @@
 "id":"auckland_sylvia_park_w18_6",
 "name":"Bank of New Zealand, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w18",
@@ -15462,15 +16598,19 @@
 "id":"auckland_sylvia_park_w18_7",
 "name":"Bed Bath n Table, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#.......#",
+"#......2#",
+"#G.G.G..#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#G.G.G..E",
+"#......Z#",
+"#G.G.G..#",
+"#G.G.G.1#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -15533,12 +16673,15 @@
 "id":"auckland_sylvia_park_w18_8",
 "name":"Bivouac Outdoor, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -15601,13 +16744,15 @@
 "id":"auckland_sylvia_park_w18_9",
 "name":"Centre Managers, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
@@ -15660,19 +16805,23 @@
 "id":"auckland_sylvia_park_w18_10",
 "name":"Chemist Warehouse, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#G.G.Z#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#....1#",
+"E.....#",
+"#.....#",
+"#..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
+"intro":"Shelves of medicines at the front, and the prescription counter right at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w18",
@@ -15719,19 +16868,23 @@
 "id":"auckland_sylvia_park_w18_11",
 "name":"Citizens Advice Bureau, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w18",
@@ -15778,12 +16931,17 @@
 "id":"auckland_sylvia_park_w18_12",
 "name":"Daiso Japan, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -15848,17 +17006,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -15934,19 +17092,26 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w19_1",
 "name":"David Reid Homes, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
@@ -15999,15 +17164,19 @@
 "id":"auckland_sylvia_park_w19_2",
 "name":"Farmers, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#1.G.G.G#",
+"#..G.G.G#",
+"#Z......#",
+"E..G.G.G#",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#..G.G.G#",
+"#2......#",
+"#.......#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -16070,13 +17239,15 @@
 "id":"auckland_sylvia_park_w19_3",
 "name":"Flight Centre, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
@@ -16129,13 +17300,17 @@
 "id":"auckland_sylvia_park_w19_4",
 "name":"Goodie Goodie, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -16198,13 +17373,17 @@
 "id":"auckland_sylvia_park_w19_5",
 "name":"Gotcha, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -16267,21 +17446,23 @@
 "id":"auckland_sylvia_park_w19_6",
 "name":"Hoyts, Sylvia Park",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#J.O.O.#",
+"#J.O.O.#",
+"#..O.O.#",
+"#.....U#",
+"E..1..U#",
+"#.....U#",
+"#..O.O.#",
+"#J.O.O.#",
+"#J.O.O.#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Rows of seats slope down towards the stage. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w19",
@@ -16324,15 +17505,19 @@
 "id":"auckland_sylvia_park_w19_7",
 "name":"Japan Mart, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#.......#",
+"#......2#",
+"#G.G.G..#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#G.G.G..E",
+"#......Z#",
+"#G.G.G..#",
+"#G.G.G.1#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -16399,13 +17584,15 @@
 "id":"auckland_sylvia_park_w19_8",
 "name":"Kathmandu, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -16468,19 +17655,23 @@
 "id":"auckland_sylvia_park_w19_9",
 "name":"Kiwibank, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w19",
@@ -16527,15 +17718,19 @@
 "id":"auckland_sylvia_park_w19_10",
 "name":"Kmart, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#1.G.G.G#",
+"#..G.G.G#",
+"#Z......#",
+"E..G.G.G#",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#..G.G.G#",
+"#2......#",
+"#.......#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -16598,19 +17793,23 @@
 "id":"auckland_sylvia_park_w19_11",
 "name":"Life Pharmacy, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1......#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#G.G..#",
+"#G.G..#",
+"#.....#",
+"#.....E",
+"#1....#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"It's quiet and bright, with shelves of medicines and the prescription counter near the door. The way out is behind you.",
+"intro":"Shelves of medicines at the front, and the prescription counter right at the back. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w19",
@@ -16657,13 +17856,15 @@
 "id":"auckland_sylvia_park_w19_12",
 "name":"Macpac, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -16728,17 +17929,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -16814,27 +18015,36 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w20_1",
 "name":"PAK'nSAVE, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#######",
+"#.....#",
+"#G.G.2#",
+"#G.G..#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#G.G..E",
+"#....Z#",
+"#G.G..#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_auckland",
 "amb":"amb_town",
 "town":"auckland",
-"intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
+"intro":"A big store with long aisles, a cross-aisle, and checkouts by the door. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w20",
@@ -16895,18 +18105,23 @@
 "id":"auckland_sylvia_park_w20_2",
 "name":"Pop Stop, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w20",
@@ -16963,15 +18178,19 @@
 "id":"auckland_sylvia_park_w20_3",
 "name":"Power Run Electric Supplies, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#.......#",
+"#......2#",
+"#G.G.G..#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#G.G.G..E",
+"#......Z#",
+"#G.G.G..#",
+"#G.G.G.1#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -17034,13 +18253,15 @@
 "id":"auckland_sylvia_park_w20_4",
 "name":"Shaver Shop, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17103,13 +18324,17 @@
 "id":"auckland_sylvia_park_w20_5",
 "name":"Smile Dental, Sylvia Park",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R...O#",
+"#..1.2#",
+"#R....E",
+"#.....#",
+"####.O#",
+"#Ktt.O#",
+"#Lt#.O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
@@ -17172,13 +18397,15 @@
 "id":"auckland_sylvia_park_w20_6",
 "name":"Stacks, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17241,13 +18468,15 @@
 "id":"auckland_sylvia_park_w20_7",
 "name":"Sterling Cars, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17310,12 +18539,15 @@
 "id":"auckland_sylvia_park_w20_8",
 "name":"Stirling Sports, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17378,18 +18610,23 @@
 "id":"auckland_sylvia_park_w20_9",
 "name":"Style, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w20",
@@ -17446,15 +18683,19 @@
 "id":"auckland_sylvia_park_w20_10",
 "name":"The Warehouse, Sylvia Park",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#1.G.G.G#",
+"#..G.G.G#",
+"#Z......#",
+"E..G.G.G#",
+"#Z.G.G.G#",
+"#Z.G.G.G#",
+"#..G.G.G#",
+"#2......#",
+"#.......#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_auckland",
@@ -17517,19 +18758,23 @@
 "id":"auckland_sylvia_park_w20_11",
 "name":"Tokyo Liquor, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w20",
@@ -17586,12 +18831,17 @@
 "id":"auckland_sylvia_park_w20_12",
 "name":"typo, Sylvia Park",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17656,17 +18906,17 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -17742,25 +18992,34 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"auckland_sylvia_park_w21_1",
 "name":"VAPO, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#.....#",
+"#G....E",
+"#.....#",
+"#G.G.1#",
+"#....Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
 "amb":"amb_indoor",
 "town":"auckland",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"auckland_sylvia_park_w21",
@@ -17817,13 +19076,15 @@
 "id":"auckland_sylvia_park_w21_2",
 "name":"Westpac, Sylvia Park",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#O.R.R#",
+"#O.R..#",
+"#..1.R#",
+"E.....#",
+"#....R#",
+"#.....#",
+"#....J#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_auckland",
@@ -17876,13 +19137,15 @@
 "id":"auckland_sylvia_park_w21_3",
 "name":"Yarn Up, Sylvia Park",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#G...#",
+"#..G2#",
+"#G..1#",
+"#....E",
+"#G...#",
+"#..GZ#",
+"#G..Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_auckland",
@@ -17947,9 +19210,9 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -17980,7 +19243,12 @@
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"whangarei_research_lab",

@@ -76,9 +76,22 @@ def raumanga():
     ]
     doors = [dict(x=OTAIKA, y=0, to='whangarei_city', name='north along Otaika Road to the city centre'),
              dict(x=4, y=DY, to='totara7_garage', name='the garage of 7 Totara Place')]
+    # Footpaths along both sides of the streets, kerb crossings at the corners (as in osm_towns.py).
+    corner_cells = {(c[0], c[1]) for c in corners}
+    for y in range(1, H - 1):
+        for x in range(1, W - 1):
+            if t[y][x] != 'h':
+                continue
+            adj = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if t[y + dy][x + dx] in 'ru']
+            behind = [(2 * x - n[0], 2 * y - n[1]) for n in adj]
+            if adj and any(0 < bx < W - 1 and 0 < by < H - 1 and t[by][bx] == 'h' for bx, by in behind):
+                t[y][x] = 'k' if any(n in corner_cells for n in adj) else 'p'
+                st[y][x] = st[adj[0][1]][adj[0][0]]
     rows = [''.join(r) for r in t]
+    kinds = ['a quiet street', 'a state highway', 'a quiet street', 'a quiet street', 'a quiet street',
+             'a quiet street', 'a quiet street', 'a driveway']
     return dict(id='raumanga', name='Raumanga Valley Road', width=W, height=H, metresPerSquare=25, center=[-35.7405, 174.3020],
-                rows=rows, streets=streets, streetChars=STREET_CHARS, streetRows=[''.join(r) for r in st], corners=corners,
+                rows=rows, streets=streets, roadKinds=kinds, streetChars=STREET_CHARS, streetRows=[''.join(r) for r in st], corners=corners,
                 places=places, doors=sorted(doors, key=lambda d: (d['y'], d['x'])), notes=notes,
                 attribution='Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.')
 

@@ -76,8 +76,10 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         app = GameApp(store: store, host: self)
         app.launch()
         if let p = problem { app.say(p, false) }
+        if let r = sounds.previousSessionReport { app.say(r, false) }
+        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.sounds.heartbeat() }
         if sounds.movedOldCopies > 0 {
-            app.say("The built-in sounds are now the CC0 sound pack. \(sounds.movedOldCopies) old cop\(sounds.movedOldCopies == 1 ? "y" : "ies") of the earlier built-in sounds in your Sounds folder would have hidden them, so they were moved to the folder \(SoundMigration.backupFolderName).", false)
+            app.say("The built-in sounds have been updated. \(sounds.movedOldCopies) old cop\(sounds.movedOldCopies == 1 ? "y" : "ies") of the earlier built-in sounds in your Sounds folder would have hidden them, so they were moved to the folder \(SoundMigration.backupFolderName).", false)
         }
 
         NotificationCenter.default.addObserver(self, selector: #selector(padConnected), name: .GCControllerDidConnect, object: nil)
@@ -207,14 +209,14 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     // MARK: controller
 
     @objc private func padConnected() {
-        let c = GCController.controllers().first { $0.extendedGamepad != nil }
+        let c = GCController.controllers().first { $0.extendedGamepad is GCDualSenseGamepad } ?? GCController.controllers().first { $0.extendedGamepad != nil }
         guard c !== pad else { return }
         pad = c
         haptics.attach(c)
         if let g = c?.extendedGamepad {
             for b in [g.buttonMenu, g.buttonOptions, g.buttonHome].compactMap({ $0 }) { b.preferredSystemGestureState = .disabled }
             if let ds = g as? GCDualSenseGamepad { ds.touchpadButton.preferredSystemGestureState = .disabled }
-            app?.say("\(c?.vendorName ?? "Controller") connected.", false)
+            app?.say("\(c?.vendorName ?? "Controller") connected. \(haptics.stateText())", false)
         }
     }
 
@@ -305,6 +307,8 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         haptics.enabled = s.haptics
         haptics.deviceEnabled = s.device_haptics
         haptics.triggersEnabled = s.haptic_triggers
+        haptics.triggerStrength = min(1, HapticPatterns.strengths[s.haptic_strength] ?? 1)
+        haptics.reapplyTrigger()
         if !s.haptics && !s.device_haptics { haptics.stopAll() }
         if s.sound_pack.lowercased() != sounds.pack.lowercased() {
             sounds.pack = s.sound_pack
@@ -315,18 +319,30 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     /// An accessible text field in an alert: works with VoiceOver, the on-screen keyboard (hold a vowel for its
     /// macron, or use the Māori keyboard) and a Bluetooth keyboard.
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
+        presentEntry(title: title, message: message, initial: initial, numeric: false, done: done)
+    }
+
+    /// The same accessible alert with a number pad, for entering how many of something.
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
+        presentEntry(title: title, message: message, initial: initial, numeric: true, done: done)
+    }
+
+    private func presentEntry(title: String, message: String, initial: String, numeric: Bool, done: @escaping (String?) -> Void) -> Bool {
         releaseAllKeys()
         textOpen = true
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
         alert.addTextField { tf in
             tf.text = initial
-            tf.placeholder = "Type here"
+            tf.placeholder = numeric ? "Number" : "Type here"
             tf.accessibilityLabel = title
-            tf.autocapitalizationType = .words
+            tf.accessibilityHint = numeric ? "Enter a whole number, then choose Done. Cancel goes back." : nil
+            tf.keyboardType = numeric ? .numberPad : .default
+            tf.autocapitalizationType = numeric ? .none : .words
             tf.autocorrectionType = .no
             tf.spellCheckingType = .no
             tf.returnKeyType = .done
             tf.clearButtonMode = .whileEditing
+            if numeric { tf.selectAll(nil) }
         }
         let finish: (String?) -> Void = { [weak self] t in
             self?.textOpen = false
@@ -338,7 +354,10 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
         let ok = UIAlertAction(title: "Done", style: .default) { [weak alert] _ in finish(alert?.textFields?.first?.text ?? "") }
         alert.addAction(ok)
         alert.preferredAction = ok
-        present(alert, animated: true)
+        present(alert, animated: true) {
+            // Select the starting value so typing a number replaces it instead of appending to it.
+            if numeric { alert.textFields?.first?.selectAll(nil) }
+        }
         return true
     }
 

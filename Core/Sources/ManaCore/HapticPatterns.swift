@@ -9,11 +9,15 @@ public struct HStep: Equatable {
     public let d: Int
     public let lo: Double
     public let hi: Double
-    public init(t: Int, d: Int, lo: Double, hi: Double) { self.t = t; self.d = d; self.lo = lo; self.hi = hi }
+    /// Fine texture: 0 is a deep soft thud, 1 is a sharp tick. Nil lets the player derive it from lo/hi.
+    public let sharp: Double?
+    public init(t: Int, d: Int, lo: Double, hi: Double, sharp: Double? = nil) {
+        self.t = t; self.d = d; self.lo = lo; self.hi = hi; self.sharp = sharp
+    }
 }
 
 func c01(_ v: Double) -> Double { max(0, min(1, v)) }
-func HS(_ t: Double, _ d: Double, _ lo: Double, _ hi: Double) -> HStep { HStep(t: Int(t), d: max(1, Int(d)), lo: c01(lo), hi: c01(hi)) }
+func HS(_ t: Double, _ d: Double, _ lo: Double, _ hi: Double, _ sharp: Double? = nil) -> HStep { HStep(t: Int(t), d: max(1, Int(d)), lo: c01(lo), hi: c01(hi), sharp: sharp.map(c01)) }
 func ramp(_ t: Double, _ d: Double, _ lo0: Double, _ lo1: Double, _ hi0: Double, _ hi1: Double, _ step: Double = 20) -> [HStep] {
     let n = max(1, Int(d / step))
     return (0..<n).map { i in
@@ -23,33 +27,39 @@ func ramp(_ t: Double, _ d: Double, _ lo0: Double, _ lo1: Double, _ hi0: Double,
 }
 
 public enum HapticPatterns {
-    public static let strengths: [String: Double] = ["low": 0.45, "medium": 0.75, "high": 1.0]
-    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock", "metal", "ramp", "driveway"]
+    public static let strengths: [String: Double] = ["low": 0.6, "medium": 0.9, "high": 1.25]
+    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock", "metal", "ramp", "driveway", "footpath", "kerb"]
 
     static func surface(_ s: String, _ n: Int) -> [HStep] {
+        // Each surface has its own rhythm, sharpness and length, not just its own volume:
+        // gravel is many sharp ticks, carpet one soft pad, wood a hollow double thump,
+        // metal a clang that rings, mud a suck and pop. Alternating feet lean left/right.
         switch s {
-        case "grass": return [HS(0, 50, 0.22, 0.06)] + ramp(50, 80, 0.06, 0, 0.22, 0.04, 20)
-        case "tallgrass": return ramp(0, 200, 0.10, 0.04, 0.30, 0.10, 25)
-        case "gravel": return (0..<6).map { i in HS(Double(i * 24), 14, 0.12 + 0.05 * Double((i + n) % 3), 0.45 + 0.08 * Double((i * 5 + n) % 3)) }
-        case "sand": return ramp(0, 150, 0.30, 0.06, 0.05, 0.14, 30)
-        case "wood": return [HS(0, 40, 0.65, 0.12), HS(55, 35, 0.15, 0.28)]
-        case "tile": return [HS(0, 22, 0.22, 0.70), HS(26, 18, 0.05, 0.22)]
-        case "carpet": return [HS(0, 80, 0.15, 0.02)]
-        case "snow": return [HS(0, 40, 0.32, 0.22), HS(50, 30, 0.08, 0.50)] + ramp(85, 60, 0, 0, 0.30, 0.10, 30)
-        case "mud": return [HS(0, 60, 0.55, 0.02)] + ramp(60, 120, 0.45, 0.15, 0, 0, 40) + [HS(195, 45, 0.12, 0.32)]
-        case "water": return [HS(0, 35, 0.25, 0.70), HS(45, 30, 0.12, 0.45), HS(95, 40, 0.28, 0.18), HS(150, 30, 0.10, 0.25)]
-        case "rock": return [HS(0, 55, 0.75, 0.15), HS(70, 25, 0.10, 0.35)]
-        case "metal": return [HS(0, 30, 0.35, 0.95), HS(40, 120, 0.05, 0.45), HS(170, 80, 0.0, 0.2)]
-        case "ramp": return [HS(0, 70, 0.6, 0.1), HS(80, 40, 0.15, 0.3)]
-        case "driveway": return [HS(0, 30, 0.3, 0.45), HS(35, 25, 0.1, 0.25)]
-        default: return [HS(0, 38, 0.55, 0.40), HS(38, 28, 0.12, 0.10)]
+        case "grass": return ramp(0, 90, 0.45, 0.08, 0.10, 0.35, 15) + [HS(95, 50, 0.08, 0.30, 0.45)]       // soft swish
+        case "tallgrass": return ramp(0, 260, 0.18, 0.05, 0.65, 0.12, 20) + [HS(270, 60, 0.05, 0.35, 0.6)] // long brush past legs
+        case "gravel": return (0..<9).map { i in HS(Double(i * 22), 13, 0.25 + 0.12 * Double((i + n) % 3), 0.75 + 0.1 * Double((i * 5 + n) % 3), 0.95) } // crunching ticks
+        case "sand": return ramp(0, 200, 0.65, 0.10, 0.08, 0.30, 25)                                          // sinking shuffle
+        case "wood": return [HS(0, 45, 0.95, 0.18, 0.25), HS(60, 40, 0.30, 0.55, 0.45), HS(115, 70, 0.18, 0.08, 0.2)] // hollow boards
+        case "tile": return [HS(0, 20, 0.30, 1.0, 1.0), HS(24, 16, 0.08, 0.45, 0.9), HS(70, 50, 0.02, 0.18, 0.85)]     // sharp click + ring
+        case "carpet": return [HS(0, 110, 0.38, 0.03, 0.03)]                                                  // one soft pad, nothing sharp
+        case "snow": return [HS(0, 45, 0.55, 0.40, 0.55), HS(50, 35, 0.15, 0.85, 0.8)] + ramp(90, 80, 0.05, 0, 0.55, 0.08, 20) // crunch then squeak
+        case "mud": return [HS(0, 80, 0.85, 0.03, 0.08)] + ramp(80, 160, 0.70, 0.18, 0.02, 0.02, 40) + [HS(255, 35, 0.20, 0.75, 0.7)] // suck... pop
+        case "water": return [HS(0, 35, 0.35, 0.95, 0.85), HS(45, 30, 0.15, 0.65, 0.8), HS(90, 28, 0.30, 0.45, 0.75), HS(135, 45, 0.12, 0.55, 0.7), HS(195, 30, 0.05, 0.30, 0.65)] // splash droplets
+        case "rock": return [HS(0, 60, 1.0, 0.25, 0.35), HS(75, 30, 0.20, 0.55, 0.6)]                        // hard single thump
+        case "metal": return [HS(0, 28, 0.45, 1.0, 1.0), HS(36, 150, 0.08, 0.65, 0.9), HS(200, 110, 0.0, 0.30, 0.8)] // clang that rings on
+        case "ramp": return ramp(0, 180, 0.35, 0.85, 0.10, 0.35, 30) + [HS(190, 45, 0.55, 0.20, 0.4)]         // rising effort uphill
+        case "driveway": return (0..<5).map { i in HS(Double(i * 30), 16, 0.45, 0.65, 0.8) }                  // coarse grit, fewer ticks than gravel
+        case "footpath": return [HS(0, 28, 0.50, 0.70, 0.75), HS(34, 16, 0.10, 0.35, 0.95), HS(85, 20, 0.25, 0.30, 0.7)] // slab, joint tick, slab
+        case "kerb": return [HS(0, 38, 0.75, 0.80, 0.85), HS(50, 80, 0.25, 0.15, 0.3), HS(145, 45, 0.55, 0.50, 0.7)]   // edge, drop, landing
+        default: return [HS(0, 45, 0.85, 0.60, 0.55), HS(50, 35, 0.20, 0.15, 0.4)]                            // concrete: firm and plain
         }
     }
 
     /// One footfall: the left foot leans on the left handle, the right foot on the right handle.
     public static func footstep(_ s: String, foot: Int, n: Int) -> [HStep] {
         let (lw, hw) = foot == 0 ? (1.0, 0.55) : (0.55, 1.0)
-        return surface(s, n).map { HS(Double($0.t), Double($0.d), $0.lo * lw, $0.hi * hw) }
+        // 1.35x: surface patterns were too gentle to tell apart through the handles.
+        return surface(s, n).map { HS(Double($0.t), Double($0.d), $0.lo * lw * 1.35, $0.hi * hw * 1.35, $0.sharp) }
     }
 
     /// 1.3.0: patterns made by tools/rides.py (every Rainbow's End ride, the zoo animals), bundled as GameData/haptics13.json.
@@ -94,7 +104,18 @@ public enum HapticPatterns {
         case "eat": return [HS(0, 40, 0.3, 0.2), HS(200, 40, 0.3, 0.2), HS(400, 40, 0.3, 0.2)]
         case "sleep": return ramp(0, 1500, 0.3, 0.0, 0.0, 0.0, 100)
         case "travel": return ramp(0, 1500, 0.1, 0.4, 0.05, 0.1, 50) + ramp(1500, 1500, 0.4, 0.05, 0.1, 0.0, 50)
-        case "near": return [HS(0, 30, 0.0, 0.3)]
+        case "near": return [HS(0, 30, 0.0, 0.3, 0.9)]
+        // Advanced-haptics showcase: transient rain sweeping left to right,
+        // a rolling wave through both handles, then a deep heartbeat. Short
+        // sharp steps render as transients, long ones as shaped bodies.
+        case "advanced_rain": return (0..<16).map { i in
+            let f = Double(i) / 15
+            return HS(Double(i * 55), 18, 0.9 * (1 - f), 0.9 * f, 0.95)
+        }
+        case "advanced_wave": return ramp(0, 500, 0.05, 1.0, 1.0, 0.05, 25) + ramp(500, 500, 1.0, 0.05, 0.05, 1.0, 25)
+        case "advanced_heart": return [HS(0, 90, 1.0, 0.25, 0.2), HS(150, 70, 0.75, 0.15, 0.2),
+                                       HS(520, 90, 1.0, 0.25, 0.2), HS(670, 70, 0.75, 0.15, 0.2),
+                                       HS(1040, 220, 1.0, 0.6, 0.35)]
         case "grass_rustle": return ramp(0, 160, 0.05, 0.02, 0.35, 0.05, 20)
         // Up and over a speed bump: a lift, the hump under your feet, and a firm step down.
         case "speed_bump": return ramp(0, 160, 0.2, 0.7, 0.05, 0.2, 20) + [HS(170, 60, 0.9, 0.3)] + ramp(240, 140, 0.6, 0.15, 0.2, 0.05, 20) + [HS(400, 70, 1.0, 0.5)]
@@ -103,6 +124,7 @@ public enum HapticPatterns {
         case "corner": return [HS(0, 60, 0.5, 0.0), HS(90, 60, 0.0, 0.5)]
         case "driveway": return [HS(0, 40, 0.25, 0.4), HS(120, 40, 0.25, 0.4)]
         case "street": return [HS(0, 25, 0.0, 0.35), HS(60, 25, 0.0, 0.25)]
+        case "kerb": return [HS(0, 40, 0.55, 0.6), HS(55, 70, 0.2, 0.15), HS(140, 40, 0.35, 0.4)]
         case "trade": return [HS(0, 200, 0.3, 0.6), HS(250, 200, 0.6, 0.3), HS(500, 300, 0.8, 0.8)]
         // 1.2.0
         case "encourage": return [HS(0, 60, 0.2, 0.6), HS(120, 60, 0.2, 0.7), HS(240, 160, 0.4, 0.9)]
@@ -121,21 +143,50 @@ public enum HapticPatterns {
 
     public static let patternNames = ["bump", "door", "encounter", "legend", "hit_foe", "hit_foe_big", "hit_me", "hit_me_big", "faint_foe", "faint_me",
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
-                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "trade",
-                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan"]
+                                      "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "kerb", "trade",
+                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart"]
 }
 
 public enum TriggerProfile {
-    public enum Mode: Equatable { case off, resistance(Double), vibration(Double) }
-    /// Experimental adaptive trigger feel for a moment in the game.
+    public enum Mode: Equatable {
+        case off
+        case resistance(Double)
+        case weapon(start: Double, end: Double, strength: Double)
+        case slope(start: Double, end: Double, from: Double, to: Double)
+        case vibration(amplitude: Double, frequency: Double)
+    }
+    /// PS5-style adaptive trigger feel for a moment in the game: a wall of resistance for a pod throw,
+    /// a rising slope climbing a ramp, buzzing triggers in a struggle, ground texture underfoot.
     public static func profile(_ kind: String?, strength: Double) -> (Mode, Mode) {
+        let s = c01(strength)
         switch kind {
-        case "battle": return (.resistance(0.2 + 0.2 * strength), .resistance(0.3 + 0.3 * strength))
-        case "pod": return (.off, .resistance(0.5 + 0.5 * strength))
-        case "struggle": return (.vibration(0.4), .vibration(0.6))
-        case "mud", "snow", "tallgrass": return (.resistance(0.25 * strength + 0.1), .resistance(0.25 * strength + 0.1))
-        case "ramp": return (.resistance(0.35 * strength + 0.15), .resistance(0.35 * strength + 0.15))   // climbing the ramp
-        default: return (.off, .off)
+        case "battle": return (.slope(start: 0.1, end: 0.9, from: 0.35 + 0.25 * s, to: 0.75 + 0.25 * s),
+                               .slope(start: 0.1, end: 0.9, from: 0.45 + 0.25 * s, to: 0.85 + 0.15 * s))
+        case "pod": return (.resistance(0.4), .weapon(start: 0.25, end: 0.7, strength: 0.75 + 0.25 * s))
+        case "struggle": return (.vibration(amplitude: 0.85, frequency: 0.45), .vibration(amplitude: 1.0, frequency: 0.6))
+        case "mud": return (.resistance(0.65 * s + 0.3), .resistance(0.65 * s + 0.3))
+        case "snow": return (.slope(start: 0.1, end: 0.85, from: 0.2, to: 0.7 * s + 0.25),
+                             .slope(start: 0.1, end: 0.85, from: 0.2, to: 0.7 * s + 0.25))
+        case "tallgrass": return (.vibration(amplitude: 0.5, frequency: 0.25), .vibration(amplitude: 0.5, frequency: 0.25))
+        case "gravel": return (.vibration(amplitude: 0.65, frequency: 0.8), .vibration(amplitude: 0.65, frequency: 0.8))
+        case "sand": return (.resistance(0.5 * s + 0.25), .resistance(0.5 * s + 0.25))
+        case "water": return (.vibration(amplitude: 0.45, frequency: 0.18), .vibration(amplitude: 0.45, frequency: 0.18))
+        case "ramp": return (.slope(start: 0.1, end: 0.95, from: 0.25, to: 0.8 * s + 0.2),
+                             .slope(start: 0.1, end: 0.95, from: 0.25, to: 0.8 * s + 0.2))
+        case "kerb": return (.weapon(start: 0.15, end: 0.45, strength: 0.85), .weapon(start: 0.15, end: 0.45, strength: 0.85))
+        // Exploring: a gentle constant resistance, so squeezing L2/R2 always feels PS5-like,
+        // and surface/battle profiles are an obvious change from it rather than from nothing.
+        default: return (.resistance(0.35), .resistance(0.35))
+        }
+    }
+    /// Light bar colour for a moment: calm teal exploring, red in battle, amber throwing a pod.
+    public static func light(_ kind: String?) -> (red: Double, green: Double, blue: Double) {
+        switch kind {
+        case "battle": return (1.0, 0.15, 0.1)
+        case "pod": return (1.0, 0.65, 0.1)
+        case "struggle": return (1.0, 0.3, 0.6)
+        case "heal": return (0.2, 1.0, 0.45)
+        default: return (0.1, 0.75, 0.7)
         }
     }
 }

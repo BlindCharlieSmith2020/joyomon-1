@@ -5,24 +5,24 @@
 {
 "map":"bulls",
 "x":11,
-"y":28,
+"y":29,
 "to":"bulls_b1",
 "index":9,
 "front":[
 10,
-28
+29
 ],
 "name":"Clifton School, Bulls"
 },
 {
 "map":"bulls",
-"x":27,
-"y":18,
+"x":28,
+"y":19,
 "to":"bulls_b2",
 "index":0,
 "front":[
 27,
-17
+19
 ],
 "name":"Four Square"
 },
@@ -40,8 +40,8 @@
 },
 {
 "map":"bulls",
-"x":28,
-"y":12,
+"x":27,
+"y":13,
 "to":"bulls_b4",
 "index":0,
 "front":[
@@ -52,13 +52,13 @@
 },
 {
 "map":"bulls",
-"x":27,
-"y":13,
+"x":29,
+"y":12,
 "to":"bulls_b5",
 "index":0,
 "front":[
-28,
-13
+30,
+12
 ],
 "name":"Bulls Town Hall"
 },
@@ -76,60 +76,60 @@
 },
 {
 "map":"bulls",
-"x":28,
-"y":15,
+"x":27,
+"y":16,
 "to":"bulls_b7",
 "index":0,
 "front":[
-28,
-16
+27,
+15
 ],
 "name":"Bulls Community Centre"
 },
 {
 "map":"bulls",
-"x":21,
-"y":13,
+"x":22,
+"y":14,
 "to":"bulls_b8",
 "index":0,
 "front":[
 22,
-13
+15
 ],
 "name":"Bulls Fire Station"
 },
 {
 "map":"bulls",
-"x":29,
-"y":12,
+"x":28,
+"y":9,
 "to":"bulls_b9",
-"index":3,
+"index":2,
 "front":[
-29,
-13
+28,
+10
 ],
-"name":"Bulls Medical Centre and 2 more, Criterion Street"
+"name":"Bulls Medical Centre and 1 more, High Street"
 },
 {
 "map":"bulls",
 "x":33,
 "y":10,
 "to":"bulls_b10",
-"index":0,
+"index":2,
 "front":[
 33,
 11
 ],
-"name":"The Father's House"
+"name":"The Father's House and 1 more, Domain Road"
 },
 {
 "map":"bulls",
-"x":28,
+"x":29,
 "y":21,
 "to":"bulls_b11",
 "index":0,
 "front":[
-27,
+28,
 21
 ],
 "name":"BP Connect"
@@ -139,69 +139,57 @@
 "x":25,
 "y":15,
 "to":"bulls_b12",
-"index":0,
-"front":[
-26,
-15
-],
-"name":"Bulls Bakery and Cafe"
-},
-{
-"map":"bulls",
-"x":28,
-"y":18,
-"to":"bulls_b13",
-"index":0,
-"front":[
-28,
-17
-],
-"name":"Bulls Kebabs"
-},
-{
-"map":"bulls",
-"x":27,
-"y":19,
-"to":"bulls_b14",
-"index":0,
-"front":[
-27,
-20
-],
-"name":"Iyara"
-},
-{
-"map":"bulls",
-"x":25,
-"y":14,
-"to":"bulls_b15",
-"index":0,
+"index":3,
 "front":[
 25,
-13
+14
 ],
-"name":"La Bull Café & Bar"
-},
-{
-"map":"bulls",
-"x":25,
-"y":19,
-"to":"bulls_b16",
-"index":0,
-"front":[
-26,
-19
-],
-"name":"McDonald's"
+"name":"Bulls Bakery and Cafe and 2 more, High Street"
 },
 {
 "map":"bulls",
 "x":29,
-"y":18,
-"to":"bulls_b17",
-"index":0,
+"y":19,
+"to":"bulls_b13",
+"index":2,
 "front":[
 29,
+18
+],
+"name":"Bulls Kebabs and 1 more, Dalziel Street"
+},
+{
+"map":"bulls",
+"x":25,
+"y":12,
+"to":"bulls_b14",
+"index":4,
+"front":[
+25,
+13
+],
+"name":"La Bull Café & Bar and 3 more, High Street"
+},
+{
+"map":"bulls",
+"x":25,
+"y":19,
+"to":"bulls_b15",
+"index":2,
+"front":[
+26,
+19
+],
+"name":"McDonald's and 1 more, Bridge Street"
+},
+{
+"map":"bulls",
+"x":30,
+"y":18,
+"to":"bulls_b16",
+"index":0,
+"front":[
+30,
 17
 ],
 "name":"Mint Cafe"
@@ -209,20 +197,8 @@
 {
 "map":"bulls",
 "x":25,
-"y":12,
-"to":"bulls_b18",
-"index":0,
-"front":[
-25,
-13
-],
-"name":"Rangitikei Tavern"
-},
-{
-"map":"bulls",
-"x":25,
 "y":17,
-"to":"bulls_b19",
+"to":"bulls_b17",
 "index":0,
 "front":[
 26,
@@ -232,123 +208,51 @@
 },
 {
 "map":"bulls",
-"x":26,
-"y":10,
-"to":"bulls_b20",
-"index":0,
+"x":27,
+"y":9,
+"to":"bulls_b18",
+"index":2,
 "front":[
-26,
-11
+27,
+10
 ],
-"name":"The Bulls Super Store"
+"name":"The Bulls Super Store and 1 more, High Street"
 },
 {
 "map":"bulls",
-"x":28,
+"x":29,
 "y":20,
-"to":"bulls_b21",
+"to":"bulls_b19",
 "index":0,
 "front":[
-27,
+28,
 20
 ],
 "name":"BP"
 },
 {
 "map":"bulls",
-"x":24,
-"y":15,
-"to":"bulls_b22",
-"index":0,
-"front":[
-24,
-14
-],
-"name":"Bulls Antiques"
-},
-{
-"map":"bulls",
-"x":26,
+"x":27,
 "y":8,
-"to":"bulls_b23",
+"to":"bulls_b20",
 "index":0,
 "front":[
-25,
+26,
 8
 ],
 "name":"Bulls Liquor Centre"
 },
 {
 "map":"bulls",
-"x":24,
-"y":18,
-"to":"bulls_b24",
-"index":0,
-"front":[
-23,
-18
-],
-"name":"Mobil Bulls"
-},
-{
-"map":"bulls",
-"x":32,
-"y":9,
-"to":"bulls_b25",
-"index":0,
-"front":[
-32,
-10
-],
-"name":"The Army Surplus Store"
-},
-{
-"map":"bulls",
 "x":28,
-"y":10,
-"to":"bulls_b26",
+"y":8,
+"to":"bulls_b21",
 "index":0,
 "front":[
-28,
-11
+29,
+8
 ],
 "name":"Villekulla Cottage"
-},
-{
-"map":"bulls",
-"x":26,
-"y":9,
-"to":"bulls_b27",
-"index":0,
-"front":[
-25,
-9
-],
-"name":"Waitomo"
-},
-{
-"map":"bulls",
-"x":24,
-"y":16,
-"to":"bulls_b28",
-"index":0,
-"front":[
-23,
-16
-],
-"name":"Bulls Bus Station"
-},
-{
-"map":"bulls",
-"x":27,
-"y":10,
-"to":"bulls_b29",
-"index":0,
-"front":[
-27,
-11
-],
-"name":"Rangitikei Hotel"
 }
 ],
 "maps":[
@@ -358,15 +262,15 @@
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...D",
-"#...#",
+"#O..#",
 "D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"concrete",
@@ -424,13 +328,18 @@
 "to":"bulls",
 "at":[
 10,
-28
+29
 ],
 "name":"the door out to Clifton Street"
 }
 ],
 "npcs":{},
-"fixtures":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+},
 "indoor":false
 },
 {
@@ -1100,31 +1009,35 @@
 },
 {
 "id":"bulls_b2",
-"name":"Four Square, Dalziel Street",
+"name":"Four Square, Bridge Street",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#..G.G#",
+"#Z....#",
+"E..G.G#",
+"#Z.G.G#",
+"#Z.G.G#",
+"#..G.G#",
+"#2.G.G#",
+"#.....#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_rangitikei",
 "amb":"amb_town",
 "town":"bulls",
-"intro":"It's a big, bright store with long aisles. Trolley wheels squeak and the checkout beeps. The counter is near the door. The way out is behind you.",
+"intro":"A big store with long aisles, a cross-aisle, and checkouts by the door. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
 27,
-17
+19
 ],
-"name":"the door out to Dalziel Street"
+"name":"the door out to Bridge Street"
 }
 ],
 "npcs":{
@@ -1180,13 +1093,17 @@
 "id":"bulls_b3",
 "name":"Bulls Library, Criterion Street",
 "rows":[
-"###########",
-"#JJJ.JJJ.J#",
-"#.........#",
-"#JJJ.JJJ.A#",
-"#.........#",
-"#RR1....2.#",
-"#####E#####"
+"#######",
+"#J.A..#",
+"#....2#",
+"#J.J..#",
+"#J.J..#",
+"#J.J..E",
+"#.....#",
+"#J.J.1#",
+"#J.J.R#",
+"#J.J.R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -1256,13 +1173,17 @@
 "id":"bulls_b4",
 "name":"Bulls Museum, Criterion Street",
 "rows":[
-"###########",
-"#G.G.G.G.G#",
-"#.........#",
-"#.G.G.G.G.#",
-"#.........#",
-"#RR1....2.#",
-"#####E#####"
+"#######",
+"#G....#",
+"#..G.2#",
+"#G....#",
+"#..G..#",
+"#G....E",
+"#..G..#",
+"#G...1#",
+"#..G.R#",
+"#G...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -1328,25 +1249,29 @@
 "id":"bulls_b5",
 "name":"Bulls Town Hall, Criterion Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
-28,
-13
+30,
+12
 ],
 "name":"the door out to Criterion Street"
 }
@@ -1390,19 +1315,23 @@
 "id":"bulls_b6",
 "name":"Bulls Police Station, Bridge Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
@@ -1450,29 +1379,30 @@
 },
 {
 "id":"bulls_b7",
-"name":"Bulls Community Centre, Dalziel Street",
+"name":"Bulls Community Centre, Criterion Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.1.......#",
-"#OOOO.OOOO#",
+"#####E#####",
+"#JJ.....JJ#",
 "#.........#",
-"#OOOO..OOO#",
-"#####E#####"
+"#OOO.1.OOO#",
+"#.........#",
+"#OOO...OOO#",
+"#...UUU...#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a big hall with rows of chairs and a stage at the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
-28,
-16
+27,
+15
 ],
-"name":"the door out to Dalziel Street"
+"name":"the door out to Criterion Street"
 }
 ],
 "npcs":{
@@ -1488,7 +1418,7 @@
 ],
 [
 "say",
-"This is a community centre, right here on Dalziel Street."
+"This is a community centre, right here on Criterion Street."
 ]
 ]
 }
@@ -1508,29 +1438,29 @@
 },
 {
 "id":"bulls_b8",
-"name":"Bulls Fire Station, Hammond Street",
+"name":"Bulls Fire Station, High Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"###########",
+"#J.J#R.R..#",
+"#...#.....#",
+"#...#..1..#",
+"#.........#",
+"#RR.......#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
 22,
-13
+15
 ],
-"name":"the door out to Hammond Street"
+"name":"the door out to High Street"
 }
 ],
 "npcs":{
@@ -1546,7 +1476,7 @@
 ],
 [
 "say",
-"This is a fire station, right here on Hammond Street."
+"This is a fire station, right here on High Street."
 ]
 ]
 }
@@ -1570,26 +1500,30 @@
 },
 {
 "id":"bulls_b9_1",
-"name":"Bulls Medical Centre, Criterion Street",
+"name":"Bulls Medical Centre, High Street",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R.1.2#",
+"#.....#",
+"#R....E",
+"####..#",
+"#R...O#",
+"#....O#",
+"#R...O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a calm waiting room with rows of chairs and a reception desk. The way out is behind you.",
+"intro":"A waiting room at the front, reception to one side, and consulting rooms at the back. The way out is behind you.",
 "warps":[
 {
 "to":"bulls_b9",
 "index":0,
-"name":"the door back to the hall on Criterion Street"
+"name":"the door back to the hall on High Street"
 }
 ],
 "npcs":{
@@ -1639,26 +1573,30 @@
 },
 {
 "id":"bulls_b9_2",
-"name":"Bulls RSA, Criterion Street",
+"name":"Bulls RSA, High Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"bulls_b9",
 "index":1,
-"name":"the door back to the hall on Criterion Street"
+"name":"the door back to the hall on High Street"
 }
 ],
 "npcs":{
@@ -1697,80 +1635,19 @@
 }
 },
 {
-"id":"bulls_b9_3",
-"name":"Stables, Criterion Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"bulls_b9",
-"index":2,
-"name":"the door back to the hall on Criterion Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Stables! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
 "id":"bulls_b9",
-"name":"Shops and offices on Criterion Street: Bulls Medical Centre and 2 more",
+"name":"Shops and offices on High Street: Bulls Medical Centre and 1 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
-"D...#",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"A shared entrance hall on Criterion Street, with 3 doors. Walking away from the way out, the doors on your left are: Bulls Medical Centre, a medical centre and Stables, a building. On your right: Bulls RSA, a building. The way out is at the end you came in.",
+"intro":"A shared entrance hall on High Street, with 2 doors. Walking away from the way out, the doors on your left are: Bulls Medical Centre, a medical centre. On your right: Bulls RSA, a building. The way out is at the end you came in.",
 "warps":[
 {
 "to":"bulls_b9_1",
@@ -1783,35 +1660,37 @@
 "name":"Bulls RSA, a building"
 },
 {
-"to":"bulls_b9_3",
-"index":0,
-"name":"Stables, a building"
-},
-{
 "to":"bulls",
 "at":[
-29,
-13
+28,
+10
 ],
-"name":"the door out to Criterion Street"
+"name":"the door out to High Street"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
-"id":"bulls_b10",
+"id":"bulls_b10_1",
 "name":"The Father's House, Domain Road",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"#########",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#U......#",
+"#U.1..2.E",
+"#U......#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -1820,12 +1699,9 @@
 "intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-33,
-11
-],
-"name":"the door out to Domain Road"
+"to":"bulls_b10",
+"index":0,
+"name":"the door back to the hall on Domain Road"
 }
 ],
 "npcs":{
@@ -1874,26 +1750,144 @@
 }
 },
 {
-"id":"bulls_b11",
-"name":"BP Connect, Bridge Street",
+"id":"bulls_b10_2",
+"name":"The Army Surplus Store, Domain Road",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b10",
+"index":1,
+"name":"the door back to the hall on Domain Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Ben",
+"what":"Ben, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to The Army Surplus Store! Have a look around."
+],
+[
+"say",
+"This is a military surplus shop, right here on Domain Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Mia",
+"what":"Mia, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"bulls_b10",
+"name":"Shops and offices on Domain Road: The Father's House and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on Domain Road, with 2 doors. Walking away from the way out, the doors on your left are: The Father's House, a church. On your right: The Army Surplus Store, a military surplus shop. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b10_1",
+"index":0,
+"name":"The Father's House, a church"
+},
+{
+"to":"bulls_b10_2",
+"index":0,
+"name":"The Army Surplus Store, a military surplus shop"
+},
+{
+"to":"bulls",
+"at":[
+33,
+11
+],
+"name":"the door out to Domain Road"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b11",
+"name":"BP Connect, Bridge Street",
+"rows":[
+"######",
+"#Z.GG#",
+"#Z...#",
+"#1...#",
+"E....#",
+"#....#",
+"#....#",
+"#..GG#",
+"######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
-27,
+28,
 21
 ],
 "name":"the door out to Bridge Street"
@@ -1923,19 +1917,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
-"id":"bulls_b12",
-"name":"Bulls Bakery and Cafe, Bridge Street",
+"id":"bulls_b12_1",
+"name":"Bulls Bakery and Cafe, High Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -1944,12 +1951,9 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-26,
-15
-],
-"name":"the door out to Bridge Street"
+"to":"bulls_b12",
+"index":0,
+"name":"the door back to the hall on High Street"
 }
 ],
 "npcs":{
@@ -1965,7 +1969,7 @@
 ],
 [
 "say",
-"This is a café, right here on Bridge Street."
+"This is a café, right here on High Street."
 ],
 [
 "shop",
@@ -1990,33 +1994,226 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"bulls_b13",
+"id":"bulls_b12_2",
+"name":"Bulls Antiques, High Street",
+"rows":[
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b12",
+"index":1,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Bulls Antiques! Have a look around."
+],
+[
+"say",
+"This is an antiques shop, right here on High Street."
+]
+]
+}
+]
+},
+"2":{
+"name":"Moana",
+"what":"Moana, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"bulls_b12_3",
+"name":"Bulls Bus Station, High Street",
+"rows":[
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b12",
+"index":2,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Hoani",
+"what":"Hoani, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Bulls Bus Station! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"bulls_b12",
+"name":"Shops and offices on High Street: Bulls Bakery and Cafe and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"D...#",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on High Street, with 3 doors. Walking away from the way out, the doors on your left are: Bulls Bakery and Cafe, a café and Bulls Bus Station, a building. On your right: Bulls Antiques, an antiques shop. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b12_1",
+"index":0,
+"name":"Bulls Bakery and Cafe, a café"
+},
+{
+"to":"bulls_b12_2",
+"index":0,
+"name":"Bulls Antiques, an antiques shop"
+},
+{
+"to":"bulls_b12_3",
+"index":0,
+"name":"Bulls Bus Station, a building"
+},
+{
+"to":"bulls",
+"at":[
+25,
+14
+],
+"name":"the door out to High Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b13_1",
 "name":"Bulls Kebabs, Dalziel Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"bulls",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-28,
-17
-],
-"name":"the door out to Dalziel Street"
+"to":"bulls_b13",
+"index":0,
+"name":"the door back to the hall on Dalziel Street"
 }
 ],
 "npcs":{
@@ -2041,49 +2238,45 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Mei",
-"what":"Mei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
 }
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"bulls_b14",
-"name":"Iyara, Bridge Street",
+"id":"bulls_b13_2",
+"name":"Iyara, Dalziel Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"bulls",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-27,
-20
-],
-"name":"the door out to Bridge Street"
+"to":"bulls_b13",
+"index":1,
+"name":"the door back to the hall on Dalziel Street"
 }
 ],
 "npcs":{
@@ -2099,7 +2292,7 @@
 ],
 [
 "say",
-"This is a restaurant, right here on Bridge Street."
+"This is a restaurant, right here on Dalziel Street."
 ],
 [
 "shop",
@@ -2124,19 +2317,74 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"bulls_b15",
+"id":"bulls_b13",
+"name":"Shops and offices on Dalziel Street: Bulls Kebabs and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on Dalziel Street, with 2 doors. Walking away from the way out, the doors on your left are: Bulls Kebabs, a takeaway shop. On your right: Iyara, a restaurant. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b13_1",
+"index":0,
+"name":"Bulls Kebabs, a takeaway shop"
+},
+{
+"to":"bulls_b13_2",
+"index":0,
+"name":"Iyara, a restaurant"
+},
+{
+"to":"bulls",
+"at":[
+29,
+18
+],
+"name":"the door out to Dalziel Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b14_1",
 "name":"La Bull Café & Bar, High Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2145,12 +2393,9 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-25,
-13
-],
-"name":"the door out to High Street"
+"to":"bulls_b14",
+"index":0,
+"name":"the door back to the hall on High Street"
 }
 ],
 "npcs":{
@@ -2191,33 +2436,300 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"bulls_b16",
-"name":"McDonald's, Bridge Street",
+"id":"bulls_b14_2",
+"name":"Rangitikei Tavern, High Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#..#tL#",
+"#A.ttK#",
+"#..####",
+"#.....#",
+"E..A..#",
+"#...1Q#",
+"#....Q#",
+"#A2A..#",
+"#.....#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"bulls",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
 "warps":[
+{
+"to":"bulls_b14",
+"index":1,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ngaire",
+"what":"Ngaire, the bar staff member",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Rangitikei Tavern! Food's served till nine. Soft drinks are on tap."
+],
+[
+"say",
+"This is a pub, right here on High Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Fetu",
+"what":"Fetu, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Great fish and chips. Proper battered, none of that crumbed stuff."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the bar",
+"The bar counter."
+],
+"A":[
+"a pub table",
+"A pub table with coasters."
+]
+}
+},
+{
+"id":"bulls_b14_3",
+"name":"Rangitikei Hotel, High Street",
+"rows":[
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b14",
+"index":2,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Ana",
+"what":"Ana, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Rangitikei Hotel! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"bulls_b14_4",
+"name":"Stables, High Street",
+"rows":[
+"#######",
+"#R...J#",
+"#R....#",
+"#....J#",
+"#..####",
+"E....R#",
+"#.....#",
+"#..1.R#",
+"#.....#",
+"#.....#",
+"#######"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b14",
+"index":3,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Priya",
+"what":"Priya, the receptionist at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Stables! How can I help?"
+],
+[
+"say",
+"We're a building. Most people ring ahead, but I'm happy to help."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"R":[
+"a desk",
+"A desk with a computer and a phone."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a filing cabinet",
+"A tall filing cabinet. It clanks."
+]
+}
+},
+{
+"id":"bulls_b14",
+"name":"Shops and offices on High Street: La Bull Café & Bar and 3 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on High Street, with 4 doors. Walking away from the way out, the doors on your left are: La Bull Café & Bar, a café and Rangitikei Hotel, a building. On your right: Rangitikei Tavern, a pub and Stables, a building. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b14_1",
+"index":0,
+"name":"La Bull Café & Bar, a café"
+},
+{
+"to":"bulls_b14_2",
+"index":0,
+"name":"Rangitikei Tavern, a pub"
+},
+{
+"to":"bulls_b14_3",
+"index":0,
+"name":"Rangitikei Hotel, a building"
+},
+{
+"to":"bulls_b14_4",
+"index":0,
+"name":"Stables, a building"
+},
 {
 "to":"bulls",
 "at":[
-26,
-19
+25,
+13
 ],
-"name":"the door out to Bridge Street"
+"name":"the door out to High Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b15_1",
+"name":"McDonald's, Bridge Street",
+"rows":[
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_cafe",
+"town":"bulls",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b15",
+"index":0,
+"name":"the door back to the hall on Bridge Street"
 }
 ],
 "npcs":{
@@ -2242,46 +2754,160 @@
 ]
 }
 ]
+}
 },
-"2":{
-"name":"Lucas",
-"what":"Lucas, a customer",
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b15_2",
+"name":"Mobil Bulls, Bridge Street",
+"rows":[
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b15",
+"index":1,
+"name":"the door back to the hall on Bridge Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Jack",
+"what":"Jack, the shopkeeper behind the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"I come here every morning. Same table, same flat white."
+"Kia ora, welcome to Mobil Bulls! Have a look around."
+],
+[
+"say",
+"Pump number three is out of order. Pies and drinks are inside."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+},
+"2":{
+"name":"Ruby",
+"what":"Ruby, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
 ]
 ]
 }
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
 },
 {
-"id":"bulls_b17",
+"id":"bulls_b15",
+"name":"Shops and offices on Bridge Street: McDonald's and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on Bridge Street, with 2 doors. Walking away from the way out, the doors on your left are: McDonald's, a takeaway shop. On your right: Mobil Bulls, a petrol station. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b15_1",
+"index":0,
+"name":"McDonald's, a takeaway shop"
+},
+{
+"to":"bulls_b15_2",
+"index":0,
+"name":"Mobil Bulls, a petrol station"
+},
+{
+"to":"bulls",
+"at":[
+26,
+19
+],
+"name":"the door out to Bridge Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b16",
 "name":"Mint Cafe, Dalziel Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"####E####",
+"#.2.....#",
+"#..A....#",
+"#....#t##",
+"#..1.#tt#",
+"#.QQ.#KL#",
+"#########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"bulls",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
-29,
+30,
 17
 ],
 "name":"the door out to Dalziel Street"
@@ -2325,92 +2951,38 @@
 ]
 }
 },
-"fixtures":{}
-},
-{
-"id":"bulls_b18",
-"name":"Rangitikei Tavern, High Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
 ],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"bulls",
-"intro":"There's a low hum of chatter and clinking glasses. The bar is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-25,
-13
-],
-"name":"the door out to High Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ngaire",
-"what":"Ngaire, the bar staff member",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Rangitikei Tavern! Food's served till nine. Soft drinks are on tap."
-],
-[
-"say",
-"This is a pub, right here on High Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Fetu",
-"what":"Fetu, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Great fish and chips. Proper battered, none of that crumbed stuff."
-]
-]
-}
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"bulls_b19",
+"id":"bulls_b17",
 "name":"Subway, Bridge Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#tt#..#",
+"#tt..A#",
+"#ttQ..#",
+"#ttQ..#",
+"#t.Q..E",
+"#t.Q..#",
+"#t1Q..#",
+"#ttQ.A#",
+"#tt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"bulls",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
@@ -2443,48 +3015,43 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
 }
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"bulls_b20",
-"name":"The Bulls Super Store, Bridge Street",
+"id":"bulls_b18_1",
+"name":"The Bulls Super Store, High Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
-"to":"bulls",
-"at":[
-26,
-11
-],
-"name":"the door out to Bridge Street"
+"to":"bulls_b18",
+"index":0,
+"name":"the door back to the hall on High Street"
 }
 ],
 "npcs":{
@@ -2511,19 +3078,149 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
-"id":"bulls_b21",
+"id":"bulls_b18_2",
+"name":"Waitomo, High Street",
+"rows":[
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"bulls_b18",
+"index":1,
+"name":"the door back to the hall on High Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Tama",
+"what":"Tama, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Waitomo! Have a look around."
+],
+[
+"say",
+"Pump number three is out of order. Pies and drinks are inside."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tevita",
+"what":"Tevita, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"bulls_b18",
+"name":"Shops and offices on High Street: The Bulls Super Store and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"bulls",
+"intro":"A shared entrance hall on High Street, with 2 doors. Walking away from the way out, the doors on your left are: The Bulls Super Store, a dairy. On your right: Waitomo, a petrol station. The way out is at the end you came in.",
+"warps":[
+{
+"to":"bulls_b18_1",
+"index":0,
+"name":"The Bulls Super Store, a dairy"
+},
+{
+"to":"bulls_b18_2",
+"index":0,
+"name":"Waitomo, a petrol station"
+},
+{
+"to":"bulls",
+"at":[
+27,
+10
+],
+"name":"the door out to High Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"bulls_b19",
 "name":"BP, Bridge Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"######",
+"#Z..G#",
+"#ZG..#",
+"#...G#",
+"E....#",
+"#1..G#",
+"#2G..#",
+"#...G#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2534,7 +3231,7 @@
 {
 "to":"bulls",
 "at":[
-27,
+28,
 20
 ],
 "name":"the door out to Bridge Street"
@@ -2590,99 +3287,31 @@
 }
 },
 {
-"id":"bulls_b22",
-"name":"Bulls Antiques, High Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-24,
-14
-],
-"name":"the door out to High Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bulls Antiques! Have a look around."
-],
-[
-"say",
-"This is an antiques shop, right here on High Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Moana",
-"what":"Moana, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"bulls_b23",
+"id":"bulls_b20",
 "name":"Bulls Liquor Centre, Bridge Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z....#",
+"#1.G.G#",
+"#.....#",
+"E....G#",
+"#.....#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"bulls",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"bulls",
 "at":[
-25,
+26,
 8
 ],
 "name":"the door out to Bridge Street"
@@ -2734,163 +3363,20 @@
 }
 },
 {
-"id":"bulls_b24",
-"name":"Mobil Bulls, Holland Crescent",
+"id":"bulls_b21",
+"name":"Villekulla Cottage, Daniell Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-23,
-18
-],
-"name":"the door out to Holland Crescent"
-}
-],
-"npcs":{
-"1":{
-"name":"Jack",
-"what":"Jack, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Mobil Bulls! Have a look around."
-],
-[
-"say",
-"Pump number three is out of order. Pies and drinks are inside."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-},
-"2":{
-"name":"Ruby",
-"what":"Ruby, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"bulls_b25",
-"name":"The Army Surplus Store, Criterion Street",
-"rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-32,
-10
-],
-"name":"the door out to Criterion Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ben",
-"what":"Ben, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to The Army Surplus Store! Have a look around."
-],
-[
-"say",
-"This is a military surplus shop, right here on Criterion Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Mia",
-"what":"Mia, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"bulls_b26",
-"name":"Villekulla Cottage, High Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#G.G..#",
+"#.....#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2901,10 +3387,10 @@
 {
 "to":"bulls",
 "at":[
-28,
-11
+29,
+8
 ],
-"name":"the door out to High Street"
+"name":"the door out to Daniell Street"
 }
 ],
 "npcs":{
@@ -2920,7 +3406,7 @@
 ],
 [
 "say",
-"This is a second-hand shop, right here on High Street."
+"This is a second-hand shop, right here on Daniell Street."
 ]
 ]
 }
@@ -2935,205 +3421,6 @@
 "Z":[
 "the counter",
 "The counter, with a pile of paper bags."
-]
-}
-},
-{
-"id":"bulls_b27",
-"name":"Waitomo, Bridge Street",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-25,
-9
-],
-"name":"the door out to Bridge Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Tama",
-"what":"Tama, the shopkeeper behind the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Waitomo! Have a look around."
-],
-[
-"say",
-"Pump number three is out of order. Pies and drinks are inside."
-],
-[
-"shop",
-"dairy"
-]
-]
-}
-]
-},
-"2":{
-"name":"Tevita",
-"what":"Tevita, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I always find something I didn't know I needed in here."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
-],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
-]
-}
-},
-{
-"id":"bulls_b28",
-"name":"Bulls Bus Station, Holland Crescent",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-23,
-16
-],
-"name":"the door out to Holland Crescent"
-}
-],
-"npcs":{
-"1":{
-"name":"Hoani",
-"what":"Hoani, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bulls Bus Station! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
-]
-}
-},
-{
-"id":"bulls_b29",
-"name":"Rangitikei Hotel, High Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"bulls",
-"intro":"It's a quiet office with a reception desk and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"bulls",
-"at":[
-27,
-11
-],
-"name":"the door out to High Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Ana",
-"what":"Ana, the receptionist at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Rangitikei Hotel! How can I help?"
-],
-[
-"say",
-"We're a building. Most people ring ahead, but I'm happy to help."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"a desk",
-"A desk with a computer and a phone."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a filing cabinet",
-"A tall filing cabinet. It clanks."
 ]
 }
 }

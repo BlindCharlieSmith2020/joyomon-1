@@ -23,6 +23,8 @@ def main():
         os.rename(src, os.path.join(dest_dir, name))
         moved += 1
     os.makedirs(os.path.join(SOUNDS, 'music', 'midi'), exist_ok=True)
+    import enhance_sounds
+    enhance_sounds.main()
     print(f'moved {moved} sounds into category folders')
 
 if __name__ == '__main__':

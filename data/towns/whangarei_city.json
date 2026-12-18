@@ -10,48 +10,48 @@
  ],
  "rows": [
   "hhhhhhhhhhhhhhhhhhhhEhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhr\",hhhhhh\"hhhYrYrrhhhhrrhhhhhrhhrrrhhrhhhhhhhhhhhhhhhh",
-  "hhhhhhr,\"h,\"hhh\"hYYrrYrhhhhhrhhhhhrrhrrrhhhrhhhhhhhhhhhhhhhh",
-  "hhhhhhr\"\"hhhhhh,rrYrYYrhhhhrrhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhh",
-  "hhhhhhr\",hhhhh,\"YrrrYrrhhhrrhhhhhrrhhrrhhrrhhhhhhhhhhhhhhhhh",
-  "hrrhhhr,\"hhhhh\"\"hYYrrrrhhhrhhhhhrrhhrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hrhhhrrhhhhh,\"\"hhYrrYrrrrrrhhhYrrhhrrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hrhhhrrhhhhhhhhhYYrYrrhhhrhhhhhrhhrrrrhhrrhhhhhhhhhhhhhhhhhh",
-  "hrrrhrhhhhhhhhhYrrrYrrrrrrhhhhhrhhhrrhhhrhhhhhhhhhhhhhhhhhhh",
-  "hrrrrrrYYYYhYhYrrrrrrrYYrYhhhhYrhhrrhhhrrhhhhhhhhhhhhhhhhhhh",
-  "hrhhrrrrrrrYrYYrYr\"\",rrrrrrrrrrrrrrhhhrrhrhhhhhhhhhhhhhhhhhh",
-  "hhYrrY\",YYrrrYYrrr\",\"\"rrrrrhhhrrrhhhhrrhrrhhhhhhhhhhhhhhhhhh",
-  "hYrrY\",hhhYrrYhYrrrYhYrrrr\",hhhhrrYhrrhhrrhhhhhhhhhhhhhhhhhh",
-  "hrrrh,\"\"h\"hYrrYYrrrrYrrrrrr\"\"hhhhrrrrhhhrrrrrrhhhhhhhhhhhhhh",
-  "hrrYhr\",\"\"hhYrrYrYYrrrrrYrrr,hhhhrrrhrrrrrrrrrrrhhhhhhhhhhhh",
-  "hrYhrr,h\",\"hhYrrrYYrrrrYrrYrrYhhhYrrhhhhhhhhrrhhhhhhhhhhhhhh",
-  "hrhrrhhrh\"\"hhhYrrYrrYrrrrYrrrYhhhhhrrrrrrrrrrrhhhhhhhhhhhhhh",
-  "hrrrhhrrh\",hhhhYrrrYrrrrrrrYrrYYY\"hYYYYYYrrYhrhhhhhhhhhhhhhh",
-  "hrrhhrrh\",\"hhYYrrYrrrrrYrrYhYrrrr,YhhhhhhYrrYhhhhhhhhhhhhhhh",
-  "hrrrYrhhrr\",YrrrrYDrrrYrrrrYYrrrrrr,YhhhhhYrrYhhhhhhhhhhhhhh",
-  "hrhrrrhYrYYrrrYrrrrrrrrrrYrrrr2rrrrrr,hhhhhYrrYhhhhhhhhhhhhh",
-  "hrhrrrrrrYYrYYYrYrrDYrrYrrYrrYYrYYrrrr\"Yhhhh\"rrhhhhhhhhhhhrh",
-  "hrrrhhrrrYrrYhYrr1rrrrrrYrrrrrYrYYrrrrrr\"hhhh\"rrYhhhhhhhhhrh",
-  "hrrhhrrhrrrYYYrrrrrrrrYrrYrrYrrrYrrYYrrrrY\"hhhYrrrhhhhhhhrrh",
-  "hrrhhrhYrrrrrrrrrYrrYrrYrrrrrYYrYrYhhYrrrrr\"hhhYYrrrhrrhhrhh",
-  "hrhhrrYYrYYYhhrrrrYrrYrrYrrDrrYrrrrYYYYYrrrr,hhhhYYrrrrrhrrh",
-  "hrhrrYYrrYhhhhrYYrYYrrrrrrrrrrrr3YrrrrrrYrrr\"hhhhhhYhrrrrrrh",
-  "hrrrY\"rrYhYrhhrYYrrYYrYDYYYYrrrrYhYYYYYrrrrY\",hhhhhhh\",rrrYh",
-  "hrhh\"rrrrYrrYrrYhYrrYrrrYhhhYrYrrYhhhhhYYYY\",\"\"hhhhh\",\"\",rrh",
-  "hr\"hrrYYrrrYrrYhhhhrrrYrrYhhhhhYrYYYYYhhhhhh\"\",hhhh\",\"\",\"\",h",
-  "hrYrrrrYYrrrrYhhhhhhrrYYrrYhhhhYrrrrrrYYYYhhh,\"\"hhh,\"\",\"\",\"h",
-  "hrrrYYrhhYrrrYYhhhhhhrrYYrrYYhhYrYYYYrrrrrYYhhh,hhh\"\",\"\",\"\"h",
-  "hrrYhhhhYrrrrrrYYhhhhhrrYYrrrYhYrYhhhYYYYrrrYhhh\"hh\",\"\",\"\",h",
-  "hrrrYhhYrrrrrYrrrYhhhhhrrrYYrrYYrYhhhhhhhYYrrYhh,hh,\"\",\"\",\"h",
-  "hrYrhhhhrhhrrrYYrrYYhhhhrrrhYrrrrYhhhhhhhhhYrYhhhhhh\",\"\",\"\"h",
-  "hrhhhhhYrhhrhrhhYrrrYYhhhhrrhYhrrYhhhhhhhhhYrrYhhhhh,\"\",\"\",h",
-  "hrhhhhhYrhhrhrrhhYYrrrYhhhYrhhhrrYh\",\"\",hhhhYrYhhhhh\"\",\"\",\"h",
-  "hrhhhhYrrhhrhhrhhhYrYrrYhhhhhhhhrYh,\"\",\"\"hhhYrYhhhhh\",\"\",\"\"h",
-  "hr\"\",hhrhhhrhhrrYhYrhhrrrYhhhhhhrr,\"\",\"\",\"hhYrYhhhhh,\"\",\"\",h",
-  "hr\",\"\"rrhhhrhhhrhhYrhhhhrrhhhhhhhrr\",\"\",\"\"hhYrYhhhhhh\",\"\",\"h",
-  "hr,\"\"rrYhhhrhhhrhhYrhhhhYrrrYhhhrrr,hhhhh,hhYrYhhhhhh,\"\",\"\"h",
-  "hr\"rrrhhhhrrhhhrrYYrhhhh\"Yhrrrrrrrrhhhhhhh\"hYrYhhhhhh\"\",\"\",h",
-  "hrrrhhhhhhrrhhhhrhYrYhhh,\"\"hhrrhhhrrYhhhhhhhhrrYhhhhh\",\"\",\"h",
+  "hhhhhpr\",hhhhhh\"hhYprYrrphhprrphhhprphrrrphrphhhhhhhhhhhhhhh",
+  "hhhhhpr,\"h,\"hhh\"ppYrrYrphhhprphhhprrhrrrphprphhhhhhhhhhhhhhh",
+  "hhhhhpr\"\"hhhhhh,rrprpprphhprrphhhprphrrkhprrphhhhhhhhhhhhhhh",
+  "hpphhpr\",hhhhh,\"prrrYrrphprrphhhprrpprrphrrphhhhhhhhhhhhhhhh",
+  "hrrphpr,\"hhhhh\"\"YpYrrrrppYrphhYprrphrrrphrphhhhhhhhhhhhhhhhh",
+  "hrphprrpYhhh,\"\"hYprrYrrrrrrphhprrphrrrrpprphhhhhhhhhhhhhhhhh",
+  "hrkphrrpYhhhhhhYkYrkrrkYprpYhhprphrrrrphrrphhhhhhhhhhhhhhhhh",
+  "hrrrkrpYYYYhYhYkrrrYrrrrrrpYYhprphprrphprphhhhhhhhhhhhhhhhhh",
+  "hrrrrrrppkpYpYprrrrrrrpYrpYpppYrpprrphprrphhhhhhhhhhhhhhhhhh",
+  "hrphrrrrrrrprpYrYr\"\",rrrrrrrrrrrrrrphprrhrphhhhhhhhhhhhhhhhh",
+  "hpYrrY\",pkrrrpYrrr\",\"\"rrrrrkpkrrrkpYprrprrphhhhhhhhhhhhhhhhh",
+  "hYrrp\",hYYprrkYprrrpYprrrr\",YYkkrrpprrphrrpppphhhhhhhhhhhhhh",
+  "hrrrY,\"\"h\"YprrpYrrrrkrrrrrr\"\"hYYprrrrphprrrrrrpphhhhhhhhhhhh",
+  "hrrppr\",\"\"hYprrprpprrrrrYrrr,YhYprrrprrrrrrrrrrrphhhhhhhhhhh",
+  "hrpYrr,Y\",\"hYprrrpYrrrrYrrYrrpYhYprrpYhYhhhprrpphhhhhhhhhhhh",
+  "hrprrpYrY\"\"hhYprrYrrYrrrrYrrrpYYYYprrrrrrrrrrrphhhhhhhhhhhhh",
+  "hrrrpYrrY\",hhYYkrrrYrrrrrrrkrrppp\"Ypppppkrrpprphhhhhhhhhhhhh",
+  "hrrkYrrp\",\"hYpprrkrrrrrYrrkYprrrr,pYYYYYYprrpphhhhhhhhhhhhhh",
+  "hrrrkrpYrr\",prrrrpDrrrYrrrrpYrrrrrr,pYhhhYprrphhhhhhhhhhhhhh",
+  "hrkrrrkprpYrrrprrrrrrrrrrYrrrrkrrrrrr,hYhhYprrphhhhhhhhhhhph",
+  "hrhrrrrrrpprppYrYrrkDrrYrrYrrk2rpprrrr\"pYhhY\"rrpYhhhhhhhhprh",
+  "hrrrpYrrrYrrpYprr1rrrrrrYrrrrrprpYrrrrrrYhhhh\"rrpphhhhhhhprh",
+  "hrrpYrrkrrrpYprrrrrrrrYrrYrrYrrrYrrkprrrrY\"hhYprrrpkhpphprrh",
+  "hrrpprpYrrrrrrrrrYrrYrrYrrrrrpprkrpYYprrrrr\"hhYpprrrkrrphrhh",
+  "hrphrrpprkpppprrrrprrYrrYrrDrrYrrrrppYYprrrr,hhYYpkrrrrrprrh",
+  "hrprrpYrrpYYYprpprpprrrrrrrrrrrrkkrrrrrrYrrr\"hhhhYYkkrrrrrrh",
+  "hrrrY\"rrkYprpYrpYrrpprpYkppprrrrk3ppppprrrrY\",hhhhhhh\",rrrYh",
+  "hrpp\"rrrrkrrYrrpYprrYrrrpDYYprprrpYYYYYpppp\",\"\"hhhhh\",\"\",rrh",
+  "hr\"YrrkprrrYrrpYhYprrrprrpYhYpYprkppppYYYYYh\"\",hhhh\",\"\",\"\",h",
+  "hrkrrrrpprrrrpYhhhYprrkprrpYYYYkrrrrrrppppYYh,\"\"hhh,\"\",\"\",\"h",
+  "hrrrpprpYkrrrppYYhhYprrpprrppYYprkppprrrrrppYhh,hhh\"\",\"\",\"\"h",
+  "hrrpYYpYprrrrrrppYhhYprrpYrrrpYprpYYYpppprrrpYhh\"hh\",\"\",\"\",h",
+  "hrrrpYYprrrrrYrrrpYYhYprrrpprrpYrpYhhYYYYpprrpYh,hh,\"\",\"\",\"h",
+  "hrprphYprpprrrpprrpkYhhprrrpprrrrkYhhhhhhYYprpYhhhhh\",\"\",\"\"h",
+  "hrYphhYprphrprpYprrrkpYhpprrppkrrpYhhhhhhhYprrpYhhhh,\"\",\"\",h",
+  "hrhhhhYprphrYrrpYpkrrrpYYYprpYprrkY\",\"\",hhhYprpYhhhh\"\",\"\",\"h",
+  "hrhhhYprrphrpprpYYprprrpphhphhhprpY,\"\",\"\"hhYprpYhhhh\",\"\",\"\"h",
+  "hr\"\",hprphprphrrpYprpprrrpYhhhhprr,\"\",\"\",\"hYprpYhhhh,\"\",\"\",h",
+  "hr\",\"\"rrphprphprpYprpYpprrppYhhhprr\",\"\",\"\"hYprpYhhhhh\",\"\",\"h",
+  "hr,\"\"rrpYhprphprpYprphhYprrrpppprrr,hhhhh,hYprpYhhhhh,\"\",\"\"h",
+  "hr\"rrrphhprrphprrpYrphhh\"Yprrrrrrrrphhhhhh\"YprpYhhhhh\"\",\"\",h",
+  "hrrrphhhhprrphhprpYrpYhh,\"\"hprrphkrrpYhhhhhhprrpYhhhh\",\"\",\"h",
   "hEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "streets": [
@@ -118,51 +118,115 @@
   "Vinery Lane",
   "Quality Street"
  ],
+ "roadKinds": [
+  "a state highway",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a main road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a through road",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a quiet street",
+  "a shared street"
+ ],
  "streetChars": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~",
  "streetRows": [
   "............................................................",
-  "......0.............6.CC....cc.....w..vSS..r................",
-  "......0............66.C.....c.....ww.EvS...r................",
-  "......0.........NN.6..C....cc.....w..Ev...rr................",
-  "......0..........NN6.CC...cc.....ww..Ev..rr.................",
-  ".RR...0............6LCL...c.....ww..EEv..r..................",
-  ".R...00...........66.CLLLcc....ww..EEvv..r..................",
-  ".R...00...........6.CC...c.....w..EEvv..rr..................",
-  ".hhh.0..........IY6.CUUUcc.....w...vv...r...................",
-  ".VVh00h........II62222..c......w..vv...rr...................",
-  ".V..00hhhee.X..I.6...222c111111wvvv...rr.P..................",
-  "...00.....eeX..II6....22111...111....rr.PP..................",
-  "..00.......ee...I6i...nn22......11..rr..PP..................",
-  ".000........ee..66ii.nnpp22......11rr...Osssss..............",
-  ".00..F.......ee.6..iinpp.A22.....11r.OOOOsssssss............",
-  ".0..FF........ee6..niip.AA.22.....11........ss..............",
-  ".0.FF..y.......e6.nn.iiiA.522......1111111ssss..............",
-  ".0FF..yy........6jj.ppiii55.22...........11..s..............",
-  ".0b..yy........66.jjpAA.55...222t.........11................",
-  ".0bb.y..uu...gg6K..jjA.55ii..D222tt........11...............",
-  ".0.bbb..u..ggg.6KKZZjj55z.iiDD.d222tt.......11..............",
-  ".0.yybbuu..g...6.KK..55.zz.ii..d..22tt.......11...........M.",
-  ".0yy..bbb.gg...66.K555jj.zzDii.d..H222tt......11..........M.",
-  ".0y..uu.bbg...555555GG.jj.zz.iid.HH..22tt......111.......MM.",
-  ".0y..u..a55555555.oo.GG.jjDzz..d.H....222tt......111.BB..M..",
-  ".0..uu..a.....ffkk.oo.GG.jj.zz.dxxx.....22tt.......111BB.MM.",
-  ".0.uu..aa.....f..k..oooooojjjzd4..xxxxxx.22t.........111BBB.",
-  ".0uu..33...T..f..kk..q......jdd4.......xxxx............111..",
-  ".0...aa33.TT.ff...kk.777.....d.44........................11.",
-  ".0..aa..33T.ff.....kkq.77.......4...........................",
-  ".0.aaWW..33ff.......kk..77......444444......................",
-  ".0aa..W...333........kk..77.....8....44444..................",
-  ".0Q......99l333.......kk..777...8........444................",
-  ".0QQ....99mll.333......kkk..77..8..........44...............",
-  ".0.Q....9..mll..33......kkk..7777...........4...............",
-  ".0......9..m.l...333......kk...78...........44..............",
-  ".0......9..m.ll....333.....k...77............4..............",
-  ".0.....99..m..l....J.33.........8............4..............",
-  ".0.....9...m..ll...J..333.......88...........4..............",
-  ".0....99...m...l...J....33.......88..........4..............",
-  ".0...99....m...l...J.....333....338..........4..............",
-  ".0.999....mm...ll..J.......33333338..........4..............",
-  ".099......mm....l..J.........33...88.........44.............",
+  ".....00............66.CCC..cccc...www.vSSS.rr...............",
+  ".....00.........NN.66.CC...ccc...www.EvSS.rrr...............",
+  ".....00.........NN666CCC..cccc...www.Evv.rrrr...............",
+  ".RR..00.........NNN6.CCC.cccc...wwwwEEvv.rrr................",
+  ".RRR.00..........N.6LCLLL.cc...wwww.EEvv.rr.................",
+  ".RR.0000.........666.CLLLccc..wwww.EEvvvrrr.................",
+  ".Rhh.000........I.66CCC.ccc...www.EEvvv.rrr.................",
+  ".hhh000........IIY6.CUUUccc...www.vvvv.rrr..................",
+  ".VVh00hhhee.X.III622222.c1.111.wvvvvv.rrrr..................",
+  ".VV.00hhheeeXX.I.6...222c111111wvvvv.rrr.PP.................",
+  ".V.00...heeeXX.II6....221111111111v.rrrrPPP.................",
+  "..000.....eeee.II6ii.nnn22....11111rrrr.PPssss..............",
+  ".000.......eeee.66iiinnpp22.....111rrr.OOsssssss............",
+  ".000FF......eee666iiinpp.A22....111rrOOOOssssssss...........",
+  ".00.FF.......eee66.niip.AA.222...1111......sssss............",
+  ".0FFFF.y......ee6.nn.iiiA.5222....11111111sssss.............",
+  ".0FFF.yy.......66jj.ppiii5522222t..111111111sss.............",
+  ".0bb.yyy.....g6666jjpAA.555.2222t.t......1111s..............",
+  ".0bbbyy.uu..ggg6KK.jjA.55iii.D222tt.t.....1111..............",
+  ".0bbbbbuuu.ggg66KKZZjj55z.iiDD2d222tt......1111...........M.",
+  ".0.yybbuuugggg.6.KK5.55.zz.iii.d2222tt.t.....111.........MM.",
+  ".0yyy.bbb.ggg.566.K555jj.zzDiiddd.H222tt......1111.......MM.",
+  ".0yy.uubbbg5.5555555GG.jj.zz.iid.HH2222tt.....111111.BB.MMM.",
+  ".0yyuuu.a55555555.oo.GG.jjDzzidddHx..2222tt....111111BBB.M..",
+  ".0y.uuuaa55555ffkkkoo.GG.jj.zz.dxxxxx..222tt.....11111BBBMM.",
+  ".0uuuu.aaa...fffkkkooooooojjjzd44xxxxxxx.22t.......11111BBB.",
+  ".0uu..333.TTT.ff.kkkoq7.oojjjdd44.xxxxxxxxx............111..",
+  ".0uu.aa333TT.fff.kkk.7777...dd4444.....xxxx..............11.",
+  ".0..aaa333T.fff...kkkq7777...d.4444444......................",
+  ".0aaaWWW333fff.....kkkk7777....44444444444..................",
+  ".0aaaWWW.333333.....kkkk77777..8844444444444................",
+  ".0Qa..W.999l33333....kkkk.7777.888...44444444...............",
+  ".0QQQ..999mll.3333....kkkk77777.88.......44444..............",
+  ".0QQQ..999mmll333333...kkkkk777777.........444..............",
+  ".0.Q...999.mlll.333333..kkkkk77788.........4444.............",
+  ".0.....999.m.lll.333333...kkk.7777..........444.............",
+  ".0....9999.mmlll..JJ33333..k...788..........444.............",
+  ".0....999.mmm.lll.JJJ33333.....888..........444.............",
+  ".0....999.mmm.lll.JJJ.333333....388.........444.............",
+  ".0...999..mmm.lll.JJJ...33333333338.........444.............",
+  ".0.9999..mmmm.llll.JJ.....3333333388........444.............",
+  ".0999....mmmm..lll.JJ.......3333.3888.......4444............",
   "............................................................"
  ],
  "corners": [
@@ -937,8 +1001,8 @@
  ],
  "places": [
   {
-   "x": 17,
-   "y": 18,
+   "x": 18,
+   "y": 15,
    "name": "PAK'nSAVE",
    "what": "PAK'nSAVE, a supermarket, on Bank Street",
    "enter": true
@@ -951,19 +1015,19 @@
   },
   {
    "x": 38,
-   "y": 30,
+   "y": 29,
    "name": "Okara Shopping Centre",
    "what": "Okara Shopping Centre, on Port Road"
   },
   {
    "x": 31,
-   "y": 17,
+   "y": 16,
    "name": "Claphams Clocks",
    "what": "Claphams Clocks, the clock museum in the Town Basin, on Dent Street"
   },
   {
    "x": 12,
-   "y": 14,
+   "y": 15,
    "name": "Whangārei Central Library",
    "what": "Whangārei Central Library, on Rust Avenue"
   },
@@ -983,9 +1047,9 @@
   },
   {
    "x": 32,
-   "y": 22,
+   "y": 23,
    "name": "White Cross Whangarei",
-   "what": "White Cross Whangarei, a hospital, on Reyburn Street",
+   "what": "White Cross Whangarei, a hospital, on Finlayson Street",
    "enter": true
   },
   {
@@ -996,41 +1060,41 @@
    "enter": true
   },
   {
-   "x": 18,
-   "y": 14,
+   "x": 17,
+   "y": 16,
    "name": "Farmers",
-   "what": "Farmers, a department store, on Robert Street",
+   "what": "Farmers, a department store, on Rathbone Street",
    "enter": true
   },
   {
-   "x": 39,
-   "y": 21,
+   "x": 40,
+   "y": 22,
    "name": "Hīhīaua",
    "what": "Hīhīaua, a visitor centre, on Reyburn House Lane",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 34,
    "y": 35,
    "name": "Kmart",
    "what": "Kmart, a department store, on Okara Drive",
    "enter": true
   },
   {
-   "x": 36,
+   "x": 37,
    "y": 42,
    "name": "Semenoff Stadium / Okara Park",
    "what": "Semenoff Stadium / Okara Park, a stadium, on Okara Drive"
   },
   {
-   "x": 9,
+   "x": 8,
    "y": 31,
    "name": "Terenga Paraoa Marae",
    "what": "Terenga Paraoa Marae, a marae, on Porowini Avenue"
   },
   {
    "x": 11,
-   "y": 13,
+   "y": 14,
    "name": "Whangarei District Council",
    "what": "Whangarei District Council, a council building, on Rust Avenue",
    "enter": true
@@ -1099,56 +1163,56 @@
    "walk": true
   },
   {
-   "x": 3,
+   "x": 4,
    "y": 32,
    "name": "Kingdom Hall, 1 Armstrong Avenue",
    "what": "the Kingdom Hall of Jehovah's Witnesses at 1 Armstrong Avenue, shared by the Maunu and Onerahi congregations (Armstrong Avenue is just west of the map, off Maunu Road), on Maunu Road",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 31,
-   "name": "Air Equipment Services",
-   "what": "Air Equipment Services, a hardware store, on Commerce Street",
+   "x": 25,
+   "y": 32,
+   "name": "Air Equipment Services and 4 more",
+   "what": "a building with 5 businesses: Air Equipment Services, CurtainStudio, Pet Essentials and 2 more, on Railway Road",
    "enter": true
   },
   {
-   "x": 17,
+   "x": 18,
    "y": 33,
    "name": "Anzor",
    "what": "Anzor, a hardware store, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 15,
+   "x": 14,
    "y": 17,
    "name": "Beds4U and 9 more",
-   "what": "a building with 10 businesses: Beds4U, Hare Krishna Community Centre, Bob Cafe and 7 more, on Bank Street",
+   "what": "a building with 10 businesses: Beds4U, Hare Krishna Community Centre, ANZ and 7 more, on Bank Street",
    "enter": true
   },
   {
    "x": 13,
-   "y": 31,
-   "name": "BedsRus and 1 more",
-   "what": "a building with 2 businesses: BedsRus and Elgas, on Porowini Avenue",
+   "y": 33,
+   "name": "BedsRus and 3 more",
+   "what": "a building with 4 businesses: BedsRus, Ahwi Early Learning Centre, Divine Indian restaurant and 1 more, on Morningside Road",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 34,
-   "name": "Big Save Furniture",
-   "what": "Big Save Furniture, a furniture shop, on Porowini Avenue",
+   "x": 17,
+   "y": 32,
+   "name": "Big Save Furniture and 1 more",
+   "what": "a building with 2 businesses: Big Save Furniture and KiwiRail Container Terminal, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 34,
-   "name": "Carters",
-   "what": "Carters, a hardware store, on Commerce Street",
+   "x": 30,
+   "y": 32,
+   "name": "Carters and 2 more",
+   "what": "a building with 3 businesses: Carters, Instant Windscreens & Tinting and OCS, on Commerce Street",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 34,
    "y": 36,
    "name": "Corys Electrical",
    "what": "Corys Electrical, a trade supplies store, on Commerce Street",
@@ -1162,29 +1226,29 @@
    "enter": true
   },
   {
-   "x": 25,
-   "y": 27,
-   "name": "Home Plus",
-   "what": "Home Plus, a hardware store, on Albert Street",
+   "x": 24,
+   "y": 25,
+   "name": "Home Plus and 9 more",
+   "what": "a building with 10 businesses: Home Plus, Beauty School, Pierces Flooring Xtra and 7 more, on Albert Street",
    "enter": true
   },
   {
    "x": 25,
    "y": 20,
    "name": "La-Z-Boy and 9 more",
-   "what": "a building with 10 businesses: La-Z-Boy, Paper Plus, Rockshop and 7 more, on Hannah Street",
+   "what": "a building with 10 businesses: La-Z-Boy, Blue Star, Card Merchant Whangarei and 7 more, on Hannah Street",
    "enter": true
   },
   {
-   "x": 31,
-   "y": 32,
-   "name": "Melville's Home Centre and 1 more",
-   "what": "a building with 2 businesses: Melville's Home Centre and Northland Seed & Supplies Ltd, on Okara Drive",
+   "x": 30,
+   "y": 31,
+   "name": "Melville's Home Centre and 7 more",
+   "what": "a building with 8 businesses: Melville's Home Centre, Northland Seed & Supplies Ltd, Northland Spa and Pool and 5 more, on Okara Drive",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 37,
+   "x": 21,
+   "y": 39,
    "name": "Mitre 10 MEGA",
    "what": "Mitre 10 MEGA, a hardware store, on Porowini Avenue",
    "enter": true
@@ -1192,26 +1256,26 @@
   {
    "x": 30,
    "y": 25,
-   "name": "New North Asian Supermarket and 3 more",
-   "what": "a building with 4 businesses: New North Asian Supermarket, Guthrie Bowron Whangarei, Mint Floral and 1 more, on Reyburn Street",
+   "name": "New North Asian Supermarket and 9 more",
+   "what": "a building with 10 businesses: New North Asian Supermarket, Empire Bakery, Supplements Direct and 7 more, on Reyburn Street",
    "enter": true
   },
   {
-   "x": 9,
-   "y": 25,
+   "x": 10,
+   "y": 26,
    "name": "Northland Continental Grocers",
-   "what": "Northland Continental Grocers, a supermarket, on Walton Street",
+   "what": "Northland Continental Grocers, a supermarket, on Poto Street",
    "enter": true
   },
   {
    "x": 9,
    "y": 22,
-   "name": "Palmers",
-   "what": "Palmers, a garden centre, on Central Avenue",
+   "name": "Palmers and 5 more",
+   "what": "a building with 6 businesses: Palmers, NAPA Auto Parts, Track & Blind Supplies and 3 more, on Central Avenue",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 34,
    "y": 37,
    "name": "Plumbing World and 1 more",
    "what": "a building with 2 businesses: Plumbing World and Chemist Warehouse, on Okara Drive",
@@ -1219,34 +1283,34 @@
   },
   {
    "x": 15,
-   "y": 28,
-   "name": "Reduced to Clear and 1 more",
-   "what": "a building with 2 businesses: Reduced to Clear and Supercheap Auto, on Lower Tarewa Road",
+   "y": 29,
+   "name": "Reduced to Clear and 3 more",
+   "what": "a building with 4 businesses: Reduced to Clear, Bed Bath & Beyond, Lighting Direct and 1 more, on Lower Tarewa Road",
    "enter": true
   },
   {
    "x": 38,
-   "y": 32,
+   "y": 33,
    "name": "SAECOWilson and 4 more",
    "what": "a building with 5 businesses: SAECOWilson, Aesthetic, Noel Leeming and 2 more, on Port Road",
    "enter": true
   },
   {
-   "x": 17,
+   "x": 16,
    "y": 28,
    "name": "Spotlight",
    "what": "Spotlight, a department store, on Railway Road",
    "enter": true
   },
   {
-   "x": 28,
+   "x": 27,
    "y": 28,
-   "name": "The Tool Shed and 1 more",
-   "what": "a building with 2 businesses: The Tool Shed and Transtune Automotive, on Cameron Street",
+   "name": "The Tool Shed and 9 more",
+   "what": "a building with 10 businesses: The Tool Shed, Lock Floors, Partmaster and 7 more, on Cameron Street",
    "enter": true
   },
   {
-   "x": 43,
+   "x": 42,
    "y": 35,
    "name": "The Warehouse",
    "what": "The Warehouse, a department store, on Port Road",
@@ -1254,62 +1318,62 @@
   },
   {
    "x": 9,
-   "y": 28,
-   "name": "Thomman's Super Mart and 1 more",
-   "what": "a building with 2 businesses: Thomman's Super Mart and Coin Saver, on Porowini Avenue",
+   "y": 27,
+   "name": "Thomman's Super Mart and 5 more",
+   "what": "a building with 6 businesses: Thomman's Super Mart, Whangarei Masjid (Northland Muslim Charitable Trust), Trade Workwear & Safety and 3 more, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 34,
    "y": 32,
-   "name": "Woolworths",
-   "what": "Woolworths, a supermarket, on Okara Drive",
+   "name": "Woolworths and 2 more",
+   "what": "a building with 3 businesses: Woolworths, Super Liquor and SQN, on Port Road",
    "enter": true
   },
   {
-   "x": 4,
-   "y": 31,
+   "x": 3,
+   "y": 29,
    "name": "Blomfield Special School and Resource Ctre",
    "what": "Blomfield Special School and Resource Ctre, a school, on Maunu Road",
    "enter": true
   },
   {
    "x": 30,
-   "y": 17,
-   "name": "Claphams Clock Museum and 4 more",
-   "what": "a building with 5 businesses: Claphams Clock Museum, No. 8 Restaurant & Bar, Serenity Cafe and 2 more, on Dent Street",
+   "y": 16,
+   "name": "Claphams Clock Museum and 9 more",
+   "what": "a building with 10 businesses: Claphams Clock Museum, NZ Fudge Farm, Riverside Cafe and 7 more, on Dent Street",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 21,
-   "name": "Fale Pasifika and 4 more",
-   "what": "a building with 5 businesses: Fale Pasifika, The Vape Shed, Advantage and 2 more, on Water Street",
+   "x": 12,
+   "y": 23,
+   "name": "Fale Pasifika and 9 more",
+   "what": "a building with 10 businesses: Fale Pasifika, The Salvation Army, Vice Vape Co. and 7 more, on Walton Street",
    "enter": true
   },
   {
    "x": 15,
-   "y": 14,
+   "y": 13,
    "name": "Gallery (For Lease) and 9 more",
-   "what": "a building with 10 businesses: Gallery (For Lease), Deluca, Aotearoa Electric Tattoo and 7 more, on Rust Avenue",
+   "what": "a building with 10 businesses: Gallery (For Lease), Bethel New Zealand, Te Aroha Noa Medical Centre and 7 more, on Bank Street",
    "enter": true
   },
   {
    "x": 29,
-   "y": 15,
-   "name": "Hundertwasser Art Centre and 6 more",
-   "what": "a building with 7 businesses: Hundertwasser Art Centre, Whangārei Art Museum, Aqua and 4 more, on Dent Street",
+   "y": 14,
+   "name": "Hundertwasser Art Centre and 5 more",
+   "what": "a building with 6 businesses: Hundertwasser Art Centre, Aqua, Mokaba Cafe and 3 more, on Dent Street",
    "enter": true
   },
   {
-   "x": 20,
+   "x": 21,
    "y": 42,
    "name": "Morningside School",
    "what": "Morningside School, a school, on Kaka Street",
    "enter": true
   },
   {
-   "x": 4,
+   "x": 5,
    "y": 33,
    "name": "Regent Training Centre",
    "what": "Regent Training Centre, a campus, on Cooke Street",
@@ -1317,51 +1381,58 @@
   },
   {
    "x": 7,
-   "y": 33,
-   "name": "Renew School",
-   "what": "Renew School, a school, on Tarewa Road",
+   "y": 32,
+   "name": "Renew School and 1 more",
+   "what": "a building with 2 businesses: Renew School and Christian Renewal Fellowship / Christian Renewal Church, on Tarewa Road",
    "enter": true
   },
   {
-   "x": 39,
-   "y": 25,
-   "name": "Te Kāpehu Whetū and 6 more",
-   "what": "a building with 7 businesses: Te Kāpehu Whetū, Sherwood Kitchens & Joinery, Tuesday Skin Studio and 4 more, on Herekino Street",
+   "x": 40,
+   "y": 26,
+   "name": "Te Kāpehu Whetū and 8 more",
+   "what": "a building with 9 businesses: Te Kāpehu Whetū, Lusty & Blundell, MasterCraft Kitchens and 6 more, on Herekino Street",
    "enter": true
   },
   {
    "x": 13,
-   "y": 15,
-   "name": "The Old Library and 4 more",
-   "what": "a building with 5 businesses: The Old Library, Whangarei Central Library, Forum North Entertainment Centre and 2 more, on Rust Avenue",
+   "y": 16,
+   "name": "The Old Library and 9 more",
+   "what": "a building with 10 businesses: The Old Library, Whangarei Central Library, Forum North Entertainment Centre and 7 more, on Rust Avenue",
    "enter": true
   },
   {
    "x": 12,
-   "y": 9,
-   "name": "University of Auckland Te Tai Tokerau Campus and 8 more",
-   "what": "a building with 9 businesses: University of Auckland Te Tai Tokerau Campus, Alexander Street zone substation, B Block and 6 more, on Alexander Street",
+   "y": 8,
+   "name": "University of Auckland Te Tai Tokerau Campus and 9 more",
+   "what": "a building with 10 businesses: University of Auckland Te Tai Tokerau Campus, B Block, C Block and 7 more, on Alexander Street",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 16,
-   "name": "Wairau Māori Art Gallery and 3 more",
-   "what": "a building with 4 businesses: Wairau Māori Art Gallery, Riverside Cafe, Modiste Boutique and 1 more, on Dent Street",
+   "x": 26,
+   "y": 15,
+   "name": "Wairau Māori Art Gallery and 9 more",
+   "what": "a building with 10 businesses: Wairau Māori Art Gallery, Anytime Fitness, NorthAble EQ+ and 7 more, on Walton Street",
    "enter": true
   },
   {
    "x": 9,
-   "y": 9,
+   "y": 8,
    "name": "Whangarei Intermediate School",
    "what": "Whangarei Intermediate School, a school, on Rust Avenue",
    "enter": true
   },
   {
+   "x": 30,
+   "y": 15,
+   "name": "Whangārei Art Museum and 1 more",
+   "what": "a building with 2 businesses: Whangārei Art Museum and Grinter Glass, on Dent Street",
+   "enter": true
+  },
+  {
    "x": 19,
-   "y": 7,
-   "name": "ONEONESIX and 4 more",
-   "what": "a building with 5 businesses: ONEONESIX, Arcline Architecture, Mediaworks and 2 more, on Bank Street",
+   "y": 8,
+   "name": "ONEONESIX and 9 more",
+   "what": "a building with 10 businesses: ONEONESIX, Collier & Jones Dental Laboratory, Rabobank and 7 more, on Dent Street",
    "enter": true
   },
   {
@@ -1372,423 +1443,297 @@
    "enter": true
   },
   {
-   "x": 20,
-   "y": 3,
+   "x": 18,
+   "y": 2,
    "name": "Whangarei Fire Station and 5 more",
-   "what": "a building with 6 businesses: Whangarei Fire Station, B & A Urban & Environmental, Barker & Associates and 3 more, on Bank Street",
+   "what": "a building with 6 businesses: Whangarei Fire Station, Haven Falls, Barker & Associates and 3 more, on Bank Street",
    "enter": true
   },
   {
    "x": 16,
    "y": 10,
-   "name": "Whangarei High and District Courts and 1 more",
-   "what": "a building with 2 businesses: Whangarei High and District Courts and Savage Law, on Hunt Street",
+   "name": "Whangarei High and District Courts and 9 more",
+   "what": "a building with 10 businesses: Whangarei High and District Courts, Mint Floral, Stride Performance and 7 more, on Hunt Street",
    "enter": true
   },
   {
    "x": 23,
    "y": 21,
    "name": "Whangārei Police Station and 9 more",
-   "what": "a building with 10 businesses: Whangārei Police Station, The Cell Block Backpackers, My Favorite Sushi and 7 more, on Cameron Street",
+   "what": "a building with 10 businesses: Whangārei Police Station, The Cell Block Backpackers, Burger Max and 7 more, on Cameron Street",
    "enter": true
   },
   {
    "x": 14,
-   "y": 31,
+   "y": 30,
    "name": "ARG Radiology",
    "what": "ARG Radiology, a medical centre, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 19,
+   "x": 16,
+   "y": 21,
    "name": "Andrew W. Whillans & Associates Dental Surgeons and 9 more",
-   "what": "a building with 10 businesses: Andrew W. Whillans & Associates Dental Surgeons, Resonate, F45 Training and 7 more, on Vine Street",
+   "what": "a building with 10 businesses: Andrew W. Whillans & Associates Dental Surgeons, C3 Church, Altitude Pole & Fitness Whangārei and 7 more, on Bank Street",
    "enter": true
   },
   {
    "x": 10,
-   "y": 12,
+   "y": 13,
    "name": "Awanui Labs and 4 more",
-   "what": "a building with 5 businesses: Awanui Labs, Rubicon, Rust Ave Medical Centre and 2 more, on Rust Avenue",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 6,
-   "name": "Bank Street Medical and 3 more",
-   "what": "a building with 4 businesses: Bank Street Medical, Persona Spa, Pukahakaha East 5B Trust and 1 more, on Bank Street",
-   "enter": true
-  },
-  {
-   "x": 9,
-   "y": 11,
-   "name": "Bay Audiology and 2 more",
-   "what": "a building with 3 businesses: Bay Audiology, Orrs Kowhai Pharmacy and Rumors Coffee and Kitchen, on Rust Avenue",
-   "enter": true
-  },
-  {
-   "x": 2,
-   "y": 34,
-   "name": "Baylis Dental Services Ltd",
-   "what": "Baylis Dental Services Ltd, a dental clinic, on Cooke Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 14,
-   "name": "Bethel New Zealand and 9 more",
-   "what": "a building with 10 businesses: Bethel New Zealand, 1905, Hair 8 Glow and 7 more, on Bank Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 21,
-   "name": "C3 Church and 9 more",
-   "what": "a building with 10 businesses: C3 Church, Central Core Pilates Studio, Grand Thai restaurant and 7 more, on Bank Street",
+   "what": "a building with 5 businesses: Awanui Labs, Rubicon, Whangarei Central Library Community Centre and 2 more, on Rust Avenue",
    "enter": true
   },
   {
    "x": 17,
    "y": 7,
-   "name": "Caleb Lawrence Orthodontics and 9 more",
-   "what": "a building with 10 businesses: Caleb Lawrence Orthodontics, Northland Plastic Surgery, Vinery Lane Surgery and 7 more, on Vinery Lane",
+   "name": "Bank Street Medical and 9 more",
+   "what": "a building with 10 businesses: Bank Street Medical, Caleb Lawrence Orthodontics, Northland Plastic Surgery and 7 more, on Vinery Lane",
+   "enter": true
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "name": "Bay Audiology and 4 more",
+   "what": "a building with 5 businesses: Bay Audiology, Rust Ave Medical Centre, YouDental and 2 more, on Rust Avenue",
+   "enter": true
+  },
+  {
+   "x": 2,
+   "y": 35,
+   "name": "Baylis Dental Services Ltd",
+   "what": "Baylis Dental Services Ltd, a dental clinic, on Cooke Street",
    "enter": true
   },
   {
    "x": 18,
    "y": 5,
-   "name": "Canopy Cancer Care and 6 more",
-   "what": "a building with 7 businesses: Canopy Cancer Care, Cato Bolam, Dempsey Wood and 4 more, on Bank Street",
+   "name": "Canopy Cancer Care and 9 more",
+   "what": "a building with 10 businesses: Canopy Cancer Care, Arcline Architecture, Cato Bolam and 7 more, on Bank Street",
    "enter": true
   },
   {
-   "x": 32,
-   "y": 23,
-   "name": "Canopy Imaging and 6 more",
-   "what": "a building with 7 businesses: Canopy Imaging, Supplements Direct, Engraving Systems and 4 more, on Finlayson Street",
+   "x": 33,
+   "y": 22,
+   "name": "Canopy Imaging and 9 more",
+   "what": "a building with 10 businesses: Canopy Imaging, Team Dental Dentist, White Cross Physiotherapy and 7 more, on Finlayson Street",
    "enter": true
   },
   {
    "x": 16,
-   "y": 4,
-   "name": "Central Family Health Care",
-   "what": "Central Family Health Care, a medical centre, on Mansfield Terrace",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 32,
-   "name": "Christian Renewal Fellowship / Christian Renewal Church",
-   "what": "Christian Renewal Fellowship / Christian Renewal Church, a church, on Tarewa Road",
+   "y": 5,
+   "name": "Central Family Health Care and 3 more",
+   "what": "a building with 4 businesses: Central Family Health Care, Unichem, WSP and 1 more, on Mansfield Terrace",
    "enter": true
   },
   {
    "x": 28,
    "y": 23,
-   "name": "Christophe Pallies Osteopath and 8 more",
-   "what": "a building with 9 businesses: Christophe Pallies Osteopath, Ubrew4U, Apex Interiors and 6 more, on Hannah Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 8,
-   "name": "Collier & Jones Dental Laboratory and 4 more",
-   "what": "a building with 5 businesses: Collier & Jones Dental Laboratory, Rabobank, AB Hair and 2 more, on Dent Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 18,
-   "name": "Community HUB and 9 more",
-   "what": "a building with 10 businesses: Community HUB, Lieto Gelato Cafe, Art in Stone and 7 more, on Water Street",
+   "name": "Christophe Pallies Osteopath and 9 more",
+   "what": "a building with 10 businesses: Christophe Pallies Osteopath, Happy Tails, PossumMan Petfoods and 7 more, on Hannah Street",
    "enter": true
   },
   {
    "x": 13,
-   "y": 10,
-   "name": "Community Oral Health Clinic",
-   "what": "Community Oral Health Clinic, a clinic, on Alexander Street",
+   "y": 17,
+   "name": "Community HUB and 9 more",
+   "what": "a building with 10 businesses: Community HUB, Snow Man, Sushi Maru and 7 more, on Water Street",
    "enter": true
   },
   {
-   "x": 26,
+   "x": 13,
+   "y": 9,
+   "name": "Community Oral Health Clinic and 5 more",
+   "what": "a building with 6 businesses: Community Oral Health Clinic, A Block, D Block and 3 more, on Alexander Street",
+   "enter": true
+  },
+  {
+   "x": 23,
    "y": 15,
-   "name": "ConTacT C.A.R.E and 8 more",
-   "what": "a building with 9 businesses: ConTacT C.A.R.E, Anytime Fitness, NorthAble EQ+ and 6 more, on Walton Street",
+   "name": "ConTacT C.A.R.E and 9 more",
+   "what": "a building with 10 businesses: ConTacT C.A.R.E, Blokes Barber, Cash Converters and 7 more, on Robert Street",
    "enter": true
   },
   {
    "x": 11,
    "y": 29,
-   "name": "Dental North and 2 more",
-   "what": "a building with 3 businesses: Dental North, CityFitness and Whey 2 Go Protein Shakes, on Lower Tarewa Road",
+   "name": "Dental North and 4 more",
+   "what": "a building with 5 businesses: Dental North, Kaka Porowini Wharenui, CityFitness and 2 more, on Lower Tarewa Road",
    "enter": true
   },
   {
    "x": 15,
-   "y": 32,
-   "name": "Elim Christian North Centre",
-   "what": "Elim Christian North Centre, a church, on Porowini Avenue",
+   "y": 31,
+   "name": "Elim Christian North Centre and 1 more",
+   "what": "a building with 2 businesses: Elim Christian North Centre and Elgas, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 5,
-   "name": "Habit Health and 2 more",
-   "what": "a building with 3 businesses: Habit Health, Northland Pensiomer Housing and WSP, on Mansfield Terrace",
+   "x": 16,
+   "y": 6,
+   "name": "Habit Health and 4 more",
+   "what": "a building with 5 businesses: Habit Health, OfficeMax, Pukahakaha East 5B Trust and 2 more, on Hunt Street",
    "enter": true
   },
   {
    "x": 21,
    "y": 2,
-   "name": "Haerenga Hauora and 1 more",
-   "what": "a building with 2 businesses: Haerenga Hauora and Maven, on Norfolk Street",
+   "name": "Haerenga Hauora and 5 more",
+   "what": "a building with 6 businesses: Haerenga Hauora, YourSmile, Norfolk Street Educare and 3 more, on Norfolk Street",
    "enter": true
   },
   {
    "x": 42,
-   "y": 28,
+   "y": 29,
    "name": "Hihiaua Cultural Centre",
    "what": "Hihiaua Cultural Centre, a community centre, on Herekino Street",
    "enter": true
   },
   {
-   "x": 15,
-   "y": 12,
-   "name": "Hope Whangārei Presbyterian Church and 4 more",
-   "what": "a building with 5 businesses: Hope Whangārei Presbyterian Church, Bradley Nuttall, Henderson Reeves and 2 more, on Hunt Street",
-   "enter": true
-  },
-  {
-   "x": 8,
+   "x": 14,
    "y": 11,
-   "name": "Horizon Health and 7 more",
-   "what": "a building with 8 businesses: Horizon Health, Triton Hearing, YWCA and 5 more, on Selwyn Avenue",
+   "name": "Hope Whangārei Presbyterian Church and 9 more",
+   "what": "a building with 10 businesses: Hope Whangārei Presbyterian Church, Shosha, Taking Shape and 7 more, on Hunt Street",
    "enter": true
   },
   {
    "x": 8,
-   "y": 30,
-   "name": "Kaka Porowini Wharenui",
-   "what": "Kaka Porowini Wharenui, a community centre, on Porowini Avenue",
+   "y": 12,
+   "name": "Horizon Health and 8 more",
+   "what": "a building with 9 businesses: Horizon Health, Triton Hearing, YWCA and 6 more, on Selwyn Avenue",
    "enter": true
   },
   {
    "x": 20,
    "y": 6,
-   "name": "Lumino and 2 more",
-   "what": "a building with 3 businesses: Lumino, Cloudland and Forsyth Barr, on Norfolk Street",
+   "name": "Lumino and 3 more",
+   "what": "a building with 4 businesses: Lumino, Cloudland, Forsyth Barr and 1 more, on Norfolk Street",
    "enter": true
   },
   {
-   "x": 30,
+   "x": 31,
    "y": 33,
-   "name": "M3 Studio and 1 more",
-   "what": "a building with 2 businesses: M3 Studio and Instant Windscreens & Tinting, on Commerce Street",
+   "name": "M3 Studio and 3 more",
+   "what": "a building with 4 businesses: M3 Studio, Go Cars, Hunting and Fishing and 1 more, on Commerce Street",
    "enter": true
   },
   {
    "x": 11,
-   "y": 10,
-   "name": "Mahitahi Hauora",
-   "what": "Mahitahi Hauora, a health service, on Rust Avenue",
+   "y": 9,
+   "name": "Mahitahi Hauora and 2 more",
+   "what": "a building with 3 businesses: Mahitahi Hauora, Alexander Street zone substation and P Block, on Rust Avenue",
    "enter": true
   },
   {
-   "x": 21,
+   "x": 20,
    "y": 12,
    "name": "Manaia House and 9 more",
-   "what": "a building with 10 businesses: Manaia House, MyReflection, Westpac and 7 more, on Rathbone Street",
+   "what": "a building with 10 businesses: Manaia House, Natures Therapeutics, Solomon Group and 7 more, on Robert Street",
    "enter": true
   },
   {
    "x": 20,
    "y": 4,
-   "name": "Matthews Eyecare and 1 more",
-   "what": "a building with 2 businesses: Matthews Eyecare and KFC, on Grey Street",
+   "name": "Matthews Eyecare and 2 more",
+   "what": "a building with 3 businesses: Matthews Eyecare, KFC and Gilding Baker Law, on Grey Street",
    "enter": true
   },
   {
-   "x": 6,
-   "y": 29,
+   "x": 4,
+   "y": 27,
    "name": "Maunu Dental Surgery",
-   "what": "Maunu Dental Surgery, a dental clinic, on Keays Road",
+   "what": "Maunu Dental Surgery, a dental clinic, on First Avenue",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 13,
-   "name": "Natures Therapeutics and 9 more",
-   "what": "a building with 10 businesses: Natures Therapeutics, Solomon Group, Dragonfruit Cafe and 7 more, on Robert Street",
+   "x": 23,
+   "y": 9,
+   "name": "MyReflection and 9 more",
+   "what": "a building with 10 businesses: MyReflection, Lash Amore, Lash Empire and 7 more, on Dent Street",
    "enter": true
   },
   {
    "x": 21,
    "y": 25,
-   "name": "Northland Dental Laboratory and 4 more",
-   "what": "a building with 5 businesses: Northland Dental Laboratory, Whangarei Masonic Centre, RenewCar and 2 more, on Albert Street",
+   "name": "Northland Dental Laboratory and 9 more",
+   "what": "a building with 10 businesses: Northland Dental Laboratory, Whangarei Masonic Centre, Carl Johnson Auto Sales and 7 more, on Albert Street",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 25,
-   "name": "Northland Veterinary Group and 1 more",
-   "what": "a building with 2 businesses: Northland Veterinary Group and PC Factory, on Maunu Road",
+   "x": 6,
+   "y": 26,
+   "name": "Northland Veterinary Group and 6 more",
+   "what": "a building with 7 businesses: Northland Veterinary Group, Fruit and Vege Warehouse, Maunu Superette and 4 more, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 16,
+   "x": 14,
+   "y": 21,
    "name": "OPSM and 9 more",
-   "what": "a building with 10 businesses: OPSM, Quest, Bocky Boo Gelato and 7 more, on Cameron Street",
+   "what": "a building with 10 businesses: OPSM, Curry Leaves Co., Grand Thai restaurant and 7 more, on Walton Street",
    "enter": true
   },
   {
    "x": 21,
    "y": 1,
-   "name": "Odyssey and 1 more",
-   "what": "a building with 2 businesses: Odyssey and Whang Thai, on Norfolk Street",
+   "name": "Odyssey and 2 more",
+   "what": "a building with 3 businesses: Odyssey, Smile Care Dental and Whang Thai, on Norfolk Street",
    "enter": true
   },
   {
    "x": 24,
    "y": 22,
    "name": "RSA and 9 more",
-   "what": "a building with 10 businesses: RSA, Santreno, Skechers and 7 more, on Cameron Street",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 15,
-   "name": "Red Cross Whangarei Service Centre and 9 more",
-   "what": "a building with 10 businesses: Red Cross Whangarei Service Centre, Cash Converters, Hospice Shop and 7 more, on Robert Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 1,
-   "name": "Smile Care Dental",
-   "what": "Smile Care Dental, a dental clinic, on Bank Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 13,
-   "name": "Te Aroha Noa Medical Centre and 9 more",
-   "what": "a building with 10 businesses: Te Aroha Noa Medical Centre, Ezumi, Craigs Investment Partners and 7 more, on Bank Street",
-   "enter": true
-  },
-  {
-   "x": 30,
-   "y": 22,
-   "name": "Team Dental Dentist and 1 more",
-   "what": "a building with 2 businesses: Team Dental Dentist and 3Q Limited Car Detailing Specialists, on Robert Street",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 21,
-   "name": "The Optical Shop and 9 more",
-   "what": "a building with 10 businesses: The Optical Shop, Burger Max, Cameron St Dairy and 7 more, on Walton Street",
-   "enter": true
-  },
-  {
-   "x": 3,
-   "y": 14,
-   "name": "Whangarei Foot Clinic",
-   "what": "Whangarei Foot Clinic, a medical centre, on Western Hills Drive",
-   "enter": true
-  },
-  {
-   "x": 11,
-   "y": 23,
-   "name": "Whangarei Gurudwara Sahib and 3 more",
-   "what": "a building with 4 businesses: Whangarei Gurudwara Sahib, Arataki Ministries, Ngāti Hine Health Trust and 1 more, on Walton Street",
-   "enter": true
-  },
-  {
-   "x": 8,
-   "y": 27,
-   "name": "Whangarei Masjid (Northland Muslim Charitable Trust) and 2 more",
-   "what": "a building with 3 businesses: Whangarei Masjid (Northland Muslim Charitable Trust), Liquid Self Service Laundromat and Trade Workwear & Safety, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 27,
-   "y": 17,
-   "name": "Whangarei Proud",
-   "what": "Whangarei Proud, a community centre, on Dent Street",
+   "what": "a building with 10 businesses: RSA, The Bunker, Caroline and 7 more, on Cameron Street",
    "enter": true
   },
   {
    "x": 12,
-   "y": 19,
-   "name": "Whangarei Youth Space and 1 more",
-   "what": "a building with 2 businesses: Whangarei Youth Space and Northland Regional Council, on Water Street",
+   "y": 18,
+   "name": "Resonate and 9 more",
+   "what": "a building with 10 businesses: Resonate, Whangarei Youth Space, Domino's and 7 more, on Water Street",
    "enter": true
   },
   {
    "x": 22,
    "y": 23,
-   "name": "Whare Āwhina and 9 more",
-   "what": "a building with 10 businesses: Whare Āwhina, The Malt House, Dive Now and 7 more, on Clyde Street",
+   "name": "The Optical Shop and 9 more",
+   "what": "a building with 10 businesses: The Optical Shop, Whare Āwhina, Local Talent Taverna and 7 more, on Clyde Street",
    "enter": true
   },
   {
-   "x": 32,
-   "y": 21,
-   "name": "White Cross Physiotherapy and 1 more",
-   "what": "a building with 2 businesses: White Cross Physiotherapy and Cibo Cafe, on Dent Street",
+   "x": 4,
+   "y": 13,
+   "name": "Whangarei Foot Clinic",
+   "what": "Whangarei Foot Clinic, a medical centre, on Third Avenue",
    "enter": true
   },
   {
-   "x": 21,
-   "y": 3,
-   "name": "YourSmile and 1 more",
-   "what": "a building with 2 businesses: YourSmile and Norfolk Street Educare, on Norfolk Street",
+   "x": 10,
+   "y": 20,
+   "name": "Whangarei Gurudwara Sahib and 9 more",
+   "what": "a building with 10 businesses: Whangarei Gurudwara Sahib, Hot Spot Takeaways, Grand Rising Studios and 7 more, on Water Street",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 15,
-   "name": "ANZ and 9 more",
-   "what": "a building with 10 businesses: ANZ, Mr Bing Vietnamese Street Food, Tank and 7 more, on Bank Street",
+   "x": 28,
+   "y": 12,
+   "name": "Whangarei Proud and 1 more",
+   "what": "a building with 2 businesses: Whangarei Proud and Te Hau Āwhiowhio, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 15,
-   "name": "ASB Bank and 9 more",
-   "what": "a building with 10 businesses: ASB Bank, Mean's Vietnamese Cafe, Rathbone Superette and 7 more, on Rathbone Street",
-   "enter": true
-  },
-  {
-   "x": 46,
+   "x": 47,
    "y": 40,
    "name": "ActionZone",
    "what": "ActionZone, a bowling alley, on Port Road",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 28,
-   "name": "Active Attitude and 2 more",
-   "what": "a building with 3 businesses: Active Attitude, Southern Hospitality and John Wright Ltd, on Commerce Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 21,
-   "name": "Altitude Pole & Fitness Whangārei and 9 more",
-   "what": "a building with 10 businesses: Altitude Pole & Fitness Whangārei, Bank Street Traders, Crowned Collective Ltd and 7 more, on Bank Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 16,
-   "name": "Bank of New Zealand and 9 more",
-   "what": "a building with 10 businesses: Bank of New Zealand, Rust Ave Superette, Art n Soul Tattoo Studio and 7 more, on Rust Avenue",
+   "x": 23,
+   "y": 27,
+   "name": "Active Attitude and 9 more",
+   "what": "a building with 10 businesses: Active Attitude, Southern Hospitality, TileMax and 7 more, on Commerce Street",
    "enter": true
   },
   {
@@ -1799,119 +1744,91 @@
    "enter": true
   },
   {
+   "x": 40,
+   "y": 21,
+   "name": "Boulder House and 5 more",
+   "what": "a building with 6 businesses: Boulder House, Te Terenga Parāoa, The ships and 3 more, on Reyburn House Lane",
+   "enter": true
+  },
+  {
    "x": 36,
-   "y": 19,
-   "name": "Boulder House and 3 more",
-   "what": "a building with 4 businesses: Boulder House, Education Services, Te Ahipūpūrangi-A-Ihenga and 1 more, on Reyburn House Lane",
-   "enter": true
-  },
-  {
-   "x": 37,
    "y": 24,
-   "name": "CrossFit and 4 more",
-   "what": "a building with 5 businesses: CrossFit, Sabio Coffee, Northland Pickers and 2 more, on Dent Street",
+   "name": "CrossFit and 6 more",
+   "what": "a building with 7 businesses: CrossFit, Ricoh, Smith&Smith and 4 more, on Herekino Street",
    "enter": true
   },
   {
-   "x": 32,
+   "x": 17,
    "y": 24,
-   "name": "Fit Finatics and 5 more",
-   "what": "a building with 6 businesses: Fit Finatics, Empire Bakery, Resene and 3 more, on Herekino Street",
+   "name": "F45 Training and 9 more",
+   "what": "a building with 10 businesses: F45 Training, Sadies, Triple Crown and 7 more, on Railway Road",
    "enter": true
   },
   {
-   "x": 7,
+   "x": 8,
    "y": 40,
    "name": "Fountain Lodge Motel",
    "what": "Fountain Lodge Motel, a motel, on Tarewa Road",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 20,
-   "name": "Grand Hotel and 9 more",
-   "what": "a building with 10 businesses: Grand Hotel, Hungry Ape, Korean Fried Chicken and 7 more, on Water Street",
+   "x": 12,
+   "y": 28,
+   "name": "Jetts Fitness and 2 more",
+   "what": "a building with 3 businesses: Jetts Fitness, Autocraft Panelbeaters and Stonewood Homes, on Lower Tarewa Road",
    "enter": true
   },
   {
-   "x": 33,
-   "y": 22,
-   "name": "House of Training",
-   "what": "House of Training, a gym, on Finlayson Street",
-   "enter": true
-  },
-  {
-   "x": 13,
-   "y": 30,
-   "name": "Jetts Fitness and 1 more",
-   "what": "a building with 2 businesses: Jetts Fitness and Stonewood Homes, on Lower Tarewa Road",
-   "enter": true
-  },
-  {
-   "x": 26,
+   "x": 27,
    "y": 18,
-   "name": "Just Thrive and 5 more",
-   "what": "a building with 6 businesses: Just Thrive, Putiputi Ra, Big Fish and 3 more, on Robert Street",
+   "name": "Just Thrive and 9 more",
+   "what": "a building with 10 businesses: Just Thrive, AA, Big Fish and 7 more, on Robert Street",
    "enter": true
   },
   {
-   "x": 34,
-   "y": 12,
+   "x": 35,
+   "y": 11,
    "name": "Kingsgate Hotel",
-   "what": "Kingsgate Hotel, a hotel, on Riverside Drive",
+   "what": "Kingsgate Hotel, a hotel, on Dundas Road",
    "enter": true
   },
   {
    "x": 50,
-   "y": 25,
+   "y": 26,
    "name": "Marina Court Motel",
    "what": "Marina Court Motel, a motel, on Riverside Drive",
    "enter": true
   },
   {
    "x": 20,
-   "y": 35,
+   "y": 34,
    "name": "Northland Badminton Centre",
    "what": "Northland Badminton Centre, a sports centre, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 30,
-   "y": 24,
-   "name": "Pumping Iron Gym and 3 more",
-   "what": "a building with 4 businesses: Pumping Iron Gym, Stihl, PDC Creative and 1 more, on Robert Street",
-   "enter": true
-  },
-  {
-   "x": 13,
+   "x": 29,
    "y": 12,
-   "name": "Rust Ave Dispensary and 2 more",
-   "what": "a building with 3 businesses: Rust Ave Dispensary, Te Hau Āwhiowhio ō Ōtangarei Trust and Te Matarau Education Trust, on Rust Avenue",
+   "name": "NothAble",
+   "what": "NothAble, a medical supplies shop, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "name": "Quest and 9 more",
+   "what": "a building with 10 businesses: Quest, Rust Ave Dispensary, Hannsang Korean Restaurant and 7 more, on Rust Avenue",
    "enter": true
   },
   {
    "x": 30,
-   "y": 28,
-   "name": "The Loft Studio and 3 more",
-   "what": "a building with 4 businesses: The Loft Studio, FK Beauty Studio, John the Barber and 1 more, on Reyburn Street",
+   "y": 29,
+   "name": "The Loft Studio and 7 more",
+   "what": "a building with 8 businesses: The Loft Studio, Beacon Car Sales, FK Beauty Studio and 5 more, on Port Road",
    "enter": true
   },
   {
-   "x": 30,
-   "y": 21,
-   "name": "Unichem and 2 more",
-   "what": "a building with 3 businesses: Unichem, Resene Automotive & Light Industrial and Orizen Tyres, on Reyburn Street",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 3,
-   "name": "Unichem",
-   "what": "Unichem, a pharmacy, on Mansfield Terrace",
-   "enter": true
-  },
-  {
-   "x": 7,
+   "x": 6,
    "y": 36,
    "name": "Whangarei Squash & Fitness Centre",
    "what": "Whangarei Squash & Fitness Centre, a sports centre, on Tarewa Road",
@@ -1919,65 +1836,72 @@
   },
   {
    "x": 30,
-   "y": 6,
+   "y": 5,
    "name": "Whangārei Aquatic Centre",
    "what": "Whangārei Aquatic Centre, a sports centre, on Ewing Road",
    "enter": true
   },
   {
+   "x": 20,
+   "y": 24,
+   "name": "Yoga On by Jac and 9 more",
+   "what": "a building with 10 businesses: Yoga On by Jac, Shiraz Indian Restaurant, Tumeric and 7 more, on Albert Street",
+   "enter": true
+  },
+  {
    "x": 13,
-   "y": 33,
-   "name": "Ahwi Early Learning Centre and 1 more",
-   "what": "a building with 2 businesses: Ahwi Early Learning Centre and Divine Indian restaurant, on Morningside Road",
-   "enter": true
-  },
-  {
-   "x": 14,
    "y": 22,
-   "name": "Biggie Bagels and 4 more",
-   "what": "a building with 5 businesses: Biggie Bagels, Little Foodie, Tartan & Thistle and 2 more, on Walton Street",
+   "name": "Beer & Loathing and 9 more",
+   "what": "a building with 10 businesses: Beer & Loathing, Crowned Collective Ltd, Michael Hill and 7 more, on Walton Street",
    "enter": true
   },
   {
-   "x": 33,
-   "y": 21,
-   "name": "Brauhaus Frings and 6 more",
-   "what": "a building with 7 businesses: Brauhaus Frings, Owens Suspension & Brake Specialists, Auto Super Shoppe Autocare and 4 more, on Dent Street",
+   "x": 25,
+   "y": 23,
+   "name": "Bocky Boo Gelato and 9 more",
+   "what": "a building with 10 businesses: Bocky Boo Gelato, Arnold Franks Limited, J.A. Russell Ltd and 7 more, on Cameron Street",
    "enter": true
   },
   {
    "x": 5,
    "y": 11,
-   "name": "Burger King",
-   "what": "Burger King, a takeaway shop, on Western Hills Drive",
+   "name": "Burger King and 1 more",
+   "what": "a building with 2 businesses: Burger King and Caltex, on Western Hills Drive",
    "enter": true
   },
   {
    "x": 34,
-   "y": 29,
-   "name": "Cocavo and 1 more",
-   "what": "a building with 2 businesses: Cocavo and Mobile Tyres, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 37,
-   "y": 32,
-   "name": "Comma Tea and 9 more",
-   "what": "a building with 10 businesses: Comma Tea, Sushi Republic, Yummy Sushi and 7 more, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 33,
-   "y": 34,
-   "name": "Country Bake and 2 more",
-   "what": "a building with 3 businesses: Country Bake, Mega Surf and Stirling Sports, on Commerce Street",
+   "y": 28,
+   "name": "Cocavo and 7 more",
+   "what": "a building with 8 businesses: Cocavo, Advance Dairy & Pump, Hidden House and 5 more, on Port Road",
    "enter": true
   },
   {
    "x": 36,
+   "y": 32,
+   "name": "Comma Tea and 9 more",
+   "what": "a building with 10 businesses: Comma Tea, Pita Pit, The Coffee Club and 7 more, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 34,
+   "y": 34,
+   "name": "Country Bake and 1 more",
+   "what": "a building with 2 businesses: Country Bake and Stirling Sports, on Commerce Street",
+   "enter": true
+  },
+  {
+   "x": 37,
    "y": 25,
-   "name": "Country Taste Small Goods",
-   "what": "Country Taste Small Goods, a butcher, on Herekino Street",
+   "name": "Country Taste Small Goods and 6 more",
+   "what": "a building with 7 businesses: Country Taste Small Goods, Active Refrigeration, Fully Promoted and 4 more, on Herekino Street",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 24,
+   "name": "Cuppa Cakes and 9 more",
+   "what": "a building with 10 businesses: Cuppa Cakes, Eternal Tides Funeral Services, Mount Shop and 7 more, on Clyde Street",
    "enter": true
   },
   {
@@ -1988,85 +1912,78 @@
    "enter": true
   },
   {
-   "x": 13,
-   "y": 18,
-   "name": "Domino's and 9 more",
-   "what": "a building with 10 businesses: Domino's, Signature Hair Design, The First and 7 more, on Water Street",
+   "x": 35,
+   "y": 24,
+   "name": "Early Birds Lunch Bar and 9 more",
+   "what": "a building with 10 businesses: Early Birds Lunch Bar, French Originals Antiques, Northern Forklifts and 7 more, on Herekino Street",
    "enter": true
   },
   {
-   "x": 36,
-   "y": 23,
-   "name": "Early Birds Lunch Bar and 2 more",
-   "what": "a building with 3 businesses: Early Birds Lunch Bar, Supacolour and Smith&Smith, on Dent Street",
+   "x": 16,
+   "y": 27,
+   "name": "Fat Camel and 7 more",
+   "what": "a building with 8 businesses: Fat Camel, The Cheesecake Shop, 100% and 5 more, on Railway Road",
    "enter": true
   },
   {
    "x": 38,
-   "y": 27,
+   "y": 28,
    "name": "Fish to Fish",
    "what": "Fish to Fish, a fish shop, on Herekino Street",
    "enter": true
   },
   {
-   "x": 6,
-   "y": 26,
-   "name": "Fruit and Vege Warehouse and 1 more",
-   "what": "a building with 2 businesses: Fruit and Vege Warehouse and Bindon Auto, on Porowini Avenue",
+   "x": 40,
+   "y": 18,
+   "name": "Gem's Bread Box",
+   "what": "Gem's Bread Box, a bakery, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 41,
-   "y": 18,
-   "name": "Gem's Bread Box and 2 more",
-   "what": "a building with 3 businesses: Gem's Bread Box, Northland Inflatables and Gem's Transport & Distribution, on Riverside Drive",
+   "x": 26,
+   "y": 21,
+   "name": "Grillah Manilla and 9 more",
+   "what": "a building with 10 businesses: Grillah Manilla, Little Sage, collecte and 7 more, on Hannah Street",
+   "enter": true
+  },
+  {
+   "x": 12,
+   "y": 26,
+   "name": "Handsome Frog",
+   "what": "Handsome Frog, a bakery, on Poto Street",
    "enter": true
   },
   {
    "x": 14,
-   "y": 13,
-   "name": "Hannsang Korean Restaurant",
-   "what": "Hannsang Korean Restaurant, a restaurant, on Rust Avenue",
+   "y": 10,
+   "name": "Hardy's Health Stores and 9 more",
+   "what": "a building with 10 businesses: Hardy's Health Stores, Henderson Reeves, Home Support North and 7 more, on Hunt Street",
    "enter": true
   },
   {
    "x": 13,
-   "y": 21,
-   "name": "Hare Krishna",
-   "what": "Hare Krishna, a health food shop, on Water Street",
-   "enter": true
-  },
-  {
-   "x": 10,
-   "y": 20,
-   "name": "Hot Spot Takeaways and 1 more",
-   "what": "a building with 2 businesses: Hot Spot Takeaways and McKay, on Water Street",
+   "y": 27,
+   "name": "Honey's Coffee Shop and 1 more",
+   "what": "a building with 2 businesses: Honey's Coffee Shop and Caltex, on Lower Tarewa Road",
    "enter": true
   },
   {
    "x": 29,
-   "y": 32,
+   "y": 31,
    "name": "Hungry Jacks Lunch Bar and 1 more",
-   "what": "a building with 2 businesses: Hungry Jacks Lunch Bar and OCS, on Commerce Street",
+   "what": "a building with 2 businesses: Hungry Jacks Lunch Bar and Supacolour, on Commerce Street",
    "enter": true
   },
   {
-   "x": 9,
-   "y": 26,
-   "name": "Indigo Street Food",
-   "what": "Indigo Street Food, a takeaway shop, on Maunu Road",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 7,
-   "name": "Jimmy Jack's Rib Shack and Craft Bar and 5 more",
-   "what": "a building with 6 businesses: Jimmy Jack's Rib Shack and Craft Bar, NCC Consulting Engineers, OfficeMax and 3 more, on Hunt Street",
+   "x": 7,
+   "y": 24,
+   "name": "Indigo Street Food and 2 more",
+   "what": "a building with 3 businesses: Indigo Street Food, Pets Warehouse and PC Factory, on Maunu Road",
    "enter": true
   },
   {
    "x": 46,
-   "y": 23,
+   "y": 24,
    "name": "Kafé",
    "what": "Kafé, a café, on Riverside Drive",
    "enter": true
@@ -2079,87 +1996,87 @@
    "enter": true
   },
   {
-   "x": 39,
-   "y": 32,
-   "name": "Lil’ Orbits Donuts and 2 more",
-   "what": "a building with 3 businesses: Lil’ Orbits Donuts, Lighting+ and Postie, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 23,
-   "y": 24,
-   "name": "Local Talent Taverna and 9 more",
-   "what": "a building with 10 businesses: Local Talent Taverna, Eternal Tides Funeral Services, Mount Shop and 7 more, on Clyde Street",
-   "enter": true
-  },
-  {
-   "x": 6,
-   "y": 25,
-   "name": "Maunu Superette",
-   "what": "Maunu Superette, a dairy, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 5,
-   "y": 26,
-   "name": "Meat @ Maunu",
-   "what": "Meat @ Maunu, a butcher, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 17,
-   "name": "NZ Fudge Farm and 1 more",
-   "what": "a building with 2 businesses: NZ Fudge Farm and Marina Office, on Reyburn House Lane",
-   "enter": true
-  },
-  {
-   "x": 36,
-   "y": 31,
-   "name": "Okara Indian Oven and Pizza and 4 more",
-   "what": "a building with 5 businesses: Okara Indian Oven and Pizza, The Coffee Club, Burnsco and 2 more, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 39,
-   "y": 30,
-   "name": "Okara Lunch Bar and 2 more",
-   "what": "a building with 3 businesses: Okara Lunch Bar, Save Barn and DHS Construction, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 31,
-   "name": "Okara Sushi and 3 more",
-   "what": "a building with 4 businesses: Okara Sushi, The Oasis, Turkish Delight and 1 more, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 31,
-   "name": "Pita Pit",
-   "what": "Pita Pit, a takeaway shop, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 18,
-   "y": 2,
-   "name": "Pizza Hut and 2 more",
-   "what": "a building with 3 businesses: Pizza Hut, Haven Falls and Workbridge, on Bank Street",
+   "x": 28,
+   "y": 19,
+   "name": "Kiwi Kai and 9 more",
+   "what": "a building with 10 businesses: Kiwi Kai, Sushi! Donburi, Animates and 7 more, on Carruth Street",
    "enter": true
   },
   {
    "x": 20,
-   "y": 24,
-   "name": "Pure Bar & Grill and 9 more",
-   "what": "a building with 10 businesses: Pure Bar & Grill, Shiraz Indian Restaurant, Arthur's Emporium and 7 more, on Albert Street",
+   "y": 28,
+   "name": "Kofe Kai and 9 more",
+   "what": "a building with 10 businesses: Kofe Kai, Scott Electrical, Te Whatu Ora Equipment Services and 7 more, on Railway Road",
+   "enter": true
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "name": "Konnies Bakery Kafe and 3 more",
+   "what": "a building with 4 businesses: Konnies Bakery Kafe, G Block, H Block and 1 more, on Hunt Street",
+   "enter": true
+  },
+  {
+   "x": 39,
+   "y": 33,
+   "name": "Lil’ Orbits Donuts and 2 more",
+   "what": "a building with 3 businesses: Lil’ Orbits Donuts, Northland Towbars & Trailers and Postie, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 16,
+   "name": "Mr Bing Vietnamese Street Food",
+   "what": "Mr Bing Vietnamese Street Food, a restaurant, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 32,
+   "y": 16,
+   "name": "No. 8 Restaurant & Bar",
+   "what": "No. 8 Restaurant & Bar, a restaurant, on Reyburn House Lane",
+   "enter": true
+  },
+  {
+   "x": 17,
+   "y": 29,
+   "name": "Noodle Canteen",
+   "what": "Noodle Canteen, a takeaway shop, on Railway Road",
+   "enter": true
+  },
+  {
+   "x": 35,
+   "y": 32,
+   "name": "Okara Indian Oven and Pizza and 4 more",
+   "what": "a building with 5 businesses: Okara Indian Oven and Pizza, Okara Sushi, The Oasis and 2 more, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 39,
+   "y": 29,
+   "name": "Okara Lunch Bar and 3 more",
+   "what": "a building with 4 businesses: Okara Lunch Bar, Save Barn, Array and 1 more, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 11,
+   "y": 26,
+   "name": "Omoide Memories and 1 more",
+   "what": "a building with 2 businesses: Omoide Memories and Turners, on Poto Street",
    "enter": true
   },
   {
    "x": 18,
+   "y": 1,
+   "name": "Pizza Hut",
+   "what": "Pizza Hut, a restaurant, on Bank Street",
+   "enter": true
+  },
+  {
+   "x": 17,
    "y": 40,
    "name": "Pure Cafe",
-   "what": "Pure Cafe, a café, on Kaka Street",
+   "what": "Pure Cafe, a café, on Morningside Road",
    "enter": true
   },
   {
@@ -2170,56 +2087,63 @@
    "enter": true
   },
   {
-   "x": 17,
-   "y": 24,
-   "name": "Sadies and 5 more",
-   "what": "a building with 6 businesses: Sadies, Mobil, SPCA Op Shop and 3 more, on Railway Road",
+   "x": 8,
+   "y": 17,
+   "name": "Roost",
+   "what": "Roost, a bar, on Second Avenue",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 38,
+   "y": 25,
+   "name": "Sabio Coffee and 9 more",
+   "what": "a building with 10 businesses: Sabio Coffee, Frazerhurst, Northland Cleaning Supplies and 7 more, on Herekino Street",
+   "enter": true
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "name": "Split and 3 more",
+   "what": "a building with 4 businesses: Split, Kit Carlier, NCC Consulting Engineers and 1 more, on Hunt Street",
+   "enter": true
+  },
+  {
+   "x": 34,
    "y": 33,
    "name": "Subway",
    "what": "Subway, a takeaway shop, on Okara Drive",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 21,
-   "name": "Sushi! Donburi and 1 more",
-   "what": "a building with 2 businesses: Sushi! Donburi and Liquorland, on Robert Street",
+   "x": 37,
+   "y": 33,
+   "name": "Sushi Republic and 4 more",
+   "what": "a building with 5 businesses: Sushi Republic, Yummy Sushi, Bendon Outlet and 2 more, on Port Road",
+   "enter": true
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "name": "The Bakehouse Cafe",
+   "what": "The Bakehouse Cafe, a café, on Seaview Road",
    "enter": true
   },
   {
    "x": 40,
-   "y": 30,
+   "y": 29,
    "name": "The Bakers Crust",
    "what": "The Bakers Crust, a bakery, on Port Road",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 23,
-   "name": "The Bunker and 3 more",
-   "what": "a building with 4 businesses: The Bunker, Arnold Franks Limited, J.A. Russell Ltd and 1 more, on Cameron Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 26,
-   "name": "The Cheesecake Shop",
-   "what": "The Cheesecake Shop, a bakery, on Lower Tarewa Road",
-   "enter": true
-  },
-  {
    "x": 35,
-   "y": 27,
-   "name": "The Herekino Street Lunch Bar & Bakery",
-   "what": "The Herekino Street Lunch Bar & Bakery, a bakery, on Herekino Street",
+   "y": 28,
+   "name": "The Herekino Street Lunch Bar & Bakery and 2 more",
+   "what": "a building with 3 businesses: The Herekino Street Lunch Bar & Bakery, Honda Marine and Jubilee Motors, on Port Road",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 32,
    "y": 15,
    "name": "The Quay",
    "what": "The Quay, a restaurant, on Riverside Drive",
@@ -2227,779 +2151,422 @@
   },
   {
    "x": 18,
-   "y": 25,
-   "name": "The Wayward Italian and 4 more",
-   "what": "a building with 5 businesses: The Wayward Italian, Jenny Craig, Ministry of Social Development and 2 more, on Albert Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 26,
+   "y": 30,
    "name": "Vine Street Superette",
-   "what": "Vine Street Superette, a dairy, on Albert Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 26,
-   "name": "100% and 1 more",
-   "what": "a building with 2 businesses: 100% and The Baby Factory, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 26,
-   "y": 21,
-   "name": "20/20 Vapes and 6 more",
-   "what": "a building with 7 businesses: 20/20 Vapes, Little Sage, NRC Storage and 4 more, on Hannah Street",
+   "what": "Vine Street Superette, a dairy, on Railway Road",
    "enter": true
   },
   {
    "x": 28,
-   "y": 31,
-   "name": "Active Electrical Supplies Ltd and 2 more",
-   "what": "a building with 3 businesses: Active Electrical Supplies Ltd, DrainFast and Supacolour, on Commerce Street",
+   "y": 30,
+   "name": "Active Electrical Supplies Ltd and 1 more",
+   "what": "a building with 2 businesses: Active Electrical Supplies Ltd and DrainFast, on Commerce Street",
    "enter": true
   },
   {
-   "x": 37,
-   "y": 25,
-   "name": "Active Refrigeration and 1 more",
-   "what": "a building with 2 businesses: Active Refrigeration and Fleetcare Ltd, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 33,
-   "y": 26,
-   "name": "Advance Dairy & Pump and 2 more",
-   "what": "a building with 3 businesses: Advance Dairy & Pump, Deans Flooring and LDE, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 44,
+   "x": 43,
    "y": 41,
    "name": "Allkars",
    "what": "Allkars, a car yard, on Port Road",
    "enter": true
   },
   {
-   "x": 2,
-   "y": 30,
+   "x": 5,
+   "y": 32,
    "name": "Amber-Lee Florist",
-   "what": "Amber-Lee Florist, a florist, on Maunu Road",
+   "what": "Amber-Lee Florist, a florist, on Keays Road",
    "enter": true
   },
   {
-   "x": 28,
-   "y": 19,
-   "name": "Animates and 1 more",
-   "what": "a building with 2 businesses: Animates and Laundry Hub, on Carruth Street",
-   "enter": true
-  },
-  {
-   "x": 18,
+   "x": 17,
    "y": 38,
    "name": "Autolign",
    "what": "Autolign, a car parts shop, on Kaka Street",
    "enter": true
   },
   {
-   "x": 18,
+   "x": 17,
    "y": 37,
-   "name": "BNT",
-   "what": "BNT, a car parts shop, on Kaka Street",
-   "enter": true
-  },
-  {
-   "x": 32,
-   "y": 27,
-   "name": "Beacon Car Sales and 1 more",
-   "what": "a building with 2 businesses: Beacon Car Sales and Auto Tech, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 25,
-   "name": "Beauty School and 9 more",
-   "what": "a building with 10 businesses: Beauty School, Allied Security, Bella and 7 more, on Albert Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 29,
-   "name": "Bed Bath & Beyond and 1 more",
-   "what": "a building with 2 businesses: Bed Bath & Beyond and Lighting Direct, on Lower Tarewa Road",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 21,
-   "name": "Bethells Uniforms and 1 more",
-   "what": "a building with 2 businesses: Bethells Uniforms and Pit Stop, on Water Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 34,
-   "name": "Blind Ideas and 1 more",
-   "what": "a building with 2 businesses: Blind Ideas and Krystal Klear Panel & Paint, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 12,
-   "name": "Blokes Barber and 9 more",
-   "what": "a building with 10 businesses: Blokes Barber, Dollar Dealers, Mint Floral and 7 more, on Robert Street",
+   "name": "BNT and 3 more",
+   "what": "a building with 4 businesses: BNT, HCB Technologies, Advanced Automatics and 1 more, on Porowini Avenue",
    "enter": true
   },
   {
    "x": 47,
-   "y": 24,
+   "y": 25,
    "name": "Blush Skin Clinic",
    "what": "Blush Skin Clinic, a beauty salon, on Riverside Drive",
    "enter": true
   },
   {
    "x": 42,
-   "y": 19,
-   "name": "Bonze Lures and 1 more",
-   "what": "a building with 2 businesses: Bonze Lures and AC Autotek NZ, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 4,
-   "y": 12,
-   "name": "Caltex",
-   "what": "Caltex, a petrol station, on Western Hills Drive",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 27,
-   "name": "Caltex",
-   "what": "Caltex, a petrol station, on Lower Tarewa Road",
+   "y": 20,
+   "name": "Bonze Lures",
+   "what": "Bonze Lures, a fishing shop, on Riverside Drive",
    "enter": true
   },
   {
    "x": 27,
-   "y": 33,
-   "name": "Canvas and Covers",
-   "what": "Canvas and Covers, a shop, on Commerce Street",
-   "enter": true
-  },
-  {
-   "x": 19,
-   "y": 27,
-   "name": "Carl Johnson Auto Sales",
-   "what": "Carl Johnson Auto Sales, a car yard, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 26,
    "y": 30,
-   "name": "Carpet Court and 2 more",
-   "what": "a building with 3 businesses: Carpet Court, Tile Warehouse and Real Deal Tyres, on Commerce Street",
+   "name": "Canvas and Covers and 9 more",
+   "what": "a building with 10 businesses: Canvas and Covers, Carpet Court, Tile Warehouse and 7 more, on Commerce Street",
    "enter": true
   },
   {
-   "x": 18,
-   "y": 26,
-   "name": "Clove on Cameron",
-   "what": "Clove on Cameron, a clothing shop, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 23,
-   "name": "Contact C.A.R.E. and 3 more",
-   "what": "a building with 4 businesses: Contact C.A.R.E., PGG Wrightson, Healthvision and 1 more, on Dent Street",
+   "x": 7,
+   "y": 19,
+   "name": "Charmed Jewellery and Gifts and 1 more",
+   "what": "a building with 2 businesses: Charmed Jewellery and Gifts and Quinovic, on First Avenue",
    "enter": true
   },
   {
    "x": 29,
-   "y": 35,
+   "y": 36,
    "name": "Cowley's Hire",
    "what": "Cowley's Hire, a rental shop, on Commerce Street",
    "enter": true
   },
   {
-   "x": 44,
+   "x": 43,
    "y": 38,
    "name": "Crackerjack",
    "what": "Crackerjack, a variety store, on Port Road",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 32,
-   "name": "CurtainStudio",
-   "what": "CurtainStudio, a curtain shop, on Railway Road",
+   "x": 36,
+   "y": 28,
+   "name": "Deans Flooring and 3 more",
+   "what": "a building with 4 businesses: Deans Flooring, Parker Store, Diesel Maintenance and 1 more, on Port Road",
    "enter": true
   },
   {
-   "x": 27,
-   "y": 27,
-   "name": "Elite Autos NZ and 8 more",
-   "what": "a building with 9 businesses: Elite Autos NZ, Jesus is Lord Barber, Lock Floors and 6 more, on Cameron Street",
+   "x": 10,
+   "y": 8,
+   "name": "Dollar Dealers",
+   "what": "Dollar Dealers, a pawn shop, on Rust Avenue",
    "enter": true
   },
   {
    "x": 37,
-   "y": 29,
+   "y": 28,
    "name": "Envy Hair & Beauty and 2 more",
-   "what": "a building with 3 businesses: Envy Hair & Beauty, Array and Uber Group, on Port Road",
+   "what": "a building with 3 businesses: Envy Hair & Beauty, Floorcraft and Uber Group, on Port Road",
    "enter": true
   },
   {
    "x": 42,
-   "y": 31,
-   "name": "Firewatch and 1 more",
-   "what": "a building with 2 businesses: Firewatch and Whangarei Marine Services, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 36,
-   "y": 29,
-   "name": "Floorcraft and 3 more",
-   "what": "a building with 4 businesses: Floorcraft, Parker Store, Diesel Maintenance and 1 more, on Port Road",
+   "y": 30,
+   "name": "Firewatch",
+   "what": "Firewatch, a shop, on Port Road",
    "enter": true
   },
   {
    "x": 15,
-   "y": 34,
-   "name": "Flooring Design and 1 more",
-   "what": "a building with 2 businesses: Flooring Design and Para Rubber, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 38,
-   "y": 25,
-   "name": "Frazerhurst and 1 more",
-   "what": "a building with 2 businesses: Frazerhurst and Saddlery Warehouse, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 36,
-   "name": "Free to Sell Cars and 1 more",
-   "what": "a building with 2 businesses: Free to Sell Cars and GWM Service, Parts & Reception, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 24,
-   "name": "French Originals Antiques and 4 more",
-   "what": "a building with 5 businesses: French Originals Antiques, Northern Forklifts, iBarber and 2 more, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 25,
-   "name": "Fully Promoted",
-   "what": "Fully Promoted, a clothing shop, on Herekino Street",
+   "y": 35,
+   "name": "Flooring Design and 2 more",
+   "what": "a building with 3 businesses: Flooring Design, Para Rubber and iDEAL Electrical Suppliers, on Morningside Road",
    "enter": true
   },
   {
    "x": 16,
-   "y": 35,
-   "name": "GWM and 2 more",
-   "what": "a building with 3 businesses: GWM, iDEAL Electrical Suppliers and North Coast Moto, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 31,
-   "name": "Go Cars and 6 more",
-   "what": "a building with 7 businesses: Go Cars, Northland Spa and Pool, Repco and 4 more, on Okara Drive",
-   "enter": true
-  },
-  {
-   "x": 9,
-   "y": 21,
-   "name": "Grand Rising Studios",
-   "what": "Grand Rising Studios, a hairdresser, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 18,
    "y": 36,
-   "name": "HCB Technologies and 1 more",
-   "what": "a building with 2 businesses: HCB Technologies and Advanced Automatics, on Porowini Avenue",
+   "name": "Free to Sell Cars and 2 more",
+   "what": "a building with 3 businesses: Free to Sell Cars, GWM Service, Parts & Reception and North Coast Moto, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 27,
-   "y": 19,
-   "name": "Hair by Me and 1 more",
-   "what": "a building with 2 businesses: Hair by Me and Fire Emergency Whangarei District Office, on Robert Street",
+   "x": 16,
+   "y": 37,
+   "name": "GWM",
+   "what": "GWM, a car yard, on Morningside Road",
    "enter": true
   },
   {
-   "x": 29,
-   "y": 24,
-   "name": "Happy Tails and 2 more",
-   "what": "a building with 3 businesses: Happy Tails, PossumMan Petfoods and Kevin Gray Panelbeaters & Carpainters, on Hannah Street",
+   "x": 26,
+   "y": 9,
+   "name": "Hallensteins and 1 more",
+   "what": "a building with 2 businesses: Hallensteins and Yovich Advisory, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 33,
+   "x": 26,
    "y": 29,
-   "name": "Hidden House and 1 more",
-   "what": "a building with 2 businesses: Hidden House and Yovich Engineering, on Port Road",
+   "name": "Hirepool and 2 more",
+   "what": "a building with 3 businesses: Hirepool, Mico and John Wright Ltd, on Commerce Street",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 30,
-   "name": "Hirepool",
-   "what": "Hirepool, a plant hire shop, on Commerce Street",
-   "enter": true
-  },
-  {
-   "x": 35,
-   "y": 29,
-   "name": "Honda Marine",
-   "what": "Honda Marine, a boat shop, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 21,
+   "x": 22,
    "y": 35,
    "name": "Horticentre",
    "what": "Horticentre, a groundskeeping shop, on Porowini Avenue",
    "enter": true
   },
   {
+   "x": 30,
+   "y": 13,
+   "name": "Hospice Shop Drop-off Zone",
+   "what": "Hospice Shop Drop-off Zone, an op shop, on Riverside Drive",
+   "enter": true
+  },
+  {
    "x": 26,
-   "y": 27,
-   "name": "Hospitality Supply Company and 2 more",
-   "what": "a building with 3 businesses: Hospitality Supply Company, Office Products Depot and Amundson & Amundson Limited, on Cameron Street",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 33,
-   "name": "Hunting and Fishing",
-   "what": "Hunting and Fishing, an outdoor shop, on Commerce Street",
-   "enter": true
-  },
-  {
-   "x": 33,
    "y": 28,
-   "name": "Hyper Sounds",
-   "what": "Hyper Sounds, a hi-fi shop, on Port Road",
+   "name": "Hospitality Supply Company and 4 more",
+   "what": "a building with 5 businesses: Hospitality Supply Company, Office Products Depot, Amundson & Amundson Limited and 2 more, on Cameron Street",
    "enter": true
   },
   {
-   "x": 44,
+   "x": 43,
    "y": 37,
    "name": "Jaycar",
    "what": "Jaycar, an electronics shop, on Port Road",
    "enter": true
   },
   {
-   "x": 45,
+   "x": 28,
+   "y": 29,
+   "name": "Jesus is Lord Barber",
+   "what": "Jesus is Lord Barber, a hairdresser, on Reyburn Street",
+   "enter": true
+  },
+  {
+   "x": 46,
    "y": 34,
    "name": "Kia",
    "what": "Kia, a car yard, on Port Road",
    "enter": true
   },
   {
-   "x": 13,
-   "y": 23,
-   "name": "Kindred Club",
-   "what": "Kindred Club, a shop, on Walton Street",
-   "enter": true
-  },
-  {
-   "x": 28,
-   "y": 18,
-   "name": "King's Mart Asian Grocery",
-   "what": "King's Mart Asian Grocery, a grocery shop, on Dent Street",
-   "enter": true
-  },
-  {
-   "x": 12,
-   "y": 22,
-   "name": "KiwiCakes",
-   "what": "KiwiCakes, a pastry shop, on Water Street",
-   "enter": true
-  },
-  {
    "x": 40,
-   "y": 26,
-   "name": "Lusty & Blundell and 4 more",
-   "what": "a building with 5 businesses: Lusty & Blundell, Dying Breed Garage, Ecosse and 2 more, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 43,
-   "y": 17,
-   "name": "Marine Trimming & Canvas",
-   "what": "Marine Trimming & Canvas, a shop, on Riverside Drive",
+   "y": 33,
+   "name": "Lighting+",
+   "what": "Lighting+, a lighting shop, on Port Road",
    "enter": true
   },
   {
    "x": 41,
-   "y": 28,
-   "name": "MasterCraft Kitchens",
-   "what": "MasterCraft Kitchens, a kitchen shop, on Herekino Street",
+   "y": 19,
+   "name": "Marine Trimming & Canvas and 3 more",
+   "what": "a building with 4 businesses: Marine Trimming & Canvas, Northland Inflatables, AC Autotek NZ and 1 more, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 29,
-   "name": "Mico",
-   "what": "Mico, a bathroom furnishing shop, on Commerce Street",
+   "x": 7,
+   "y": 15,
+   "name": "McCoy and Thomas",
+   "what": "McCoy and Thomas, a sports shop, on Second Avenue",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 25,
-   "name": "NAPA Auto Parts",
-   "what": "NAPA Auto Parts, a car parts shop, on Walton Street",
-   "enter": true
-  },
-  {
-   "x": 44,
+   "x": 43,
    "y": 36,
    "name": "NZ Safety Blackwoods",
    "what": "NZ Safety Blackwoods, a clothing shop, on Port Road",
    "enter": true
   },
   {
-   "x": 37,
-   "y": 27,
-   "name": "Northland Cleaning Supplies and 1 more",
-   "what": "a building with 2 businesses: Northland Cleaning Supplies and Transmission Lab, on Herekino Street",
-   "enter": true
-  },
-  {
    "x": 39,
-   "y": 17,
+   "y": 18,
    "name": "Northland Interiors",
    "what": "Northland Interiors, a shop, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 40,
-   "y": 32,
-   "name": "Northland Towbars & Trailers",
-   "what": "Northland Towbars & Trailers, a shop, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 25,
+   "x": 26,
    "y": 38,
    "name": "Northland Toyota",
    "what": "Northland Toyota, a car yard, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 27,
-   "name": "Number One Shoes",
-   "what": "Number One Shoes, a shoe shop, on Railway Road",
-   "enter": true
-  },
-  {
    "x": 41,
-   "y": 30,
+   "y": 29,
    "name": "OBriens Plumbing and Bathroomware",
    "what": "OBriens Plumbing and Bathroomware, a bathroom furnishing shop, on Port Road",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 27,
-   "name": "Orange Door Music Video and 1 more",
-   "what": "a building with 2 businesses: Orange Door Music Video and The Exhaust Specialists, on Commerce Street",
+   "x": 35,
+   "y": 18,
+   "name": "Owens Suspension & Brake Specialists and 4 more",
+   "what": "a building with 5 businesses: Owens Suspension & Brake Specialists, Education Services, Hand Therapy Dynamics and 2 more, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 24,
+   "x": 23,
    "y": 40,
    "name": "Pacific Motor Group",
    "what": "Pacific Motor Group, a car yard, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 26,
-   "y": 33,
-   "name": "Pet Essentials",
-   "what": "Pet Essentials, a pet shop, on Railway Road",
+   "x": 31,
+   "y": 14,
+   "name": "Red Cross Shop",
+   "what": "Red Cross Shop, an op shop, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 24,
-   "name": "Pets Warehouse",
-   "what": "Pets Warehouse, a pet shop, on Maunu Road",
+   "x": 29,
+   "y": 30,
+   "name": "Regal",
+   "what": "Regal, a kitchen shop, on Reyburn Street",
    "enter": true
   },
   {
-   "x": 24,
-   "y": 27,
-   "name": "Pierces Flooring Xtra",
-   "what": "Pierces Flooring Xtra, a flooring shop, on Albert Street",
+   "x": 34,
+   "y": 17,
+   "name": "Resene Automotive & Light Industrial and 2 more",
+   "what": "a building with 3 businesses: Resene Automotive & Light Industrial, Reyburn House and Settler Robert Reyburn Senior, on Reyburn House Lane",
    "enter": true
   },
   {
-   "x": 27,
+   "x": 44,
    "y": 31,
-   "name": "Regal and 6 more",
-   "what": "a building with 7 businesses: Regal, AWF, Dairy NZ and 4 more, on Commerce Street",
+   "name": "SPCA Op Shop and 1 more",
+   "what": "a building with 2 businesses: SPCA Op Shop and BCE, on Port Road",
    "enter": true
   },
   {
-   "x": 43,
-   "y": 31,
-   "name": "SPCA Op Shop",
-   "what": "SPCA Op Shop, an op shop, on Port Road",
+   "x": 6,
+   "y": 16,
+   "name": "Sarahlee Studio Portrait Photography",
+   "what": "Sarahlee Studio Portrait Photography, a photo shop, on Second Avenue",
    "enter": true
   },
   {
-   "x": 20,
-   "y": 28,
-   "name": "Scott Electrical and 1 more",
-   "what": "a building with 2 businesses: Scott Electrical and Te Tai Tokerau Water Trust, on Railway Road",
+   "x": 37,
+   "y": 19,
+   "name": "Supacolour and 2 more",
+   "what": "a building with 3 businesses: Supacolour, Te Ahipūpūrangi-A-Ihenga and The River, on Reyburn House Lane",
    "enter": true
   },
   {
-   "x": 33,
-   "y": 31,
-   "name": "Super Liquor and 1 more",
-   "what": "a building with 2 businesses: Super Liquor and SQN, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 20,
-   "y": 27,
-   "name": "Te Whatu Ora Equipment Services",
-   "what": "Te Whatu Ora Equipment Services, a repair shop, on Albert Street",
-   "enter": true
-  },
-  {
-   "x": 2,
+   "x": 3,
    "y": 15,
    "name": "Thai Authentic Massage",
-   "what": "Thai Authentic Massage, a massage clinic, on Western Hills Drive",
+   "what": "Thai Authentic Massage, a massage clinic, on Third Avenue",
    "enter": true
   },
   {
    "x": 18,
    "y": 41,
-   "name": "The Grooming Lounge",
-   "what": "The Grooming Lounge, a pet grooming shop, on Kaka Street",
+   "name": "The Grooming Lounge and 1 more",
+   "what": "a building with 2 businesses: The Grooming Lounge and Kia Tupato, on Kaka Street",
    "enter": true
   },
   {
    "x": 48,
-   "y": 22,
+   "y": 21,
    "name": "The Hut HQ",
    "what": "The Hut HQ, an outdoor shop, on Riverside Drive",
    "enter": true
   },
   {
    "x": 41,
-   "y": 33,
+   "y": 34,
    "name": "The Outlet",
    "what": "The Outlet, a variety store, on Port Road",
    "enter": true
   },
   {
-   "x": 44,
+   "x": 45,
    "y": 32,
    "name": "The Tint Shop and 1 more",
-   "what": "a building with 2 businesses: The Tint Shop and BCE, on Port Road",
+   "what": "a building with 2 businesses: The Tint Shop and Magic Tyres, on Port Road",
    "enter": true
   },
   {
-   "x": 46,
+   "x": 47,
    "y": 36,
    "name": "The Water Centre and 1 more",
    "what": "a building with 2 businesses: The Water Centre and VTNZ, on Port Road",
    "enter": true
   },
   {
-   "x": 22,
-   "y": 29,
-   "name": "TileMax and 2 more",
-   "what": "a building with 3 businesses: TileMax, Tai Tokerau Emergency Housing Charitable Trust and Whare Āwhina Social Supermarket, on Commerce Street",
-   "enter": true
-  },
-  {
-   "x": 9,
-   "y": 20,
-   "name": "Track & Blind Supplies and 1 more",
-   "what": "a building with 2 businesses: Track & Blind Supplies and Quinovic, on First Avenue",
-   "enter": true
-  },
-  {
-   "x": 44,
+   "x": 43,
    "y": 39,
    "name": "Tristram",
    "what": "Tristram, a car yard, on Port Road",
    "enter": true
   },
   {
-   "x": 11,
-   "y": 25,
-   "name": "Turners",
-   "what": "Turners, a car yard, on Walton Street",
+   "x": 27,
+   "y": 8,
+   "name": "Turkish Rugs",
+   "what": "Turkish Rugs, a carpet shop, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 30,
+   "y": 30,
+   "name": "Tū Mai Ra Energy and 1 more",
+   "what": "a building with 2 businesses: Tū Mai Ra Energy and Wynn Fraser, on Port Road",
    "enter": true
   },
   {
    "x": 23,
-   "y": 37,
+   "y": 36,
    "name": "U-GO",
    "what": "U-GO, a petrol station, on Porowini Avenue",
    "enter": true
   },
   {
    "x": 43,
-   "y": 20,
-   "name": "Undercover Canvas",
-   "what": "Undercover Canvas, a shop, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 30,
-   "name": "VIP Pet Salon",
-   "what": "VIP Pet Salon, a pet grooming shop, on Railway Road",
+   "y": 21,
+   "name": "Undercover Canvas and 3 more",
+   "what": "a building with 4 businesses: Undercover Canvas, Modern times, Playground and 1 more, on Riverside Drive",
    "enter": true
   },
   {
    "x": 42,
-   "y": 33,
+   "y": 34,
    "name": "Warehouse Stationery",
    "what": "Warehouse Stationery, a stationery shop, on Port Road",
    "enter": true
   },
   {
-   "x": 4,
-   "y": 27,
-   "name": "Whangarei Liquor Centre",
-   "what": "Whangarei Liquor Centre, a bottle store, on First Avenue",
+   "x": 19,
+   "y": 31,
+   "name": "Whangarei Drycleaners",
+   "what": "Whangarei Drycleaners, a dry cleaner, on Railway Road",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 27,
-   "name": "Whangarei Mobile Locksmiths",
-   "what": "Whangarei Mobile Locksmiths, a locksmith shop, on Poto Street",
-   "enter": true
-  },
-  {
-   "x": 31,
+   "x": 43,
    "y": 30,
-   "name": "Wynn Fraser",
-   "what": "Wynn Fraser, a paint shop, on Port Road",
+   "name": "Whangarei Marine Services",
+   "what": "Whangarei Marine Services, a shop, on Port Road",
    "enter": true
   },
   {
-   "x": 14,
-   "y": 9,
-   "name": "A Block and 4 more",
-   "what": "a building with 5 businesses: A Block, E Block, F Block and 2 more, on Hunt Street",
-   "enter": true
-  },
-  {
-   "x": 12,
+   "x": 45,
    "y": 23,
-   "name": "ACC",
-   "what": "ACC, a government office, on Walton Street",
-   "enter": true
-  },
-  {
-   "x": 7,
-   "y": 29,
-   "name": "ARB 4x4 Accessories and 1 more",
-   "what": "a building with 2 businesses: ARB 4x4 Accessories and Vuletich Tyres & Wheel Alignment, on Porowini Avenue",
-   "enter": true
-  },
-  {
-   "x": 31,
-   "y": 29,
-   "name": "Advanced Security",
-   "what": "Advanced Security, an office, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 48,
-   "y": 24,
    "name": "Alloy Stainless & Marine Ltd",
    "what": "Alloy Stainless & Marine Ltd, an office, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 20,
-   "name": "Armourguard",
-   "what": "Armourguard, an office, on First Avenue",
+   "x": 36,
+   "y": 18,
+   "name": "Auto Super Shoppe Autocare",
+   "what": "Auto Super Shoppe Autocare, a car repair workshop, on Reyburn House Lane",
    "enter": true
   },
   {
-   "x": 12,
-   "y": 28,
-   "name": "Autocraft Panelbeaters",
-   "what": "Autocraft Panelbeaters, a car repair workshop, on Lower Tarewa Road",
-   "enter": true
-  },
-  {
-   "x": 34,
-   "y": 27,
-   "name": "Brightr",
-   "what": "Brightr, an office, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 15,
-   "y": 8,
-   "name": "C Block and 1 more",
-   "what": "a building with 2 businesses: C Block and I Block, on Hunt Street",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 11,
-   "name": "CDL Group and 1 more",
-   "what": "a building with 2 businesses: CDL Group and Tai Tokerau Maori Trust Building, on Hunt Street",
-   "enter": true
-  },
-  {
-   "x": 46,
+   "x": 47,
    "y": 39,
    "name": "Catapult Partners and 1 more",
    "what": "a building with 2 businesses: Catapult Partners and figure8 Strategic IT, on Port Road",
    "enter": true
   },
   {
-   "x": 7,
-   "y": 30,
+   "x": 6,
+   "y": 33,
    "name": "City Motors",
    "what": "City Motors, a car repair workshop, on Keays Road",
-   "enter": true
-  },
-  {
-   "x": 14,
-   "y": 10,
-   "name": "D Block",
-   "what": "D Block, a building, on Hunt Street",
-   "enter": true
-  },
-  {
-   "x": 17,
-   "y": 2,
-   "name": "Fujifilm",
-   "what": "Fujifilm, an office, on Mansfield Terrace",
-   "enter": true
-  },
-  {
-   "x": 22,
-   "y": 9,
-   "name": "GFM Branding Solutions and 2 more",
-   "what": "a building with 3 businesses: GFM Branding Solutions, Inspired Architecture Ltd and Yovich Advisory, on Dent Street",
    "enter": true
   },
   {
@@ -3010,35 +2577,42 @@
    "enter": true
   },
   {
-   "x": 46,
+   "x": 47,
    "y": 41,
    "name": "Gas & Tyre and 1 more",
    "what": "a building with 2 businesses: Gas & Tyre and Ngātiwai Trust Board, on Port Road",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 9,
-   "name": "Gilmore Brown",
-   "what": "Gilmore Brown, an accountants, on Dent Street",
+   "x": 27,
+   "y": 7,
+   "name": "Gawdy Green",
+   "what": "Gawdy Green, a print shop, on Hatea Drive",
    "enter": true
   },
   {
-   "x": 34,
-   "y": 18,
-   "name": "Hand Therapy Dynamics and 2 more",
-   "what": "a building with 3 businesses: Hand Therapy Dynamics, Reyburn House and Settler Robert Reyburn Senior, on Reyburn House Lane",
+   "x": 28,
+   "y": 8,
+   "name": "Gilmore Brown",
+   "what": "Gilmore Brown, an accountants, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 25,
+   "y": 5,
+   "name": "Hello World Travel",
+   "what": "Hello World Travel, a travel agent, on Hatea Drive",
    "enter": true
   },
   {
    "x": 19,
-   "y": 34,
+   "y": 33,
    "name": "Hertz",
    "what": "Hertz, a car rental office, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 46,
+   "x": 47,
    "y": 38,
    "name": "Hillcon Group and 1 more",
    "what": "a building with 2 businesses: Hillcon Group and Ministry for Primary Industries, on Port Road",
@@ -3046,135 +2620,128 @@
   },
   {
    "x": 28,
-   "y": 40,
+   "y": 39,
    "name": "HouseMe",
    "what": "HouseMe, an office, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 10,
-   "y": 9,
-   "name": "J Block",
-   "what": "J Block, a building, on Rust Avenue",
+   "x": 16,
+   "y": 31,
+   "name": "Jenny Craig",
+   "what": "Jenny Craig, a counselling service, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 8,
-   "y": 9,
-   "name": "Jennian Homes",
-   "what": "Jennian Homes, an office, on Selwyn Avenue",
-   "enter": true
-  },
-  {
-   "x": 45,
+   "x": 46,
    "y": 33,
    "name": "John Neal Panel & Paint",
    "what": "John Neal Panel & Paint, a car repair workshop, on Port Road",
    "enter": true
   },
   {
-   "x": 36,
-   "y": 27,
-   "name": "Jubilee Motors and 2 more",
-   "what": "a building with 3 businesses: Jubilee Motors, KD'z Car Grooming and Kellys Automotive, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 13,
-   "y": 11,
-   "name": "K Block",
-   "what": "K Block, a building, on Alexander Street",
-   "enter": true
-  },
-  {
-   "x": 46,
+   "x": 47,
    "y": 35,
    "name": "Kia Service",
    "what": "Kia Service, a car repair workshop, on Port Road",
    "enter": true
   },
   {
-   "x": 17,
-   "y": 41,
-   "name": "Kia Tupato",
-   "what": "Kia Tupato, an office, on Morningside Road",
+   "x": 37,
+   "y": 18,
+   "name": "Kinder Minds",
+   "what": "Kinder Minds, a counselling service, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 16,
-   "y": 32,
-   "name": "KiwiRail Container Terminal",
-   "what": "KiwiRail Container Terminal, a building, on Porowini Avenue",
+   "x": 12,
+   "y": 36,
+   "name": "Krystal Klear Panel & Paint",
+   "what": "Krystal Klear Panel & Paint, a car repair workshop, on Anzac Road",
    "enter": true
   },
   {
-   "x": 43,
+   "x": 33,
+   "y": 16,
+   "name": "Marina Office",
+   "what": "Marina Office, an office, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 6,
    "y": 34,
-   "name": "Magic Tyres",
-   "what": "Magic Tyres, a tyre shop, on Port Road",
-   "enter": true
-  },
-  {
-   "x": 39,
-   "y": 28,
-   "name": "Meara Engineering",
-   "what": "Meara Engineering, an office, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 16,
-   "y": 38,
-   "name": "Mechanical Access Company",
-   "what": "Mechanical Access Company, an office, on Morningside Road",
-   "enter": true
-  },
-  {
-   "x": 5,
-   "y": 31,
    "name": "MedX Biomedical",
-   "what": "MedX Biomedical, an office, on Keays Road",
+   "what": "MedX Biomedical, an office, on Tarewa Road",
    "enter": true
   },
   {
-   "x": 46,
+   "x": 47,
    "y": 37,
    "name": "Midas",
    "what": "Midas, a car repair workshop, on Port Road",
    "enter": true
   },
   {
-   "x": 18,
+   "x": 17,
    "y": 39,
    "name": "Ministry of Education",
    "what": "Ministry of Education, a government office, on Kaka Street",
    "enter": true
   },
   {
-   "x": 46,
-   "y": 20,
-   "name": "Modern times",
-   "what": "Modern times, a visitor centre, on Riverside Drive",
+   "x": 20,
+   "y": 32,
+   "name": "Ministry of Social Development",
+   "what": "Ministry of Social Development, a government office, on Railway Road",
    "enter": true
   },
   {
-   "x": 25,
-   "y": 9,
-   "name": "NZ Home Loans",
-   "what": "NZ Home Loans, an office, on Riverside Drive",
+   "x": 31,
+   "y": 13,
+   "name": "NINE",
+   "what": "NINE, an office, on Riverside Drive",
    "enter": true
   },
   {
    "x": 4,
-   "y": 19,
+   "y": 18,
    "name": "NZHL",
    "what": "NZHL, a finance office, on Central Avenue",
    "enter": true
   },
   {
-   "x": 6,
+   "x": 38,
+   "y": 18,
+   "name": "Nga Kaitiaki o Nga Wai Maori",
+   "what": "Nga Kaitiaki o Nga Wai Maori, an association office, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 5,
+   "y": 22,
+   "name": "Ngāti Hine Health Trust",
+   "what": "Ngāti Hine Health Trust, an association office, on First Avenue",
+   "enter": true
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "name": "Northland Regional Council",
+   "what": "Northland Regional Council, a government office, on Second Avenue",
+   "enter": true
+  },
+  {
+   "x": 5,
    "y": 37,
    "name": "Office",
    "what": "Office, a building, on Tarewa Road",
+   "enter": true
+  },
+  {
+   "x": 21,
+   "y": 33,
+   "name": "Oranga Tamariki",
+   "what": "Oranga Tamariki, a government office, on Railway Road",
    "enter": true
   },
   {
@@ -3185,35 +2752,35 @@
    "enter": true
   },
   {
-   "x": 38,
-   "y": 17,
-   "name": "Parihaka",
-   "what": "Parihaka, a visitor centre, on Riverside Drive",
+   "x": 39,
+   "y": 20,
+   "name": "Parihaka and 1 more",
+   "what": "a building with 2 businesses: Parihaka and The land and the people, on Reyburn House Lane",
    "enter": true
   },
   {
-   "x": 45,
-   "y": 19,
-   "name": "Playground",
-   "what": "Playground, a visitor centre, on Riverside Drive",
+   "x": 4,
+   "y": 23,
+   "name": "Pit Stop",
+   "what": "Pit Stop, a car repair workshop, on First Avenue",
    "enter": true
   },
   {
-   "x": 22,
+   "x": 24,
    "y": 36,
    "name": "Prestige Panel & Paint",
    "what": "Prestige Panel & Paint, a car repair workshop, on Porowini Avenue",
    "enter": true
   },
   {
-   "x": 47,
+   "x": 48,
    "y": 42,
    "name": "Ray White and 1 more",
    "what": "a building with 2 businesses: Ray White and Sudburys +MORE, on Port Road",
    "enter": true
   },
   {
-   "x": 49,
+   "x": 48,
    "y": 25,
    "name": "Rental Experts",
    "what": "Rental Experts, an office, on Riverside Drive",
@@ -3221,23 +2788,51 @@
   },
   {
    "x": 7,
-   "y": 9,
+   "y": 8,
    "name": "Reyburn & Bryant",
    "what": "Reyburn & Bryant, an office, on Selwyn Avenue",
    "enter": true
   },
   {
-   "x": 40,
-   "y": 17,
+   "x": 37,
+   "y": 15,
+   "name": "Ringa Atawhai Matauranga",
+   "what": "Ringa Atawhai Matauranga, an education office, on Riverside Drive",
+   "enter": true
+  },
+  {
+   "x": 39,
+   "y": 15,
    "name": "RockSolid Civil Northland Ltd",
    "what": "RockSolid Civil Northland Ltd, an office, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 7,
+   "x": 8,
+   "y": 8,
+   "name": "Savage Law",
+   "what": "Savage Law, a law firm, on Selwyn Avenue",
+   "enter": true
+  },
+  {
+   "x": 6,
    "y": 35,
    "name": "Shed Boss",
    "what": "Shed Boss, a building, on Tarewa Road",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "name": "Te Hau Āwhiowhio ō Ōtangarei Trust",
+   "what": "Te Hau Āwhiowhio ō Ōtangarei Trust, an office, on Western Hills Drive",
+   "enter": true
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "name": "Te Matarau Education Trust",
+   "what": "Te Matarau Education Trust, an office, on Western Hills Drive",
    "enter": true
   },
   {
@@ -3248,70 +2843,21 @@
    "enter": true
   },
   {
-   "x": 44,
-   "y": 18,
-   "name": "Te Terenga Parāoa",
-   "what": "Te Terenga Parāoa, a visitor centre, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 40,
-   "y": 28,
-   "name": "Te Tāngata Whenua",
-   "what": "Te Tāngata Whenua, a visitor centre, on Herekino Street",
-   "enter": true
-  },
-  {
-   "x": 37,
-   "y": 17,
-   "name": "The land and the people",
-   "what": "The land and the people, a visitor centre, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 36,
-   "y": 17,
-   "name": "The ships",
-   "what": "The ships, a visitor centre, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 44,
+   "x": 43,
    "y": 40,
    "name": "Tristram Service & Parts",
    "what": "Tristram Service & Parts, a car repair workshop, on Port Road",
    "enter": true
   },
   {
-   "x": 23,
-   "y": 31,
-   "name": "Tuia Te Ora - Commerce Central",
-   "what": "Tuia Te Ora - Commerce Central, an office, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 24,
-   "y": 32,
-   "name": "UDC",
-   "what": "UDC, a finance office, on Railway Road",
-   "enter": true
-  },
-  {
-   "x": 51,
+   "x": 49,
    "y": 26,
    "name": "Waka and Wave",
    "what": "Waka and Wave, a visitor centre, on Riverside Drive",
    "enter": true
   },
   {
-   "x": 35,
-   "y": 17,
-   "name": "Whangārei",
-   "what": "Whangārei, a visitor centre, on Riverside Drive",
-   "enter": true
-  },
-  {
-   "x": 26,
+   "x": 25,
    "y": 36,
    "name": "Whangārei",
    "what": "Whangārei, a building, on Railway Road",
@@ -3338,7 +2884,7 @@
    "name": "the café, Quality Street"
   },
   {
-   "x": 19,
+   "x": 20,
    "y": 21,
    "to": "dairy",
    "name": "the dairy, Vine Street"
@@ -3350,8 +2896,8 @@
    "name": "the Joyomon Clinic, Cameron Street"
   },
   {
-   "x": 23,
-   "y": 27,
+   "x": 25,
+   "y": 28,
    "to": "nurses",
    "name": "the district nurses and the sleep clinic, Commerce Street"
   },
@@ -3362,58 +2908,269 @@
    "name": "south on State Highway 1 to Otaika Road and Raumanga"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "x": 1,
+   "y": 10,
+   "text": "The end of Fifth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "text": "The end of High Oaks Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 3,
+   "y": 34,
+   "text": "The end of Cooke Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 5,
+   "y": 14,
+   "text": "The end of Third Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "text": "The end of Western Hills Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 31,
+   "text": "The end of Keays Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 16,
+   "text": "The end of Second Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 19,
+   "text": "The end of First Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 27,
+   "text": "The end of Poto Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "text": "The end of Alexander Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "text": "The end of Mansfield Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 42,
+   "text": "The end of Morningside Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 42,
+   "text": "The end of Kaka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 20,
+   "y": 1,
+   "text": "The end of Bank Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "text": "The end of Norfolk Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 36,
+   "text": "The end of Railway Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 1,
+   "text": "The end of Hatea Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 28,
+   "text": "The end of Reyburn Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 7,
+   "text": "The end of Dundonald Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 1,
+   "text": "The end of Ewing Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 42,
+   "text": "The end of Okara Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 14,
+   "text": "The end of The Bluff, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 1,
+   "text": "The end of Patiki Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 10,
+   "text": "The end of The Grove, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 43,
+   "y": 1,
+   "text": "The end of Dundas Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 45,
+   "y": 17,
+   "text": "The end of Punga Grove Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 46,
+   "y": 42,
+   "text": "The end of Port Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 47,
+   "y": 14,
+   "text": "The end of Punga Grove Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 58,
+   "y": 21,
+   "text": "The end of Jessie Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 58,
+   "y": 28,
+   "text": "The end of Riverside Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ],
  "attribution": "Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.",
  "baseRows": [
   "hhhhhhhhhhhhhhhhhhhhEhhhhhhhEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhr\",hhhhhh\"hhhhrhrrhhhhrrhhhhhrhhrrrhhrhhhhhhhhhhhhhhhh",
-  "hhhhhhr,\"h,\"hhh\"hhhrrhrhhhhhrhhhhhrrhrrrhhhrhhhhhhhhhhhhhhhh",
-  "hhhhhhr\"\"hhhhhh,rrhrhhrhhhhrrhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhh",
-  "hhhhhhr\",hhhhh,\"hrrrhrrhhhrrhhhhhrrhhrrhhrrhhhhhhhhhhhhhhhhh",
-  "hrrhhhr,\"hhhhh\"\"hhhrrrrhhhrhhhhhrrhhrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hrhhhrrhhhhh,\"\"hhhrrhrrrrrrhhhhrrhhrrrrhhrhhhhhhhhhhhhhhhhhh",
-  "hrhhhrrhhhhhhhhhhhrhrrhhhrhhhhhrhhrrrrhhrrhhhhhhhhhhhhhhhhhh",
-  "hrrrhrhhhhhhhhhhrrrhrrrrrrhhhhhrhhhrrhhhrhhhhhhhhhhhhhhhhhhh",
-  "hrrrrrrhhhhhhhhrrrrrrrhhrhhhhhhrhhrrhhhrrhhhhhhhhhhhhhhhhhhh",
-  "hrhhrrrrrrrhrhhrhr\"\",rrrrrrrrrrrrrrhhhrrhrhhhhhhhhhhhhhhhhhh",
-  "hhhrrh\",hhrrrhhrrr\",\"\"rrrrrhhhrrrhhhhrrhrrhhhhhhhhhhhhhhhhhh",
-  "hhrrh\",hhhhrrhhhrrrhhhrrrr\",hhhhrrhhrrhhrrhhhhhhhhhhhhhhhhhh",
-  "hrrrh,\"\"h\"hYrrhhrrrrhrrrrrr\"\"hhhhrrrrhhhrrrrrrhhhhhhhhhhhhhh",
-  "hrrhhr\",\"\"hhYrrhrhYrrrrrYrrr,hhhhrrrhrrrrrrrrrrrhhhhhhhhhhhh",
-  "hrhhrr,h\",\"hhhrrrhhrrrrhrrhrrhhhhhrrhhhhhhhhrrhhhhhhhhhhhhhh",
-  "hrhrrhhrh\"\"hhhhrrhrrhrrrrYrrrhhhhhhrrrrrrrrrrrhhhhhhhhhhhhhh",
-  "hrrrhhrrh\",hhhhhrrrYrrrrrrrhrrhYh\"hhhhhhhrrhhrhhhhhhhhhhhhhh",
-  "hrrhhrrh\",\"hhhhrrYrrrrrhrrhhhrrrr,hhhhhhhhrrhhhhhhhhhhhhhhhh",
-  "hrrrhrhhrr\",hrrrrhDrrrYrrrrhhrrrrrr,hhhhhhhrrhhhhhhhhhhhhhhh",
-  "hrhrrrhhrhhrrrhrrrrrrrrrrhrrrr2rrrrrr,hhhhhhrrhhhhhhhhhhhhhh",
-  "hrhrrrrrrhhrhhhrhrrDhrrhrrhrrhhrhhrrrr\"Yhhhh\"rrhhhhhhhhhhhrh",
-  "hrrrhhrrrhrrhhhrr1rrrrrrhrrrrrhrYhrrrrrr\"hhhh\"rrhhhhhhhhhhrh",
-  "hrrhhrrhrrrhhhrrrrrrrrhrrhrrhrrrhrrhhrrrrY\"hhhhrrrhhhhhhhrrh",
-  "hrrhhrhhrrrrrrrrrhrrhrrhrrrrrhhrhrhhhhrrrrr\"hhhhhrrrhrrhhrhh",
-  "hrhhrrhhrhhhhhrrrrhrrhrrhrrDrrhrrrrhhhhhrrrr,hhhhhhrrrrrhrrh",
-  "hrhrrhhrrhhhhhrhhrhhrrrrrrrrrrrr3hrrrrrrhrrr\"hhhhhhhhrrrrrrh",
-  "hrrrh\"rrhhhrhhrhhrrhhrhDhhhhrrrrhhhhhhhrrrrh\",hhhhhhh\",rrrhh",
-  "hrhh\"rrrrhrrhrrhhhrrhrrrhhhhhrhrrhhhhhhhhhh\",\"\"hhhhh\",\"\",rrh",
-  "hr\"hrrhhrrrhrrhhhhhrrrhrrhhhhhhhrhhhhhhhhhhh\"\",hhhh\",\"\",\"\",h",
-  "hrhrrrrhhrrrrhhhhhhhrrhhrrhhhhhhrrrrrrYhhhhhh,\"\"hhh,\"\",\"\",\"h",
-  "hrrrhhrhhYrrrhhhhhhhhrrhhrrhhhhhrhhhhrrrrrhhhhh,hhh\"\",\"\",\"\"h",
-  "hrrhhhhhhrrrrrrhhhhhhhrrhhrrrhhhrhhhhhhhhrrrhhhh\"hh\",\"\",\"\",h",
-  "hrrrhhhhrrrrrhrrrhhhhhhrrrhhrrhhrhhhhhhhhhhrrhhh,hh,\"\",\"\",\"h",
-  "hrhrhhhhrhhrrrhhrrhhhhhhrrrhhrrrrhhhhhhhhhhhrhhhhhhh\",\"\",\"\"h",
-  "hrhhhhhhrhhrhrhhhrrrhhhhhhrrhhhrrYhhhhhhhhhhrrhhhhhh,\"\",\"\",h",
-  "hrhhhhhhrhhrhrrhhhhrrrhhhhhrhhhrrhh\",\"\",hhhhhrhhhhhh\"\",\"\",\"h",
-  "hrhhhhhrrhhrhhrhhhhrhrrhhhhhhhhhrhh,\"\",\"\"hhhhrhhhhhh\",\"\",\"\"h",
-  "hr\"\",hhrhhhrhhrrhhhrhhrrrhhhhhhhrr,\"\",\"\",\"hhhrhhhhhh,\"\",\"\",h",
-  "hr\",\"\"rrhhhrhhhrhhhrhhhhrrhhhhhhhrr\",\"\",\"\"hhhrhhhhhhh\",\"\",\"h",
-  "hr,\"\"rrhhhhrhhhrhhhrhhhhhrrrhhhhrrr,hhhhh,hhhrhhhhhhh,\"\",\"\"h",
-  "hr\"rrrhhhhrrhhhrrhhrhhhh\"hhrrrrrrrrhhhhhhh\"hhrhhhhhhh\"\",\"\",h",
-  "hrrrhhhhhhrrhhhhrhhrhhhh,\"\"hhrrhhhrrYhhhhhhhhrrhhhhhh\",\"\",\"h",
+  "hhhhhpr\",hhhhhh\"hhhprhrrphhprrphhhprphrrrphrphhhhhhhhhhhhhhh",
+  "hhhhhpr,\"h,\"hhh\"pphrrhrphhhprphhhprrhrrrphprphhhhhhhhhhhhhhh",
+  "hhhhhpr\"\"hhhhhh,rrprpprphhprrphhhprphrrkhprrphhhhhhhhhhhhhhh",
+  "hpphhpr\",hhhhh,\"prrrhrrphprrphhhprrpprrphrrphhhhhhhhhhhhhhhh",
+  "hrrphpr,\"hhhhh\"\"hphrrrrpphrphhhprrphrrrphrphhhhhhhhhhhhhhhhh",
+  "hrphprrphhhh,\"\"hhprrhrrrrrrphhprrphrrrrpprphhhhhhhhhhhhhhhhh",
+  "hrkphrrphhhhhhhhkhrkrrkhprphhhprphrrrrphrrphhhhhhhhhhhhhhhhh",
+  "hrrrkrphhhhhhhhkrrrhrrrrrrphhhprphprrphprphhhhhhhhhhhhhhhhhh",
+  "hrrrrrrppkphphprrrrrrrphrphppphrpprrphprrphhhhhhhhhhhhhhhhhh",
+  "hrphrrrrrrrprphrhr\"\",rrrrrrrrrrrrrrphprrhrphhhhhhhhhhhhhhhhh",
+  "hphrrh\",pkrrrphrrr\",\"\"rrrrrkpkrrrkphprrprrphhhhhhhhhhhhhhhhh",
+  "hhrrp\",hhhprrkhprrrphprrrr\",hhkkrrpprrphrrpppphhhhhhhhhhhhhh",
+  "hrrrh,\"\"h\"hprrphrrrrkrrrrrr\"\"hhhprrrrphprrrrrrpphhhhhhhhhhhh",
+  "hrrppr\",\"\"hYprrprpprrrrrYrrr,hhhprrrprrrrrrrrrrrphhhhhhhhhhh",
+  "hrphrr,h\",\"hYprrrpYrrrrhrrhrrphhhprrphhhhhhprrpphhhhhhhhhhhh",
+  "hrprrphrh\"\"hhhprrYrrhrrrrYrrrphYhhprrrrrrrrrrrphhhhhhhhhhhhh",
+  "hrrrphrrh\",hhhhkrrrYrrrrrrrkrrppp\"hpppppkrrpprphhhhhhhhhhhhh",
+  "hrrkhrrp\",\"hhpprrkrrrrrhrrkhprrrr,phhhhhhprrpphhhhhhhhhhhhhh",
+  "hrrrkrphrr\",prrrrpDrrrYrrrrphrrrrrr,phhhhhprrphhhhhhhhhhhhhh",
+  "hrkrrrkprphrrrprrrrrrrrrrhrrrrkrrrrrr,hhhhhprrphhhhhhhhhhhph",
+  "hrhrrrrrrpprpphrhrrkDrrhrrhrrk2rpprrrr\"phhhh\"rrphhhhhhhhhprh",
+  "hrrrphrrrhrrphprr1rrrrrrhrrrrrprphrrrrrrYhhhh\"rrpphhhhhhhprh",
+  "hrrphrrkrrrphprrrrrrrrhrrhrrhrrrYrrkprrrrY\"hhhprrrpkhpphprrh",
+  "hrrpprphrrrrrrrrrhrrhrrhrrrrrpprkrphhprrrrr\"hhhpprrrkrrphrhh",
+  "hrphrrpprkpppprrrrprrhrrhrrDrrhrrrrpphhprrrr,hhhhpkrrrrrprrh",
+  "hrprrphrrphhhprpprpprrrrrrrrrrrrkkrrrrrrhrrr\"hhhhhhkkrrrrrrh",
+  "hrrrh\"rrkhprphrphrrpprphkppprrrrk3ppppprrrrh\",hhhhhhh\",rrrhh",
+  "hrpp\"rrrrkrrhrrphprrhrrrpDhhprprrphhhhhpppp\",\"\"hhhhh\",\"\",rrh",
+  "hr\"hrrkprrrhrrphhhprrrprrphhhphprkppppYhhhhh\"\",hhhh\",\"\",\"\",h",
+  "hrkrrrrpprrrrphhhhhprrkprrphhhhkrrrrrrpppphhh,\"\"hhh,\"\",\"\",\"h",
+  "hrrrpprpYkrrrpphhhhhprrpprrpphhprkppprrrrrpphhh,hhh\"\",\"\",\"\"h",
+  "hrrphhphprrrrrrpphhhhprrphrrrphprphhhpppprrrphhh\"hh\",\"\",\"\",h",
+  "hrrrphhprrrrrhrrrphhhhprrrpprrphrphhhhhhhpprrphh,hh,\"\",\"\",\"h",
+  "hrprphhprpprrrpprrpkhhhprrrpprrrrkhhhhhhhhhprphhhhhh\",\"\",\"\"h",
+  "hrhphhhprphrprphprrrkphhpprrppkrrpYhhhhhhhhprrphhhhh,\"\",\"\",h",
+  "hrhhhhhprphrhrrphpkrrrphhhprphprrkh\",\"\",hhhhprphhhhh\"\",\"\",\"h",
+  "hrhhhhprrphrpprphhprprrpphhphhhprph,\"\",\"\"hhhprphhhhh\",\"\",\"\"h",
+  "hr\"\",hprphprphrrphprpprrrphhhhhprr,\"\",\"\",\"hhprphhhhh,\"\",\"\",h",
+  "hr\",\"\"rrphprphprphprphpprrpphhhhprr\",\"\",\"\"hhprphhhhhh\",\"\",\"h",
+  "hr,\"\"rrphhprphprphprphhhprrrpppprrr,hhhhh,hhprphhhhhh,\"\",\"\"h",
+  "hr\"rrrphhprrphprrphrphhh\"hprrrrrrrrphhhhhh\"hprphhhhhh\"\",\"\",h",
+  "hrrrphhhhprrphhprphrphhh,\"\"hprrphkrrpYhhhhhhprrphhhhh\",\"\",\"h",
   "hEhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "basePlaces": [
   {
-   "x": 17,
-   "y": 18,
+   "x": 18,
+   "y": 15,
    "name": "PAK'nSAVE",
    "what": "PAK'nSAVE, the big yellow supermarket, on Bank Street"
   },
@@ -3425,19 +3182,19 @@
   },
   {
    "x": 38,
-   "y": 30,
+   "y": 29,
    "name": "Okara Shopping Centre",
    "what": "Okara Shopping Centre, on Port Road"
   },
   {
    "x": 31,
-   "y": 17,
+   "y": 16,
    "name": "Claphams Clocks",
    "what": "Claphams Clocks, the clock museum in the Town Basin, on Dent Street"
   },
   {
    "x": 12,
-   "y": 14,
+   "y": 15,
    "name": "Whangārei Central Library",
    "what": "Whangārei Central Library, on Rust Avenue"
   },
@@ -3455,9 +3212,9 @@
   },
   {
    "x": 32,
-   "y": 22,
+   "y": 23,
    "name": "White Cross Whangarei",
-   "what": "White Cross Whangarei, a hospital, on Reyburn Street"
+   "what": "White Cross Whangarei, a hospital, on Finlayson Street"
   },
   {
    "x": 41,
@@ -3466,38 +3223,38 @@
    "what": "Deep Water, a visitor centre, on Reyburn House Lane"
   },
   {
-   "x": 18,
-   "y": 14,
+   "x": 17,
+   "y": 16,
    "name": "Farmers",
-   "what": "Farmers, a department store, on Robert Street"
+   "what": "Farmers, a department store, on Rathbone Street"
   },
   {
-   "x": 39,
-   "y": 21,
+   "x": 40,
+   "y": 22,
    "name": "Hīhīaua",
    "what": "Hīhīaua, a visitor centre, on Reyburn House Lane"
   },
   {
-   "x": 33,
+   "x": 34,
    "y": 35,
    "name": "Kmart",
    "what": "Kmart, a department store, on Okara Drive"
   },
   {
-   "x": 36,
+   "x": 37,
    "y": 42,
    "name": "Semenoff Stadium / Okara Park",
    "what": "Semenoff Stadium / Okara Park, a stadium, on Okara Drive"
   },
   {
-   "x": 9,
+   "x": 8,
    "y": 31,
    "name": "Terenga Paraoa Marae",
    "what": "Terenga Paraoa Marae, a marae, on Porowini Avenue"
   },
   {
    "x": 11,
-   "y": 13,
+   "y": 14,
    "name": "Whangarei District Council",
    "what": "Whangarei District Council, a council building, on Rust Avenue"
   },
@@ -3564,5 +3321,216 @@
    "walk": true
   }
  ],
- "baseNotes": []
+ "baseNotes": [
+  {
+   "x": 1,
+   "y": 10,
+   "text": "The end of Fifth Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "text": "The end of High Oaks Way, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 3,
+   "y": 34,
+   "text": "The end of Cooke Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 5,
+   "y": 14,
+   "text": "The end of Third Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "text": "The end of Western Hills Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 6,
+   "y": 31,
+   "text": "The end of Keays Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 7,
+   "y": 16,
+   "text": "The end of Second Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 9,
+   "y": 19,
+   "text": "The end of First Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 11,
+   "y": 27,
+   "text": "The end of Poto Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "text": "The end of Alexander Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "text": "The end of Mansfield Terrace, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 16,
+   "y": 42,
+   "text": "The end of Morningside Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 19,
+   "y": 42,
+   "text": "The end of Kaka Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 20,
+   "y": 1,
+   "text": "The end of Bank Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "text": "The end of Norfolk Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 27,
+   "y": 36,
+   "text": "The end of Railway Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 1,
+   "text": "The end of Hatea Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 29,
+   "y": 28,
+   "text": "The end of Reyburn Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 34,
+   "y": 7,
+   "text": "The end of Dundonald Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 1,
+   "text": "The end of Ewing Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 35,
+   "y": 42,
+   "text": "The end of Okara Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 37,
+   "y": 14,
+   "text": "The end of The Bluff, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 40,
+   "y": 1,
+   "text": "The end of Patiki Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 41,
+   "y": 10,
+   "text": "The end of The Grove, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 43,
+   "y": 1,
+   "text": "The end of Dundas Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 45,
+   "y": 17,
+   "text": "The end of Punga Grove Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 46,
+   "y": 42,
+   "text": "The end of Port Road, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 47,
+   "y": 14,
+   "text": "The end of Punga Grove Avenue, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 58,
+   "y": 21,
+   "text": "The end of Jessie Street, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  },
+  {
+   "x": 58,
+   "y": 28,
+   "text": "The end of Riverside Drive, a cul-de-sac.",
+   "sound": "",
+   "haptic": "corner"
+  }
+ ]
 }
