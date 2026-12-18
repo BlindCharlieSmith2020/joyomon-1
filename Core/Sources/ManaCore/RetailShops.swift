@@ -163,7 +163,8 @@ extension GameApp {
 
     func openRetail(title: String, categories: [RetailCategory], intro: String) {
         sfx("shop_bell"); ambience("amb_shop")
-        let items = categories.map { cat in
+        let kind = title == "Chemist Warehouse" ? "chemist" : "noel_leeming"
+        let items = [MenuItem("Services at \(title), book or go now", { [unowned self] in self.openServicesForShop(kind) })] + categories.map { cat in
             MenuItem(label: { "\(cat.name), \(cat.products.count) products" }, { [unowned self] in self.openRetailCategory(title: title, cat: cat) })
         } + [MenuItem("Leave \(title)", { [unowned self] in self.popQuiet(); self.sfx("door_close"); self.enterMapAudio(); self.say("Thanks for shopping at \(title). Ka kite!", true); self.resumeQuiet() })]
         let m = menu(title, items, intro: intro)

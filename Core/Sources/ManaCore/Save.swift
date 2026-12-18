@@ -127,9 +127,10 @@ public struct SaveData: Codable {
     public var characterMobile = ""        // fictional in-game One NZ number (021 555 ...)
     public var motherMobile = ""           // fictional in-game number for Mum Mere (027 555 ...)
     public var laptopModel = ""
+    public var appointments: [GameAppointment] = []   // booked doctor/hospital/shop services
     public var textSize = "default"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -187,6 +188,7 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: characterMobile), forKey: .characterMobile) { characterMobile = v }
         if let v = try c.decodeIfPresent(type(of: motherMobile), forKey: .motherMobile) { motherMobile = v }
         if let v = try c.decodeIfPresent(type(of: laptopModel), forKey: .laptopModel) { laptopModel = v }
+        if let v = try c.decodeIfPresent(type(of: appointments), forKey: .appointments) { appointments = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

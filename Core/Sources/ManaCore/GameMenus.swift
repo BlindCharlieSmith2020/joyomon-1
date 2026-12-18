@@ -119,6 +119,7 @@ extension GameApp {
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
             MenuItem("Type chart", { [unowned self] in self.openTypeChart() }),
+            MenuItem(label: { [unowned self] in self.d.appointments.isEmpty ? "Services, doctor, hospital and shops" : "Services, doctor, hospital and shops, \(self.d.appointments.count) appointments booked" }, { [unowned self] in self.openServices() }),
             MenuItem("NorthAble, Lynkz day programme", { [unowned self] in self.openNorthAble() }),
             MenuItem("Chemist Warehouse", { [unowned self] in self.openChemistWarehouse() }),
             MenuItem(label: { [unowned self] in self.d.count("windows_laptop") > 0 ? "Windows laptop, \(self.d.laptopModel)" : "Noel Leeming, buy a Windows laptop" }, { [unowned self] in self.d.count("windows_laptop") > 0 ? self.openWindowsLaptop() : self.openNoelLeeming() }),
@@ -409,7 +410,7 @@ extension GameApp {
         sfx("advert_jingle")
         let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have \(d.moneyText). Prices are representative New Zealand prices, December 2026. Enter buys one. I describes an item.")
         m.builder = { [unowned self] in
-            stock.map { id in
+            [MenuItem("Services at this shop, book or go now", { [unowned self] in self.openServicesForShop(kind) })] + stock.map { id in
                 let it = Items.get(id)
                 return MenuItem(label: { [unowned self] in "\(it.name), \(it.priceText). You have \(self.d.count(id))." }, { [unowned self] in
                     guard self.d.spendCents(it.priceCents) else { self.sfx("menu_edge"); self.say("You can't afford that. You have \(self.d.moneyText).", true); return }
