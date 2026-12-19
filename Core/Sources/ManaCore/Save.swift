@@ -20,25 +20,21 @@ public struct Settings: Codable, Equatable {
     public var speech_rate = 0
     public var haptics = true
     public var device_haptics = true
-    public var haptic_strength = "high"
-    public var haptic_triggers = true
-    /// One-time migration marker: older saves had adaptive triggers off by default (experimental) and
-    /// medium strength, so the PS5 feel was invisible. First load after this change turns both up;
-    /// after that the player's own choices are kept.
-    public var ps5_haptics_defaults_applied = true
+    public var haptic_strength = "medium"
+    public var haptic_triggers = false
     public var needs = "normal"           // normal, slow, off
     public var care = "normal"
     public var narration = "normal"       // fast, normal, slow, manual
     public var wall_sounds = true
-    /// Duck music under speech. Off by default (Charlie: no need).
-    public var duck_speech = false
+    public var sonar_volume = 0.8
+    public var sonar_range = 8
     public var announce_health = true
     public var encounter_rate = "normal"  // low, normal, high
     public var sound_pack = "default"
     /// 1.2.0: the built-in voice: auto, nz_female, nz_male, mi_female, mi_male.
     public var voice = "auto"
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, duck_speech, announce_health, encounter_rate, sound_pack, voice }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, needs, care, narration, wall_sounds, sonar_volume, sonar_range, announce_health, encounter_rate, sound_pack, voice }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -48,19 +44,12 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: device_haptics), forKey: .device_haptics) { device_haptics = v }
         if let v = try c.decodeIfPresent(type(of: haptic_strength), forKey: .haptic_strength) { haptic_strength = v }
         if let v = try c.decodeIfPresent(type(of: haptic_triggers), forKey: .haptic_triggers) { haptic_triggers = v }
-        if let v = try c.decodeIfPresent(type(of: ps5_haptics_defaults_applied), forKey: .ps5_haptics_defaults_applied) {
-            ps5_haptics_defaults_applied = v
-        } else {
-            // Save from before PS5 defaults: turn adaptive triggers on and strength up once.
-            haptic_triggers = true
-            haptic_strength = "high"
-            ps5_haptics_defaults_applied = true
-        }
         if let v = try c.decodeIfPresent(type(of: needs), forKey: .needs) { needs = v }
         if let v = try c.decodeIfPresent(type(of: care), forKey: .care) { care = v }
         if let v = try c.decodeIfPresent(type(of: narration), forKey: .narration) { narration = v }
         if let v = try c.decodeIfPresent(type(of: wall_sounds), forKey: .wall_sounds) { wall_sounds = v }
-        if let v = try c.decodeIfPresent(type(of: duck_speech), forKey: .duck_speech) { duck_speech = v }
+        if let v = try c.decodeIfPresent(type(of: sonar_volume), forKey: .sonar_volume) { sonar_volume = v }
+        if let v = try c.decodeIfPresent(type(of: sonar_range), forKey: .sonar_range) { sonar_range = v }
         if let v = try c.decodeIfPresent(type(of: announce_health), forKey: .announce_health) { announce_health = v }
         if let v = try c.decodeIfPresent(type(of: encounter_rate), forKey: .encounter_rate) { encounter_rate = v }
         if let v = try c.decodeIfPresent(type(of: sound_pack), forKey: .sound_pack) { sound_pack = v }
@@ -105,37 +94,8 @@ public struct SaveData: Codable {
     public var ipadPasscode = ""
     public var ipadOS = 0                  // index into ExtrasData.ipadOS of the installed iPadOS version
     public var ipadCheckedDay = 0          // the in-game day the last update was installed (or the iPad set up)
-    // One NZ iPhone 18 Pro bought in-game. Older saves load with these defaults.
-    public var iphoneName = ""
-    public var iphonePasscode = ""
-    public var iphoneStorage = ""
-    public var iphoneColour = ""
-    public var iphonePlan = ""
-    public var iphonePlanMonthly = 0
-    public var iphoneBalance = 0
-    public var iphoneTermMonths = 0
-    public var iphoneNextBillDay = 0
-    public var appleIDEmail = ""
-    public var outfitColour = "blue"
-    public var caneColour = "white and red"
-    public var hatStyle = "no hat"
-    public var backpackStyle = "plain"
-    public var wallpaper = "Whangārei Falls"
-    public var ringtone = "Opening"
-    public var darkMode = false
-    public var moneyCents = 0              // cents part of everyday money, 0...99, for exact NZ prices
-    public var characterMobile = ""        // fictional in-game One NZ number (021 555 ...)
-    public var motherMobile = ""           // fictional in-game number for Mum Mere (027 555 ...)
-    public var laptopModel = ""
-    public var appointments: [GameAppointment] = []   // booked doctor/hospital/shop services
-    // Inside a generated building interior (building_visit): where the way out leads.
-    public var buildingReturnMap = ""
-    public var buildingReturnX = 0
-    public var buildingReturnY = 0
-    public var buildingReturnName = ""
-    public var textSize = "default"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -171,33 +131,6 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: ipadPasscode), forKey: .ipadPasscode) { ipadPasscode = v }
         if let v = try c.decodeIfPresent(type(of: ipadOS), forKey: .ipadOS) { ipadOS = v }
         if let v = try c.decodeIfPresent(type(of: ipadCheckedDay), forKey: .ipadCheckedDay) { ipadCheckedDay = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneName), forKey: .iphoneName) { iphoneName = v }
-        if let v = try c.decodeIfPresent(type(of: iphonePasscode), forKey: .iphonePasscode) { iphonePasscode = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneStorage), forKey: .iphoneStorage) { iphoneStorage = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneColour), forKey: .iphoneColour) { iphoneColour = v }
-        if let v = try c.decodeIfPresent(type(of: iphonePlan), forKey: .iphonePlan) { iphonePlan = v }
-        if let v = try c.decodeIfPresent(type(of: iphonePlanMonthly), forKey: .iphonePlanMonthly) { iphonePlanMonthly = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneBalance), forKey: .iphoneBalance) { iphoneBalance = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneTermMonths), forKey: .iphoneTermMonths) { iphoneTermMonths = v }
-        if let v = try c.decodeIfPresent(type(of: iphoneNextBillDay), forKey: .iphoneNextBillDay) { iphoneNextBillDay = v }
-        if let v = try c.decodeIfPresent(type(of: appleIDEmail), forKey: .appleIDEmail) { appleIDEmail = v }
-        if let v = try c.decodeIfPresent(type(of: outfitColour), forKey: .outfitColour) { outfitColour = v }
-        if let v = try c.decodeIfPresent(type(of: caneColour), forKey: .caneColour) { caneColour = v }
-        if let v = try c.decodeIfPresent(type(of: hatStyle), forKey: .hatStyle) { hatStyle = v }
-        if let v = try c.decodeIfPresent(type(of: backpackStyle), forKey: .backpackStyle) { backpackStyle = v }
-        if let v = try c.decodeIfPresent(type(of: wallpaper), forKey: .wallpaper) { wallpaper = v }
-        if let v = try c.decodeIfPresent(type(of: ringtone), forKey: .ringtone) { ringtone = v }
-        if let v = try c.decodeIfPresent(type(of: darkMode), forKey: .darkMode) { darkMode = v }
-        if let v = try c.decodeIfPresent(type(of: textSize), forKey: .textSize) { textSize = v }
-        if let v = try c.decodeIfPresent(type(of: moneyCents), forKey: .moneyCents) { moneyCents = v }
-        if let v = try c.decodeIfPresent(type(of: characterMobile), forKey: .characterMobile) { characterMobile = v }
-        if let v = try c.decodeIfPresent(type(of: motherMobile), forKey: .motherMobile) { motherMobile = v }
-        if let v = try c.decodeIfPresent(type(of: laptopModel), forKey: .laptopModel) { laptopModel = v }
-        if let v = try c.decodeIfPresent(type(of: appointments), forKey: .appointments) { appointments = v }
-        if let v = try c.decodeIfPresent(type(of: buildingReturnMap), forKey: .buildingReturnMap) { buildingReturnMap = v }
-        if let v = try c.decodeIfPresent(type(of: buildingReturnX), forKey: .buildingReturnX) { buildingReturnX = v }
-        if let v = try c.decodeIfPresent(type(of: buildingReturnY), forKey: .buildingReturnY) { buildingReturnY = v }
-        if let v = try c.decodeIfPresent(type(of: buildingReturnName), forKey: .buildingReturnName) { buildingReturnName = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }
@@ -206,12 +139,6 @@ public struct SaveData: Codable {
         let h = minutes / 60, mm = minutes % 60
         let h12 = h % 12 == 0 ? 12 : h % 12
         return "\(h12):\(mm < 10 ? "0" : "")\(mm) \(h < 12 ? "a m" : "p m"), day \(day)"
-    }
-    public var totalMoneyCents: Int { money * 100 + moneyCents }
-    public var moneyText: String { MoneyText.format(cents: totalMoneyCents) }
-    public mutating func spendCents(_ cents: Int) -> Bool {
-        guard totalMoneyCents >= cents else { return false }
-        let left = totalMoneyCents - cents; money = left / 100; moneyCents = left % 100; return true
     }
     public func count(_ item: String) -> Int { bag[item] ?? 0 }
     public mutating func add(_ item: String, _ n: Int) {
