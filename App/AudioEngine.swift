@@ -23,14 +23,11 @@ final class AudioEngine {
     // Cardinal wall sonar: one generated-tone source node and one player node
     // (for the player's own wall_north.wav etc.) per direction. Ship-empty:
     // no sonar file is bundled; with no custom file the tone is generated.
-    private var sonarSources: [String: AVAudioSourceNode] = [:]
     private var sonarPlayers: [String: AVAudioPlayerNode] = [:]
     private var sonarPlaying: Set<String> = []
     private var sonarCustomPlaying: Set<String> = []
+    private var sonarGenerated: [String: AVAudioPCMBuffer] = [:]
     private var lastSonar: [WallSonarVoice] = []
-    /// Render-thread state per direction, written on the main thread.
-    final class SonarTone { var phase = 0.0; var gain = 0.0; var target = 0.0; var freq = 220.0 }
-    private var sonarTones: [String: SonarTone] = [:]
     /// Short sounds decode on first use into a small LRU cache. Preloading all
     /// ~340 of them held ~23 MB before a note of MIDI played; inside
     /// LiveContainer the guest shares the host's jetsam limit, so that
@@ -64,28 +61,6 @@ final class AudioEngine {
         }
         for dir in Dir.allCases {
             let key = WallSonar.key(dir)
-            let tone = SonarTone()
-            tone.freq = WallSonar.frequency(dir)
-            sonarTones[key] = tone
-            let sr = format.sampleRate
-            let src = AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList in
-                let abl = UnsafeMutableAudioBufferListPointer(audioBufferList)
-                for frame in 0..<Int(frameCount) {
-                    // Smooth gain changes over ~50 ms so steps swell, not click.
-                    tone.gain += (tone.target - tone.gain) * 0.001
-                    tone.phase += 2 * Double.pi * tone.freq / sr
-                    if tone.phase > 2 * Double.pi { tone.phase -= 2 * Double.pi }
-                    let v = Float(sin(tone.phase) * tone.gain)
-                    for buf in abl {
-                        if let data = buf.mData?.assumingMemoryBound(to: Float.self) { data[frame] = v }
-                    }
-                }
-                return noErr
-            }
-            src.pan = Float(WallSonar.pan(dir))
-            sonarSources[key] = src
-            engine.attach(src)
-            engine.connect(src, to: engine.mainMixerNode, format: format)
             let player = AVAudioPlayerNode()
             player.pan = Float(WallSonar.pan(dir))
             sonarPlayers[key] = player
@@ -379,32 +354,23 @@ final class AudioEngine {
             let key = WallSonar.key(dir)
             let v = want[key]
             let g = min(1, (v?.gain ?? 0) * volumes.master * volumes.sfx) * 0.35
-            let custom = urls[key] != nil && buffer(key) != nil
-            if custom, let player = sonarPlayers[key], let b = buffer(key) {
-                sonarTones[key]?.target = 0
+            if let player = sonarPlayers[key] {
                 player.volume = Float(g)
                 player.pan = Float(v?.pan ?? WallSonar.pan(dir))
                 if g > 0.001 {
                     if !sonarCustomPlaying.contains(key) {
-                        player.stop()
-                        player.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
-                        player.play()
-                        sonarCustomPlaying.insert(key)
+                        let b = (urls[key] != nil ? buffer(key) : nil) ?? generatedSonarLoop(key)
+                        if let b {
+                            player.stop()
+                            player.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+                            player.play()
+                            sonarCustomPlaying.insert(key)
+                        }
                     }
                 } else if sonarCustomPlaying.contains(key) {
                     player.stop()
                     sonarCustomPlaying.remove(key)
                 }
-            } else {
-                if sonarCustomPlaying.contains(key) {
-                    sonarPlayers[key]?.stop()
-                    sonarCustomPlaying.remove(key)
-                }
-                if let tone = sonarTones[key] {
-                    tone.freq = v?.frequency ?? WallSonar.frequency(dir)
-                    tone.target = g
-                }
-                sonarSources[key]?.pan = Float(v?.pan ?? WallSonar.pan(dir))
             }
             if g > 0.001 { sonarPlaying.insert(key) } else { sonarPlaying.remove(key) }
         }
@@ -412,10 +378,17 @@ final class AudioEngine {
 
     func stopSonar() {
         lastSonar = []
-        for (_, tone) in sonarTones { tone.target = 0 }
         for (_, player) in sonarPlayers { player.stop() }
         sonarPlaying = []
         sonarCustomPlaying = []
+    }
+
+    /// Looping generated tone buffer for a direction, cached per key.
+    func generatedSonarLoop(_ key: String) -> AVAudioPCMBuffer? {
+        if let b = sonarGenerated[key] { return b }
+        let b = Self.generatedSonarBuffer(key, format: format)
+        if let b { sonarGenerated[key] = b }
+        return b
     }
 
     /// One-shot generated preview for a ship-empty sonar slot: the direction
