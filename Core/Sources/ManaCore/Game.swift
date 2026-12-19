@@ -173,10 +173,7 @@ extension GameApp {
             return what + ". Walk in to go inside"
         }
         if t == "Y", let p = p, let pl = currentMap.placeAt[p] { return pl.what }
-        if t == "h" { return currentMap.indoor ? "a wall" : "a house or building. Walk in to explore inside" }
-        if t == "Y", let p = p, let pl = currentMap.placeAt[p], Buildings.enterable(name: pl.name, what: pl.what) {
-            return pl.what + ". Walk in to go inside"
-        }
+        if t == "h" { return currentMap.indoor ? "a wall" : "houses and buildings" }
         if t == "Q" && d.map.hasSuffix("_clinic") { return "the clinic shop counter" }
         if t == "F" && d.map.hasSuffix("_dairy") { return "the drinks fridge" }
         return GameMap.tileName(t, indoor: currentMap.indoor)
@@ -187,7 +184,6 @@ extension GameApp {
     // MARK: entering maps
 
     public func enterWorld() {
-        restoreBuildingVisit()
         stack = []
         let e = ExploreScreen(self)
         push(e)
@@ -262,8 +258,7 @@ extension GameApp {
                 out.append(Poi(name: fixtureName(t), at: P(x, y), walkInto: false))
             }
         }
-        for pl in m.streetTown?.places ?? [] { out.append(Poi(name: pl.what, at: pl.p, walkInto: pl.walk || m.entrances[pl.p] != nil || Buildings.enterable(name: pl.name, what: pl.what))) }
-        if !m.indoor, let h = nearest(Set(["h"]), radius: 30) { out.append(Poi(name: "the nearest house or building, walk in to explore", at: h, walkInto: true)) }
+        for pl in m.streetTown?.places ?? [] { out.append(Poi(name: pl.what, at: pl.p, walkInto: pl.walk || m.entrances[pl.p] != nil)) }
         for (p, e) in m.entrances where m.placeAt[p] == nil { out.append(Poi(name: e.name, at: p, walkInto: true)) }
         if let st = m.streetTown {
             let here = st.street(at: pos)
@@ -280,7 +275,7 @@ extension GameApp {
     public func scanText() -> String {
         let list = pointsOfInterest().filter { !$0.street }.prefix(8)
         if list.isEmpty { return "Nothing nearby." }
-        return "Nearby: " + list.map { "\($0.name), \(describeOffset($0.at - pos))" }.joined(separator: ". ") + "."
+        return Sonar.summary(map: currentMap, at: pos, facing: d.facing, range: set.sonar_range) + " Nearby: " + list.map { "\($0.name), \(describeOffset($0.at - pos))" }.joined(separator: ". ") + "."
     }
 
     func nearest(_ chars: Set<Character>, radius: Int) -> P? {
@@ -311,7 +306,7 @@ extension GameApp {
             let cur = queue.removeFirst()
             for dir in Dir.allCases {
                 let n = cur + dir.delta
-                guard n.x >= 0, n.y >= 0, n.x < m.width, n.y < m.height, !seen.contains(n), !blocked(n) || (enterIt && n == target) else { continue }
+                guard n.x >= 0, n.y >= 0, n.x < m.width, n.y < m.height, !seen.contains(n), !blocked(n) else { continue }
                 if isDoor(n) && !(enterIt && n == target) { continue }
                 seen.insert(n); prev[n] = cur
                 if goals.contains(n) { found = n; break }
@@ -326,14 +321,7 @@ extension GameApp {
         return route
     }
 
-    func isDoor(_ p: P) -> Bool {
-        let t = currentMap.tile(p)
-        if t == "D" || t == "E" { return true }
-        if t == "Y" && currentMap.entrances[p] != nil { return true }
-        if !currentMap.indoor && t == "h" { return true }
-        if t == "Y", let pl = currentMap.placeAt[p] { return Buildings.enterable(name: pl.name, what: pl.what) }
-        return false
-    }
+    func isDoor(_ p: P) -> Bool { let t = currentMap.tile(p); return t == "D" || t == "E" || (t == "Y" && currentMap.entrances[p] != nil) }
     func face(_ target: P) {
         let dlt = target - pos
         if let dir = Dir.allCases.first(where: { $0.delta == dlt }) { d.facing = dir }
@@ -354,12 +342,6 @@ extension GameApp {
         if t == "Y", let e = m.entrances[np] {
             warp(to: e.to, index: e.index, via: e.name)
             return true
-        }
-        if !m.indoor && (t == "h" || t == "Y") {
-            // Houses and landmark buildings without their own interior: go in and explore.
-            // Outdoor landmarks (memorials, statues, views) explain themselves instead.
-            if enterBuilding(at: np) { return true }
-            if t == "Y" { bump(fixtureName(t, at: np).capitalizedFirst + ".", "bump"); return false }
         }
         if GameMap.solid.contains(t) && !t.isNumber {
             bump(fixtureName(t, at: np).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
@@ -424,8 +406,8 @@ extension GameApp {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
         let soundSurface = (s == "footpath" || s == "kerb") ? "concrete" : s
-        sfx("step_\(soundSurface)_\(n % 5)", vol: 0.8)
-        if currentMap.echo { echoes.append((now + 0.14, "step_\(soundSurface)_\(n % 5)", 0.35)); echoes.append((now + 0.30, "step_\(soundSurface)_\((n + 1) % 5)", 0.15)) }
+        sfx("step_\(soundSurface)_\(n % 3)", vol: 0.8)
+        if currentMap.echo { echoes.append((now + 0.14, "step_\(soundSurface)_\(n % 3)", 0.35)); echoes.append((now + 0.30, "step_\(soundSurface)_\((n + 1) % 3)", 0.15)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -450,7 +432,7 @@ extension GameApp {
                 break
             }
         }
-        if t == "\"" { sfx("step_tallgrass_\(d.steps % 5)", vol: 0.4) }
+        if t == "\"" { sfx("step_tallgrass_\(d.steps % 3)", vol: 0.4) }
         checkHiddenItem()
         if runTriggers() { return }
         if trainerSpots() { return }
@@ -461,7 +443,7 @@ extension GameApp {
     public func passTime(_ minutes: Int, quiet: Bool = true) {
         let wasNight = d.night
         d.minutes += minutes
-        while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1; oneNZBillIfDue() }
+        while d.minutes >= 1440 { d.minutes -= 1440; d.day += 1 }
         if !quiet && wasNight != d.night && explore != nil {
             say(d.night ? "The sun has set. Night-time Joyomon are out now." : "The sun is up. Mōrena, it's morning.", false)
         }
@@ -509,6 +491,7 @@ extension GameApp {
                 voices.append(LoopVoice(id: key, key: key, pan: panFor(p), vol: vol))
             }
         }
+        if set.wall_sounds { voices += Sonar.voices(map: m, at: pos, range: set.sonar_range, volume: set.sonar_volume) }
         host?.loops(voices)
     }
 
@@ -518,10 +501,7 @@ extension GameApp {
         guard let dest = World.maps[mapId] else { return }
         let from = currentMap
         let garage = (from.id == "raumanga" && mapId == "totara7_garage") || (from.id == "totara7_garage" && mapId == "raumanga")
-        if !silent {
-            sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door")
-            if !garage && from.indoor != dest.indoor { echoes.append((now + 0.75, "door_close", 0.65)) }
-        }
+        if !silent { sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door") }
         lastStreet = nil; lastStreetName = nil
         let spots = dest.warpPositions
         let p = at ?? (index < spots.count ? spots[index] : P(1, 1))
@@ -531,23 +511,6 @@ extension GameApp {
         for dir in [d.facing, .south, .north, .east, .west] where at == nil {
             let q = p + dir.delta
             if !blocked(q) && !isDoor(q) && q.x > 0 && q.y > 0 && q.x < dest.width - 1 && q.y < dest.height - 1 { pos = q; d.facing = dir; break }
-        }
-        // If every square beside the door is blocked (a table in front of a house
-        // door did this), walk to the nearest clear square instead of leaving the
-        // player standing on the door, with the door beneath their feet.
-        if at == nil && isDoor(pos) {
-            var seen: Set<P> = [p], todo = [p]
-            while !todo.isEmpty && isDoor(pos) {
-                let cur = todo.removeFirst()
-                for dir in Dir.allCases {
-                    let q = cur + dir.delta
-                    guard !seen.contains(q), q.x > 0, q.y > 0,
-                          q.x < dest.width - 1, q.y < dest.height - 1, !blocked(q) else { continue }
-                    seen.insert(q)
-                    if !isDoor(q) { pos = q; d.facing = dir; break }
-                    todo.append(q)
-                }
-            }
         }
         var firstVisit = false
         if let town = dest.town {
@@ -594,17 +557,14 @@ extension GameApp {
         case "F": d.map.hasSuffix("_dairy") ? openShop("dairy") : kitchenMenu()
         case "W": wardrobeMenu()
         case "A": say("A table. You sit for a moment and catch your breath.", true); d.needs.add("energy", 2)
-        case "Y":
-            if m.entrances[ahead] != nil { say(fixtureName(t, at: ahead).capitalizedFirst + ".", true) }
-            else if !enterBuilding(at: ahead) { openLandmarkServices(at: ahead) }
+        case "Y": say(fixtureName(t, at: ahead).capitalizedFirst + ".", true)
         case "G": say("Shelves. You run your hand along them.", true)
         case "O": say("A row of chairs. You sit for a moment.", true); d.needs.add("energy", 2)
         case "R": say("A desk.", true)
         case "J": say("A bookcase full of books.", true)
         case "Z": say("The counter.", true)
         case "U": say("The stage at the front of the room.", true)
-        case "h":
-            if m.indoor { say("A wall.", true) } else { _ = enterBuilding(at: ahead) }
+        case "h": say(m.indoor ? "A wall." : "Houses and buildings. Keep to the street: doors and landmarks are along the way. Press V to hear what's nearby.", true)
         case "D", "E":
             if let wi = m.warpIndex(ahead), wi < m.warps.count { say("\(m.warps[wi].name.capitalizedFirst). Walk into it to go through.", true) }
         case "~": say("Deep water. You'd need a boat to cross it.", true)
