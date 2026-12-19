@@ -83,8 +83,17 @@ public enum SoundCatalog {
 
     public static func packDirs(root: URL, pack: String) -> [URL] {
         let name = pack.trimmingCharacters(in: .whitespaces)
-        if name.isEmpty || name.lowercased() == "default" { return [root, root.appendingPathComponent("Default")] }
+        // Default is the Sounds folder itself (flat files plus category folders). The
+        // "Default" export folder, the old-sounds backup and unselected packs are NOT
+        // part of it: exported copies of earlier built-in sounds there used to shadow
+        // newer built-in sounds, so an update could sound exactly the same.
+        if name.isEmpty || name.lowercased() == "default" { return [root] }
         return [root.appendingPathComponent(name)]
+    }
+
+    public static func isDefaultPack(_ pack: String) -> Bool {
+        let name = pack.trimmingCharacters(in: .whitespaces)
+        return name.isEmpty || name.lowercased() == "default"
     }
 
     public static func listPacks(root: URL, fm: FileManager = .default) -> [String] {
@@ -105,36 +114,69 @@ public enum SoundCatalog {
 
     /// Every file under the given folders, recursively, so category folders and packs
     /// containing category folders both work. Flat files in the root keep working.
-    private static func allFiles(folders: [URL], fm: FileManager) -> [(folder: Int, url: URL)] {
+    /// With `scopedToCategories`, only flat files and files inside category folders of
+    /// the first folder count: the Default export folder, the old-sounds backup and
+    /// unselected sound packs inside Sounds are ignored, so stale copies there cannot
+    /// shadow the built-in sounds. Sorted shallowest first, so a flat file in Sounds
+    /// deterministically beats the same name inside a category folder.
+    /// Names and paths only: scanning never opens or decodes an audio file, and
+    /// it stops at SoundMapping.scanLimit entries so a huge library copied into
+    /// Sounds cannot hang or exhaust the game. Mapped files are looked up
+    /// directly by path and are not affected by the limit.
+    private(set) public static var lastScanTruncated = false
+    private static func allFiles(folders: [URL], fm: FileManager, scopedToCategories: Bool = false) -> [(folder: Int, url: URL)] {
         var out = [(Int, URL)]()
         for (fi, folder) in folders.enumerated() {
             guard let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey],
                                          options: [.skipsHiddenFiles]) else { continue }
             for case let url as URL in en {
-                if (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true {
-                    out.append((fi, url))
+                if out.count >= SoundMapping.scanLimit { lastScanTruncated = true; break }
+                guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
+                if scopedToCategories && fi == 0 {
+                    let rel = url.pathComponents.dropFirst(folder.pathComponents.count)
+                    if rel.count > 1, let top = rel.first, !categoryFolders.contains(top.lowercased()) { continue }
                 }
+                out.append((fi, url))
             }
         }
-        return out
+        return out.sorted { ($0.0, $0.1.pathComponents.count, $0.1.path) < ($1.0, $1.1.pathComponents.count, $1.1.path) }
     }
 
-    public static func index(folders: [URL], fm: FileManager = .default) -> [String: URL] {
-        var ranked = [String: (Int, Int, URL)]()  // stem -> (folder precedence, extension rank, url)
-        for (fi, url) in allFiles(folders: folders, fm: fm) {
+    public static func index(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> [String: URL] {
+        var ranked = [String: (Int, Int, Int, URL)]()  // stem -> (folder, depth, extension rank, url)
+        for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard let rank = exts.firstIndex(of: ext) else { continue }
             let stem = url.deletingPathExtension().lastPathComponent.lowercased()
-            if let cur = ranked[stem], cur.0 < fi || (cur.0 == fi && cur.1 <= rank) { continue }
-            ranked[stem] = (fi, rank, url)
+            let depth = url.pathComponents.count
+            if let cur = ranked[stem], (cur.0, cur.1, cur.2) <= (fi, depth, rank) { continue }
+            ranked[stem] = (fi, depth, rank, url)
         }
-        return ranked.mapValues { $0.2 }
+        return ranked.mapValues { $0.3 }
+    }
+
+    /// The player's replacement sounds for the chosen pack. For Default, only the
+    /// Sounds folder and its category folders count (see allFiles).
+    public static func customIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
+        customIndexWithMap(root: root, pack: pack, fm: fm).index
+    }
+
+    /// Replacement sounds with sound-map.txt applied: a mapped file wins over a
+    /// same-named file, because the map is the player's explicit choice for
+    /// that slot. The report names every map line that could not be used.
+    public static func customIndexWithMap(root: URL, pack: String, fm: FileManager = .default)
+        -> (index: [String: URL], map: SoundMapResult) {
+        lastScanTruncated = false
+        var idx = index(folders: packDirs(root: root, pack: pack), fm: fm, scopedToCategories: isDefaultPack(pack))
+        let map = SoundMapping.resolve(root: root, pack: pack, fm: fm)
+        for (key, url) in map.files { idx[key] = url }
+        return (idx, map)
     }
 
     /// Custom MIDI music by key (mus_<key>.mid), anywhere in the folder tree.
-    public static func midiIndex(folders: [URL], fm: FileManager = .default) -> [String: URL] {
+    public static func midiIndex(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> [String: URL] {
         var out = [String: URL]()
-        for (fi, url) in allFiles(folders: folders, fm: fm) {
+        for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard midiExts.contains(ext) else { continue }
             let stem = url.deletingPathExtension().lastPathComponent.lowercased()
@@ -143,12 +185,79 @@ public enum SoundCatalog {
         return out
     }
 
+    /// MIDI music is searched in the WHOLE Sounds tree, whatever pack is chosen.
+    /// The 1.3.2 category scoping (right for replacement audio, so stale Default
+    /// exports cannot shadow built-ins) silently hid MIDIs put in Sounds/midi, in a
+    /// pack folder, or anywhere else that is not a category folder, and choosing
+    /// any sound pack cut off the MIDIs in music/midi entirely: the game fell back
+    /// to built-in music with no explanation. Preference order: the chosen pack,
+    /// then music/midi, then a midi folder, then shallowest.
+    public static func customMidiIndex(root: URL, pack: String, fm: FileManager = .default) -> [String: URL] {
+        var best = [String: (Int, Int, Int, String, URL)]()
+        for (_, url) in allFiles(folders: [root], fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard midiExts.contains(ext) else { continue }
+            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            let rel = url.pathComponents.dropFirst(root.pathComponents.count).map { $0.lowercased() }
+            let inPack = !isDefaultPack(pack) && rel.first == pack.trimmingCharacters(in: .whitespaces).lowercased() ? 0 : 1
+            let place = rel.dropLast().suffix(2) == ["music", "midi"] ? 0 : (rel.dropLast().last == "midi" ? 1 : 2)
+            let score = (inPack, place, url.pathComponents.count, url.path, url)
+            if let cur = best[stem], (cur.0, cur.1, cur.2, cur.3) <= (score.0, score.1, score.2, score.3) { continue }
+            best[stem] = score
+        }
+        return best.mapValues { $0.4 }
+    }
+
+    /// The pack that will actually be used. A chosen pack whose folder was deleted
+    /// or renamed used to index an empty folder: every sound and all MIDI silently
+    /// fell back to built-ins. Now it falls back to Default, and says so.
+    public static func resolvedPack(root: URL, pack: String, fm: FileManager = .default) -> (pack: String, missing: Bool) {
+        if isDefaultPack(pack) { return ("default", false) }
+        var isDir: ObjCBool = false
+        let dir = root.appendingPathComponent(pack.trimmingCharacters(in: .whitespaces))
+        if fm.fileExists(atPath: dir.path, isDirectory: &isDir), isDir.boolValue { return (pack, false) }
+        return ("default", true)
+    }
+
+    /// Replacement-audio files sitting in folders the chosen pack ignores (the
+    /// Default export, the old-sounds backup, unselected packs). They do not play;
+    /// Reload reports the count so "my sounds are right there" has an answer.
+    public static func ignoredCustomCount(root: URL, pack: String, fm: FileManager = .default) -> Int {
+        let used = Set(customIndex(root: root, pack: pack, fm: fm).values.map { $0.path })
+        var n = 0
+        for (_, url) in allFiles(folders: [root], fm: fm) {
+            let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
+            guard exts.contains(ext), byKey[url.deletingPathExtension().lastPathComponent.lowercased()] != nil else { continue }
+            if !used.contains(url.path) { n += 1 }
+        }
+        return n
+    }
+
     /// The player's own SF2 soundfont: soundfont.sf2 preferred, else the first .sf2 found.
-    public static func soundFont(folders: [URL], fm: FileManager = .default) -> URL? {
-        let fonts = allFiles(folders: folders, fm: fm)
+    public static func soundFont(folders: [URL], fm: FileManager = .default, scopedToCategories: Bool = false) -> URL? {
+        let fonts = allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories)
             .filter { $0.url.pathExtension.lowercased() == "sf2" }
             .sorted { ($0.0, $0.1.lastPathComponent.lowercased()) < ($1.0, $1.1.lastPathComponent.lowercased()) }
         return fonts.first { $0.1.lastPathComponent.lowercased() == "soundfont.sf2" }?.1 ?? fonts.first?.1
+    }
+
+    /// Like the MIDIs, the soundfont is searched in the whole Sounds tree whatever
+    /// pack is chosen, preferring soundfont.sf2, then the chosen pack, then
+    /// music/midi. A soundfont the scoping could not see meant silent fallback to
+    /// built-in music even with every MIDI file present.
+    public static func customSoundFont(root: URL, pack: String, fm: FileManager = .default) -> URL? {
+        let fonts = allFiles(folders: [root], fm: fm)
+            .filter { $0.url.pathExtension.lowercased() == "sf2" }
+            .map { entry -> (Int, Int, Int, Int, String, URL) in
+                let url = entry.url
+                let rel = url.pathComponents.dropFirst(root.pathComponents.count).map { $0.lowercased() }
+                let named = url.lastPathComponent.lowercased() == "soundfont.sf2" ? 0 : 1
+                let inPack = !isDefaultPack(pack) && rel.first == pack.trimmingCharacters(in: .whitespaces).lowercased() ? 0 : 1
+                let place = rel.dropLast().suffix(2) == ["music", "midi"] ? 0 : (rel.dropLast().last == "midi" ? 1 : 2)
+                return (named, inPack, place, url.pathComponents.count, url.path, url)
+            }
+            .sorted { ($0.0, $0.1, $0.2, $0.3, $0.4) < ($1.0, $1.1, $1.2, $1.3, $1.4) }
+        return fonts.first?.5
     }
 
     public static func soundListText(version: String, build: Int) -> String {
@@ -160,7 +269,7 @@ public enum SoundCatalog {
             "Where to put your files",
             "- Open the Files app, choose On My iPad (or On My iPhone), then Joyomon, then the Sounds folder. This file is in that folder.",
 "- Put your sound files straight into the Sounds folder, or into category folders such as music, calls or battle. Both work.",
-            "- For MIDI music, put your own soundfont file named soundfont.sf2 and MIDI files named like the music, for example mus_battle_wild.mid, in Sounds, music, midi. A MIDI file replaces that music track and plays through your soundfont; tracks without a MIDI file keep their built-in music. If there is no soundfont, the built-in music is used.",
+            "- For MIDI music, put your own soundfont file named soundfont.sf2 and MIDI files named like the music, for example mus_battle_wild.mid, in Sounds, music, midi. MIDI files and the soundfont are also found anywhere else in the Sounds folder, and they keep working whichever sound pack is chosen; Reload sounds says where they were found. A MIDI file replaces that music track and plays through your soundfont; tracks without a MIDI file keep their built-in music. If there is no soundfont, the built-in music is used.",
             "",
             "How to replace a sound",
             "- Use the exact name from the list below, with any of these extensions: .wav, .m4a, .mp3, .aac, .caf, .aiff or .flac.",
@@ -170,9 +279,16 @@ public enum SoundCatalog {
             "- Names starting with amb_ are background sounds and loop_ are sounds that come from a place on the map. They use the Ambience volume.",
             "- Names starting with call_ are the Joyomon calls. They use the Joyomon calls volume.",
             "- If a file is missing, the built-in sound is used. If a file is there but can't be loaded, the game tells you and uses the built-in sound.",
-            "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone.",
+            "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone. The Default folder itself never replaces a sound, so exported copies of older built-in sounds cannot hide newer ones; move a file into Sounds or a category folder to use it.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
+            "",
+            "Using your own sound library (sound-map.txt)",
+            "- You do not need to rename your files, and you must not copy a whole huge library into Sounds. Copy only the files you choose, then tell the game which file plays for which sound.",
+            "- Make a plain text file named sound-map.txt in the Sounds folder, or inside a sound pack folder. One line per sound: the Joyomon sound name, an equals sign, then the path to your file inside Sounds. For example: step_grass_0 = Footsteps/Grass Walk 01.wav",
+            "- Paths are relative to the folder holding sound-map.txt and must stay inside Sounds. A mapped file wins over a file with the same name as the sound. Lines starting with # are comments. Reload sounds reports how many files are mapped and names any line that could not be used, with its line number.",
+            "- On a computer, tools/sound_map_tool.py in the Joyomon repository indexes a library of any size by file name only, without reading the audio, suggests matches for every sound by category, and copies only the mapped files into a pack folder ready for Sounds. See docs/OWN-SOUNDS.md.",
+            "- Preview sounds and music in Settings is grouped by category (footsteps, calls, battle, background, music and more) and says whether each sound is yours or built-in.",
             "",
             "Sound packs",
 "- A folder inside Sounds is a sound pack, except the category folders (music, ambience, calls, footsteps, battle, ui-and-world, life-and-home, attractions, ipad), which just organise sounds. Choose a pack in Settings, Sound pack. Default uses the files in the Sounds folder and its category folders.",

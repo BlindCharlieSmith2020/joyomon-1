@@ -168,21 +168,41 @@ def build(tid):
                 x, y = (k, c) if d in 'NS' else (c, k)
                 if g.t[y][x] == 'r': break
                 g.t[y][x] = '=' if i == 0 else '~'
+    # Footpaths line both sides of every street, on the building side of the kerb. Where a footpath
+    # meets a corner it becomes a kerb crossing, so you can feel and hear where to cross.
+    corner_cells = {(x, y) for (x, y) in keep if len(g.st[y][x]) > 1}
+    for y in range(1, g.H - 1):
+        for x in range(1, g.W - 1):
+            if g.t[y][x] != 'h':
+                continue
+            adj = [n for n in neighbours(x, y) if g.t[n[1]][n[0]] == 'r']
+            # only where a building plot remains behind the footpath; in tight city blocks the
+            # shopfront itself fronts the street, as it does in a real CBD
+            behind = [(2 * x - n[0], 2 * y - n[1]) for n in adj]
+            if adj and any(g.inside(bx, by) and g.t[by][bx] == 'h' for bx, by in behind):
+                g.t[y][x] = 'k' if any(n in corner_cells for n in adj) else 'p'
     # Streets: name each square by its most important street.
     names = sorted(rank, key=lambda n: (-rank[n], -length.get(n, 0), n))
     names = [n for n in names if any(n in g.st[y][x] for (x, y) in keep)]
     if len(names) > len(STREET_CHARS):
         names = names[:len(STREET_CHARS)]
     idx = {n: i for i, n in enumerate(names)}
+    # a footpath beside an unnamed stub of road is just a building plot again
+    for y in range(g.H):
+        for x in range(g.W):
+            if g.t[y][x] in 'pk' and not any(s in idx for (nx, ny) in neighbours(x, y) for s in g.st[ny][nx]):
+                g.t[y][x] = 'h'
     street_rows, corners = [], []
     for y in range(g.H):
         row = ''
         for x in range(g.W):
             ss = [s for s in g.st[y][x] if s in idx]
-            if g.t[y][x] == 'r' and ss:
+            if g.t[y][x] in 'pk' and not ss:
+                ss = [s for (nx, ny) in neighbours(x, y) for s in g.st[ny][nx] if s in idx]
+            if g.t[y][x] in 'rpk' and ss:
                 ss.sort(key=lambda n: idx[n])
                 row += STREET_CHARS[idx[ss[0]]]
-                if len(ss) > 1: corners.append([x, y, idx[ss[0]], idx[ss[1]]])
+                if g.t[y][x] == 'r' and len(ss) > 1: corners.append([x, y, idx[ss[0]], idx[ss[1]]])
             else:
                 row += '.'
         street_rows.append(row)
@@ -192,10 +212,17 @@ def build(tid):
     def snap(lat, lon, street=None, need_free=True):
         px, py = g.xy(lat, lon) if lat is not None else (g.W / 2, g.H / 2)
         cands = []
-        for (x, y) in street_cells(street) or keep:
-            for (nx, ny) in neighbours(x, y):
-                if g.inside(nx, ny) and g.t[ny][nx] in 'h",' and (nx, ny) not in used:
-                    cands.append(((nx + 0.5 - px) ** 2 + (ny + 0.5 - py) ** 2, nx, ny))
+        front_set = set(street_cells(street) or keep)
+        for y in range(1, g.H - 1):
+            for x in range(1, g.W - 1):
+                if g.t[y][x] not in 'h",' or (x, y) in used:
+                    continue
+                # a building plot fronts the street across its footpath (or directly, where there is none)
+                near = [n for n in neighbours(x, y) if g.t[n[1]][n[0]] in 'pk'
+                        and any(m in front_set for m in neighbours(*n))]
+                direct = [n for n in neighbours(x, y) if n in front_set]
+                if near or direct:
+                    cands.append(((x + 0.5 - px) ** 2 + (y + 0.5 - py) ** 2, x, y))
         if not cands: return None
         cands.sort()
         _, x, y = cands[0]
@@ -291,9 +318,18 @@ def build(tid):
     rows = [''.join(r) for r in g.t]
     # border
     rows = [''.join(c if 0 < x < g.W - 1 and 0 < y < g.H - 1 or c == 'E' else ('~' if c == '~' else 'h') for x, c in enumerate(r)) for y, r in enumerate(rows)]
+    kind_word = {9: 'a motorway', 8: 'a state highway', 7: 'a main road', 6: 'a main road', 5: 'a through road',
+                 3: 'a quiet street', 2: 'a shared street', 1: 'a service lane'}
+    road_kinds = [kind_word.get(rank.get(n, 3), 'a street') for n in names]
+    notes = []
+    for (x, y) in sorted(keep):
+        deg = sum(1 for n in neighbours(x, y) if g.t[n[1]][n[0]] == 'r')
+        if deg == 1 and g.inside(x, y) and street_rows[y][x] != '.':
+            nm = names[STREET_CHARS.index(street_rows[y][x])]
+            notes.append(dict(x=x, y=y, text=f'The end of {nm}, a cul-de-sac.', sound='', haptic='corner'))
     out = dict(id=tid, name=cfg['name'], width=g.W, height=g.H, metresPerSquare=g.cell, center=cfg['center'],
-               rows=rows, streets=names, streetChars=STREET_CHARS, streetRows=street_rows, corners=corners,
-               places=places, doors=sorted(doors, key=lambda d: (d['y'], d['x'])), notes=[],
+               rows=rows, streets=names, roadKinds=road_kinds, streetChars=STREET_CHARS, streetRows=street_rows, corners=corners,
+               places=places, doors=sorted(doors, key=lambda d: (d['y'], d['x'])), notes=notes,
                attribution='Street names and layout from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0.')
     return out
 

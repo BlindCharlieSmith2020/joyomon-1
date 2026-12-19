@@ -4,49 +4,49 @@
 "entrances":[
 {
 "map":"taihape",
-"x":21,
-"y":23,
+"x":20,
+"y":21,
 "to":"taihape_b1",
 "index":0,
 "front":[
-22,
-23
+21,
+21
 ],
 "name":"The Majestic"
 },
 {
 "map":"taihape",
 "x":25,
-"y":18,
+"y":19,
 "to":"taihape_b2",
 "index":0,
 "front":[
-24,
-18
+26,
+19
 ],
 "name":"New World"
 },
 {
 "map":"taihape",
-"x":26,
-"y":17,
+"x":25,
+"y":15,
 "to":"taihape_b3",
 "index":0,
 "front":[
 26,
-16
+15
 ],
 "name":"Museum"
 },
 {
 "map":"taihape",
 "x":16,
-"y":28,
+"y":27,
 "to":"taihape_b4",
 "index":0,
 "front":[
 17,
-28
+27
 ],
 "name":"Taihape Health Centre"
 },
@@ -57,38 +57,38 @@
 "to":"taihape_b5",
 "index":0,
 "front":[
-27,
-22
+28,
+21
 ],
 "name":"Town hall"
 },
 {
 "map":"taihape",
-"x":28,
-"y":23,
+"x":29,
+"y":24,
 "to":"taihape_b6",
 "index":0,
 "front":[
-27,
-23
+30,
+24
 ],
 "name":"Visitor Information Centre"
 },
 {
 "map":"taihape",
 "x":20,
-"y":22,
+"y":19,
 "to":"taihape_b7",
 "index":0,
 "front":[
 21,
-22
+19
 ],
 "name":"Taihape Police Station"
 },
 {
 "map":"taihape",
-"x":20,
+"x":18,
 "y":24,
 "to":"taihape_b8",
 "index":0,
@@ -100,12 +100,12 @@
 },
 {
 "map":"taihape",
-"x":30,
+"x":29,
 "y":20,
 "to":"taihape_b9",
 "index":0,
 "front":[
-30,
+29,
 21
 ],
 "name":"Taihape Fire Station"
@@ -113,312 +113,276 @@
 {
 "map":"taihape",
 "x":31,
-"y":14,
+"y":15,
 "to":"taihape_b10",
 "index":0,
 "front":[
 31,
-13
+14
 ],
 "name":"Taihape Area School"
 },
 {
 "map":"taihape",
-"x":23,
-"y":22,
+"x":21,
+"y":24,
 "to":"taihape_b11",
-"index":0,
+"index":3,
 "front":[
-23,
-21
+21,
+23
 ],
-"name":"Community Probation"
+"name":"Community Probation and 2 more, Outback Road"
 },
 {
 "map":"taihape",
 "x":29,
-"y":9,
+"y":10,
 "to":"taihape_b12",
 "index":0,
 "front":[
 29,
-8
+9
 ],
 "name":"Saint Marys Church"
 },
 {
 "map":"taihape",
-"x":29,
+"x":30,
 "y":23,
 "to":"taihape_b13",
-"index":0,
+"index":2,
 "front":[
-29,
-22
+30,
+24
 ],
-"name":"Taihape Christian Fellowship"
+"name":"Taihape Christian Fellowship and 1 more, Weka Street"
 },
 {
 "map":"taihape",
-"x":23,
-"y":20,
+"x":26,
+"y":18,
 "to":"taihape_b14",
-"index":3,
+"index":4,
 "front":[
-23,
-21
+26,
+19
 ],
-"name":"Taihape Islamic Centre and 2 more, Tui Street"
+"name":"Taihape Islamic Centre and 3 more, Tui Street"
 },
 {
 "map":"taihape",
-"x":9,
+"x":8,
 "y":5,
 "to":"taihape_b15",
 "index":0,
 "front":[
-9,
+8,
 4
 ],
 "name":"Aspen Court Motel"
 },
 {
 "map":"taihape",
-"x":25,
-"y":19,
+"x":23,
+"y":13,
 "to":"taihape_b16",
-"index":0,
+"index":2,
 "front":[
-25,
-20
+23,
+14
 ],
-"name":"Bank of New Zealand"
+"name":"Gretna Hotel and 1 more, Hautapu Street"
 },
 {
 "map":"taihape",
-"x":23,
-"y":14,
+"x":11,
+"y":2,
 "to":"taihape_b17",
 "index":0,
 "front":[
-23,
-15
-],
-"name":"Gretna Hotel"
-},
-{
-"map":"taihape",
-"x":24,
-"y":23,
-"to":"taihape_b18",
-"index":2,
-"front":[
-24,
-24
-],
-"name":"Motel and 1 more, Kuku Street"
-},
-{
-"map":"taihape",
-"x":10,
-"y":2,
-"to":"taihape_b19",
-"index":0,
-"front":[
-9,
+10,
 2
 ],
 "name":"Sarafi Motel"
 },
 {
 "map":"taihape",
-"x":21,
-"y":24,
-"to":"taihape_b20",
-"index":0,
-"front":[
-22,
-24
-],
-"name":"Taihape Fitness Club"
-},
-{
-"map":"taihape",
-"x":26,
-"y":21,
-"to":"taihape_b21",
-"index":3,
-"front":[
-26,
-22
-],
-"name":"Westpac and 2 more, Hautapu Street"
-},
-{
-"map":"taihape",
-"x":25,
+"x":27,
 "y":17,
-"to":"taihape_b22",
+"to":"taihape_b18",
 "index":0,
 "front":[
-25,
-16
+27,
+18
+],
+"name":"Westpac"
+},
+{
+"map":"taihape",
+"x":20,
+"y":18,
+"to":"taihape_b19",
+"index":0,
+"front":[
+20,
+17
 ],
 "name":"Brown Sugar Café"
 },
 {
 "map":"taihape",
-"x":26,
-"y":18,
-"to":"taihape_b23",
+"x":20,
+"y":20,
+"to":"taihape_b20",
 "index":0,
 "front":[
-26,
-19
+21,
+20
 ],
-"name":"Countryman Restaurant"
+"name":"Crystal Bar and Bakery"
 },
 {
 "map":"taihape",
-"x":22,
-"y":14,
-"to":"taihape_b24",
+"x":23,
+"y":12,
+"to":"taihape_b21",
 "index":0,
 "front":[
-22,
-15
+23,
+11
 ],
 "name":"Four Square"
 },
 {
 "map":"taihape",
 "x":10,
-"y":7,
-"to":"taihape_b25",
+"y":8,
+"to":"taihape_b22",
 "index":0,
 "front":[
-11,
+10,
 7
 ],
 "name":"Gumboot Manor"
 },
 {
 "map":"taihape",
-"x":25,
-"y":15,
-"to":"taihape_b26",
+"x":26,
+"y":13,
+"to":"taihape_b23",
 "index":2,
 "front":[
-25,
-16
+26,
+14
 ],
 "name":"Le Cafe Telephonique and 1 more, Huia Street"
 },
 {
 "map":"taihape",
-"x":28,
-"y":24,
-"to":"taihape_b27",
-"index":0,
+"x":24,
+"y":26,
+"to":"taihape_b24",
+"index":2,
 "front":[
-28,
+24,
 25
 ],
-"name":"McDonald's"
+"name":"New Win Wah Restaurant and 1 more, Kuku Street"
+},
+{
+"map":"taihape",
+"x":20,
+"y":22,
+"to":"taihape_b25",
+"index":0,
+"front":[
+20,
+23
+],
+"name":"Soul Cafe"
+},
+{
+"map":"taihape",
+"x":24,
+"y":27,
+"to":"taihape_b26",
+"index":0,
+"front":[
+24,
+28
+],
+"name":"Straits Kitchen"
 },
 {
 "map":"taihape",
 "x":27,
-"y":20,
-"to":"taihape_b28",
+"y":28,
+"to":"taihape_b27",
 "index":0,
 "front":[
 27,
-19
-],
-"name":"Oki Sushi"
-},
-{
-"map":"taihape",
-"x":25,
-"y":25,
-"to":"taihape_b29",
-"index":0,
-"front":[
-25,
-26
+27
 ],
 "name":"Subway"
 },
 {
 "map":"taihape",
 "x":15,
-"y":10,
-"to":"taihape_b30",
+"y":9,
+"to":"taihape_b28",
 "index":0,
 "front":[
 15,
-11
+10
 ],
 "name":"Taihape Kindergarten"
 },
 {
 "map":"taihape",
-"x":29,
-"y":24,
-"to":"taihape_b31",
+"x":31,
+"y":26,
+"to":"taihape_b29",
 "index":0,
 "front":[
-29,
+31,
 25
 ],
 "name":"BP"
 },
 {
 "map":"taihape",
-"x":26,
-"y":25,
-"to":"taihape_b32",
+"x":21,
+"y":26,
+"to":"taihape_b30",
 "index":0,
 "front":[
-26,
+22,
 26
 ],
-"name":"Gull"
-},
-{
-"map":"taihape",
-"x":25,
-"y":14,
-"to":"taihape_b33",
-"index":0,
-"front":[
-24,
-14
-],
-"name":"High Country Clothing"
+"name":"Blush Florist"
 },
 {
 "map":"taihape",
 "x":17,
-"y":11,
-"to":"taihape_b34",
+"y":10,
+"to":"taihape_b31",
 "index":0,
 "front":[
 17,
-12
+11
 ],
 "name":"Mobil"
 },
 {
 "map":"taihape",
-"x":11,
-"y":8,
-"to":"taihape_b35",
+"x":10,
+"y":9,
+"to":"taihape_b32",
 "index":0,
 "front":[
 11,
-7
+9
 ],
 "name":"The Bottle-O"
 }
@@ -426,17 +390,19 @@
 "maps":[
 {
 "id":"taihape_b1",
-"name":"The Majestic, Robin Street",
+"name":"The Majestic, Outback Road",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#####E#####"
+"#########",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#U......#",
+"#U.1....E",
+"#U......#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#..O.O.O#",
+"#########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -447,10 +413,10 @@
 {
 "to":"taihape",
 "at":[
-22,
-23
+21,
+21
 ],
-"name":"the door out to Robin Street"
+"name":"the door out to Outback Road"
 }
 ],
 "npcs":{
@@ -466,7 +432,7 @@
 ],
 [
 "say",
-"This is a theatre, right here on Robin Street."
+"This is a theatre, right here on Outback Road."
 ]
 ]
 }
@@ -486,17 +452,21 @@
 },
 {
 "id":"taihape_b2",
-"name":"New World, Hautapu Street",
+"name":"New World, Tui Street",
 "rows":[
-"#############",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#GGGG.GGGG..#",
-"#...........#",
-"#ZZ1.Z.ZZ.2.#",
-"######E######"
+"#########",
+"#.......#",
+"#......2#",
+"#G.G.G..#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#G.G.G..E",
+"#......Z#",
+"#G.G.G..#",
+"#G.G.G.1#",
+"#G.G.G.Z#",
+"#G.G.G.Z#",
+"#########"
 ],
 "ground":"tile",
 "music":"mus_rangitikei",
@@ -507,10 +477,10 @@
 {
 "to":"taihape",
 "at":[
-24,
-18
+26,
+19
 ],
-"name":"the door out to Hautapu Street"
+"name":"the door out to Tui Street"
 }
 ],
 "npcs":{
@@ -566,13 +536,17 @@
 "id":"taihape_b3",
 "name":"Museum, Huia Street",
 "rows":[
-"###########",
-"#G.G.G.G.G#",
-"#.........#",
-"#.G.G.G.G.#",
-"#.........#",
-"#RR1....2.#",
-"#####E#####"
+"#######",
+"#G....#",
+"#..G.2#",
+"#G....#",
+"#..G..#",
+"#G....E",
+"#..G..#",
+"#G...1#",
+"#..G.R#",
+"#G...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -584,7 +558,7 @@
 "to":"taihape",
 "at":[
 26,
-16
+15
 ],
 "name":"the door out to Huia Street"
 }
@@ -638,13 +612,17 @@
 "id":"taihape_b4",
 "name":"Taihape Health Centre, Hospital Road",
 "rows":[
-"###########",
-"#LK#.R.R..#",
-"#tt#......#",
-"##t#..1...#",
-"#.........#",
-"#OOO..2OOO#",
-"#####E#####"
+"#######",
+"#....O#",
+"#....O#",
+"#R...O#",
+"#..1.2#",
+"#R....E",
+"#.....#",
+"####.O#",
+"#Ktt.O#",
+"#Lt#.O#",
+"#######"
 ],
 "ground":"tile",
 "music":"mus_clinic",
@@ -656,7 +634,7 @@
 "to":"taihape",
 "at":[
 17,
-28
+27
 ],
 "name":"the door out to Hospital Road"
 }
@@ -710,25 +688,29 @@
 "id":"taihape_b5",
 "name":"Town hall, Kuku Street",
 "rows":[
-"###########",
-"#JJJ.JJJ.J#",
-"#.........#",
-"#JJJ.JJJ.A#",
-"#.........#",
-"#RR1....2.#",
-"#####E#####"
+"#######",
+"#J.J..#",
+"#J.J.2#",
+"#J.J..#",
+"#J....#",
+"#J..A.E",
+"#.....#",
+"#J.J.1#",
+"#J.J.R#",
+"#J.J.R#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's quiet. Bookcases stand in rows, and the issues desk is near the door. The way out is behind you.",
+"intro":"The issues desk is by the door, bookcase stacks behind it, and a reading table in the middle. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
-27,
-22
+28,
+21
 ],
 "name":"the door out to Kuku Street"
 }
@@ -784,15 +766,17 @@
 },
 {
 "id":"taihape_b6",
-"name":"Visitor Information Centre, Kuku Street",
+"name":"Visitor Information Centre, Weka Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#J....#",
+"#.....#",
+"#R....#",
+"#.....E",
+"#R.1..#",
+"#..R.O#",
+"#R.R.O#",
+"#######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -803,10 +787,10 @@
 {
 "to":"taihape",
 "at":[
-27,
-23
+30,
+24
 ],
-"name":"the door out to Kuku Street"
+"name":"the door out to Weka Street"
 }
 ],
 "npcs":{
@@ -848,25 +832,29 @@
 "id":"taihape_b7",
 "name":"Taihape Police Station, Outback Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
 21,
-22
+19
 ],
 "name":"the door out to Outback Road"
 }
@@ -910,19 +898,23 @@
 "id":"taihape_b8",
 "name":"Taihape, Eagle Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
@@ -972,24 +964,24 @@
 "id":"taihape_b9",
 "name":"Taihape Fire Station, Kuku Street",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"###########",
+"#J.J#R.R..#",
+"#...#.....#",
+"#...#..1..#",
+"#.........#",
+"#RR.......#",
+"#####E#####"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
-30,
+29,
 21
 ],
 "name":"the door out to Kuku Street"
@@ -1034,25 +1026,25 @@
 "id":"taihape_b10",
 "name":"Taihape Area School, Huia Street",
 "rows":[
-"###########",
-"#RR..1..JJ#",
+"#####E#####",
+"#JJ2....RR#",
 "#.........#",
-"#OOOO.OOOO#",
-"#.........#",
-"#OOOO.2OOO#",
-"#####E#####"
+"#..1..#...#",
+"#.....#...#",
+"#..A.A#A.A#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's the school office and hall, with rows of chairs. The way out is behind you.",
+"intro":"The school office at the front, with classrooms partitioned off at the back. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
 31,
-13
+14
 ],
 "name":"the door out to Huia Street"
 }
@@ -1107,30 +1099,31 @@
 }
 },
 {
-"id":"taihape_b11",
-"name":"Community Probation, Tui Street",
+"id":"taihape_b11_1",
+"name":"Community Probation, Outback Road",
 "rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
+"#######",
+"#.....#",
+"#.....#",
+"#R.1..#",
+"#.....#",
+"#R....E",
+"####..#",
+"#J....#",
+"#....R#",
+"#J...R#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a public building with a front counter and rows of chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
-"to":"taihape",
-"at":[
-23,
-21
-],
-"name":"the door out to Tui Street"
+"to":"taihape_b11",
+"index":0,
+"name":"the door back to the hall on Outback Road"
 }
 ],
 "npcs":{
@@ -1146,7 +1139,7 @@
 ],
 [
 "say",
-"This is a courthouse, right here on Tui Street."
+"This is a courthouse, right here on Outback Road."
 ]
 ]
 }
@@ -1169,18 +1162,217 @@
 }
 },
 {
+"id":"taihape_b11_2",
+"name":"Motel, Outback Road",
+"rows":[
+"######",
+"#...Z#",
+"#.A.Z#",
+"#2..Z#",
+"#...1#",
+"E.A..#",
+"#....#",
+"#....#",
+"#.O.O#",
+"#.O.O#",
+"######"
+],
+"ground":"carpet",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"warps":[
+{
+"to":"taihape_b11",
+"index":1,
+"name":"the door back to the hall on Outback Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Tama",
+"what":"Tama, the receptionist",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Motel! Checking in? Our rooms are just through the back."
+],
+[
+"say",
+"This is a motel, right here on Outback Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Tevita",
+"what":"Tevita, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"We're here for the week. Lovely spot."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Z":[
+"the reception desk",
+"The reception desk, with a bell."
+],
+"O":[
+"comfy chairs",
+"You sink into a comfy chair."
+],
+"A":[
+"a coffee table",
+"A coffee table with brochures."
+]
+}
+},
+{
+"id":"taihape_b11_3",
+"name":"Taihape Fitness Club, Outback Road",
+"rows":[
+"#######",
+"#..O.O#",
+"#..O.O#",
+"#..O.O#",
+"#U.O.2#",
+"#U....E",
+"#U.O.O#",
+"#..O.O#",
+"#.1O.O#",
+"#..O.O#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_gym",
+"town":"taihape",
+"intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
+"warps":[
+{
+"to":"taihape_b11",
+"index":2,
+"name":"the door back to the hall on Outback Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Mei",
+"what":"Mei, the person at the front desk",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Taihape Fitness Club! Classes are on the board."
+],
+[
+"say",
+"This is a gym, right here on Outback Road."
+]
+]
+}
+]
+},
+"2":{
+"name":"Lucas",
+"what":"Lucas, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Leg day. Never again. Until Thursday."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"exercise machines",
+"Exercise machines. Something clanks and whirrs."
+],
+"R":[
+"the front desk",
+"The front desk."
+]
+}
+},
+{
+"id":"taihape_b11",
+"name":"Shops and offices on Outback Road: Community Probation and 2 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"D...#",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"A shared entrance hall on Outback Road, with 3 doors. Walking away from the way out, the doors on your left are: Community Probation, a courthouse and Taihape Fitness Club, a gym. On your right: Motel, a motel. The way out is at the end you came in.",
+"warps":[
+{
+"to":"taihape_b11_1",
+"index":0,
+"name":"Community Probation, a courthouse"
+},
+{
+"to":"taihape_b11_2",
+"index":0,
+"name":"Motel, a motel"
+},
+{
+"to":"taihape_b11_3",
+"index":0,
+"name":"Taihape Fitness Club, a gym"
+},
+{
+"to":"taihape",
+"at":[
+21,
+23
+],
+"name":"the door out to Outback Road"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
 "id":"taihape_b12",
 "name":"Saint Marys Church, Huia Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
+"#####E#####",
 "#OOO...OOO#",
 "#....2....#",
 "#OOO...OOO#",
-"#####E#####"
+"#.........#",
+"#OOO.1.OOO#",
+"#.........#",
+"#...UUU...#",
+"###########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -1192,7 +1384,7 @@
 "to":"taihape",
 "at":[
 29,
-8
+9
 ],
 "name":"the door out to Huia Street"
 }
@@ -1243,32 +1435,31 @@
 }
 },
 {
-"id":"taihape_b13",
-"name":"Taihape Christian Fellowship, Kuku Street",
+"id":"taihape_b13_1",
+"name":"Taihape Christian Fellowship, Weka Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#.O.O.J#",
+"#.O.O.J#",
+"#.O.O..#",
+"#U.....#",
+"#U..12.E",
+"#U.....#",
+"#.O.O..#",
+"#.O.O.J#",
+"#.O.O.J#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
-"to":"taihape",
-"at":[
-29,
-22
-],
-"name":"the door out to Kuku Street"
+"to":"taihape_b13",
+"index":0,
+"name":"the door back to the hall on Weka Street"
 }
 ],
 "npcs":{
@@ -1317,24 +1508,131 @@
 }
 },
 {
+"id":"taihape_b13_2",
+"name":"McDonald's, Weka Street",
+"rows":[
+"#######",
+"#..#tt#",
+"#A.Qtt#",
+"#..Q1t#",
+"#..Q.t#",
+"E..Q.t#",
+"#..Qtt#",
+"#..Qtt#",
+"#A..tt#",
+"#..#tt#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_cafe",
+"town":"taihape",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
+"warps":[
+{
+"to":"taihape_b13",
+"index":1,
+"name":"the door back to the hall on Weka Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Mei",
+"what":"Mei, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to McDonald's! What can I get for you today?"
+],
+[
+"say",
+"This is a takeaway shop, right here on Weka Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taihape_b13",
+"name":"Shops and offices on Weka Street: Taihape Christian Fellowship and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"A shared entrance hall on Weka Street, with 2 doors. Walking away from the way out, the doors on your left are: Taihape Christian Fellowship, a church. On your right: McDonald's, a takeaway shop. The way out is at the end you came in.",
+"warps":[
+{
+"to":"taihape_b13_1",
+"index":0,
+"name":"Taihape Christian Fellowship, a church"
+},
+{
+"to":"taihape_b13_2",
+"index":0,
+"name":"McDonald's, a takeaway shop"
+},
+{
+"to":"taihape",
+"at":[
+30,
+24
+],
+"name":"the door out to Weka Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
 "id":"taihape_b14_1",
 "name":"Taihape Islamic Centre, Tui Street",
 "rows":[
-"###########",
-"#...UUU...#",
-"#.........#",
-"#OOO.1.OOO#",
-"#.........#",
-"#OOO...OOO#",
-"#....2....#",
-"#OOO...OOO#",
-"#####E#####"
+"########",
+"#.O.O.J#",
+"#.O.O.J#",
+"#.O.O..#",
+"#U.....#",
+"#U..12.E",
+"#U.....#",
+"#.O.O..#",
+"#.O.O.J#",
+"#.O.O.J#",
+"########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a peaceful place, with rows of seats facing the front. The way out is behind you.",
+"intro":"A foyer by the door, rows of seats, and the platform at the far end. The way out is behind you.",
 "warps":[
 {
 "to":"taihape_b14",
@@ -1389,20 +1687,23 @@
 },
 {
 "id":"taihape_b14_2",
-"name":"Crystal Bar and Bakery, Tui Street",
+"name":"Bank of New Zealand, Tui Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"#######",
+"#O.R.R#",
+"#O.R..#",
+"#..1.R#",
+"E.....#",
+"#....R#",
+"#.....#",
+"#....J#",
+"#######"
 ],
-"ground":"wood",
+"ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It smells wonderful in here. The counter is near the door. The way out is behind you.",
+"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
 "warps":[
 {
 "to":"taihape_b14",
@@ -1412,22 +1713,18 @@
 ],
 "npcs":{
 "1":{
-"name":"Lucas",
-"what":"Lucas, the person behind the counter",
+"name":"Hemi",
+"what":"Hemi, the teller at the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Crystal Bar and Bakery! What can I get you?"
+"Kia ora, welcome to Bank of New Zealand! How can I help you today?"
 ],
 [
 "say",
-"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
-],
-[
-"shop",
-"dairy"
+"This is a bank, right here on Tui Street."
 ]
 ]
 }
@@ -1435,33 +1732,41 @@
 }
 },
 "fixtures":{
-"G":[
-"shelves",
-"Shelves of fresh food and treats."
-],
-"Z":[
+"R":[
 "the counter",
-"The counter, with a glass cabinet full of goodies."
+"The bank counter."
+],
+"O":[
+"a row of chairs",
+"You sit for a moment."
+],
+"J":[
+"a cash machine",
+"A cash machine with a talking headphone socket."
 ]
 }
 },
 {
 "id":"taihape_b14_3",
-"name":"Blush Florist, Tui Street",
+"name":"Countryman Restaurant, Tui Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
-"amb":"amb_indoor",
+"amb":"amb_cafe",
 "town":"taihape",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"taihape_b14",
@@ -1471,32 +1776,36 @@
 ],
 "npcs":{
 "1":{
-"name":"Grace",
-"what":"Grace, the shopkeeper behind the counter",
+"name":"Lucas",
+"what":"Lucas, the person at the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Blush Florist! Have a look around."
+"Kia ora, welcome to Countryman Restaurant! What can I get for you today?"
 ],
 [
 "say",
-"Smell those roses! Flowers for someone special?"
+"This is a restaurant, right here on Tui Street."
+],
+[
+"shop",
+"cafe"
 ]
 ]
 }
 ]
 },
 "2":{
-"name":"Leilani",
-"what":"Leilani, a customer",
+"name":"Mei",
+"what":"Mei, a customer",
 "talks":[
 {
 "acts":[
 [
 "say",
-"I always find something I didn't know I needed in here."
+"I come here every morning. Same table, same flat white."
 ]
 ]
 }
@@ -1504,32 +1813,109 @@
 }
 },
 "fixtures":{
-"G":[
-"shelves",
-"Shelves of things for sale. You run your hand along them."
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
 ],
-"Z":[
-"the counter",
-"The shop counter, with a card reader on it."
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taihape_b14_4",
+"name":"Oki Sushi, Tui Street",
+"rows":[
+"########",
+"#...#tL#",
+"#A..ttK#",
+"#...####",
+"#......#",
+"E......#",
+"#....1Q#",
+"#..A..Q#",
+"#A2....#",
+"#......#",
+"########"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_cafe",
+"town":"taihape",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
+"warps":[
+{
+"to":"taihape_b14",
+"index":3,
+"name":"the door back to the hall on Tui Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Anahera",
+"what":"Anahera, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Oki Sushi! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Tui Street."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tui",
+"what":"Tui, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I come here every morning. Same table, same flat white."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
 {
 "id":"taihape_b14",
-"name":"Shops and offices on Tui Street: Taihape Islamic Centre and 2 more",
+"name":"Shops and offices on Tui Street: Taihape Islamic Centre and 3 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
-"D...#",
-"#...#",
+"#O..#",
+"D...D",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"A shared entrance hall on Tui Street, with 3 doors. Walking away from the way out, the doors on your left are: Taihape Islamic Centre, a church and Blush Florist, a florist. On your right: Crystal Bar and Bakery, a bakery. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Tui Street, with 4 doors. Walking away from the way out, the doors on your left are: Taihape Islamic Centre, a church and Countryman Restaurant, a restaurant. On your right: Bank of New Zealand, a bank and Oki Sushi, a restaurant. The way out is at the end you came in.",
 "warps":[
 {
 "to":"taihape_b14_1",
@@ -1539,35 +1925,45 @@
 {
 "to":"taihape_b14_2",
 "index":0,
-"name":"Crystal Bar and Bakery, a bakery"
+"name":"Bank of New Zealand, a bank"
 },
 {
 "to":"taihape_b14_3",
 "index":0,
-"name":"Blush Florist, a florist"
+"name":"Countryman Restaurant, a restaurant"
+},
+{
+"to":"taihape_b14_4",
+"index":0,
+"name":"Oki Sushi, a restaurant"
 },
 {
 "to":"taihape",
 "at":[
-23,
-21
+26,
+19
 ],
 "name":"the door out to Tui Street"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
 "id":"taihape_b15",
 "name":"Aspen Court Motel, Mataroa Road",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
+"#####E#####",
+"#......2..#",
+"#OO..A..A.#",
 "#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"#OO...1ZZZ#",
+"###########"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -1578,7 +1974,7 @@
 {
 "to":"taihape",
 "at":[
-9,
+8,
 4
 ],
 "name":"the door out to Mataroa Road"
@@ -1634,91 +2030,31 @@
 }
 },
 {
-"id":"taihape_b16",
-"name":"Bank of New Zealand, Hautapu Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
-],
-"ground":"carpet",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"taihape",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
-"warps":[
-{
-"to":"taihape",
-"at":[
-25,
-20
-],
-"name":"the door out to Hautapu Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Hemi",
-"what":"Hemi, the teller at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Bank of New Zealand! How can I help you today?"
-],
-[
-"say",
-"This is a bank, right here on Hautapu Street."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"R":[
-"the counter",
-"The bank counter."
-],
-"O":[
-"a row of chairs",
-"You sit for a moment."
-],
-"J":[
-"a cash machine",
-"A cash machine with a talking headphone socket."
-]
-}
-},
-{
-"id":"taihape_b17",
+"id":"taihape_b16_1",
 "name":"Gretna Hotel, Hautapu Street",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"######",
+"#J.O.#",
+"#..O.#",
+"#J..2#",
+"#....#",
+"#J...E",
+"#..1.#",
+"#J.Z.#",
+"#..Z.#",
+"#J.Z.#",
+"######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Reception by the door, with a corridor of bedroom doors along the back wall. The way out is behind you.",
 "warps":[
 {
-"to":"taihape",
-"at":[
-23,
-15
-],
-"name":"the door out to Hautapu Street"
+"to":"taihape_b16",
+"index":0,
+"name":"the door back to the hall on Hautapu Street"
 }
 ],
 "npcs":{
@@ -1771,56 +2107,47 @@
 }
 },
 {
-"id":"taihape_b18_1",
-"name":"Motel, Kuku Street",
+"id":"taihape_b16_2",
+"name":"High Country Clothing, Hautapu Street",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"#######",
+"#Z..GG#",
+"#Z....#",
+"#1..GG#",
+"#..####",
+"E.....#",
+"#.....#",
+"#.G.A.#",
+"#.....#",
+"#.G...#",
+"#######"
 ],
-"ground":"carpet",
+"ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a reception with a desk and a couple of comfy chairs. The way out is behind you.",
+"intro":"Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door. The way out is behind you.",
 "warps":[
 {
-"to":"taihape_b18",
-"index":0,
-"name":"the door back to the hall on Kuku Street"
+"to":"taihape_b16",
+"index":1,
+"name":"the door back to the hall on Hautapu Street"
 }
 ],
 "npcs":{
 "1":{
-"name":"Tama",
-"what":"Tama, the receptionist",
+"name":"Priya",
+"what":"Priya, the shop assistant by the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Motel! Checking in? Our rooms are just through the back."
+"Kia ora, welcome to High Country Clothing! Just browsing? Let me know if you need a hand."
 ],
 [
 "say",
-"This is a motel, right here on Kuku Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Tevita",
-"what":"Tevita, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"We're here for the week. Lovely spot."
+"The fitting rooms are at the back. Let me know if you need a different size."
 ]
 ]
 }
@@ -1828,131 +2155,73 @@
 }
 },
 "fixtures":{
+"G":[
+"racks of clothes",
+"Racks of clothes. The fabric is soft, and the hangers clack together."
+],
 "Z":[
-"the reception desk",
-"The reception desk, with a bell."
-],
-"O":[
-"comfy chairs",
-"You sink into a comfy chair."
-],
-"A":[
-"a coffee table",
-"A coffee table with brochures."
+"the counter",
+"The counter, with a pile of paper bags."
 ]
 }
 },
 {
-"id":"taihape_b18_2",
-"name":"Straits Kitchen, Kuku Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taihape_b18",
-"index":1,
-"name":"the door back to the hall on Kuku Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Isla",
-"what":"Isla, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Straits Kitchen! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Kuku Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Wei",
-"what":"Wei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taihape_b18",
-"name":"Shops and offices on Kuku Street: Motel and 1 more",
+"id":"taihape_b16",
+"name":"Shops and offices on Hautapu Street: Gretna Hotel and 1 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"A shared entrance hall on Kuku Street, with 2 doors. Walking away from the way out, the doors on your left are: Motel, a motel. On your right: Straits Kitchen, a restaurant. The way out is at the end you came in.",
+"intro":"A shared entrance hall on Hautapu Street, with 2 doors. Walking away from the way out, the doors on your left are: Gretna Hotel, a hotel. On your right: High Country Clothing, a clothing shop. The way out is at the end you came in.",
 "warps":[
 {
-"to":"taihape_b18_1",
+"to":"taihape_b16_1",
 "index":0,
-"name":"Motel, a motel"
+"name":"Gretna Hotel, a hotel"
 },
 {
-"to":"taihape_b18_2",
+"to":"taihape_b16_2",
 "index":0,
-"name":"Straits Kitchen, a restaurant"
+"name":"High Country Clothing, a clothing shop"
 },
 {
 "to":"taihape",
 "at":[
-24,
-24
+23,
+14
 ],
-"name":"the door out to Kuku Street"
+"name":"the door out to Hautapu Street"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b19",
+"id":"taihape_b17",
 "name":"Sarafi Motel, Mataroa Road",
 "rows":[
-"###########",
-"#ZZZ1...OO#",
-"#.........#",
-"#.A..A..OO#",
-"#..2......#",
-"#####E#####"
+"######",
+"#...Z#",
+"#.A.Z#",
+"#2..Z#",
+"#...1#",
+"E.A..#",
+"#....#",
+"#....#",
+"#.O.O#",
+"#.O.O#",
+"######"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
@@ -1963,7 +2232,7 @@
 {
 "to":"taihape",
 "at":[
-9,
+10,
 2
 ],
 "name":"the door out to Mataroa Road"
@@ -2019,98 +2288,30 @@
 }
 },
 {
-"id":"taihape_b20",
-"name":"Taihape Fitness Club, Robin Street",
+"id":"taihape_b18",
+"name":"Westpac, Tui Street",
 "rows":[
 "###########",
-"#GG.GG.GG.#",
+"#J.J#R.R..#",
+"#...#.....#",
+"#...#..1..#",
 "#.........#",
-"#.........#",
-"#RR1...2..#",
+"#RR.......#",
 "#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_gym",
-"town":"taihape",
-"intro":"Your footsteps squeak on the floor, and a ball thuds somewhere. The way out is behind you.",
-"warps":[
-{
-"to":"taihape",
-"at":[
-22,
-24
-],
-"name":"the door out to Robin Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Mei",
-"what":"Mei, the person at the front desk",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Taihape Fitness Club! Classes are on the board."
-],
-[
-"say",
-"This is a gym, right here on Robin Street."
-]
-]
-}
-]
-},
-"2":{
-"name":"Lucas",
-"what":"Lucas, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Leg day. Never again. Until Thursday."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"exercise machines",
-"Exercise machines. Something clanks and whirrs."
-],
-"R":[
-"the front desk",
-"The front desk."
-]
-}
-},
-{
-"id":"taihape_b21_1",
-"name":"Westpac, Hautapu Street",
-"rows":[
-"#########",
-"#R.R.R.J#",
-"#.......#",
-"#RR1....#",
-"#.......#",
-"#OO.....#",
-"####E####"
 ],
 "ground":"carpet",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"It's a quiet banking hall with a counter and a few chairs. The way out is behind you.",
+"intro":"A public front office with chairs, and desks and filing cabinets in the back rooms. The way out is behind you.",
 "warps":[
 {
-"to":"taihape_b21",
-"index":0,
-"name":"the door back to the hall on Hautapu Street"
+"to":"taihape",
+"at":[
+27,
+18
+],
+"name":"the door out to Tui Street"
 }
 ],
 "npcs":{
@@ -2126,7 +2327,7 @@
 ],
 [
 "say",
-"This is a bank, right here on Hautapu Street."
+"This is a bank, right here on Tui Street."
 ]
 ]
 }
@@ -2149,188 +2350,16 @@
 }
 },
 {
-"id":"taihape_b21_2",
-"name":"New Win Wah Restaurant, Hautapu Street",
+"id":"taihape_b19",
+"name":"Brown Sugar Café, Kiwi Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
+"#####E#####",
 "#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taihape_b21",
-"index":1,
-"name":"the door back to the hall on Hautapu Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Kiri",
-"what":"Kiri, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to New Win Wah Restaurant! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Hautapu Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Rangi",
-"what":"Rangi, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taihape_b21_3",
-"name":"Soul Cafe, Hautapu Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taihape_b21",
-"index":2,
-"name":"the door back to the hall on Hautapu Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Manu",
-"what":"Manu, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Soul Cafe! What can I get for you today?"
-],
-[
-"say",
-"This is a café, right here on Hautapu Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Daniel",
-"what":"Daniel, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taihape_b21",
-"name":"Shops and offices on Hautapu Street: Westpac and 2 more",
-"rows":[
-"#####",
-"D...D",
-"#...#",
-"D...#",
-"#...#",
-"##E##"
-],
-"ground":"tile",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"taihape",
-"intro":"A shared entrance hall on Hautapu Street, with 3 doors. Walking away from the way out, the doors on your left are: Westpac, a bank and Soul Cafe, a café. On your right: New Win Wah Restaurant, a restaurant. The way out is at the end you came in.",
-"warps":[
-{
-"to":"taihape_b21_1",
-"index":0,
-"name":"Westpac, a bank"
-},
-{
-"to":"taihape_b21_2",
-"index":0,
-"name":"New Win Wah Restaurant, a restaurant"
-},
-{
-"to":"taihape_b21_3",
-"index":0,
-"name":"Soul Cafe, a café"
-},
-{
-"to":"taihape",
-"at":[
-26,
-22
-],
-"name":"the door out to Hautapu Street"
-}
-],
-"npcs":{},
-"fixtures":{}
-},
-{
-"id":"taihape_b22",
-"name":"Brown Sugar Café, Huia Street",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#.2.......#",
+"#.A..A.#t##",
+"#...1..#tt#",
+"#..QQ..#KL#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2341,10 +2370,10 @@
 {
 "to":"taihape",
 "at":[
-25,
-16
+20,
+17
 ],
-"name":"the door out to Huia Street"
+"name":"the door out to Kiwi Road"
 }
 ],
 "npcs":{
@@ -2360,7 +2389,7 @@
 ],
 [
 "say",
-"This is a café, right here on Huia Street."
+"This is a café, right here on Kiwi Road."
 ],
 [
 "shop",
@@ -2385,99 +2414,105 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b23",
-"name":"Countryman Restaurant, Tui Street",
+"id":"taihape_b20",
+"name":"Crystal Bar and Bakery, Outback Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taihape",
-"at":[
-26,
-19
-],
-"name":"the door out to Tui Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Lucas",
-"what":"Lucas, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Countryman Restaurant! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Tui Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Mei",
-"what":"Mei, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taihape_b24",
-"name":"Four Square, Mataroa Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..1..#",
-"####E####"
+"######",
+"#GG..#",
+"#....#",
+"#....#",
+"#....E",
+"#...1#",
+"#...Z#",
+"#GG.Z#",
+"######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"A fridge hums, and the pie warmer glows by the counter. The way out is behind you.",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
-22,
-15
+21,
+20
 ],
-"name":"the door out to Mataroa Road"
+"name":"the door out to Outback Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Lucas",
+"what":"Lucas, the person behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Crystal Bar and Bakery! What can I get you?"
+],
+[
+"say",
+"The pies came out of the oven ten minutes ago. Steak and cheese is the favourite."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of fresh food and treats."
+],
+"Z":[
+"the counter",
+"The counter, with a glass cabinet full of goodies."
+]
+}
+},
+{
+"id":"taihape_b21",
+"name":"Four Square, Linnet Street",
+"rows":[
+"####E####",
+"#....1ZZ#",
+"#.......#",
+"#G.....G#",
+"#G.....G#",
+"#########"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"A long, narrow dairy: fridges and shelves along both walls, the counter by the door. The way out is behind you.",
+"warps":[
+{
+"to":"taihape",
+"at":[
+23,
+11
+],
+"name":"the door out to Linnet Street"
 }
 ],
 "npcs":{
@@ -2504,30 +2539,40 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of groceries."
+],
+"Z":[
+"the counter",
+"The dairy counter, with the pie warmer beside it."
+]
+}
 },
 {
-"id":"taihape_b25",
+"id":"taihape_b22",
 "name":"Gumboot Manor, Mataroa Road",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
+"#####E#####",
 "#.A.....A.#",
-"#####E#####"
+"#.2.......#",
+"#..A......#",
+"#......#t##",
+"#...1..#tt#",
+"#..QQ..#KL#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
-11,
+10,
 7
 ],
 "name":"the door out to Mataroa Road"
@@ -2571,19 +2616,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b26_1",
+"id":"taihape_b23_1",
 "name":"Le Cafe Telephonique, Huia Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"#######",
+"#.....#",
+"#..A2A#",
+"#Q....#",
+"#Q1...#",
+"#..A..E",
+"#.....#",
+"####..#",
+"#Ktt.A#",
+"#Lt#..#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2592,7 +2650,7 @@
 "intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
 "warps":[
 {
-"to":"taihape_b26",
+"to":"taihape_b23",
 "index":0,
 "name":"the door back to the hall on Huia Street"
 }
@@ -2635,19 +2693,32 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b26_2",
+"id":"taihape_b23_2",
 "name":"Liquorland, Huia Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -2656,7 +2727,7 @@
 "intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
 "warps":[
 {
-"to":"taihape_b26",
+"to":"taihape_b23",
 "index":1,
 "name":"the door back to the hall on Huia Street"
 }
@@ -2707,12 +2778,12 @@
 }
 },
 {
-"id":"taihape_b26",
+"id":"taihape_b23",
 "name":"Shops and offices on Huia Street: Le Cafe Telephonique and 1 more",
 "rows":[
 "#####",
 "D...D",
-"#...#",
+"#O..#",
 "##E##"
 ],
 "ground":"tile",
@@ -2722,68 +2793,74 @@
 "intro":"A shared entrance hall on Huia Street, with 2 doors. Walking away from the way out, the doors on your left are: Le Cafe Telephonique, a café. On your right: Liquorland, a bottle store. The way out is at the end you came in.",
 "warps":[
 {
-"to":"taihape_b26_1",
+"to":"taihape_b23_1",
 "index":0,
 "name":"Le Cafe Telephonique, a café"
 },
 {
-"to":"taihape_b26_2",
+"to":"taihape_b23_2",
 "index":0,
 "name":"Liquorland, a bottle store"
 },
 {
 "to":"taihape",
 "at":[
-25,
-16
+26,
+14
 ],
 "name":"the door out to Huia Street"
 }
 ],
 "npcs":{},
-"fixtures":{}
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b27",
-"name":"McDonald's, Hautapu Street",
+"id":"taihape_b24_1",
+"name":"New Win Wah Restaurant, Kuku Street",
 "rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
+"########",
+"#......#",
+"#....2A#",
+"#Q..A..#",
+"#Q1....#",
+"#......E",
+"#......#",
+"####...#",
+"#Ktt..A#",
+"#Lt#...#",
+"########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
 "warps":[
 {
-"to":"taihape",
-"at":[
-28,
-25
-],
-"name":"the door out to Hautapu Street"
+"to":"taihape_b24",
+"index":0,
+"name":"the door back to the hall on Kuku Street"
 }
 ],
 "npcs":{
 "1":{
-"name":"Mei",
-"what":"Mei, the person at the counter",
+"name":"Kiri",
+"what":"Kiri, the person at the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to McDonald's! What can I get for you today?"
+"Kia ora, welcome to New Win Wah Restaurant! What can I get for you today?"
 ],
 [
 "say",
-"This is a takeaway shop, right here on Hautapu Street."
+"This is a restaurant, right here on Kuku Street."
 ],
 [
 "shop",
@@ -2794,8 +2871,8 @@
 ]
 },
 "2":{
-"name":"Lucas",
-"what":"Lucas, a customer",
+"name":"Rangi",
+"what":"Rangi, a customer",
 "talks":[
 {
 "acts":[
@@ -2808,16 +2885,221 @@
 ]
 }
 },
-"fixtures":{}
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
 },
 {
-"id":"taihape_b28",
-"name":"Oki Sushi, Tui Street",
+"id":"taihape_b24_2",
+"name":"Gull, Kuku Street",
+"rows":[
+"#######",
+"#Z.G.G#",
+"#Z.G.G#",
+"#1.G.G#",
+"#.....#",
+"E..G.G#",
+"#..G.G#",
+"#..G.G#",
+"#2....#",
+"#..G.G#",
+"#######"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"warps":[
+{
+"to":"taihape_b24",
+"index":1,
+"name":"the door back to the hall on Kuku Street"
+}
+],
+"npcs":{
+"1":{
+"name":"Tama",
+"what":"Tama, the shopkeeper behind the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Gull! Have a look around."
+],
+[
+"say",
+"Pump number three is out of order. Pies and drinks are inside."
+],
+[
+"shop",
+"dairy"
+]
+]
+}
+]
+},
+"2":{
+"name":"Tevita",
+"what":"Tevita, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"I always find something I didn't know I needed in here."
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"G":[
+"shelves",
+"Shelves of things for sale. You run your hand along them."
+],
+"Z":[
+"the counter",
+"The shop counter, with a card reader on it."
+]
+}
+},
+{
+"id":"taihape_b24",
+"name":"Shops and offices on Kuku Street: New Win Wah Restaurant and 1 more",
+"rows":[
+"#####",
+"D...D",
+"#O..#",
+"##E##"
+],
+"ground":"tile",
+"music":"mus_rangitikei",
+"amb":"amb_indoor",
+"town":"taihape",
+"intro":"A shared entrance hall on Kuku Street, with 2 doors. Walking away from the way out, the doors on your left are: New Win Wah Restaurant, a restaurant. On your right: Gull, a petrol station. The way out is at the end you came in.",
+"warps":[
+{
+"to":"taihape_b24_1",
+"index":0,
+"name":"New Win Wah Restaurant, a restaurant"
+},
+{
+"to":"taihape_b24_2",
+"index":0,
+"name":"Gull, a petrol station"
+},
+{
+"to":"taihape",
+"at":[
+24,
+25
+],
+"name":"the door out to Kuku Street"
+}
+],
+"npcs":{},
+"fixtures":{
+"O":[
+"foyer seating",
+"A row of chairs in the entrance hall. You sit for a moment."
+]
+}
+},
+{
+"id":"taihape_b25",
+"name":"Soul Cafe, Eagle Road",
+"rows":[
+"#########",
+"#LK#.QQ.#",
+"#tt#.1..#",
+"##t#....#",
+"#....A..#",
+"#.....2.#",
+"####E####"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_cafe",
+"town":"taihape",
+"intro":"A small café: counter on your left, tables on your right, toilets at the back. The way out is behind you.",
+"warps":[
+{
+"to":"taihape",
+"at":[
+20,
+23
+],
+"name":"the door out to Eagle Road"
+}
+],
+"npcs":{
+"1":{
+"name":"Manu",
+"what":"Manu, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Soul Cafe! What can I get for you today?"
+],
+[
+"say",
+"This is a café, right here on Eagle Road."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Daniel",
+"what":"Daniel, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taihape_b26",
+"name":"Straits Kitchen, Achilles Drive",
 "rows":[
 "###########",
 "#LK#..QQ..#",
 "#tt#..1...#",
-"##t#.A..A.#",
+"##t#......#",
+"#......A..#",
 "#.......2.#",
 "#.A.....A.#",
 "#####E#####"
@@ -2826,82 +3108,91 @@
 "music":"mus_rangitikei",
 "amb":"amb_cafe",
 "town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
+"intro":"A host desk by the door, tables through the dining room, and the kitchen and toilets at the back. The way out is behind you.",
+"warps":[
+{
+"to":"taihape",
+"at":[
+24,
+28
+],
+"name":"the door out to Achilles Drive"
+}
+],
+"npcs":{
+"1":{
+"name":"Isla",
+"what":"Isla, the person at the counter",
+"talks":[
+{
+"acts":[
+[
+"say",
+"Kia ora, welcome to Straits Kitchen! What can I get for you today?"
+],
+[
+"say",
+"This is a restaurant, right here on Achilles Drive."
+],
+[
+"shop",
+"cafe"
+]
+]
+}
+]
+},
+"2":{
+"name":"Wei",
+"what":"Wei, a customer",
+"talks":[
+{
+"acts":[
+[
+"say",
+"The cheese scones here are huge. Get one!"
+]
+]
+}
+]
+}
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
+]
+}
+},
+{
+"id":"taihape_b27",
+"name":"Subway, State Highway 1",
+"rows":[
+"#####E#####",
+"#.A.....A.#",
+"#.........#",
+"##.QQQQQQ##",
+"#tttt..1tt#",
+"#ttttttttt#",
+"###########"
+],
+"ground":"wood",
+"music":"mus_rangitikei",
+"amb":"amb_cafe",
+"town":"taihape",
+"intro":"The counter runs across the front, with the kitchen behind it and a couple of tables by the door. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
 27,
-19
+27
 ],
-"name":"the door out to Tui Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Anahera",
-"what":"Anahera, the person at the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to Oki Sushi! What can I get for you today?"
-],
-[
-"say",
-"This is a restaurant, right here on Tui Street."
-],
-[
-"shop",
-"cafe"
-]
-]
-}
-]
-},
-"2":{
-"name":"Tui",
-"what":"Tui, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"I come here every morning. Same table, same flat white."
-]
-]
-}
-]
-}
-},
-"fixtures":{}
-},
-{
-"id":"taihape_b29",
-"name":"Subway, Achilles Drive",
-"rows":[
-"###########",
-"#LK#..QQ..#",
-"#tt#..1...#",
-"##t#.A..A.#",
-"#.......2.#",
-"#.A.....A.#",
-"#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_cafe",
-"town":"taihape",
-"intro":"Cups clink and the coffee machine hisses. The counter is ahead, with tables around you. The way out is behind you.",
-"warps":[
-{
-"to":"taihape",
-"at":[
-25,
-26
-],
-"name":"the door out to Achilles Drive"
+"name":"the door out to State Highway 1"
 }
 ],
 "npcs":{
@@ -2917,7 +3208,7 @@
 ],
 [
 "say",
-"This is a takeaway shop, right here on Achilles Drive."
+"This is a takeaway shop, right here on State Highway 1."
 ],
 [
 "shop",
@@ -2926,26 +3217,21 @@
 ]
 }
 ]
-},
-"2":{
-"name":"Sophie",
-"what":"Sophie, a customer",
-"talks":[
-{
-"acts":[
-[
-"say",
-"The cheese scones here are huge. Get one!"
-]
-]
 }
+},
+"fixtures":{
+"Q":[
+"the café counter",
+"The café counter, with cakes under glass."
+],
+"A":[
+"a café table",
+"A café table. You sit for a moment."
 ]
 }
 },
-"fixtures":{}
-},
 {
-"id":"taihape_b30",
+"id":"taihape_b28",
 "name":"Taihape Kindergarten, Mataroa Road",
 "rows":[
 "#########",
@@ -2966,7 +3252,7 @@
 "to":"taihape",
 "at":[
 15,
-11
+10
 ],
 "name":"the door out to Mataroa Road"
 }
@@ -3017,27 +3303,27 @@
 }
 },
 {
-"id":"taihape_b31",
+"id":"taihape_b29",
 "name":"BP, Weka Street",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
+"#####E#####",
+"#.2....1ZZ#",
 "#.........#",
-"#GGG.GGG.G#",
+"#G.G...G.G#",
 "#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#G.G.G.G.G#",
+"###########"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
 "amb":"amb_indoor",
 "town":"taihape",
-"intro":"Shelves and stands fill the shop, with the counter near the door. The way out is behind you.",
+"intro":"Shelves in rows with a clear aisle from the door, and the counter by the entrance. The way out is behind you.",
 "warps":[
 {
 "to":"taihape",
 "at":[
-29,
+31,
 25
 ],
 "name":"the door out to Weka Street"
@@ -3093,15 +3379,20 @@
 }
 },
 {
-"id":"taihape_b32",
-"name":"Gull, Achilles Drive",
+"id":"taihape_b30",
+"name":"Blush Florist, Robin Street",
 "rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -3112,38 +3403,34 @@
 {
 "to":"taihape",
 "at":[
-26,
+22,
 26
 ],
-"name":"the door out to Achilles Drive"
+"name":"the door out to Robin Street"
 }
 ],
 "npcs":{
 "1":{
-"name":"Tama",
-"what":"Tama, the shopkeeper behind the counter",
+"name":"Grace",
+"what":"Grace, the shopkeeper behind the counter",
 "talks":[
 {
 "acts":[
 [
 "say",
-"Kia ora, welcome to Gull! Have a look around."
+"Kia ora, welcome to Blush Florist! Have a look around."
 ],
 [
 "say",
-"Pump number three is out of order. Pies and drinks are inside."
-],
-[
-"shop",
-"dairy"
+"Smell those roses! Flowers for someone special?"
 ]
 ]
 }
 ]
 },
 "2":{
-"name":"Tevita",
-"what":"Tevita, a customer",
+"name":"Leilani",
+"what":"Leilani, a customer",
 "talks":[
 {
 "acts":[
@@ -3168,73 +3455,16 @@
 }
 },
 {
-"id":"taihape_b33",
-"name":"High Country Clothing, Hautapu Street",
+"id":"taihape_b31",
+"name":"Mobil, Mataroa Road",
 "rows":[
 "###########",
 "#GGG.GGG.G#",
 "#.........#",
 "#GGG.GGG.G#",
 "#.........#",
-"#ZZ1......#",
+"#ZZ1....2.#",
 "#####E#####"
-],
-"ground":"wood",
-"music":"mus_rangitikei",
-"amb":"amb_indoor",
-"town":"taihape",
-"intro":"Racks of clothes fill the shop, with the counter near the door. The way out is behind you.",
-"warps":[
-{
-"to":"taihape",
-"at":[
-24,
-14
-],
-"name":"the door out to Hautapu Street"
-}
-],
-"npcs":{
-"1":{
-"name":"Priya",
-"what":"Priya, the shop assistant by the counter",
-"talks":[
-{
-"acts":[
-[
-"say",
-"Kia ora, welcome to High Country Clothing! Just browsing? Let me know if you need a hand."
-],
-[
-"say",
-"The fitting rooms are at the back. Let me know if you need a different size."
-]
-]
-}
-]
-}
-},
-"fixtures":{
-"G":[
-"racks of clothes",
-"Racks of clothes. The fabric is soft, and the hangers clack together."
-],
-"Z":[
-"the counter",
-"The counter, with a pile of paper bags."
-]
-}
-},
-{
-"id":"taihape_b34",
-"name":"Mobil, Mataroa Road",
-"rows":[
-"#########",
-"#G.G.G.G#",
-"#.......#",
-"#.G...G.#",
-"#ZZ..12.#",
-"####E####"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -3246,7 +3476,7 @@
 "to":"taihape",
 "at":[
 17,
-12
+11
 ],
 "name":"the door out to Mataroa Road"
 }
@@ -3301,16 +3531,20 @@
 }
 },
 {
-"id":"taihape_b35",
+"id":"taihape_b32",
 "name":"The Bottle-O, Mataroa Road",
 "rows":[
-"###########",
-"#GGG.GGG.G#",
-"#.........#",
-"#GGG.GGG.G#",
-"#.........#",
-"#ZZ1....2.#",
-"#####E#####"
+"#######",
+"#G.G..#",
+"#....2#",
+"#G.G..#",
+"#G.G..#",
+"#G.G..E",
+"#.....#",
+"#G.G.1#",
+"#G.G.Z#",
+"#G.G.Z#",
+"#######"
 ],
 "ground":"wood",
 "music":"mus_rangitikei",
@@ -3322,7 +3556,7 @@
 "to":"taihape",
 "at":[
 11,
-7
+9
 ],
 "name":"the door out to Mataroa Road"
 }

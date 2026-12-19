@@ -90,12 +90,12 @@ public struct Trigger {
 
 public final class GameMap {
     public let id: String
-    public let name: String
+    public var name: String
     public let rows: [[Character]]
-    public let ground: String
+    public var ground: String
     public let indoor: Bool
-    public let music: String
-    public let ambience: String
+    public var music: String
+    public var ambience: String
     public let town: String?
     public var warps: [Warp] = []
     public var npcs: [Character: NPC] = [:]
@@ -160,6 +160,8 @@ public final class GameMap {
         case "o": return "mud"
         case "w": return "water"
         case "r": return "concrete"
+        case "p": return "footpath"
+        case "k": return "kerb"
         case "^": return "rock"
         case "u": return "concrete"
         case "v": return "driveway"
@@ -204,6 +206,8 @@ public final class GameMap {
         case "o": return "mud"
         case "w": return "shallow water"
         case "r": return "road"
+        case "p": return "footpath"
+        case "k": return "a kerb crossing"
         case "h": return "houses and buildings"
         case "Y": return "a building"
         case "u": return "a speed bump"
@@ -264,6 +268,7 @@ public struct StreetTown {
     public let name: String
     public let metres: Double
     public let streets: [String]
+    public let roadKinds: [String]
     let streetRows: [[Character]]
     let corners: [P: (Int, Int)]
     public let places: [StreetPlace]
@@ -272,8 +277,8 @@ public struct StreetTown {
     static let chars = Array("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~")
     static let index: [Character: Int] = Dictionary(uniqueKeysWithValues: chars.enumerated().map { ($1, $0) })
 
-    init(id: String, name: String, metres: Double, streets: [String], streetRows: [String], corners: [[Int]], places: [StreetPlace], doors: [StreetDoor], notes: [StreetNote]) {
-        self.id = id; self.name = name; self.metres = metres; self.streets = streets
+    init(id: String, name: String, metres: Double, streets: [String], roadKinds: [String] = [], streetRows: [String], corners: [[Int]], places: [StreetPlace], doors: [StreetDoor], notes: [StreetNote]) {
+        self.id = id; self.name = name; self.metres = metres; self.streets = streets; self.roadKinds = roadKinds
         self.streetRows = streetRows.map { Array($0) }
         var c = [P: (Int, Int)]()
         for k in corners where k.count == 4 { c[P(k[0], k[1])] = (k[2], k[3]) }
@@ -284,6 +289,11 @@ public struct StreetTown {
     public func street(at p: P) -> String? {
         guard p.y >= 0, p.y < streetRows.count, p.x >= 0, p.x < streetRows[p.y].count, let i = StreetTown.index[streetRows[p.y][p.x]], i < streets.count else { return nil }
         return streets[i]
+    }
+    /// What sort of street this is: "a main road", "a quiet street", and so on.
+    public func kind(at p: P) -> String? {
+        guard let name = street(at: p), let i = streets.firstIndex(of: name), i < roadKinds.count else { return nil }
+        return roadKinds[i]
     }
     public func corner(at p: P) -> (String, String)? {
         guard let (a, b) = corners[p], a < streets.count, b < streets.count else { return nil }

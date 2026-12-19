@@ -146,11 +146,7 @@ extension GameApp {
     }
 
     func setupAppleID() {
-        sfx("ipad_click")
-        ipadScreen("Apple ID", "Sign in with your Apple ID to use iCloud, the App Store and more.", [
-            ("Forgot password or don't have an Apple ID?", {
-                self.ipadScreen("Apple ID", "You can set up an Apple ID later in Settings.", [("Set Up Later in Settings", { self.ask("Are you sure you don't want to use an Apple ID?", yes: "Don't Use", no: "Use") { _ in self.setupTerms() } })])
-            })])
+        appleIDSetup(device: "iPad") { [unowned self] in self.setupTerms() }
     }
 
     func setupTerms() {
@@ -221,7 +217,9 @@ extension GameApp {
         ipadScreen("Settings", "General, Software Update, and About.", [
             ("Software Update", { self.softwareUpdate() }),
             ("About", { self.say("Name: \(self.d.ipadName). Model: iPad Air, third generation. Software version: iPadOS \(os.version). Capacity: 64 gigabytes. Wi-Fi: \(ExtrasData.wifiNetworks[0]).", true); self.after(0.5) { self.ipadSettings() } }),
-            ("Accessibility, VoiceOver", { self.say("VoiceOver is on. Your game voice is set in the game's own Settings: \(Extras.voiceNames[self.set.voice] ?? self.set.voice).", true); self.after(0.5) { self.ipadSettings() } }),
+            ("Apple ID, " + (d.appleIDEmail.isEmpty ? "not signed in" : d.appleIDEmail), { self.appleIDSettings(device: "iPad") { self.ipadSettings() } }),
+            ("Accessibility, VoiceOver and TTS voices", { self.voiceOverSettings { self.ipadSettings() } }),
+            ("Customise character and devices", { self.customiseCharacter { self.ipadSettings() } }),
             ("Back to the Home Screen", { self.ipadHome() })], onBack: { self.ipadHome() })
     }
 

@@ -133,7 +133,7 @@ extension World {
         tc.npcs["3"] = NPC("Uncle Rewi", "Uncle Rewi, who runs the Trading Centre", [Talk([
             .say("Kia ora, {p}. Mind that metal step at the bottom of the ramp, it catches everyone the first time."),
             .say("We built the ramp so everyone can get in, wheels or feet. The back door's always open to traders."),
-            .say("There's a toilet and a basin down the hall, and a storage terminal by the window. Make yourself at home.")])])
+            .say("There's a toilet and a basin down the hall, and a storage terminal by the window. NorthAble is next door in the same building, over the speed bump in the floor — ask them about Lynkz, the day programme for young disabled people, from the game menu. Make yourself at home.")])])
 
         // MARK: Taupō
         let tp = streetMap(&m, "taupo", town: "taupo", music: "mus_plateau", amb: "amb_lake",

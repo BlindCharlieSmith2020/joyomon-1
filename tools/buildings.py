@@ -23,7 +23,7 @@ from town_config import TOWNS
 
 STREET_CHARS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$%&()*+,-/:;<=>?@[]^_`{|}~'
 SOLID = set('#T^~gfSLHKBFC$QPWAhYGORJZU0123456789')
-WALK_STREET = set('ruvxzcb.,:="_tm')
+WALK_STREET = set('rupkvxzcb.,:="_tm')
 
 MUSIC = {'whangarei_city': 'mus_whangarei_city', 'raumanga': 'mus_whangarei_city', 'whau_valley': 'mus_whangarei_city',
          'tikipunga': 'mus_whangarei_city', 'taupo': 'mus_plateau', 'taupo_hilltop': 'mus_plateau', 'waitahanui': 'mus_plateau',
@@ -281,7 +281,9 @@ FIXTURES = {
     'museum': {'G': ['display cases', 'A display case. A label in braille and large print tells you what is inside.'], 'R': ['the front desk', 'The front desk.']},
     'lodging': {'Z': ['the reception desk', 'The reception desk, with a bell.'], 'O': ['comfy chairs', 'You sink into a comfy chair.'], 'A': ['a coffee table', 'A coffee table with brochures.']},
     'sports': {'G': ['exercise machines', 'Exercise machines. Something clanks and whirrs.'], 'R': ['the front desk', 'The front desk.']},
-    'cafe': {}, 'pub': {}, 'dairy': {},
+    'cafe': {'Q': ['the café counter', 'The café counter, with cakes under glass.'], 'A': ['a café table', 'A café table. You sit for a moment.']},
+    'pub': {'Q': ['the bar', 'The bar counter.'], 'A': ['a pub table', 'A pub table with coasters.']},
+    'dairy': {'G': ['shelves', 'Shelves of groceries.'], 'Z': ['the counter', 'The dairy counter, with the pie warmer beside it.']},
 }
 LAYOUTS = {
     'big': ["#############", "#GGGG.GGGG..#", "#...........#", "#GGGG.GGGG..#", "#...........#", "#GGGG.GGGG..#", "#...........#", "#ZZ1.Z.ZZ.2.#", "######E######"],
@@ -298,7 +300,59 @@ LAYOUTS = {
     'museum': ["###########", "#G.G.G.G.G#", "#.........#", "#.G.G.G.G.#", "#.........#", "#RR1....2.#", "#####E#####"],
     'lodging': ["###########", "#ZZZ1...OO#", "#.........#", "#.A..A..OO#", "#..2......#", "#####E#####"],
     'sports': ["###########", "#GG.GG.GG.#", "#.........#", "#.........#", "#RR1...2..#", "#####E#####"],
+    # Realistic variants: front of house by the door, work rooms at the back, partitions with wide gaps.
+    'dairy': ["#########", "#G.....G#", "#G.....G#", "#.......#", "#ZZ1..2.#", "####E####"],
+    'takeaway': ["###########", "#ttttttttt#", "#tt1..tttt#", "##QQQQQQ.##", "#.........#", "#.A.....A.#", "#####E#####"],
+    'restaurant': ["###########", "#LK#..QQ..#", "#tt#..1...#", "##t#......#", "#......A..#", "#.......2.#", "#.A.....A.#", "#####E#####"],
+    'cafe2': ["#########", "#LK#.QQ.#", "#tt#.1..#", "##t#....#", "#....A..#", "#.....2.#", "####E####"],
+    'pharmacy': ["###########", "#ZZZ1..GGG#", "#.........#", "#GGG...GGG#", "#.........#", "#GGG...2..#", "#####E#####"],
+    'clothes': ["###########", "#G.G#.....#", "#G.G#..A..#", "#...#.....#", "#......G.G#", "#ZZ1....2.#", "#####E#####"],
+    'health2': ["###########", "#R.R#R.R..#", "#...#.....#", "#...#..1..#", "#.........#", "#OOO...2OO#", "#####E#####"],
+    'office2': ["###########", "#J.J#R.R..#", "#...#.....#", "#...#..1..#", "#.........#", "#RR....2..#", "#####E#####"],
+    'library2': ["###########", "#JJJ.JJJJJ#", "#.........#", "#JJJ...JJJ#", "#....A....#", "#RR1....2.#", "#####E#####"],
+    'worship2': ["###########", "#...UUU...#", "#OOO...OOO#", "#.........#", "#OOO.1.OOO#", "#....2....#", "#JJ.....JJ#", "#####E#####"],
+    'lodging2': ["###########", "#J.J.J.J.J#", "#.........#", "#ZZZ1...OO#", "#......2..#", "#####E#####"],
+    'workshop': ["###########", "#G.G......#", "#G.G...A..#", "#.........#", "#ZZ1....2.#", "#####E#####"],
+    'school2': ["###########", "#A.A#A.A..#", "#...#.....#", "#...#..1..#", "#.........#", "#RR....2JJ#", "#####E#####"],
+    'big2': ["#############", "#GGGG.GGGGG.#", "#...........#", "#GGGG.GGGGG.#", "#...........#", "#ZZ1.Z.ZZ.2.#", "######E######"],
+    'shop3': ["###########", "#G.G.G.G.G#", "#.........#", "#G.G...G.G#", "#.........#", "#ZZ1....2.#", "#####E#####"],
 }
+LAYOUT_INTRO = {
+    'dairy': "A long, narrow dairy: fridges and shelves along both walls, the counter by the door",
+    'takeaway': "The counter runs across the front, with the kitchen behind it and a couple of tables by the door",
+    'restaurant': "A host desk by the door, tables through the dining room, and the kitchen and toilets at the back",
+    'cafe2': "A small café: counter on your left, tables on your right, toilets at the back",
+    'pharmacy': "Shelves of medicines at the front, and the prescription counter right at the back",
+    'clothes': "Racks of clothes through the shop, fitting rooms partitioned off at the back, counter by the door",
+    'health2': "A waiting room at the front, reception to one side, and consulting rooms at the back",
+    'office2': "A public front office with chairs, and desks and filing cabinets in the back rooms",
+    'library2': "The issues desk is by the door, bookcase stacks behind it, and a reading table in the middle",
+    'worship2': "A foyer by the door, rows of seats, and the platform at the far end",
+    'lodging2': "Reception by the door, with a corridor of bedroom doors along the back wall",
+    'workshop': "A counter and waiting chairs at the front, and the workshop floor behind",
+    'school2': "The school office at the front, with classrooms partitioned off at the back",
+    'big2': "A big store with long aisles, a cross-aisle, and checkouts by the door",
+    'shop3': "Shelves in rows with a clear aisle from the door, and the counter by the entrance",
+}
+WORD_LAYOUT = {'restaurant': 'restaurant', 'takeaway shop': 'takeaway', 'dairy': 'dairy', 'bakery': 'dairy',
+               'clothing shop': 'clothes', 'shoe shop': 'clothes', 'pharmacy': 'pharmacy', 'chemist': 'pharmacy'}
+CAT_VARIANTS = {'big': ['big', 'big2'], 'shop': ['shop', 'shop2', 'shop3'], 'clothes': ['clothes', 'shop'],
+                'books': ['shop', 'shop3'], 'tech': ['shop2', 'shop3'], 'pet': ['shop2', 'shop'],
+                'hair': ['shop2', 'shop3'], 'workshop': ['workshop', 'shop2'], 'food': ['dairy', 'shop2'],
+                'dairy': ['dairy', 'shop2'], 'pharmacy': ['pharmacy', 'shop'], 'cafe': ['cafe', 'cafe2'],
+                'pub': ['cafe', 'restaurant'], 'health': ['health', 'health2'], 'office': ['office', 'office2'],
+                'bank': ['office', 'office2'], 'civic': ['office2', 'office'], 'worship': ['worship', 'worship2'],
+                'kh': ['worship', 'worship2'], 'library': ['library', 'library2'], 'school': ['school', 'school2'],
+                'kindy': ['kindy'], 'hall': ['hall', 'worship2'], 'theatre': ['worship2', 'worship'],
+                'museum': ['museum', 'library2'], 'lodging': ['lodging', 'lodging2'], 'sports': ['sports', 'hall']}
+
+def rotate_rows(rows, turns):
+    """Rotate a layout authored with its entrance on the south wall, so the entrance faces the street.
+    turns: 0 entrance south, 1 entrance west, 2 entrance north, 3 entrance east."""
+    out = [list(r) for r in rows]
+    for _ in range(turns % 4):
+        out = [list(reversed(col)) for col in zip(*out)]
+    return [''.join(r) for r in out]
 CAT_LAYOUT = {'big': 'big', 'shop': 'shop', 'clothes': 'shop', 'books': 'shop', 'tech': 'shop2', 'pet': 'shop2', 'hair': 'shop2',
               'workshop': 'shop2', 'food': 'shop2', 'dairy': 'shop2', 'pharmacy': 'shop', 'cafe': 'cafe', 'pub': 'cafe', 'health': 'health',
               'office': 'office', 'bank': 'office', 'civic': 'office', 'worship': 'worship', 'kh': 'worship', 'library': 'library',
@@ -342,11 +396,15 @@ def npc(name, what, lines=None, talks=None, sound=None):
     if sound: o['sound'] = sound
     return o
 
-def unit_interior(mid, unit, tid, exit_warp, street):
-    """One business: its own room behind a building square or an arcade door."""
+def unit_interior(mid, unit, tid, exit_warp, street, entry_turns=0):
+    """One business: its own room behind a building square or an arcade door. The layout is chosen by
+    what the business is, varied deterministically by name, and turned so its entrance faces the street."""
     cat, word, name = unit['cat'], unit['word'], unit['name']
-    lay = CAT_LAYOUT.get(cat, 'office')
-    if lay == 'shop' and h(name) % 3 == 0: lay = 'shop2'
+    if word in WORD_LAYOUT:
+        lay = WORD_LAYOUT[word]
+    else:
+        variants = CAT_VARIANTS.get(cat, [CAT_LAYOUT.get(cat, 'office')])
+        lay = variants[h(name + '|' + (street or '') + '|' + cat) % len(variants)]
     rows = list(LAYOUTS[lay])
     staff_name = nm(name)
     what, hello = CAT_STAFF.get(cat, CAT_STAFF['office'])
@@ -370,7 +428,8 @@ def unit_interior(mid, unit, tid, exit_warp, street):
                           [pool[h(name + 'c') % len(pool)]])
     else:
         rows = [r.replace('2', '.') for r in rows]
-    intro = f"{CAT_INTRO.get(cat, CAT_INTRO['office'])}. The way out is behind you."
+    rows = rotate_rows(rows, entry_turns)
+    intro = f"{LAYOUT_INTRO.get(lay, CAT_INTRO.get(cat, CAT_INTRO['office']))}. The way out is behind you."
     m = dict(id=mid, name=f"{name}, {street}" if street else name, rows=rows, ground=CAT_GROUND.get(cat, 'wood'),
              music='mus_clinic' if cat in ('health', 'pharmacy') else MUSIC.get(tid, 'mus_whangarei_city'),
              amb=CAT_AMB.get(cat, 'amb_indoor'), town=town_of(tid), intro=intro, warps=[exit_warp], npcs=people,
@@ -397,6 +456,12 @@ def corridor(n_doors, width=5):
 def arcade(mid, title, intro_lead, labels, exit_warp, tid, ground='tile', amb='amb_indoor', music=None, echo=False, warmth=None, notes=None, npcs=None, width=5):
     """A hallway map with a door for each label, in order: left wall, right wall, left wall... and the way out last."""
     rows = corridor(len(labels), width)
+    # foyer seating against the left wall between door pairs, like a real shared entrance hall
+    for y in range(2, len(rows) - 1, 2):
+        r = list(rows[y])
+        if r[1] == '.':
+            r[1] = 'O'
+            rows[y] = ''.join(r)
     if npcs:
         # people stand in the hallway, against the right side of the first gap rows
         for i, (k, _) in enumerate(npcs.items()):
@@ -409,7 +474,8 @@ def arcade(mid, title, intro_lead, labels, exit_warp, tid, ground='tile', amb='a
     if right: intro += f" On your right: {join_and(right)}."
     intro += " The way out is at the end you came in."
     m = dict(id=mid, name=title, rows=rows, ground=ground, music=music or MUSIC.get(tid, 'mus_whangarei_city'), amb=amb,
-             town=town_of(tid), intro=intro, warps=[], npcs=npcs or {}, fixtures={})
+             town=town_of(tid), intro=intro, warps=[], npcs=npcs or {},
+             fixtures={'O': ['foyer seating', 'A row of chairs in the entrance hall. You sit for a moment.']})
     if echo: m['echo'] = True
     if warmth is not None: m['warmth'] = warmth
     if notes: m['notes'] = notes
@@ -505,9 +571,9 @@ class Town:
                 self.new_building(f0[1], f0[2], p); del free[f0[1]]
             elif b0 and b0[0] <= 2.5:
                 self.buildings[b0[1]]['units'].append(p)
-            elif f0 and f0[0] <= 6:
+            elif f0 and f0[0] <= 9:
                 self.new_building(f0[1], f0[2], p); del free[f0[1]]
-            elif b0 and b0[0] <= 6:
+            elif b0 and b0[0] <= 9:
                 self.buildings[b0[1]]['units'].append(p)
             else:
                 skipped.append(p['name'])
@@ -552,7 +618,9 @@ class Town:
             units = b['units']
             if len(units) == 1:
                 u = units[0]
-                self.maps.append(unit_interior(bid, u, tid, out_warp, street))
+                # entrance wall faces the footpath: front south/north/west/east of the building square
+                turns = {(0, 1): 0, (0, -1): 2, (-1, 0): 1, (1, 0): 3}[(fx - b['x'], fy - b['y'])]
+                self.maps.append(unit_interior(bid, u, tid, out_warp, street, entry_turns=turns))
                 self.entrances.append(dict(map=tid, x=b['x'], y=b['y'], to=bid, index=0, front=[fx, fy], name=u['name']))
                 self.set_place(b, u['name'], f"{u['name']}, {a_an(u['word'])}, on {street}")
             else:
@@ -562,7 +630,9 @@ class Town:
                 targets = []
                 for k, u in enumerate(units):
                     uid = f"{bid}_{k + 1}"
-                    self.maps.append(unit_interior(uid, u, tid, dict(to=bid, index=k, name=f"the door back to the hall on {street}"), street))
+                    # arcade doors alternate left wall, right wall: entrance faces back into the hall
+                    self.maps.append(unit_interior(uid, u, tid, dict(to=bid, index=k, name=f"the door back to the hall on {street}"), street,
+                                                   entry_turns=3 if k % 2 == 0 else 1))
                     targets.append(dict(to=uid, index=0, name=labels[k]))
                 finish_arcade(m, targets, out_warp)
                 self.maps.append(m)

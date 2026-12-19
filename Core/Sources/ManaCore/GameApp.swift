@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.1"
-public let APP_BUILD = 7
+public let APP_VERSION = "1.3.13"
+public let APP_BUILD = 19
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -32,6 +32,8 @@ public protocol GameHost: AnyObject {
     func voiceDescription() -> String
     /// Ask for typed text with an accessible text field. Return false if there is no way to show one.
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
+    /// Ask for a whole number with an accessible number-pad field. Return false if there is no way to show one.
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
     func speechBackendName() -> String
     func hapticsStateText() -> String
     func soundPacks() -> [String]
@@ -40,6 +42,11 @@ public protocol GameHost: AnyObject {
     func soundsFolderText() -> String
     func previewSound(_ key: String) -> String
     func randomSeed() -> UInt64
+}
+
+public extension GameHost {
+    /// Hosts without a native number field fall back to the built-in spoken text entry.
+    func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
 }
 
 // MARK: - screens
@@ -247,6 +254,7 @@ public final class GameApp {
     var lastTriggerProfile: String?
     var lastStreet: String?
     var lastStreetName: String?
+    var lastTile: Character = "."
 
     public init(store: SaveStore, host: GameHost?) {
         self.store = store
@@ -284,15 +292,47 @@ public final class GameApp {
 
     public func haptic(_ name: String?) {
         guard let n = name, set.haptics || set.device_haptics else { return }
-        let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
-        let steps = HapticPatterns.named(n).map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s)) }
+        let s = HapticPatterns.strengths[set.haptic_strength] ?? 1.25
+        let steps = HapticPatterns.named(n).map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) }
         if !steps.isEmpty { host?.haptic(n, steps) }
     }
 
     public func hapticSteps(_ name: String, _ steps: [HStep]) {
         guard set.haptics || set.device_haptics else { return }
-        let s = HapticPatterns.strengths[set.haptic_strength] ?? 0.75
-        host?.haptic(name, steps.map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s)) })
+        let s = HapticPatterns.strengths[set.haptic_strength] ?? 1.25
+        host?.haptic(name, steps.map { HStep(t: $0.t, d: $0.d, lo: min(1, $0.lo * s), hi: min(1, $0.hi * s), sharp: $0.sharp) })
+    }
+
+    /// Settings preview: handle thumps left then right, then each adaptive-trigger feel in turn,
+    /// with spoken cues to squeeze L2 and R2 slowly. Restores the exploring profile at the end.
+    public func dualSensePreview() {
+        say("DualSense PS5 advanced haptics test. \(host?.hapticsStateText() ?? "") First the handles: left, then right, then both.", true)
+        haptic("shake_left")
+        after(0.7) { [weak self] in self?.haptic("shake_right") }
+        after(1.4) { [weak self] in self?.say("Advanced haptics: rain sweeping from your left hand to your right.", true); self?.haptic("advanced_rain") }
+        after(2.6) { [weak self] in self?.say("A wave rolling through both handles.", true); self?.haptic("advanced_wave") }
+        after(3.9) { [weak self] in self?.say("A deep heartbeat in the handles.", true); self?.haptic("advanced_heart") }
+        let stages: [(Double, String, String)] = [
+            (5.6, "pod", "Now squeeze R2 slowly: a hard wall part-way down, like throwing a pod. L2 has steady resistance."),
+            (9.0, "battle", "Battle: squeeze both triggers slowly. Resistance rises the further you pull."),
+            (12.4, "struggle", "Struggle: keep holding both triggers. They buzz hard."),
+            (15.4, "gravel", "Gravel: a finer, faster buzz under both triggers."),
+            (18.4, "mud", "Mud: heavy steady resistance on both triggers."),
+        ]
+        for (delay, kind, text) in stages {
+            after(delay) { [weak self] in
+                guard let self else { return }
+                self.host?.triggerProfile(kind)
+                self.say(text, true)
+                self.haptic("bump")
+            }
+        }
+        after(21.6) { [weak self] in
+            guard let self else { return }
+            self.lastTriggerProfile = nil
+            self.host?.triggerProfile(nil)
+            self.say("Test finished. Triggers are back to gentle exploring resistance. If you felt no wall or buzz, check Settings: DualSense adaptive triggers on, controller haptics on, and that this controller is the one connected.", true)
+        }
     }
 
     public func music(_ key: String?) {
@@ -360,6 +400,34 @@ public final class GameApp {
             return
         }
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: initial, done: done))
+    }
+
+    /// A spoken number-entry dialog: the host's accessible number pad where it has one, otherwise the
+    /// built-in text entry. Empty, non-numeric or out-of-range answers are explained and asked again;
+    /// cancelling calls back with nil. Commas and spaces in the number are fine ("1,000").
+    public func requestNumber(title: String, message: String, initial: Int = 1, range: ClosedRange<Int>, _ done: @escaping (Int?) -> Void) {
+        sfx("text_prompt")
+        let answer: (String?) -> Void = { [weak self] t in
+            guard let self else { return }
+            guard let t else { done(nil); return }
+            let trimmed = t.trimmingCharacters(in: .whitespacesAndNewlines)
+            let cleaned = trimmed.filter { $0.isNumber }
+            let onlyNumberChars = trimmed.allSatisfy { $0.isNumber || $0 == "," || $0 == " " }
+            if onlyNumberChars, let n = Int(cleaned), range.contains(n) {
+                done(n)
+            } else {
+                self.sfx("menu_edge")
+                self.say("Please enter a whole number from \(range.lowerBound) to \(range.upperBound).", true)
+                self.after(1.2) { [weak self] in
+                    self?.requestNumber(title: title, message: message, initial: initial, range: range, done)
+                }
+            }
+        }
+        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: answer) {
+            say("\(title). \(message)", true)
+            return
+        }
+        push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: "\(initial)", done: answer))
     }
 
     public func showHelp() { push(Reader(self, "Controls and help", HELP_LINES)) }

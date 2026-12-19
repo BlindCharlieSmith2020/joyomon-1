@@ -65,7 +65,7 @@ enum PureSHA256 {
 
 public enum SoundMigration {
     /// Changes whenever the built-in sounds change. Bump it if the built-in sounds are replaced again.
-    public static let builtinSoundsVersion = "cc0-1.2.1"
+    public static let builtinSoundsVersion = "realistic-1.3.6"
     public static let markerName = ".builtin-sounds-version"
     public static let backupFolderName = "Old built-in sounds (before CC0)"
 
@@ -83,30 +83,31 @@ public enum SoundMigration {
         if let s = try? String(contentsOf: marker, encoding: .utf8), s.trimmingCharacters(in: .whitespacesAndNewlines) == builtinSoundsVersion { return result }
         result.ran = true
         let backup = root.appendingPathComponent(backupFolderName, isDirectory: true)
-        var folders = [root]
-        for name in ((try? fm.contentsOfDirectory(atPath: root.path)) ?? []).sorted() {
-            let u = root.appendingPathComponent(name, isDirectory: true)
-            var isDir: ObjCBool = false
-            if name != backupFolderName, !name.hasPrefix("."), fm.fileExists(atPath: u.path, isDirectory: &isDir), isDir.boolValue { folders.append(u) }
+        // Recursive: exported copies now live in category folders inside Default
+        // (Sounds/Default/footsteps/step_grass_0.wav), which a flat scan missed.
+        var urls = [URL]()
+        if let en = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey],
+                                  options: [.skipsHiddenFiles]) {
+            for case let url as URL in en {
+                let rel = url.pathComponents.dropFirst(root.pathComponents.count)
+                if rel.first == backupFolderName { continue }
+                if (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true { urls.append(url) }
+            }
         }
-        for folder in folders {
-            for name in ((try? fm.contentsOfDirectory(atPath: folder.path)) ?? []).sorted() {
-                guard let old = OldSoundHashes.byFile[name] else { continue }
-                let url = folder.appendingPathComponent(name)
-                var isDir: ObjCBool = false
-                guard fm.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue, let data = try? Data(contentsOf: url) else { continue }
-                guard SHA256Hex.of(data) == old else { continue }   // your own sound: keep it
-                let sub = folder == root ? backup : backup.appendingPathComponent(folder.lastPathComponent, isDirectory: true)
-                try? fm.createDirectory(at: sub, withIntermediateDirectories: true)
-                var dest = sub.appendingPathComponent(name)
-                var n = 2
-                while fm.fileExists(atPath: dest.path) {
-                    let stem = (name as NSString).deletingPathExtension, ext = (name as NSString).pathExtension
-                    dest = sub.appendingPathComponent("\(stem) \(n).\(ext)"); n += 1
-                }
-                if (try? fm.moveItem(at: url, to: dest)) != nil {
-                    result.moved.append(folder == root ? name : "\(folder.lastPathComponent)/\(name)")
-                }
+        for url in urls.sorted(by: { $0.path < $1.path }) {
+            let name = url.lastPathComponent
+            guard let old = OldSoundHashes.byFile[name], let data = try? Data(contentsOf: url) else { continue }
+            guard SHA256Hex.of(data) == old else { continue }   // your own sound: keep it
+            let rel = url.pathComponents.dropFirst(root.pathComponents.count).joined(separator: "/")
+            var dest = backup.appendingPathComponent(rel)
+            try? fm.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+            var n = 2
+            while fm.fileExists(atPath: dest.path) {
+                let stem = (name as NSString).deletingPathExtension, ext = (name as NSString).pathExtension
+                dest = dest.deletingLastPathComponent().appendingPathComponent("\(stem) \(n).\(ext)"); n += 1
+            }
+            if (try? fm.moveItem(at: url, to: dest)) != nil {
+                result.moved.append(rel)
             }
         }
         try? builtinSoundsVersion.data(using: .utf8)?.write(to: marker, options: .atomic)
