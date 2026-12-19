@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.13"
-public let APP_BUILD = 19
+public let APP_VERSION = "1.4.0"
+public let APP_BUILD = 20
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -24,6 +24,11 @@ public protocol GameHost: AnyObject {
     func music(_ key: String?)
     func ambience(_ key: String?)
     func loops(_ voices: [LoopVoice])
+    /// Continuous cardinal wall sonar: the four voices for where the player
+    /// stands (gain already includes the player's sonar volume; all-zero or
+    /// an empty list means silence). Hosts generate the tones themselves, or
+    /// loop the player's own wall_north.wav etc. from the Sounds folder.
+    func wallSonar(_ voices: [WallSonarVoice])
     /// A haptic event by name with its pattern (DualSense handles; iPhone uses its own engine, iPad skips).
     func haptic(_ name: String, _ steps: [HStep])
     func triggerProfile(_ kind: String?)
@@ -45,6 +50,8 @@ public protocol GameHost: AnyObject {
 }
 
 public extension GameHost {
+    /// Hosts without generated tones (tests, other platforms) stay silent.
+    func wallSonar(_ voices: [WallSonarVoice]) {}
     /// Hosts without a native number field fall back to the built-in spoken text entry.
     func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
 }

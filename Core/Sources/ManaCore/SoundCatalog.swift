@@ -36,12 +36,26 @@ public enum SoundCatalog {
         if battle.contains(where: { k.hasPrefix($0) }) ||
            ["crit", "miss", "faint", "encounter_sting", "encourage", "evolve_shimmer", "learn", "level_up",
             "run_away", "type_change", "xp_tick"].contains(k) { return "battle" }
+        if k.hasPrefix("wall_") || k == "land" || k == "water" { return "ui-and-world" }
         let ui = ["menu_", "item_", "gift_"]
         if ui.contains(where: { k.hasPrefix($0) }) ||
            ["buy", "dialog_next", "shop_bell", "poi_ping"].contains(k) { return "ui-and-world" }
         return "life-and-home"
     }
-    public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
+    /// Ship-empty Manamon-style sonar slots (1.4.0): no file is bundled.
+    /// Put wall_north.wav etc. in the Sounds folder to use your own; with no
+    /// file there the app generates the tone (north 220 Hz centre, south
+    /// 146.83 Hz centre, west 440 Hz left, east 880 Hz right, land a soft
+    /// high hiss, water bubbly). Preview sounds plays them either way.
+    public static let sonarRows: [SoundRow] = [
+        SoundRow(key: "wall_north", desc: "Wall sonar north, 220 hertz centre, louder nearer a wall north. Generated unless you supply wall_north.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_south", desc: "Wall sonar south, about 147 hertz centre, louder nearer a wall south. Generated unless you supply wall_south.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_west", desc: "Wall sonar west, 440 hertz in the left ear, louder nearer a wall west. Generated unless you supply wall_west.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_east", desc: "Wall sonar east, 880 hertz in the right ear, louder nearer a wall east. Generated unless you supply wall_east.wav", loops: true, ext: "wav"),
+        SoundRow(key: "land", desc: "Land sonar hiss. Generated unless you supply land.wav", loops: true, ext: "wav"),
+        SoundRow(key: "water", desc: "Water sonar, bubbly. Generated unless you supply water.wav", loops: true, ext: "wav"),
+    ]
+    public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
     public static var keys: [String] { rows.map { $0.key } }
     /// Every looping music track that a supplied MIDI file can replace (29 tracks).
     public static var musicRows: [SoundRow] { rows.filter { $0.key.hasPrefix("mus_") } }
@@ -282,6 +296,7 @@ public enum SoundCatalog {
             "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone. The Default folder itself never replaces a sound, so exported copies of older built-in sounds cannot hide newer ones; move a file into Sounds or a category folder to use it.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
+            "- Wall sonar slots wall_north, wall_south, wall_west, wall_east, land and water ship empty: no file comes with the game and the tones are generated. Put your own wall_north.wav (or .m4a etc.) in the Sounds folder to replace that direction's tone, then Reload sounds.",
             "",
             "Using your own sound library (sound-map.txt)",
             "- You do not need to rename your files, and you must not copy a whole huge library into Sounds. Copy only the files you choose, then tell the game which file plays for which sound.",

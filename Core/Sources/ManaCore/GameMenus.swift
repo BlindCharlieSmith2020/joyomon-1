@@ -6,12 +6,14 @@ import Foundation
 public let HELP_LINES: [String] = [
     "Controls and help. Up and Down read this list. Escape goes back.",
     "Everything can be played with a Bluetooth keyboard, a DualSense or other controller, or touch gestures on the game area. VoiceOver works, and the game area takes gestures directly.",
-    "Walking. Keyboard: arrow keys walk one square; hold to keep walking. Shift and an arrow turns without moving. Controller: D-pad or left stick. Touch: swipe with one finger; keep your finger down to keep walking.",
+    "Walking. Keyboard: arrow keys walk one square; hold to keep walking. Shift and an arrow turns without moving. Comma turns left on the spot and full stop turns right, without stepping. Controller: D-pad or left stick walk, right stick left and right turns on the spot. Touch: swipe with one finger; keep your finger down to keep walking.",
+    "Wall sonar. While you explore, four soft continuous tones tell you where the walls are, Manamon-style: north is a low 220 hertz tone in the centre, south is lower still at about 147 hertz in the centre, west is 440 hertz in your left ear and east is 880 hertz in your right ear. The closer a wall, building, tree or deep water is in that direction, the louder its tone; walk towards it and it swells, walk away and it fades. Doors you can walk through do not sing. Settings has Wall sonar on or off, its volume and how many steps it can hear. The nearest door or exit also chimes softly from its direction, louder as you approach: that is the door beacon, and Settings can turn it off too. To use your own sonar sounds, put wall_north.wav, wall_south.wav, wall_west.wav or wall_east.wav in the Sounds folder (land.wav and water.wav work too) and choose Reload sounds; with no files there, the game generates the tones itself.",
     "Walk into doors and exits to go through them. Footsteps change with the ground: grass, tall grass, gravel, sand, boardwalk, tiles, carpet, snow, mud, water, road and rock. A soft thud means a wall ahead.",
     "Interact. Enter or Space, Cross on the controller, or a one-finger double tap: talk to the person in front of you, read a sign, or use what's ahead, like a shower, toilet, basin, bed, kitchen, wardrobe, clinic counter, shop counter or storage terminal.",
-    "Looking around. L, Circle, or a two-finger swipe down: what's north, east, south and west. V, Square, or a two-finger tap: list what's nearby. C, L2, or a three-finger tap: where you are. O, Triangle, or a two-finger swipe up: your current goal.",
+    "Looking around. L, Circle, or a two-finger swipe down: what's north, east, south and west. V, Square, or a two-finger tap: beacon scan, people, doors and objects nearest first, each with its distance in steps and compass bearing. C, L2, or a three-finger tap: where you are. O, Triangle, or a two-finger swipe up: your current goal.",
     "Getting places. Left and right brackets, L1 and R1, or two-finger swipes left and right: pick a nearby place, person or door. G, L3, or a two-finger double tap: walk there automatically. Any key stops.",
     "Status. N, the touchpad button, or a three-finger swipe down: how you're feeling. K: your team's health and care. T, R2, or a three-finger swipe up: the time and your money. R, R3, or a three-finger swipe right: repeat the last message. Shift R or a three-finger swipe left: recent messages.",
+    "Shops. Enter on an item opens Buy one, Buy a quantity (type how many), and Sell one or a quantity for half price, for things you are carrying that a shop will take. Key items cannot be sold.",
     "Menus. Escape, Options, or a two-finger touch and hold: the game menu. P: team. B: bag. S: save. In menus, Up and Down move, Enter chooses, Escape goes back, Left and Right change settings, I gives more information, and a letter jumps to items starting with it. L1 and R1 jump by ten.",
     "Touch in menus: swipe up and down to move, left and right to change a setting, double tap to choose, single tap to hear the item again, two-finger tap for more information, two-finger touch and hold to go back.",
     "Battles. Choose Fight, Bag, Joyomon or Run. In the moves list each move says its type, uses left and whether it's super effective. H says everyone's health. I describes the wild or trainer's Joyomon. Enter skips ahead in the battle commentary.",
@@ -31,7 +33,7 @@ extension GameApp {
     public func titleMenu() -> MenuScreen {
         music("mus_title")
         ambience(nil)
-        host?.loops([])
+        host?.loops([]); silenceSonar()
         let m = MenuScreen(self, APP_TITLE, [], intro: "Version \(APP_VERSION). A fan-made audio adventure set in Aotearoa New Zealand.")
         m.builder = { [unowned self] in
             var items = [MenuItem]()
@@ -119,12 +121,19 @@ extension GameApp {
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
             MenuItem("Type chart", { [unowned self] in self.openTypeChart() }),
+            MenuItem(label: { [unowned self] in self.d.appointments.isEmpty ? "Services, doctor, hospital and shops" : "Services, doctor, hospital and shops, \(self.d.appointments.count) appointments booked" }, { [unowned self] in self.openServices() }),
+            MenuItem("NorthAble, Lynkz day programme", { [unowned self] in self.openNorthAble() }),
+            MenuItem("Chemist Warehouse", { [unowned self] in self.openChemistWarehouse() }),
+            MenuItem(label: { [unowned self] in self.d.count("windows_laptop") > 0 ? "Windows laptop, \(self.d.laptopModel)" : "Noel Leeming, buy a Windows laptop" }, { [unowned self] in self.d.count("windows_laptop") > 0 ? self.openWindowsLaptop() : self.openNoelLeeming() }),
+            MenuItem(label: { [unowned self] in "Customise \(self.d.name) and my devices" }, { [unowned self] in self.customiseCharacter { self.openPauseMenu() } }),
             MenuItem("Save game", { [unowned self] in self.saveGame() }),
             MenuItem("Settings", { [unowned self] in self.openSettings() }),
             MenuItem("Controls and help", { [unowned self] in self.showHelp() }),
             MenuItem("Save and go to the title screen", { [unowned self] in self.save(); self.stack = []; self.push(self.titleMenu()) }),
         ]
         if hasIPad { items.insert(MenuItem(label: { [unowned self] in self.d.flags.contains("ipad_setup") ? "iPad" + (self.updateAvailable ? ", software update available" : "") : "iPad, not set up yet" }, { [unowned self] in self.openIPad() }), at: 2) }
+        items.insert(MenuItem(label: { [unowned self] in self.hasIPhone ? (self.d.flags.contains("iphone_setup") ? "iPhone 18 Pro" : "iPhone 18 Pro, not set up yet") : "One NZ shop, buy an iPhone 18 Pro" },
+                              { [unowned self] in self.hasIPhone ? self.openIPhone() : self.openOneNZ() }), at: 3)
         push(menu("Game menu", items, intro: "It's \(d.timeText)."))
     }
 
@@ -276,7 +285,7 @@ extension GameApp {
         switch it.kind {
         case .pod: say("Nest Pods are for wild Joyomon. Use them in a battle.", true)
         case .key:
-            if it.id == Extras.ipadID { openIPad() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
+            if it.id == Extras.ipadID { openIPad() } else if it.id == OneNZ.phoneID { openIPhone() } else if it.id == "windows_laptop" { openWindowsLaptop() } else if it.id == "orbit_reader_40" { orbitReader() } else { say(it.desc, true) }
         case .levelUp(let n):
             withTarget { [unowned self] c in
                 guard c.level < 100 else { self.say("\(c.name) is already level 100.", true); return }
@@ -397,24 +406,84 @@ extension GameApp {
 
     public func openShop(_ kind: String, then: @escaping () -> Void = {}) {
         sfx("shop_bell")
+        ambience("amb_shop")
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
-        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : "Clinic shop"
+        let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : kind == "chemist" ? "Chemist Warehouse" : kind == "noel_leeming" ? "Noel Leeming" : "Clinic shop"
         sfx("advert_jingle")
-        let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have $\(d.money). Enter buys one. I describes an item.")
+        let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have \(d.moneyText). Prices are representative New Zealand prices, December 2026. Enter on an item to buy one, buy a quantity, or sell. I describes an item.")
         m.builder = { [unowned self] in
-            stock.map { id in
+            [MenuItem("Services at this shop, book or go now", { [unowned self] in self.openServicesForShop(kind) })] + stock.map { id in
                 let it = Items.get(id)
-                return MenuItem(label: { [unowned self] in "\(it.name), $\(it.price). You have \(self.d.count(id))." }, { [unowned self] in
-                    guard self.d.money >= it.price else { self.sfx("menu_edge"); self.say("You can't afford that. You have $\(self.d.money).", true); return }
-                    self.d.money -= it.price
-                    self.d.add(id, 1)
-                    self.sfx("buy")
-                    self.say("Bought \(it.name). You have $\(self.d.money) left.", true)
-                }, info: { it.desc })
+                return MenuItem(label: { [unowned self] in "\(it.name), \(it.priceText). You have \(self.d.count(id))." },
+                                { [unowned self] in self.shopItemMenu(it) }, info: { it.desc })
             }
         }
-        m.onBack = { [unowned self] in self.popQuiet(); self.say("Thanks, see you again!", true); then() }
+        m.onBack = { [unowned self] in self.popQuiet(); self.sfx("shop_bell", vol: 0.7); self.sfx("door_close", vol: 0.8); self.enterMapAudio(); self.say("Thanks, see you again!", true); then() }
         push(m)
+    }
+
+    /// Buy one, buy a quantity, sell one, sell a quantity (half price).
+    /// Key items and free gifts cannot be sold.
+    func shopItemMenu(_ it: Item) {
+        let sellCents = it.priceCents / 2
+        let sellable = it.kind != .key && sellCents > 0
+        func buy(_ n: Int) {
+            let total = it.priceCents * n
+            guard d.spendCents(total) else {
+                sfx("menu_edge")
+                say("You can't afford \(n) \(it.name). That is \(MoneyText.format(cents: total)) and you have \(d.moneyText).", true)
+                return
+            }
+            d.add(it.id, n)
+            sfx("shop_till"); sfx("shop_bag", vol: 0.7)
+            say("Bought \(n) \(it.name) for \(MoneyText.format(cents: total)). You now have \(d.count(it.id)). Money left: \(d.moneyText).", true)
+            save()
+        }
+        func sell(_ n: Int) {
+            let have = d.count(it.id)
+            let k = min(n, have)
+            guard sellable, k > 0 else {
+                sfx("menu_edge")
+                say(sellable ? "You don't have any \(it.name) to sell." : "\(it.name) can't be sold.", true)
+                return
+            }
+            d.add(it.id, -k)
+            let total = sellCents * k
+            let cents = d.totalMoneyCents + total
+            d.money = cents / 100; d.moneyCents = cents % 100
+            sfx("shop_till"); sfx("money", vol: 0.7)
+            say("Sold \(k) \(it.name) for \(MoneyText.format(cents: total)). You have \(d.count(it.id)) left. Money: \(d.moneyText).", true)
+            save()
+        }
+        var items: [MenuItem] = [
+            MenuItem(label: { [unowned self] in "Buy one \(it.name), \(it.priceText). You have \(self.d.count(it.id)) and \(self.d.moneyText)." }, { buy(1) }),
+            MenuItem("Buy a quantity", { [unowned self] in
+                let afford = it.priceCents > 0 ? max(1, min(99, self.d.totalMoneyCents / it.priceCents)) : 99
+                self.requestNumber(title: "How many \(it.name)?",
+                                   message: "Each is \(it.priceText). You have \(self.d.moneyText), enough for \(afford). Enter 1 to 99, then Done. Cancel goes back.",
+                                   initial: 1, range: 1...99) { [unowned self] n in
+                    if let n { buy(n) }
+                    self.resumeTop()
+                }
+            }),
+        ]
+        if sellable {
+            items.append(MenuItem(label: { [unowned self] in "Sell one \(it.name) for \(MoneyText.format(cents: sellCents)). You have \(self.d.count(it.id))." }, { sell(1) }))
+            items.append(MenuItem("Sell a quantity", { [unowned self] in
+                let have = self.d.count(it.id)
+                guard have > 0 else { self.sfx("menu_edge"); self.say("You don't have any \(it.name) to sell.", true); return }
+                self.requestNumber(title: "Sell how many \(it.name)?",
+                                   message: "You have \(have). The shop pays \(MoneyText.format(cents: sellCents)) each. Enter 1 to \(have), then Done. Cancel goes back.",
+                                   initial: 1, range: 1...max(1, have)) { [unowned self] n in
+                    if let n { sell(n) }
+                    self.resumeTop()
+                }
+            }))
+        } else {
+            items.append(MenuItem(label: { "\(it.name) can't be sold." }))
+        }
+        items.append(MenuItem("About \(it.name)", { [unowned self] in self.say(it.desc, true) }))
+        push(menu(it.name, items, intro: "You have \(d.count(it.id)). Money: \(d.moneyText)."))
     }
 
     // MARK: activities
@@ -529,18 +598,32 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),
+            MenuItem(label: { [unowned self] in "Duck music under speech: \(onoff(self.set.duck_speech))" }, adjust: { [unowned self] _ in self.set.duck_speech.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Wall sounds: \(onoff(self.set.wall_sounds))" }, adjust: { [unowned self] _ in self.set.wall_sounds.toggle(); apply() }),
-            MenuItem(label: { [unowned self] in "Wall sonar volume: \(Int(self.set.sonar_volume * 100)) percent. North 220, south 147, west 440 left ear, east 880 right ear" }, adjust: { [unowned self] dd in self.set.sonar_volume = clampD(self.set.sonar_volume + Double(dd) * 0.1, 0, 1.5); apply(); self.updateLoops() }),
-            MenuItem(label: { [unowned self] in "Wall sonar range: \(self.set.sonar_range) steps" }, adjust: { [unowned self] dd in self.set.sonar_range = clampInt(self.set.sonar_range + dd * 2, 2, 16); apply(); self.updateLoops() }),
+            MenuItem(label: { [unowned self] in "Wall sonar, Manamon-style cardinal tones: \(onoff(self.set.wall_sonar))" }, adjust: { [unowned self] _ in self.set.wall_sonar.toggle(); apply(); self.updateSonar() }),
+            MenuItem(label: { [unowned self] in "Wall sonar volume: \(Int((self.set.wall_sonar_volume * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.set.wall_sonar_volume = min(1, max(0, ((self.set.wall_sonar_volume + Double(dd) * 0.1) * 100).rounded() / 100)); apply(); self.updateSonar() }),
+            MenuItem(label: { [unowned self] in "Wall sonar range: \(self.set.wall_sonar_range) steps" }, adjust: { [unowned self] dd in self.set.wall_sonar_range = clampInt(self.set.wall_sonar_range + dd, WallSonar.minRange, WallSonar.maxRange); apply(); self.updateSonar() }),
+            MenuItem("Test wall sonar", { [unowned self] in
+                let items = [Dir.north, .south, .west, .east].map { dir in
+                    MenuItem("Test \(dir.rawValue), \(Int(WallSonar.frequency(dir))) hertz\(dir == .west ? ", left ear" : dir == .east ? ", right ear" : ", centre")", { [unowned self] in
+                        self.host?.wallSonar([WallSonarVoice(dir: dir, distance: 1, gain: max(0.2, self.set.wall_sonar_volume), pan: WallSonar.pan(dir), frequency: WallSonar.frequency(dir), key: WallSonar.key(dir))])
+                        self.say("\(dir.rawValue.capitalized) sonar.", true)
+                        self.after(1.6) { [unowned self] in self.updateSonar() }
+                    })
+                }
+                self.push(self.menu("Test wall sonar", items, intro: "Enter plays that direction's tone for a moment. North 220 hertz centre, south about 147 centre, west 440 left ear, east 880 right ear. Your own wall_north.wav and friends in the Sounds folder replace the generated tones."))
+            }),
+            MenuItem(label: { [unowned self] in "Door beacon chime: \(onoff(self.set.door_beacon))" }, adjust: { [unowned self] _ in self.set.door_beacon.toggle(); apply(); self.updateLoops() }),
             MenuItem(label: { [unowned self] in "Say health after each hit: \(onoff(self.set.announce_health))" }, adjust: { [unowned self] _ in self.set.announce_health.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Controller haptics: \(onoff(self.set.haptics)). \(self.host?.hapticsStateText() ?? "")" }, adjust: { [unowned self] _ in self.set.haptics.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "iPhone vibration: \(onoff(self.set.device_haptics))" }, adjust: { [unowned self] _ in self.set.device_haptics.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Haptic strength: \(self.set.haptic_strength)" }, adjust: cyc({ [unowned self] in self.set.haptic_strength }, { [unowned self] in self.set.haptic_strength = $0; apply() }, ["low", "medium", "high"])),
-            MenuItem(label: { [unowned self] in "DualSense adaptive triggers, experimental: \(onoff(self.set.haptic_triggers))" }, adjust: { [unowned self] _ in self.set.haptic_triggers.toggle(); if !self.set.haptic_triggers { self.host?.triggerProfile(nil) }; apply() }),
+            MenuItem(label: { [unowned self] in "DualSense adaptive triggers: \(onoff(self.set.haptic_triggers)). Squeeze L2 and R2 to feel them" }, adjust: { [unowned self] _ in self.set.haptic_triggers.toggle(); if !self.set.haptic_triggers { self.host?.triggerProfile(nil) }; apply() }),
             MenuItem("Test haptics", { [unowned self] in
                 self.say("Testing: the wild encounter heartbeat. \(self.host?.hapticsStateText() ?? "")", true)
                 self.haptic("encounter")
             }),
+            MenuItem("Test DualSense PS5 feel", { [unowned self] in self.dualSensePreview() }),
             MenuItem(label: { [unowned self] in "Sound pack: \(self.set.sound_pack.lowercased() == "default" ? "Default" : self.set.sound_pack)" }, adjust: { [unowned self] dd in
                 let packs = self.host?.soundPacks() ?? ["Default"]
                 let cur = packs.firstIndex { $0.lowercased() == self.set.sound_pack.lowercased() } ?? 0
@@ -559,10 +642,15 @@ extension GameApp {
     }
 
     func previewMenu() -> MenuScreen {
-        let items = SoundCatalog.rows.map { row in
-            MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
+        let items = SoundMapping.previewCategories.map { cat in
+            MenuItem("\(cat.title), \(cat.rows.count) sounds", { [unowned self] in
+                let sounds = cat.rows.map { row in
+                    MenuItem("\(row.key): \(row.desc)", { [unowned self] in self.say(self.host?.previewSound(row.key) ?? "", true) })
+                }
+                self.push(self.menu(cat.title, sounds, intro: "Enter plays a sound and says whether it is yours, mapped in sound-map.txt, from a sound pack, or built-in."))
+            })
         }
-        return menu("Preview sounds", items, intro: "Enter plays a sound and says where it comes from: the built-in CC0 sound pack, your Sounds folder, the Default export, or a sound pack.")
+        return menu("Preview sounds", items, intro: "Sounds are grouped by category. Enter a category, then Enter plays a sound and says where it comes from: your mapped file, your Sounds folder, a sound pack, or the built-in CC0 sound pack.")
     }
 }
 
@@ -608,7 +696,7 @@ public final class ActivityScreen: Screen {
             doneSteps.insert("temp")
             return
         }
-        if st.id == "off" { app.host?.loops([]) }
+        if st.id == "off" { app.host?.loops([]); app.silenceSonar() }
         if let s = st.sound { app.sfx(s) }
         if let h = st.haptic { app.haptic(h) }
         doneSteps.insert(st.id)

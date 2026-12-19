@@ -292,6 +292,7 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     func music(_ key: String?) { audio.music(key) }
     func ambience(_ key: String?) { audio.ambience(key) }
     func loops(_ voices: [LoopVoice]) { audio.loops(voices) }
+    func wallSonar(_ voices: [WallSonarVoice]) { audio.wallSonar(voices) }
     func haptic(_ name: String, _ steps: [HStep]) { haptics.play(name, steps) }
     func triggerProfile(_ kind: String?) { haptics.trigger(kind) }
 
