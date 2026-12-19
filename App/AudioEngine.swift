@@ -272,7 +272,7 @@ final class AudioEngine {
         n.volume = Float(min(1, gain(key) * vol))
         var usePan = pan
         if key == "wall_west" { usePan = -1 } else if key == "wall_east" { usePan = 1 }
-        n.pan = Float(max(-1, min(1, usePan)))
+        n.pan = Float(max(-1.0, min(1.0, usePan)))
         n.scheduleBuffer(buf, at: nil, options: [], completionHandler: nil)
         n.play()
     }
@@ -353,14 +353,17 @@ final class AudioEngine {
         for dir in Dir.allCases {
             let key = WallSonar.key(dir)
             let v = want[key]
-            let g = min(1, (v?.gain ?? 0) * volumes.master * volumes.sfx) * 0.35
+            let rawGain: Double = (v?.gain ?? 0.0) * volumes.master * volumes.sfx
+            let g: Double = min(1.0, rawGain) * 0.35
             if let player = sonarPlayers[key] {
                 player.volume = Float(g)
                 player.pan = Float(v?.pan ?? WallSonar.pan(dir))
                 if g > 0.001 {
                     if !sonarCustomPlaying.contains(key) {
-                        let b = (urls[key] != nil ? buffer(key) : nil) ?? generatedSonarLoop(key)
-                        if let b {
+                        var b: AVAudioPCMBuffer? = nil
+                        if urls[key] != nil { b = buffer(key) }
+                        if b == nil { b = generatedSonarLoop(key) }
+                        if let b = b {
                             player.stop()
                             player.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
                             player.play()
@@ -387,42 +390,58 @@ final class AudioEngine {
     func generatedSonarLoop(_ key: String) -> AVAudioPCMBuffer? {
         if let b = sonarGenerated[key] { return b }
         let b = Self.generatedSonarBuffer(key, format: format)
-        if let b { sonarGenerated[key] = b }
+        if let b = b { sonarGenerated[key] = b }
         return b
     }
 
     /// One-shot generated preview for a ship-empty sonar slot: the direction
     /// tone with soft edges, land as a high hiss, water as bubbly chirps.
+    /// Written with explicit Double types and one simple loop: the earlier
+    /// nested-closure / untyped-literal version is the prime suspect for the
+    /// run 27 Xcode (Swift 5 language mode) compile failure, which the Linux
+    /// Swift 6 toolchain and a syntax parse both let through.
     static func generatedSonarBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
-        let sr = format.sampleRate
-        let frames = AVAudioFrameCount(sr * 1.2)
-        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
-              let data = buf.floatChannelData?[0] else { return nil }
+        let sampleRate: Double = format.sampleRate
+        let frameCount: Int = Int(sampleRate * 1.2)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        guard let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
         buf.frameLength = frames
-        var seed: UInt64 = 0x9E3779B97F4A7C15
-        func noise() -> Double {
-            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
-            return Double(Int64(bitPattern: seed)) / Double(Int64.max)
+        var frequency: Double = 0.0
+        switch key {
+        case "wall_north": frequency = 220.0
+        case "wall_south": frequency = 146.83
+        case "wall_west": frequency = 440.0
+        case "wall_east": frequency = 880.0
+        default: frequency = 0.0
         }
-        var lastNoise = 0.0
-        for i in 0..<Int(frames) {
-            let t = Double(i) / sr
-            let edge = min(1, min(t, 1.2 - t) / 0.08)
-            var v = 0.0
-            switch key {
-            case "wall_north": v = sin(2 * Double.pi * 220 * t) * 0.5
-            case "wall_south": v = sin(2 * Double.pi * 146.83 * t) * 0.5
-            case "wall_west": v = sin(2 * Double.pi * 440 * t) * 0.5
-            case "wall_east": v = sin(2 * Double.pi * 880 * t) * 0.5
-            case "land":
-                let n = noise()
-                v = (n - lastNoise) * 0.18   // differenced noise: a high hiss
-                lastNoise = n
-            default: // water: bubbly rising chirps
-                let bubble = (t * 3).truncatingRemainder(dividingBy: 1)
-                v = sin(2 * Double.pi * (300 + 700 * bubble) * t) * 0.35 * sin(Double.pi * bubble)
+        var seed: UInt64 = 0x9E3779B97F4A7C15
+        var lastNoise: Double = 0.0
+        var phase: Double = 0.0
+        for i in 0..<frameCount {
+            let t: Double = Double(i) / sampleRate
+            var edge: Double = min(t, 1.2 - t) / 0.08
+            if edge > 1.0 { edge = 1.0 }
+            if edge < 0.0 { edge = 0.0 }
+            var value: Double = 0.0
+            if frequency > 0.0 {
+                phase += 2.0 * Double.pi * frequency / sampleRate
+                value = sin(phase) * 0.5
+            } else if key == "land" {
+                seed ^= seed << 13
+                seed ^= seed >> 7
+                seed ^= seed << 17
+                let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+                value = (noise - lastNoise) * 0.18
+                lastNoise = noise
+            } else {
+                let bubble: Double = (t * 3.0).truncatingRemainder(dividingBy: 1.0)
+                let chirpFrequency: Double = 300.0 + 700.0 * bubble
+                phase += 2.0 * Double.pi * chirpFrequency / sampleRate
+                value = sin(phase) * 0.35 * sin(Double.pi * bubble)
             }
-            data[i] = Float(v * max(0, edge))
+            data[i] = Float(value * edge)
         }
         return buf
     }
@@ -430,26 +449,32 @@ final class AudioEngine {
     /// Generated material bump earcons (ship-empty slots): stone thuds low,
     /// wood knocks, metal clangs, glass tinkles, a person is a soft thump.
     static func generatedBumpBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
-        let sr = format.sampleRate
-        let frames = AVAudioFrameCount(sr * 0.35)
-        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
-              let data = buf.floatChannelData?[0] else { return nil }
+        let sampleRate: Double = format.sampleRate
+        let frameCount: Int = Int(sampleRate * 0.35)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        guard let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
         buf.frameLength = frames
-        let freq: Double
+        var frequency: Double = 110.0
         switch key {
-        case "bump_stone": freq = 90
-        case "bump_wood": freq = 180
-        case "bump_metal": freq = 620
-        case "bump_glass": freq = 1560
-        case "bump_person": freq = 120
-        case "bump_tree": freq = 140
-        case "bump_water": freq = 320
-        default: freq = 110
+        case "bump_stone": frequency = 90.0
+        case "bump_wood": frequency = 180.0
+        case "bump_metal": frequency = 620.0
+        case "bump_glass": frequency = 1560.0
+        case "bump_person": frequency = 120.0
+        case "bump_tree": frequency = 140.0
+        case "bump_water": frequency = 320.0
+        default: frequency = 110.0
         }
-        for i in 0..<Int(frames) {
-            let t = Double(i) / sr
-            let decay = exp(-t * (key == "bump_metal" || key == "bump_glass" ? 14 : 22))
-            data[i] = Float(sin(2 * Double.pi * freq * t) * 0.55 * decay)
+        var decayRate: Double = 22.0
+        if key == "bump_metal" || key == "bump_glass" { decayRate = 14.0 }
+        var phase: Double = 0.0
+        for i in 0..<frameCount {
+            let t: Double = Double(i) / sampleRate
+            phase += 2.0 * Double.pi * frequency / sampleRate
+            let decay: Double = exp(-t * decayRate)
+            data[i] = Float(sin(phase) * 0.55 * decay)
         }
         return buf
     }

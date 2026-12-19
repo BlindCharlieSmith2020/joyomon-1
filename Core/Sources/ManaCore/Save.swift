@@ -68,7 +68,7 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: narration), forKey: .narration) { narration = v }
         if let v = try c.decodeIfPresent(type(of: wall_sounds), forKey: .wall_sounds) { wall_sounds = v }
         if let v = try c.decodeIfPresent(type(of: wall_sonar), forKey: .wall_sonar) { wall_sonar = v }
-        if let v = try c.decodeIfPresent(type(of: wall_sonar_volume), forKey: .wall_sonar_volume) { wall_sonar_volume = min(1, max(0, v)) }
+        if let v = try c.decodeIfPresent(type(of: wall_sonar_volume), forKey: .wall_sonar_volume) { wall_sonar_volume = min(1.0, max(0.0, v)) }
         if let v = try c.decodeIfPresent(type(of: wall_sonar_range), forKey: .wall_sonar_range) { wall_sonar_range = clampInt(v, WallSonar.minRange, WallSonar.maxRange) }
         if let v = try c.decodeIfPresent(type(of: door_beacon), forKey: .door_beacon) { door_beacon = v }
         if let v = try c.decodeIfPresent(type(of: duck_speech), forKey: .duck_speech) { duck_speech = v }

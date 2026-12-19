@@ -462,7 +462,7 @@ extension GameApp {
                 self.requestNumber(title: "How many \(it.name)?",
                                    message: "Each is \(it.priceText). You have \(self.d.moneyText), enough for \(afford). Enter 1 to 99, then Done. Cancel goes back.",
                                    initial: 1, range: 1...99) { [unowned self] n in
-                    if let n { buy(n) }
+                    if let n = n { buy(n) }
                     self.resumeTop()
                 }
             }),
@@ -475,7 +475,7 @@ extension GameApp {
                 self.requestNumber(title: "Sell how many \(it.name)?",
                                    message: "You have \(have). The shop pays \(MoneyText.format(cents: sellCents)) each. Enter 1 to \(have), then Done. Cancel goes back.",
                                    initial: 1, range: 1...max(1, have)) { [unowned self] n in
-                    if let n { sell(n) }
+                    if let n = n { sell(n) }
                     self.resumeTop()
                 }
             }))
@@ -601,7 +601,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Duck music under speech: \(onoff(self.set.duck_speech))" }, adjust: { [unowned self] _ in self.set.duck_speech.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Wall sounds: \(onoff(self.set.wall_sounds))" }, adjust: { [unowned self] _ in self.set.wall_sounds.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Wall sonar, Manamon-style cardinal tones: \(onoff(self.set.wall_sonar))" }, adjust: { [unowned self] _ in self.set.wall_sonar.toggle(); apply(); self.updateSonar() }),
-            MenuItem(label: { [unowned self] in "Wall sonar volume: \(Int((self.set.wall_sonar_volume * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.set.wall_sonar_volume = min(1, max(0, ((self.set.wall_sonar_volume + Double(dd) * 0.1) * 100).rounded() / 100)); apply(); self.updateSonar() }),
+            MenuItem(label: { [unowned self] in "Wall sonar volume: \(Int((self.set.wall_sonar_volume * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.set.wall_sonar_volume = min(1.0, max(0.0, ((self.set.wall_sonar_volume + Double(dd) * 0.1) * 100).rounded() / 100)); apply(); self.updateSonar() }),
             MenuItem(label: { [unowned self] in "Wall sonar range: \(self.set.wall_sonar_range) steps" }, adjust: { [unowned self] dd in self.set.wall_sonar_range = clampInt(self.set.wall_sonar_range + dd, WallSonar.minRange, WallSonar.maxRange); apply(); self.updateSonar() }),
             MenuItem("Test wall sonar", { [unowned self] in
                 let items = [Dir.north, .south, .west, .east].map { dir in

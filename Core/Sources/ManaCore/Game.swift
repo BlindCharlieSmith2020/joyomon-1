@@ -559,7 +559,7 @@ extension GameApp {
     public func updateSonar() {
         guard set.wall_sonar, explore != nil else { host?.wallSonar([]); return }
         let range = clampInt(set.wall_sonar_range, WallSonar.minRange, WallSonar.maxRange)
-        let vol = min(1, max(0, set.wall_sonar_volume))
+        let vol: Double = min(1.0, max(0.0, set.wall_sonar_volume))
         let voices = WallSonar.voices(pos: pos, range: range) { [weak self] p in
             guard let self else { return true }
             return self.blocked(p)
