@@ -180,7 +180,7 @@ public enum EnhancementKitAliases {
         "panelopen": "bump_glass",
         "park gate closed": "svc_done_park",
         "park gate opened": "park_gate",
-        "professor kingi"s lab": "amb_lab",
+        "professor kingi's lab": "amb_lab",
         "question": "sign_read",
         "rare joyomon battle": "mus_bayofplenty",
         "rare joyomon freed at the auckland harbour": "mus_auckland",
