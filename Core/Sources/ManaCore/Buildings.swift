@@ -277,13 +277,17 @@ extension GameApp {
     /// own: dress the one reusable visit map as that place and go in. The way out
     /// returns you to the exact square you were standing on.
     @discardableResult
-    public func enterBuilding(at p: P) -> Bool {
+    public func enterBuilding(at p: P, maunuUnlocked: Bool = false) -> Bool {
         let m = currentMap
         guard !m.indoor, let visit = World.maps["building_visit"] else { return false }
         let place = m.placeAt[p]
         let name = place?.name ?? (m.tile(p) == "Y" ? "the building" : "a house on \(m.name)")
         let what = place?.what ?? ""
         let kind = Buildings.kind(name: name, what: what)
+        if !maunuUnlocked && MaunuGate.isArmstrongAvenue(name: name, what: what) {
+            openMaunuGate(at: p)
+            return true
+        }
         guard kind != .landmark else {
             say("\(what.isEmpty ? name : what). This one is explored from outside. Press Enter to hear more and sit a while.", true)
             return false

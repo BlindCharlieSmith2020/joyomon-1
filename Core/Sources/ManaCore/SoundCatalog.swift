@@ -59,7 +59,7 @@ public enum SoundCatalog {
         let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
         var known = Set(base.map(\.key))
         var extra: [SoundRow] = []
-        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows
+        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows
         where !known.contains(row.key) {
             known.insert(row.key)
             extra.append(row)

@@ -174,7 +174,12 @@ extension GameApp {
             let what = currentMap.placeAt[p]?.what ?? e.name
             return what + ". Walk in to go inside"
         }
-        if t == "Y", let p = p, let pl = currentMap.placeAt[p] { return pl.what }
+        if t == "Y", let p = p, let pl = currentMap.placeAt[p] {
+            if MaunuGate.isArmstrongAvenue(name: pl.name, what: pl.what) {
+                return pl.what + ". The gate is locked with a keypad. Walk in to enter the code"
+            }
+            return pl.what
+        }
         if t == "h" { return currentMap.indoor ? "a wall" : "a house or building. Walk in to explore inside" }
         if t == "Y", let p = p, let pl = currentMap.placeAt[p], Buildings.enterable(name: pl.name, what: pl.what) {
             return pl.what + ". Walk in to go inside"

@@ -73,6 +73,16 @@ public enum HapticPatterns {
         switch name {
         case "bump": return [HS(0, 60, 0.7, 0.3)]
         case "door": return [HS(0, 40, 0.35, 0.2), HS(120, 60, 0.5, 0.1)]
+        // Maunu Kingdom Hall keypad: a sharp key tick, a double buzz for
+        // wrong, then gate swing, door latch and alarm disarm resolving.
+        case "keypad_prompt": return [HS(0, 35, 0.15, 0.75, 0.95), HS(160, 35, 0.15, 0.75, 0.95)]
+        case "keypad_key": return [HS(0, 28, 0.25, 0.9, 1.0), HS(45, 22, 0.05, 0.35, 0.9)]
+        case "keypad_clear": return [HS(0, 30, 0.45, 0.45, 0.8), HS(90, 45, 0.25, 0.2, 0.6)]
+        case "keypad_cancel": return [HS(0, 45, 0.55, 0.25, 0.6), HS(110, 70, 0.35, 0.1, 0.4)]
+        case "keypad_wrong": return [HS(0, 70, 0.85, 0.35, 0.7), HS(130, 70, 0.85, 0.35, 0.7), HS(260, 110, 0.95, 0.5, 0.6)]
+        case "maunu_gate_open": return [HS(0, 45, 0.3, 0.9, 0.95), HS(120, 45, 0.35, 0.95, 0.95)] + ramp(260, 900, 0.75, 0.15, 0.35, 0.08, 45) + [HS(1250, 90, 0.85, 0.4, 0.5)]
+        case "maunu_door_unlock": return [HS(0, 40, 0.35, 0.9, 0.95), HS(130, 55, 0.7, 0.45, 0.7), HS(280, 80, 0.85, 0.3, 0.5)] + ramp(450, 650, 0.45, 0.08, 0.15, 0.03, 50)
+        case "maunu_alarm_disarm": return [HS(0, 40, 0.2, 0.85, 0.95), HS(170, 40, 0.25, 0.9, 0.95), HS(340, 60, 0.35, 0.95, 0.9), HS(520, 180, 0.55, 0.7, 0.6)]
         case "encounter":   // a rising heartbeat that ends in a jolt
             return [HS(0, 70, 0.6, 0.1), HS(140, 60, 0.4, 0.05), HS(420, 70, 0.7, 0.15), HS(560, 60, 0.45, 0.05), HS(800, 160, 0.9, 0.9)]
         case "legend":
@@ -163,6 +173,7 @@ public enum HapticPatterns {
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
                                       "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "kerb", "trade",
                                       "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart",
+                                      "keypad_prompt", "keypad_key", "keypad_clear", "keypad_cancel", "keypad_wrong", "maunu_gate_open", "maunu_door_unlock", "maunu_alarm_disarm",
                                       "travel_road", "travel_bump", "travel_speedbump", "travel_bus", "travel_car", "travel_train", "travel_rails",
                                       "travel_ferry", "travel_waves", "travel_flight", "travel_takeoff", "travel_turbulence", "travel_landing", "travel_stop"]
 }

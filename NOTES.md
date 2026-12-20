@@ -60,3 +60,16 @@
 ## MIDI soundtrack + sound folders (branch midi-soundfont, unmerged)
 - Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
 - MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).
+
+## Version 1.4.11 (build 31), 20 Dec 2026
+- CI run 35 built the app but failed "Check the bundled sounds are the CC0 pack": the 1.4.8 heel-toe
+  footstep rebuild changed the CI-generated footstep derivatives, while tools/cc0_sounds.sha256 still
+  held hashes of the older generated footsteps. The 75 generated footstep files are now excluded from
+  that manifest: they are derivatives built in CI from the CC0 recordings, and tools/enhance_sounds.py
+  sentinel hashes still verify the pristine CC0 source recordings before generating them. Every other
+  bundled CC0 sound remains hash-checked. No workflow change.
+- Maunu Kingdom Hall, 1 Armstrong Avenue: gate, hall door and foyer alarm each ask for code 1998 on a
+  fully spoken keypad (Up/Down digit menu or typed digits, Backspace, Clear, Escape, spoken progress).
+  Per-digit keypad sounds/haptics, wrong-code buzz, gate swing, door unlock and alarm disarm are
+  ship-empty slots (svc_keypad_*, svc_maunu_*) with generated fallbacks. Other Kingdom Halls unchanged.
+  Leaving is free; the gate locks again for the next visit.

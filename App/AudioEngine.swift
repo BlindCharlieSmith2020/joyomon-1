@@ -708,7 +708,15 @@ final class AudioEngine {
     /// rooms. Charlie's own wav for any key replaces the generated version.
     static func generatedBuildingBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
         let sampleRate: Double = format.sampleRate
-        let seconds: Double = loop ? 8.0 : 2.6
+        // Keypad keys are short beeps, not 2.6-second scenes; the gate
+        // swing is the one long Maunu sound.
+        let keypadSeconds: Double? = key.hasPrefix("svc_keypad_") && key.last?.isNumber == true ? 0.35
+            : key == "svc_keypad_wrong" ? 0.8
+            : key == "svc_keypad_prompt" || key == "svc_keypad_clear" || key == "svc_keypad_cancel" ? 0.7
+            : key == "svc_maunu_gate_open" ? 2.2
+            : key == "svc_maunu_door_unlock" || key == "svc_maunu_alarm_disarm" ? 1.5
+            : nil
+        let seconds: Double = loop ? 8.0 : (keypadSeconds ?? 2.6)
         let frameCount: Int = Int(sampleRate * seconds)
         let fadeFrames: Int = loop ? Int(sampleRate * 0.6) : 0
         let totalFrames: Int = frameCount + fadeFrames
@@ -737,6 +745,7 @@ final class AudioEngine {
         let isHouse = has(["house", "home", "kettle", "lodging"])
         let isShop = has(["shop", "food", "dairy", "pub", "glasses", "till", "big", "clothes"])
         let isDone = has(["done", "booking_chime"])
+        let isKeypad = has(["keypad", "maunu"])
         let isDetail = has(["detail"])
         var hash: UInt64 = 1469598103934665603
         for byte in k.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
@@ -892,6 +901,46 @@ final class AudioEngine {
             }
             if isDetail {
                 value *= 0.82 // the detailed middle sits a little closer and softer
+            }
+            if isKeypad {
+                // Maunu Kingdom Hall keypad and locks. Each digit has its
+                // own pitch, rising with the number, over a plastic key
+                // click; wrong is two low buzzes, unlocks resolve upward,
+                // the gate adds a metal swing and latch, and the foyer
+                // alarm disarms with three bright beeps.
+                if let last = k.last, last.isNumber, let digit = Int(String(last)) {
+                    let f = 620.0 + Double(digit) * 65.0
+                    value += pulse(t, 0.02, 0.30, f, 0.34)
+                    value += pulse(t, 0.02, 0.18, f * 2.0, 0.10)
+                    value += highNoise * 0.22 * gate(t, 0.0, 0.035)
+                } else if k.contains("wrong") {
+                    value += pulse(t, 0.03, 0.32, 196.0, 0.36)
+                    value += pulse(t, 0.34, 0.38, 174.0, 0.36)
+                    value += highNoise * 0.08 * gate(t, 0.03, 0.65)
+                } else if k.contains("prompt") {
+                    value += pulse(t, 0.03, 0.30, 880.0, 0.28)
+                    value += pulse(t, 0.30, 0.34, 1174.0, 0.28)
+                } else if k.contains("clear") || k.contains("cancel") {
+                    value += pulse(t, 0.03, 0.28, 740.0, 0.26)
+                    value += pulse(t, 0.26, 0.34, 523.0, 0.26)
+                    value += highNoise * 0.16 * gate(t, 0.0, 0.04)
+                } else if k.contains("gate_open") {
+                    value += pulse(t, 0.03, 0.30, 784.0, 0.30)
+                    value += pulse(t, 0.26, 0.34, 1046.0, 0.30)
+                    value += highNoise * 0.30 * gate(t, 0.55, 0.08) // latch
+                    value += lowNoise * 0.55 * gate(t, 0.65, 1.25)  // gate swinging
+                    value += pulse(t, 1.05, 0.9, 392.0, 0.16)       // frame ring
+                    value += highNoise * 0.24 * gate(t, 1.95, 0.09) // gate settles
+                } else if k.contains("door_unlock") {
+                    value += pulse(t, 0.03, 0.30, 784.0, 0.30)
+                    value += pulse(t, 0.26, 0.34, 1046.0, 0.30)
+                    value += highNoise * 0.34 * gate(t, 0.55, 0.07) // bolt
+                    value += lowNoise * 0.42 * gate(t, 0.70, 0.65)  // door opening
+                } else if k.contains("alarm_disarm") {
+                    value += pulse(t, 0.03, 0.28, 1046.0, 0.30)
+                    value += pulse(t, 0.30, 0.28, 1318.0, 0.30)
+                    value += pulse(t, 0.57, 0.45, 1568.0, 0.32)
+                }
             }
             values[i] = max(-0.82, min(0.82, value))
         }
