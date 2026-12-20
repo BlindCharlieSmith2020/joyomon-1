@@ -48,8 +48,14 @@ public struct Settings: Codable, Equatable {
     public var character_voices: [String: VoiceProfile] = [:]
     /// 1.4.4: how long services take in real time: realistic, quick, instant.
     public var service_timing = "realistic"
+    /// 1.4.5: Parallel Blindness-style descriptions: gentle, vivid, graphic (default).
+    public var description_intensity = "graphic"
+    /// 1.4.5: gentle sicknesses: normal, low, off.
+    public var sickness_frequency = "normal"
+    /// DualSense service-stage haptics intensity, 0...1.5 (default 100 percent).
+    public var service_haptic_intensity = 1.0
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing, description_intensity, sickness_frequency, service_haptic_intensity }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -82,6 +88,9 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: voice), forKey: .voice) { voice = v }
         if let v = try c.decodeIfPresent(type(of: character_voices), forKey: .character_voices) { character_voices = v }
         if let v = try c.decodeIfPresent(type(of: service_timing), forKey: .service_timing), ["realistic", "quick", "instant"].contains(v) { service_timing = v }
+        if let v = try c.decodeIfPresent(type(of: description_intensity), forKey: .description_intensity), ["gentle", "vivid", "graphic"].contains(v) { description_intensity = v }
+        if let v = try c.decodeIfPresent(type(of: sickness_frequency), forKey: .sickness_frequency), ["normal", "low", "off"].contains(v) { sickness_frequency = v }
+        if let v = try c.decodeIfPresent(type(of: service_haptic_intensity), forKey: .service_haptic_intensity) { service_haptic_intensity = min(1.5, max(0.0, v)) }
     }
 
     public var needsRate: Double { needs == "off" ? 0 : needs == "slow" ? 0.4 : 1 }
@@ -151,8 +160,14 @@ public struct SaveData: Codable {
     public var buildingReturnY = 0
     public var buildingReturnName = ""
     public var textSize = "default"
+    // 1.4.5 phone, laptop and sickness state. Older saves default safely.
+    public var phoneMessages: [PhoneMessage] = []
+    public var sicknessID = ""
+    public var sicknessDaysLeft = 0
+    public var sicknessCare = 0
+    public var laptopReader = ""
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, laptopReader }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -215,6 +230,11 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: buildingReturnX), forKey: .buildingReturnX) { buildingReturnX = v }
         if let v = try c.decodeIfPresent(type(of: buildingReturnY), forKey: .buildingReturnY) { buildingReturnY = v }
         if let v = try c.decodeIfPresent(type(of: buildingReturnName), forKey: .buildingReturnName) { buildingReturnName = v }
+        if let v = try c.decodeIfPresent(type(of: phoneMessages), forKey: .phoneMessages) { phoneMessages = v }
+        if let v = try c.decodeIfPresent(type(of: sicknessID), forKey: .sicknessID) { sicknessID = v }
+        if let v = try c.decodeIfPresent(type(of: sicknessDaysLeft), forKey: .sicknessDaysLeft) { sicknessDaysLeft = v }
+        if let v = try c.decodeIfPresent(type(of: sicknessCare), forKey: .sicknessCare) { sicknessCare = v }
+        if let v = try c.decodeIfPresent(type(of: laptopReader), forKey: .laptopReader) { laptopReader = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

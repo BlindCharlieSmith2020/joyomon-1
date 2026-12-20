@@ -584,7 +584,7 @@ final class AudioEngine {
         let isMassage = has(["massage"])
         let isGym = has(["gym", "sports", "whistle"])
         let isLibrary = has(["library", "museum", "books", "page", "guide"])
-        let isCounter = has(["bank", "civic", "office", "keyboard", "counter", "checkin"])
+        let isCounter = has(["bank", "civic", "office", "keyboard", "counter", "checkin", "laptop", "phone", "message", "sick"])
         let isTech = has(["tech", "scanner"])
         let isWorkshop = has(["workshop", "tools"])
         let isVet = has(["vet", "pet"])

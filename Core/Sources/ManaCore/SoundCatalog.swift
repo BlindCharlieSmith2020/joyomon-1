@@ -58,7 +58,7 @@ public enum SoundCatalog {
     public static let rows: [SoundRow] = {
         let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
         let known = Set(base.map(\.key))
-        return base + BuildingSounds.catalogueRows.filter { !known.contains($0.key) }
+        return base + (BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows).filter { !known.contains($0.key) }
     }()
     public static var keys: [String] { rows.map { $0.key } }
     /// Every looping music track that a supplied MIDI file can replace (29 tracks).

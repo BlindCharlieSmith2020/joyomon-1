@@ -116,7 +116,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "Joyomon"))" }, { [unowned self] in self.openTeam() }),
             MenuItem("Bag", { [unowned self] in self.openBag() }),
             MenuItem(label: { [unowned self] in "JoyoDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
-            MenuItem("How you're feeling", { [unowned self] in self.say(self.d.needs.statusText(), true) }),
+            MenuItem(label: { [unowned self] in self.currentSickness.map { "How you're feeling, recovering from \($0.name)" } ?? "How you're feeling" }, { [unowned self] in if self.currentSickness != nil { self.openRecovery() } else { self.say(self.feelingText(), true) } }),
             MenuItem("Goal", { [unowned self] in self.say(self.objectiveText(), true) }),
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
@@ -561,7 +561,8 @@ extension GameApp {
         after(3.0) { [unowned self] in
             if full { self.sfx("morning_birds") }
             self.enterMapAudio()
-            self.say(full ? "Mōrena! You wake up refreshed at \(self.d.timeText)." + (home ? " Your Joyomon are rested and healed too." : "") + " " + (self.d.needs.bladder < 40 ? "You need the toilet. " : "") + "Maybe a shower and some breakfast?" : "You wake up feeling a bit better. It's \(self.d.timeText).", true)
+            let life = self.sicknessAfterSleep(full: full)
+            self.say((full ? "Mōrena! You wake up at \(self.d.timeText)." + (home ? " Your Joyomon are rested and healed too." : "") + " " + (self.d.needs.bladder < 40 ? "You need the toilet. " : "") + "Maybe a shower and some breakfast?" : "You wake up feeling a bit better. It's \(self.d.timeText).") + life, true)
             self.save()
         }
     }
@@ -599,6 +600,10 @@ extension GameApp {
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
             MenuItem(label: { [unowned self] in "Service timing: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
+            MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity), like Parallel Blindness. Graphic is rich sensory and body detail, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless."), true) }, ["graphic", "vivid", "gentle"])),
+            MenuItem(label: { [unowned self] in "DualSense service haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building and stage patterns during services" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
+            MenuItem("Test service haptics, massage, haircut, café, gym", { [unowned self] in self.say("Testing service haptics: massage waves, haircut snips, café steam and cups, gym bounces.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.4) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(2.8) { self.serviceHaptic(kind: .cafe, stage: 2) }; self.after(4.2) { self.serviceHaptic(kind: .sports, stage: 2) } }),
+            MenuItem(label: { [unowned self] in "Sicknesses, flu, cold, gastro, Covid and friends: \(self.set.sickness_frequency). Gentle recovery, never punished" }, adjust: cyc({ [unowned self] in self.set.sickness_frequency }, { [unowned self] in self.set.sickness_frequency = $0; apply() }, ["normal", "low", "off"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),

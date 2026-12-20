@@ -199,15 +199,5 @@ extension GameApp {
         push(m)
     }
 
-    public func openWindowsLaptop() {
-        guard d.count("windows_laptop") > 0 else { openNoelLeeming(); return }
-        let model = d.laptopModel.isEmpty ? "Windows laptop" : d.laptopModel
-        let items = [
-            MenuItem("NVDA, Joyomon and my files", { [unowned self] in self.say("NVDA starts with its rising tones. Joyomon, your documents and your soundfonts are here. Battery 100 percent.", true) }),
-            MenuItem("Narrator settings", { [unowned self] in self.say("Narrator. Voice, speed, pitch and verbosity can be changed. Control Windows Enter turns Narrator on and off.", true) }),
-            MenuItem("Windows Update", { [unowned self] in self.say("Windows Update. You are up to date.", true) }),
-            MenuItem("Shut down the laptop", { [unowned self] in self.popQuiet(); self.say("Shutting down. The fan winds down and the laptop clicks off.", true); self.resumeQuiet() }),
-        ]
-        push(menu(model, items, intro: "Windows 11. NVDA is running."))
-    }
+    public func openWindowsLaptop() { windowsLaptop() }
 }

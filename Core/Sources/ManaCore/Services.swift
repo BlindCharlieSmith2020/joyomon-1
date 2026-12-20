@@ -542,7 +542,7 @@ extension GameApp {
         }
         if instant || plan.seconds <= 0 {
             ambience(BuildingSounds.ambience(kind))
-            sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind))
+            sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind)); serviceHaptic(kind: kind, stage: 2)
             finish()
             return
         }
@@ -557,7 +557,7 @@ extension GameApp {
         d.needs.add("energy", svc.energy)
         d.needs.add("hygiene", svc.hygiene)
         if svc.id == "clinic_groom_care" { for c in d.team { c.healFully() } }
-        save(); sfx(BuildingSounds.done(kind)); if svc.cents > 0 { sfx("shop_till", vol: 0.55) }; sfx("heal_hp", vol: 0.6); haptic("encourage")
+        save(); sfx(BuildingSounds.done(kind)); if svc.cents > 0 { sfx("shop_till", vol: 0.55) }; sfx("heal_hp", vol: 0.6); serviceHaptic(kind: kind, stage: 4, done: true)
         let paid = svc.cents == 0 ? "Free." : "Paid \(svc.priceText). You have \(d.moneyText) left."
         say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).", true)
         after(1.2) { [unowned self] in self.enterMapAudio(); self.resumeQuiet() }
@@ -606,11 +606,11 @@ public final class ServiceScreen: Screen {
         // the newest stage is narrated so speech never queues up.
         for i in (stageIndex + 1)...next {
             app.sfx(plan.stages[i].sound, pan: plan.stages[i].pan)
+            app.serviceHaptic(kind: kind, stage: i)
         }
         stageIndex = next
         let stage = plan.stages[next]
         lastRepeat = elapsed
-        app.haptic("encourage")
         if next > 0 {
             app.say("\(stage.title), \(percent) percent. \(stage.narration)", true)
         }
@@ -636,6 +636,7 @@ public final class ServiceScreen: Screen {
             let key = repeatCount % 2 == 0 ? stage.sound : BuildingSounds.detail(kind)
             let pan = [-0.35, 0.0, 0.35, 0.0][repeatCount % 4]
             app.sfx(key, pan: pan, vol: 0.55)
+            app.serviceHaptic(kind: kind, stage: max(0, stageIndex), repeatPulse: true)
         }
     }
 

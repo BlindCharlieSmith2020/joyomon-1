@@ -302,8 +302,8 @@ extension GameApp {
 
     func iphoneHome() {
         var apps: [(String, () -> Void)] = [
-            ("Phone, my number \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile)", { self.iphonePhoneApp() }),
-            ("Messages", { self.say("Messages. Mum Mere, \(self.d.motherMobile.isEmpty ? OneNZ.motherMobile : self.d.motherMobile): Welcome to your new phone, love. One NZ: Welcome to your new iPhone 18 Pro. Your first bill is due on day \(self.d.iphoneNextBillDay).", true); self.after(0.8) { self.iphoneHome() } }),
+            ("Phone, calls and contacts, my number \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile)", { self.openPhoneApp() }),
+            ("Messages, texts with contacts", { self.openMessages() }),
             ("ASB, banking app", { self.say("ASB. Everyday $\(self.d.money). Savings Plus $\(self.d.savings).", true); self.after(0.8) { self.iphoneHome() } }),
             ("Joyomon Storage", { self.ipadStorage() }),
             ("One NZ app", { self.openOneNZ() }),

@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.4"
-public let APP_BUILD = 24
+public let APP_VERSION = "1.4.5"
+public let APP_BUILD = 25
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -363,6 +363,17 @@ public final class GameApp {
             self.host?.triggerProfile(nil)
             self.say("Test finished. Triggers are back to gentle exploring resistance. If you felt no wall or buzz, check Settings: DualSense adaptive triggers on, controller haptics on, and that this controller is the one connected.", true)
         }
+    }
+
+    /// DualSense service haptics: building/stage pattern scaled by the
+    /// Settings intensity, plus the matching adaptive-trigger feel.
+    public func serviceHaptic(kind: BuildingKind, stage: Int, done: Bool = false, repeatPulse: Bool = false) {
+        guard set.service_haptic_intensity > 0 else { return }
+        let intensity = set.service_haptic_intensity * (repeatPulse ? 0.55 : 1.0)
+        let steps = done ? ServiceHaptics.donePattern(kind: kind, intensity: intensity)
+                         : ServiceHaptics.pattern(kind: kind, stage: stage, intensity: intensity)
+        hapticSteps("service_\(kind.rawValue)_\(done ? "done" : "stage\(stage)")", steps)
+        if set.haptic_triggers { host?.triggerProfile(ServiceHaptics.triggerKind(kind)) }
     }
 
     public func music(_ key: String?) {
