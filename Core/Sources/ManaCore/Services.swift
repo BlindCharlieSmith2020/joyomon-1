@@ -524,18 +524,34 @@ extension GameApp {
         push(menu(appt.title, items, intro: appt.label + "."))
     }
 
-    /// Attend a service now: pay, pass the time, apply gentle needs effects, speak the outcome.
+    /// Attend a service now. With realistic timing (the default) this is a
+    /// staged scene lasting about a real second per game minute, with the
+    /// building ambience underneath, stage sounds, spoken progress, and
+    /// Enter to skip ahead. Quick and instant are in Settings.
     func attendService(_ svc: GameService, appointment: GameAppointment?) {
         guard d.totalMoneyCents >= svc.cents else {
             sfx("menu_edge")
             say("You can't afford that yet. \(svc.name) is \(svc.priceText) and you have \(d.moneyText). Trainer battles earn prize money, and public hospital care and many community services are free.", true)
             return
         }
-        if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
         while let top = stack.last, !(top is ExploreScreen) { popQuiet() }
-        _ = d.spendCents(svc.cents)
         let kind = BuildingSounds.kind(forService: svc)
-        sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind)); ambience(BuildingSounds.ambience(kind))
+        let plan = BuildingSounds.servicePlan(svc, kind: kind, timing: set.service_timing)
+        let finish: () -> Void = { [unowned self] in
+            self.completeService(svc, appointment: appointment, kind: kind)
+        }
+        if instant || plan.seconds <= 0 {
+            ambience(BuildingSounds.ambience(kind))
+            sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind))
+            finish()
+            return
+        }
+        push(ServiceScreen(self, svc: svc, kind: kind, plan: plan, done: finish))
+    }
+
+    func completeService(_ svc: GameService, appointment: GameAppointment?, kind: BuildingKind) {
+        if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
+        _ = d.spendCents(svc.cents)
         passTime(svc.minutes)
         d.needs.add("mood", svc.mood)
         d.needs.add("energy", svc.energy)
@@ -545,5 +561,104 @@ extension GameApp {
         let paid = svc.cents == 0 ? "Free." : "Paid \(svc.priceText). You have \(d.moneyText) left."
         say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).", true)
         after(1.2) { [unowned self] in self.enterMapAudio(); self.resumeQuiet() }
+    }
+}
+
+/// A service being used, in real time: building ambience underneath,
+/// stage narration and sounds as it progresses, spoken progress on
+/// request, and Enter/Space/Escape to skip ahead to the outcome.
+public final class ServiceScreen: Screen {
+    let svc: GameService
+    let kind: BuildingKind
+    let plan: BuildingSounds.ServicePlan
+    let done: () -> Void
+    var elapsed = 0.0
+    var stageIndex = -1
+    var lastRepeat = 0.0
+    var repeatCount = 0
+    var finished = false
+
+    public init(_ app: GameApp, svc: GameService, kind: BuildingKind,
+                plan: BuildingSounds.ServicePlan, done: @escaping () -> Void) {
+        self.svc = svc; self.kind = kind; self.plan = plan; self.done = done
+        super.init(app)
+    }
+    public override var context: InputContext { .narrate }
+    public override func title() -> String { svc.name }
+    public var fraction: Double { plan.seconds <= 0 ? 1 : min(1, elapsed / plan.seconds) }
+    public var percent: Int { Int((fraction * 100).rounded()) }
+    public var remainingSeconds: Int { max(0, Int((plan.seconds - elapsed).rounded(.up))) }
+
+    public override func onShow() {
+        app.ambience(BuildingSounds.ambience(kind))
+        app.sfx("shop_bell", vol: 0.6)
+        let real = plan.seconds >= 55 ? "about \(Int((plan.seconds / 60).rounded())) real minute\(plan.seconds >= 90 ? "s" : "")"
+                                      : "about \(Int(plan.seconds.rounded())) real seconds"
+        app.say("Starting \(svc.name) at \(svc.place). It takes about \(svc.minutes) minutes here, \(real) for you. Listen to the place around you. Press Enter to skip ahead, or ask for progress any time.", true)
+        advanceStageIfNeeded()
+    }
+
+    func advanceStageIfNeeded() {
+        var next = stageIndex
+        for (i, stage) in plan.stages.enumerated() where fraction >= stage.fraction { next = i }
+        guard next > stageIndex else { return }
+        // Sound every stage crossed, even after a large time step; only
+        // the newest stage is narrated so speech never queues up.
+        for i in (stageIndex + 1)...next {
+            app.sfx(plan.stages[i].sound, pan: plan.stages[i].pan)
+        }
+        stageIndex = next
+        let stage = plan.stages[next]
+        lastRepeat = elapsed
+        app.haptic("encourage")
+        if next > 0 {
+            app.say("\(stage.title), \(percent) percent. \(stage.narration)", true)
+        }
+    }
+
+    func progressText() -> String {
+        let stage = plan.stages[max(0, stageIndex)]
+        return "\(svc.name): \(stage.title), \(percent) percent done, about \(remainingSeconds) real seconds left. Enter skips ahead."
+    }
+
+    public override func update(_ dt: Double) {
+        guard !finished else { return }
+        elapsed += dt
+        if elapsed >= plan.seconds { finish(skipped: false); return }
+        advanceStageIfNeeded()
+        // Gentle repeating service sounds between stages, moving around
+        // the room a little, so a long massage or haircut keeps sounding
+        // like itself rather than falling silent.
+        if elapsed - lastRepeat >= 5.0 {
+            lastRepeat = elapsed
+            repeatCount += 1
+            let stage = plan.stages[max(0, stageIndex)]
+            let key = repeatCount % 2 == 0 ? stage.sound : BuildingSounds.detail(kind)
+            let pan = [-0.35, 0.0, 0.35, 0.0][repeatCount % 4]
+            app.sfx(key, pan: pan, vol: 0.55)
+        }
+    }
+
+    func finish(skipped: Bool) {
+        guard !finished else { return }
+        finished = true
+        if app.stack.last === self { app.popQuiet() }
+        if skipped { app.say("Skipping ahead to the end of \(svc.name).", true) }
+        done()
+    }
+
+    public override func key(_ ev: KeyEvent) {
+        switch ev.k {
+        case .enter, .space, .escape:
+            app.host?.stopSpeech(); finish(skipped: true)
+        case .speakCurrent, .down, .right, .char("p"):
+            app.say(progressText(), true)
+        case .ctrl:
+            app.host?.stopSpeech()
+        case .f1:
+            app.say("You are using a service. It runs in realistic time with the sounds of the building. Enter skips ahead. Down or P says how far through you are. Settings, Service timing, can make services quick or instant.", true)
+        default:
+            break
+        }
     }
 }

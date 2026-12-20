@@ -11,6 +11,8 @@ final class BuildingSoundTests: XCTestCase {
             XCTAssertTrue(keys.contains(BuildingSounds.ambience(kind)), BuildingSounds.ambience(kind))
             XCTAssertTrue(keys.contains(BuildingSounds.action(kind)), BuildingSounds.action(kind))
             XCTAssertTrue(keys.contains(BuildingSounds.done(kind)), BuildingSounds.done(kind))
+            XCTAssertTrue(keys.contains(BuildingSounds.checkIn(kind)), BuildingSounds.checkIn(kind))
+            XCTAssertTrue(keys.contains(BuildingSounds.detail(kind)), BuildingSounds.detail(kind))
         }
         XCTAssertEqual(BuildingSounds.action(.cafe), "svc_cafe_steam")
         XCTAssertEqual(BuildingSounds.ambience(.sports), "amb_gym")
@@ -27,5 +29,51 @@ final class BuildingSoundTests: XCTestCase {
         XCTAssertEqual(BuildingSounds.kind(forService: svc("cafe_catering", "Café table", "the café")), .cafe)
         XCTAssertEqual(BuildingSounds.kind(forService: svc("clinic_groom_care", "Team check", "the Joyomon Clinic")), .health)
         XCTAssertEqual(BuildingSounds.kind(forService: svc("tai", "Massage", "Tai Massage")), .massage)
+    }
+
+    func testRealisticServiceTimingAndStages() throws {
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 60, timing: "realistic"), 60)
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 90, timing: "realistic"), 90)
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 720, timing: "realistic"), 120)
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 60, timing: "quick"), 15)
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 60, timing: "instant"), 0)
+        let svc = ServiceCatalogue.service("tai_massage_60")!
+        let plan = BuildingSounds.servicePlan(svc, kind: .massage, timing: "realistic")
+        XCTAssertEqual(plan.seconds, 60)
+        XCTAssertEqual(plan.stages.count, 5)
+        XCTAssertEqual(plan.stages.first?.sound, "svc_massage_checkin")
+        XCTAssertTrue(plan.stages.contains { $0.sound == "svc_massage_calm" })
+        XCTAssertTrue(plan.stages.allSatisfy { !$0.narration.isEmpty })
+        XCTAssertEqual(plan.stages.map(\.fraction), plan.stages.map(\.fraction).sorted())
+        // Old saves get realistic timing; a chosen timing round-trips.
+        let old = try JSONDecoder().decode(Settings.self, from: Data("{}".utf8))
+        XCTAssertEqual(old.service_timing, "realistic")
+        var chosen = Settings(); chosen.service_timing = "quick"
+        let back = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(chosen))
+        XCTAssertEqual(back.service_timing, "quick")
+    }
+
+    func testServiceScreenProgressSoundsAndSkip() {
+        let host = MockHost()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("mm3-svc-\(UUID().uuidString).json")
+        let app = GameApp(store: SaveStore(url: url), host: host)
+        app.launch()
+        app.d.money = 500
+        let svc = ServiceCatalogue.service("tai_massage_60")!
+        app.attendService(svc, appointment: nil)
+        let screen = app.stack.last as? ServiceScreen
+        XCTAssertNotNil(screen)
+        XCTAssertTrue(host.ambienceKeys.contains("amb_massage"))
+        XCTAssertTrue(host.sounds.contains("svc_massage_checkin"))
+        screen?.update(30)
+        XCTAssertEqual(screen?.percent, 50)
+        XCTAssertTrue(host.spoken.contains { $0.contains("percent") })
+        XCTAssertTrue(host.sounds.contains("svc_massage_detail"))
+        let before = app.d.totalMoneyCents
+        screen?.key(KeyEvent(.enter))
+        XCTAssertFalse(app.stack.last is ServiceScreen)
+        XCTAssertEqual(app.d.totalMoneyCents, before - svc.cents)
+        XCTAssertTrue(host.spoken.contains { $0.contains("Skipping ahead") })
+        XCTAssertTrue(host.sounds.contains("svc_done_massage"))
     }
 }

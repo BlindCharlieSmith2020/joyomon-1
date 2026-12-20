@@ -93,6 +93,123 @@ public enum BuildingSounds {
         return Buildings.kind(name: svc.place, what: svc.name, intro: svc.category)
     }
 
+
+    public static func checkIn(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_checkin" }
+    public static func detail(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_detail" }
+
+    /// Real seconds a service occupies. "Realistic" is about one real
+    /// second per game minute (a 60-minute massage really takes about a
+    /// minute), capped so an overnight stay is a scene, not a sentence.
+    /// Charlie can always skip ahead, or choose quick/instant in Settings.
+    public static func serviceSeconds(gameMinutes: Int, timing: String) -> Double {
+        let m = max(1, gameMinutes)
+        switch timing {
+        case "instant": return 0
+        case "quick": return min(30, max(4, Double(m) / 4.0))
+        default: return min(120, max(8, Double(m)))
+        }
+    }
+
+    public struct ServiceStage: Equatable {
+        public let fraction: Double
+        public let title: String
+        public let narration: String
+        public let sound: String
+        public let pan: Double
+    }
+
+    public struct ServicePlan: Equatable {
+        public let seconds: Double
+        public let stages: [ServiceStage]
+    }
+
+    /// A believable little scene: arrive and check in, settle, the service
+    /// itself in two movements, then finishing up. Sounds repeat gently
+    /// between stages over the building ambience.
+    public static func servicePlan(_ svc: GameService, kind: BuildingKind, timing: String) -> ServicePlan {
+        let main = mainStageText(kind)
+        let detailText = detailStageText(kind)
+        let stages = [
+            ServiceStage(fraction: 0.0, title: "Checking in",
+                         narration: "You check in at \(svc.place). Staff greet you by name, confirm what you need, and guide you to where you need to be.",
+                         sound: checkIn(kind), pan: -0.25),
+            ServiceStage(fraction: 0.18, title: "Settling in",
+                         narration: settleText(kind),
+                         sound: detail(kind), pan: 0.25),
+            ServiceStage(fraction: 0.42, title: "Under way",
+                         narration: main,
+                         sound: action(kind), pan: 0),
+            ServiceStage(fraction: 0.68, title: "Halfway and more",
+                         narration: detailText,
+                         sound: detail(kind), pan: -0.2),
+            ServiceStage(fraction: 0.88, title: "Finishing up",
+                         narration: "Nearly done. The last touches are finished, everything is explained aloud, and you are guided back towards the counter.",
+                         sound: action(kind), pan: 0.2),
+        ]
+        return ServicePlan(seconds: serviceSeconds(gameMinutes: svc.minutes, timing: timing), stages: stages)
+    }
+
+    static func settleText(_ kind: BuildingKind) -> String {
+        switch kind {
+        case .massage: return "You settle onto the warm table. Quiet music, a blanket tucked around you, and the therapist checks the pressure you like."
+        case .hair: return "You settle into the chair, cape fastened, while the stylist talks through exactly what you would like."
+        case .dental: return "You settle into the dental chair. It tips gently back, and the dentist explains each step before it happens."
+        case .cafe, .pub, .food, .dairy: return "You are shown to a seat, the menu and specials are read aloud, and your order goes in."
+        case .sports: return "You change, warm up gently, and the instructor describes the session and checks how your body feels today."
+        case .theatre: return "An usher guides you to your seat. The audience settles, programmes rustle, and the house lights dip."
+        case .lodging: return "Reception shows you the room by touch: bed, bathroom, kettle, phone, and how everything works."
+        case .park, .landmark: return "You find a good spot, settle in, and let the place sounds wash over you."
+        case .house: return "You are welcomed in, shown where to sit, and the kettle goes on."
+        case .doctor, .hospital, .health: return "You are called through, shown where to sit, and given time to say what you need in your own words."
+        default: return "You settle in while staff get everything ready and explain what will happen."
+        }
+    }
+
+    static func mainStageText(_ kind: BuildingKind) -> String {
+        switch kind {
+        case .massage: return "Warm hands work slowly over tired muscles. The room is quiet apart from soft music and unhurried breathing."
+        case .hair: return "Water, shampoo, careful snipping, then the dryer. The stylist keeps up a friendly chat and describes the shape as it comes together."
+        case .dental: return "The chair hums, instruments are explained before they are used, and the work proceeds in short, careful bursts with rests."
+        case .pharmacy: return "Bottles rattle softly, labels print, and the pharmacist checks each medicine with you, one by one."
+        case .doctor, .health: return "Questions, listening, checking, and plain-words explanations. Nothing is rushed, and you are asked what matters most to you."
+        case .hospital: return "Monitors beep softly, trolleys roll past, and staff explain each test and result as it comes."
+        case .vet, .pet: return "A gentle examination, treats for bravery, collar tags jingling, and every finding talked through."
+        case .cafe: return "The espresso machine steams and hisses, cups clink, and your order arrives hot at the table."
+        case .pub: return "Glasses clink, the kitchen calls orders, and conversation hums around your table."
+        case .sports: return "Music, movement, counted repetitions, and an instructor describing every step and checking your form."
+        case .library: return "Pages turn, keyboards tap, and the librarian helps you find exactly the right listening."
+        case .museum: return "Room by room, exhibit by exhibit, with tactile pieces to explore and stories behind every label."
+        case .theatre: return "The curtain rises. Audio description paints the scene while the audience laughs, gasps and applauds around you."
+        case .school, .kindy: return "Bells, footsteps, young voices, and staff who make sure you know where everything is."
+        case .worship: return "Singing, a talk, and quiet reflection, with attendants checking you have everything you need."
+        case .marae: return "Welcome, stories, and kai shared, with hosts guiding and describing throughout."
+        case .bank, .civic, .office: return "Keyboard taps, a printer hums, forms are read aloud, and each step is checked back with you."
+        case .tech: return "Scanners beep, keyboards tap, and the technician talks you through every setting they change."
+        case .workshop: return "Tools clink, a drill whirs in bursts, and the repair is explained part by part."
+        case .lodging: return "A hot shower, a comfortable bed, and the quiet sounds of the building settling for the night."
+        case .park, .landmark: return "Birdsong, leaves, distant voices, and fresh air. Time moves at exactly the right speed out here."
+        case .house: return "The kettle sings, cups are poured, and conversation flows easily around the table."
+        case .hall: return "Chairs scrape, people greet each other, and the group gets under way."
+        case .big, .clothes, .books, .shop, .food, .dairy: return "Aisles, shelves, labels read aloud, and a basket slowly filling with exactly what you came for."
+        }
+    }
+
+    static func detailStageText(_ kind: BuildingKind) -> String {
+        switch kind {
+        case .massage: return "Deeper work on the tight spots now. Knots you did not know you had begin to let go."
+        case .hair: return "Final shaping, a check of the back with your own hand, and a last brush-through."
+        case .dental: return "A rinse, a bite check, and the dentist describes exactly what was done and what to watch for."
+        case .pharmacy: return "Dosage times are talked through slowly, with a tactile marker on the bag so you can tell it apart at home."
+        case .doctor, .health, .hospital: return "The plan is agreed together: what happens next, who to ring, and a summary in your chosen format."
+        case .cafe, .pub, .food, .dairy: return "You take your time over the last of it. Nobody hurries you, and staff check whether you need anything else."
+        case .sports: return "A cool-down stretch, water, and that good tired feeling spreading through your muscles."
+        case .library, .museum, .theatre: return "The best part, saved for near the end. You make a mental note to tell someone about this."
+        case .lodging: return "Morning sounds: a shower, breakfast smells, and reception checking how you slept."
+        case .bank, .civic, .office, .tech, .workshop: return "Receipts, reference numbers and next steps are read aloud and sent in your chosen format."
+        default: return "The unhurried middle of it, where you can simply enjoy being looked after."
+        }
+    }
+
     public static var catalogueRows: [SoundRow] {
         var seen = Set<String>()
         var rows: [SoundRow] = []
@@ -104,6 +221,8 @@ public enum BuildingSounds {
             add(ambience(kind), "Background inside a \(kind.rawValue) building. Generated unless you supply \(ambience(kind)).wav", true)
             add(action(kind), "Using the service in a \(kind.rawValue) building. Generated unless you supply \(action(kind)).wav", false)
             add(done(kind), "Finished using the service in a \(kind.rawValue) building. Generated unless you supply \(done(kind)).wav", false)
+            add(checkIn(kind), "Checking in for a service in a \(kind.rawValue) building. Generated unless you supply \(checkIn(kind)).wav", false)
+            add(detail(kind), "The detailed middle of a service in a \(kind.rawValue) building. Generated unless you supply \(detail(kind)).wav", false)
         }
         add("svc_booking_chime", "Booking an appointment. Generated unless you supply svc_booking_chime.wav", false)
         add("svc_booking_cancel", "Cancelling an appointment. Generated unless you supply svc_booking_cancel.wav", false)

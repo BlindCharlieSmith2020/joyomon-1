@@ -557,54 +557,209 @@ final class AudioEngine {
         return buf
     }
 
-    /// Generated building/service earcons and ambience (ship-empty slots).
-    /// Each key gets a stable pitch family; steam/scissors/tools add noise,
-    /// bells/monitor/scanner add bright pings, done keys resolve upwards.
+    /// Generated building/service sounds and ambience (ship-empty slots).
+    /// These are small physical models rather than plain earcons: filtered
+    /// noise for steam, water, fabric and room tone; short resonant pulses
+    /// for cups, bottles, tools, keys and bells; beeps for monitors and
+    /// scanners; chirps for birds; and slow swells for massage and quiet
+    /// rooms. Charlie's own wav for any key replaces the generated version.
     static func generatedBuildingBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
         let sampleRate: Double = format.sampleRate
-        let seconds: Double = loop ? 4.0 : 0.9
+        let seconds: Double = loop ? 8.0 : 2.6
         let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = loop ? Int(sampleRate * 0.6) : 0
+        let totalFrames: Int = frameCount + fadeFrames
         let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
         guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
               let channelData = buf.floatChannelData else { return nil }
         let data = channelData[0]
         buf.frameLength = frames
+        let k: String = key.lowercased()
+        func has(_ words: [String]) -> Bool { words.contains { k.contains($0) } }
+        let isCafe = has(["cafe", "steam", "coffee"])
+        let isHair = has(["hair", "scissors"])
+        let isDental = has(["dental"])
+        let isMedical = has(["hospital", "monitor", "doctor", "health", "clinic"])
+        let isPharmacy = has(["pharmacy", "bottle", "chemist"])
+        let isMassage = has(["massage"])
+        let isGym = has(["gym", "sports", "whistle"])
+        let isLibrary = has(["library", "museum", "books", "page", "guide"])
+        let isCounter = has(["bank", "civic", "office", "keyboard", "counter", "checkin"])
+        let isTech = has(["tech", "scanner"])
+        let isWorkshop = has(["workshop", "tools"])
+        let isVet = has(["vet", "pet"])
+        let isTheatre = has(["theatre", "curtain"])
+        let isBell = has(["bell", "worship", "school", "kindy"])
+        let isPark = has(["park", "landmark", "birds"])
+        let isHouse = has(["house", "home", "kettle", "lodging"])
+        let isShop = has(["shop", "food", "dairy", "pub", "glasses", "till", "big", "clothes"])
+        let isDone = has(["done", "booking_chime"])
+        let isDetail = has(["detail"])
         var hash: UInt64 = 1469598103934665603
-        for byte in key.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
-        let base: Double = 220.0 * pow(2.0, Double(hash % 12) / 12.0)
+        for byte in k.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
+        let base: Double = 196.0 * pow(2.0, Double(hash % 12) / 12.0)
         var seed: UInt64 = hash | 1
+        var lowNoise: Double = 0.0
         var lastNoise: Double = 0.0
-        for i in 0..<frameCount {
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+
+        func pulse(_ t: Double, _ start: Double, _ duration: Double,
+                   _ frequency: Double, _ amplitude: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            let attack: Double = min(1.0, local / 0.008)
+            return sin(2.0 * Double.pi * frequency * local) * amplitude * attack * exp(-local * 9.0)
+        }
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+
+        for i in 0..<totalFrames {
             let t: Double = Double(i) / sampleRate
             seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
             let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
-            let softNoise: Double = (noise + lastNoise) * 0.5
+            lowNoise += 0.08 * (noise - lowNoise)
+            let highNoise: Double = noise - lastNoise
             lastNoise = noise
             var value: Double = 0.0
-            if loop {
-                let swell: Double = 0.65 + 0.35 * sin(2.0 * Double.pi * t / seconds)
-                let murmur: Double = sin(2.0 * Double.pi * base * t) * 0.10
-                    + sin(2.0 * Double.pi * base * 1.5 * t) * 0.06
-                    + sin(2.0 * Double.pi * base * 2.0 * t) * 0.04
-                value = (murmur + softNoise * 0.10) * swell
-                // Crossfade the loop edges so repeats have no click.
-                let fade: Double = min(1.0, min(t, seconds - t) / 0.25)
-                value *= 0.35 + 0.65 * fade
-            } else {
-                let step: Int = min(2, Int(t / 0.28))
-                let ratios: [Double] = key.contains("done") || key.contains("booking_chime") ? [1.0, 1.25, 1.5] : [1.0, 1.5, 1.25]
-                let local: Double = t - Double(step) * 0.28
-                let decay: Double = exp(-local * 7.0)
-                value = sin(2.0 * Double.pi * base * ratios[step] * t) * 0.42 * decay
-                if key.contains("steam") || key.contains("scissors") || key.contains("tools") || key.contains("curtain") || key.contains("chairs") {
-                    value += softNoise * 0.22 * exp(-t * 3.0)
+
+            // Room tone and distant voices: the floor every place stands on.
+            let roomAmp: Double = loop ? 0.16 : 0.05
+            value += lowNoise * roomAmp
+            if loop && !isPark && !isMassage {
+                let murmurAM: Double = 0.5 + 0.5 * sin(2.0 * Double.pi * 0.37 * t + Double(hash % 7))
+                value += (sin(2.0 * Double.pi * base * t) * 0.035
+                          + sin(2.0 * Double.pi * base * 1.47 * t + 1.3) * 0.025
+                          + sin(2.0 * Double.pi * base * 2.13 * t + 2.1) * 0.016) * murmurAM
+            }
+
+            // Occasional place events, baked into ambience and action alike.
+            let eventTimes: [Double] = loop ? [0.7, 2.3, 4.1, 5.8, 7.2] : [0.15, 0.75, 1.35, 1.95]
+            for (index, start) in eventTimes.enumerated() {
+                let shift: Double = Double((hash >> UInt64(index * 5)) % 40) / 100.0
+                let at: Double = start + shift
+                if isCafe || isShop {
+                    value += pulse(t, at, 0.35, 2350.0 + Double(index) * 170.0, 0.16) // cup / glass clink
+                    value += pulse(t, at + 0.05, 0.25, 3550.0, 0.07)
                 }
-                if key.contains("bell") || key.contains("monitor") || key.contains("scanner") || key.contains("whistle") {
-                    value += sin(2.0 * Double.pi * base * 4.0 * t) * 0.18 * decay
+                if isPharmacy || isVet {
+                    value += pulse(t, at, 0.18, 2900.0 + Double(index) * 220.0, 0.13) // bottle / collar tags
+                    value += pulse(t, at + 0.09, 0.14, 3400.0, 0.09)
+                }
+                if isLibrary {
+                    value += highNoise * 0.20 * gate(t, at, 0.55) // page turn
+                }
+                if isCounter || isTech {
+                    value += pulse(t, at, 0.10, 1750.0, 0.10) // key / scanner
+                    value += pulse(t, at + 0.13, 0.10, 2050.0, 0.08)
+                }
+                if isWorkshop {
+                    value += pulse(t, at, 0.45, 720.0 + Double(index) * 90.0, 0.20) // metal tap
+                    value += pulse(t, at, 0.30, 1880.0, 0.10)
+                }
+                if isGym {
+                    value += pulse(t, at, 0.35, 92.0, 0.34) // ball bounce
+                }
+                if isHouse {
+                    value += pulse(t, at, 0.30, 2100.0, 0.10) // cup on saucer
+                    value += pulse(t, at + 0.4, 0.20, 240.0, 0.12) // wooden knock
+                }
+                if isPark {
+                    // Bird chirp: a quick downward sweep.
+                    let local: Double = t - at
+                    if local >= 0.0 && local < 0.28 {
+                        let f: Double = 3400.0 - 1500.0 * local
+                        value += sin(2.0 * Double.pi * f * local) * 0.13 * gate(t, at, 0.28)
+                    }
                 }
             }
-            data[i] = Float(max(-0.8, min(0.8, value)))
+
+            // Continuous service machinery and textures.
+            if isCafe {
+                let steamGate: Double = max(0.0, sin(2.0 * Double.pi * 0.45 * t)) 
+                value += highNoise * 0.16 * steamGate * steamGate // espresso steam
+                value += lowNoise * 0.10
+            }
+            if isHair {
+                // Scissor snips in pairs, over a soft dryer wash.
+                let snipPhase: Double = t.truncatingRemainder(dividingBy: 0.42)
+                if snipPhase < 0.035 || (snipPhase > 0.11 && snipPhase < 0.145) {
+                    value += highNoise * 0.34
+                }
+                value += lowNoise * 0.20 * (0.65 + 0.35 * sin(2.0 * Double.pi * 0.3 * t))
+            }
+            if isDental {
+                let burst: Double = max(0.0, sin(2.0 * Double.pi * 0.55 * t))
+                let drillFreq: Double = 1450.0 + 260.0 * sin(2.0 * Double.pi * 7.0 * t)
+                value += sin(2.0 * Double.pi * drillFreq * t) * 0.075 * burst * burst
+                value += highNoise * 0.035 * burst
+            }
+            if isMedical {
+                let beepPhase: Double = t.truncatingRemainder(dividingBy: 0.86)
+                if beepPhase < 0.11 {
+                    value += sin(2.0 * Double.pi * 880.0 * t) * 0.11 * gate(t, t - beepPhase, 0.11)
+                }
+                value += lowNoise * 0.05
+            }
+            if isPharmacy {
+                let rattle: Double = max(0.0, sin(2.0 * Double.pi * 1.7 * t))
+                value += highNoise * 0.07 * rattle * rattle
+            }
+            if isMassage {
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.16 * t)
+                value += sin(2.0 * Double.pi * 98.0 * t) * 0.10 * swell
+                value += sin(2.0 * Double.pi * 147.0 * t) * 0.06 * swell
+                value += lowNoise * 0.07 * swell // fabric and hands
+            }
+            if isGym && !loop {
+                let whistleGate: Double = gate(t, 0.12, 0.5) + gate(t, 2.0, 0.45)
+                value += sin(2.0 * Double.pi * (2250.0 + 180.0 * sin(2.0 * Double.pi * 28.0 * t)) * t) * 0.10 * whistleGate
+            }
+            if isCounter || isTech {
+                let keyPhase: Double = t.truncatingRemainder(dividingBy: 0.23)
+                if keyPhase < 0.025 { value += highNoise * 0.16 }
+                value += sin(2.0 * Double.pi * 120.0 * t) * 0.025 // printer / computer hum
+            }
+            if isWorkshop {
+                let burst: Double = max(0.0, sin(2.0 * Double.pi * 0.4 * t + 1.0))
+                value += sin(2.0 * Double.pi * 520.0 * t) * 0.05 * burst * burst
+                value += highNoise * 0.06 * burst
+            }
+            if isTheatre {
+                let applause: Double = max(0.0, sin(2.0 * Double.pi * 0.28 * t))
+                value += highNoise * 0.10 * applause * applause
+                value += lowNoise * 0.12 * gate(t, 0.1, 1.4) // curtain
+            }
+            if isBell && !loop {
+                for (index, ratio) in [1.0, 2.02, 2.74, 3.76].enumerated() {
+                    value += pulse(t, 0.08, 2.2, base * 2.0 * ratio, 0.20 / Double(index + 1))
+                }
+            }
+            if isHouse && !loop {
+                let kettle: Double = gate(t, 0.5, 1.5)
+                value += sin(2.0 * Double.pi * (1500.0 + 500.0 * min(1.0, max(0.0, t - 0.5))) * t) * 0.045 * kettle
+            }
+            if isDone {
+                // A gentle resolving chime over the place sounds.
+                value += pulse(t, 0.08, 1.1, base * 2.0, 0.20)
+                value += pulse(t, 0.38, 1.1, base * 2.5, 0.18)
+                value += pulse(t, 0.68, 1.4, base * 3.0, 0.18)
+            }
+            if isDetail {
+                value *= 0.82 // the detailed middle sits a little closer and softer
+            }
+            values[i] = max(-0.82, min(0.82, value))
         }
+        if loop && fadeFrames > 0 {
+            // Bake the tail into the head so the loop wraps seamlessly.
+            for i in 0..<fadeFrames {
+                let a: Double = Double(i) / Double(fadeFrames)
+                values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+            }
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
         return buf
     }
 
