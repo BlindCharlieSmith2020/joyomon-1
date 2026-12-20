@@ -32,6 +32,17 @@ final class BuildingSoundTests: XCTestCase {
     }
 
     func testRealisticServiceTimingAndStages() throws {
+        // Charlie's real-world durations: haircut 15, massage an hour,
+        // dental work nearly an hour, in catalogue and building services.
+        XCTAssertEqual(ServiceCatalogue.service("haircut")?.minutes, 15)
+        XCTAssertEqual(ServiceCatalogue.service("tai_massage_60")?.minutes, 60)
+        XCTAssertEqual(ServiceCatalogue.service("dentist_check")?.minutes, 55)
+        XCTAssertEqual(ServiceCatalogue.service("hosp_dental")?.minutes, 55)
+        XCTAssertEqual(Buildings.services(kind: .hair, place: "Test salon").first?.minutes, 15)
+        XCTAssertEqual(Buildings.services(kind: .massage, place: "Test massage")[1].minutes, 60)
+        XCTAssertEqual(Buildings.services(kind: .dental, place: "Test dental").map(\.minutes), [55, 55, 45])
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 15, timing: "realistic"), 15)
+        XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 55, timing: "realistic"), 55)
         XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 60, timing: "realistic"), 60)
         XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 90, timing: "realistic"), 90)
         XCTAssertEqual(BuildingSounds.serviceSeconds(gameMinutes: 720, timing: "realistic"), 120)
