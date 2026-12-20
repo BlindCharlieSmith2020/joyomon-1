@@ -171,7 +171,10 @@ public enum SoundCatalog {
         for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard let rank = exts.firstIndex(of: ext) else { continue }
-            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            let rawStem = url.deletingPathExtension().lastPathComponent.lowercased()
+            // Enhancement Kit original names (DoorOpen, fs_grass_hard1,
+            // Whangarei) are recognised as their Joyomon slots.
+            let stem = byKey[rawStem] != nil ? rawStem : (EnhancementKitAliases.byStem[rawStem] ?? rawStem)
             let depth = url.pathComponents.count
             if let cur = ranked[stem], (cur.0, cur.1, cur.2) <= (fi, depth, rank) { continue }
             ranked[stem] = (fi, depth, rank, url)

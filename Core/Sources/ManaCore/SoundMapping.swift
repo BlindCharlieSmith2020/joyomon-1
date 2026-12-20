@@ -72,7 +72,9 @@ public enum SoundMapping {
                 problems.append(SoundMapProblem(line: i + 1, text: "could not be read as sound name and file path"))
                 continue
             }
-            let key = parts[0].trimmingCharacters(in: .whitespaces).lowercased()
+            let rawKey = parts[0].trimmingCharacters(in: .whitespaces).lowercased()
+            let key = SoundCatalog.byKey[rawKey] != nil ? rawKey
+                : (EnhancementKitAliases.byStem[rawKey] ?? rawKey)
             var path = parts[1].trimmingCharacters(in: .whitespaces)
             if path.count >= 2, path.hasPrefix("\""), path.hasSuffix("\"") { path = String(path.dropFirst().dropLast()) }
             if SoundCatalog.byKey[key] == nil {

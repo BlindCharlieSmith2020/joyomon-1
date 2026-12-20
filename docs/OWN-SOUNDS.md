@@ -156,3 +156,13 @@ Instead, every slot is ready for your own download:
 4. Choose Settings > Reload sounds. Preview sounds then says each
    sound is yours, and your recordings replace the built-in CC0 and
    generated sounds one for one.
+
+### Charlie's Enhancement Kit
+
+The Enhancement Kit's original filenames are recognised directly:
+`DoorOpen.wav`, `fs_grass_hard1.wav`, `Whangarei.mp3`, clinic and
+Kingdom Hall doors, NestPod wobbles, gold, stadium cheers and the rest
+map onto their Joyomon slots when the kit folder is chosen as a sound
+pack, and the same names work as keys in `sound-map.txt`. A renamed,
+import-ready personal pack (242 slots) is prepared separately for
+Charlie; his files are never bundled in this repository.
