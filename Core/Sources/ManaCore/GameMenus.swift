@@ -594,6 +594,8 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Built-in voice: \(ExtrasData.voiceNames[self.set.voice] ?? self.set.voice). \(self.host?.voiceDescription() ?? "")" },
                      adjust: cyc({ [unowned self] in self.set.voice }, { [unowned self] in self.set.voice = $0; apply(); self.host?.speak("Kia ora, I'm your new voice. Ka pai!", interrupt: false) }, ["auto", "nz_female", "nz_male", "mi_female", "mi_male"])),
             MenuItem(label: { [unowned self] in "Built-in voice speed: \(self.set.speech_rate)" }, adjust: { [unowned self] dd in self.set.speech_rate = clampInt(self.set.speech_rate + dd, -10, 10); apply() }),
+            MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
+                     { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
@@ -639,6 +641,69 @@ extension GameApp {
             items.insert(MenuItem(label: { [unowned self] in "\(name) volume: \(Int((self.set.volumes[w] * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.changeVolume(w, Double(dd) * 0.1) }), at: items.count - 5)
         }
         push(menu("Settings", items, intro: "Left and Right, or Enter, change a setting."))
+    }
+
+
+    // MARK: character voice casting
+
+    func voiceProfile(_ group: String) -> VoiceProfile { set.character_voices[group] ?? VoiceProfile() }
+    func setVoiceProfile(_ group: String, _ profile: VoiceProfile) {
+        if profile == VoiceProfile() { set.character_voices[group] = nil } else { set.character_voices[group] = profile }
+        host?.applySettings(set); store.save()
+    }
+    func voiceName(_ identifier: String, group: String) -> String {
+        if identifier.isEmpty { return group == "narrator" ? "built-in voice choice above" : "same as narrator" }
+        if identifier == "system" { return "system default voice" }
+        return host?.installedVoices().first { $0.identifier == identifier }?.label ?? "voice no longer installed, narrator will be used"
+    }
+    func characterVoicesMenu() -> MenuScreen {
+        let m = menu("Character voices", [], intro: "Cast an installed voice for each character group. Sapple, Classic TTS, ToBe Said and Apple voices all appear in each picker. A cast group speaks in its own voice even while VoiceOver is on; uncast groups keep using VoiceOver or the narrator.")
+        m.builder = { [unowned self] in
+            VoiceGroups.all.map { g in
+                MenuItem(label: { [unowned self] in "\(g.title): \(self.voiceName(self.voiceProfile(g.id).identifier, group: g.id))" },
+                         { [unowned self] in self.push(self.characterVoiceMenu(g.id)) })
+            }
+        }
+        return m
+    }
+    func characterVoiceMenu(_ group: String) -> MenuScreen {
+        let m = menu(VoiceGroups.title(group), [], intro: "Choose voice opens every installed voice. Left and Right adjust pitch, speed and volume. Test voice speaks a sample.")
+        m.builder = { [unowned self] in
+            return [
+                MenuItem(label: { [unowned self] in "Choose voice: \(self.voiceName(self.voiceProfile(group).identifier, group: group))" },
+                         { [unowned self] in self.push(self.voicePickerMenu(group)) }),
+                MenuItem(label: { [unowned self] in "Pitch: \(String(format: "%.1f", self.voiceProfile(group).pitch))" },
+                         adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.pitch = min(2.0, max(0.5, ((p.pitch + Double(dd) * 0.1) * 10).rounded() / 10)); self.setVoiceProfile(group, p) }),
+                MenuItem(label: { [unowned self] in "Speed offset: \(self.voiceProfile(group).rateOffset)" },
+                         adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.rateOffset = clampInt(p.rateOffset + dd, -10, 10); self.setVoiceProfile(group, p) }),
+                MenuItem(label: { [unowned self] in "Volume: \(Int((self.voiceProfile(group).volume * 100).rounded())) percent" },
+                         adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.volume = min(1.0, max(0.0, ((p.volume + Double(dd) * 0.1) * 100).rounded() / 100)); self.setVoiceProfile(group, p) }),
+                MenuItem("Test voice", { [unowned self] in self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
+                MenuItem("Reset \(VoiceGroups.title(group)) voice", { [unowned self] in
+                    self.setVoiceProfile(group, VoiceProfile())
+                    self.say("\(VoiceGroups.title(group)) voice reset.", true)
+                }),
+            ]
+        }
+        return m
+    }
+    func voicePickerMenu(_ group: String) -> MenuScreen {
+        let voices = host?.installedVoices() ?? []
+        var items: [MenuItem] = [
+            MenuItem(label: { [unowned self] in "\(group == "narrator" ? "Built-in voice choice" : "Same as narrator")\(self.voiceProfile(group).identifier.isEmpty ? ", selected" : "")" },
+                     { [unowned self] in var p = self.voiceProfile(group); p.identifier = ""; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
+            MenuItem(label: { [unowned self] in "System default voice\(self.voiceProfile(group).identifier == "system" ? ", selected" : "")" },
+                     { [unowned self] in var p = self.voiceProfile(group); p.identifier = "system"; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
+        ]
+        if voices.isEmpty {
+            items.append(MenuItem("No installed voices reported by this device", { [unowned self] in self.say("No installed voices were reported. Download voices in iOS Settings, Accessibility, Spoken Content, Voices, then come back.", true) }))
+        }
+        for v in voices {
+            items.append(MenuItem(label: { [unowned self] in "\(v.label)\(self.voiceProfile(group).identifier == v.identifier ? ", selected" : "")" },
+                                  { [unowned self] in var p = self.voiceProfile(group); p.identifier = v.identifier; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }))
+        }
+        return menu("Choose voice for \(VoiceGroups.title(group))", items,
+                    intro: "\(voices.count) installed voices. Enter casts a voice and speaks a sample straight away. Type a letter to jump to voices starting with it.")
     }
 
     func previewMenu() -> MenuScreen {

@@ -44,8 +44,10 @@ public struct Settings: Codable, Equatable {
     public var sound_pack = "default"
     /// 1.2.0: the built-in voice: auto, nz_female, nz_male, mi_female, mi_male.
     public var voice = "auto"
+    /// 1.4.1: character voice casting, group id -> installed voice profile.
+    public var character_voices: [String: VoiceProfile] = [:]
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, duck_speech, announce_health, encounter_rate, sound_pack, voice }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -76,6 +78,7 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: encounter_rate), forKey: .encounter_rate) { encounter_rate = v }
         if let v = try c.decodeIfPresent(type(of: sound_pack), forKey: .sound_pack) { sound_pack = v }
         if let v = try c.decodeIfPresent(type(of: voice), forKey: .voice) { voice = v }
+        if let v = try c.decodeIfPresent(type(of: character_voices), forKey: .character_voices) { character_voices = v }
     }
 
     public var needsRate: Double { needs == "off" ? 0 : needs == "slow" ? 0.4 : 1 }

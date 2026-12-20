@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.0"
-public let APP_BUILD = 20
+public let APP_VERSION = "1.4.1"
+public let APP_BUILD = 21
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -18,6 +18,11 @@ public struct LoopVoice: Equatable {
 
 public protocol GameHost: AnyObject {
     func speak(_ text: String, interrupt: Bool)
+    /// Speak as a character voice group (see VoiceGroups). Explicitly cast
+    /// groups use their installed voice even while VoiceOver is on.
+    func speakAs(_ text: String, interrupt: Bool, group: String)
+    func installedVoices() -> [InstalledVoice]
+    func testCharacterVoice(group: String, sample: String)
     func stopSpeech()
     /// A one-shot sound. pan -1 (left) ... 1 (right).
     func play(_ key: String, pan: Double, vol: Double)
@@ -54,6 +59,9 @@ public extension GameHost {
     func wallSonar(_ voices: [WallSonarVoice]) {}
     /// Hosts without a native number field fall back to the built-in spoken text entry.
     func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
+    func speakAs(_ text: String, interrupt: Bool, group: String) { speak(text, interrupt: interrupt) }
+    func installedVoices() -> [InstalledVoice] { [] }
+    func testCharacterVoice(group: String, sample: String) { speakAs(sample, interrupt: true, group: group) }
 }
 
 // MARK: - screens
@@ -197,7 +205,8 @@ public final class DialogScreen: Screen {
         let (who, t) = lines[k]
         return who.map { "\($0): \(t)" } ?? t
     }
-    public override func onShow() { if i < lines.count { app.say(text(i), true) } }
+    public override func onShow() { if i < lines.count { speakLine() } }
+    func speakLine() { app.sayAs(text(i), speaker: lines[i].0) }
     public override func key(_ ev: KeyEvent) {
         switch ev.k {
         case .enter, .space, .escape, .down, .right:
@@ -205,8 +214,8 @@ public final class DialogScreen: Screen {
             if i >= lines.count {
                 app.popQuiet()
                 done()
-            } else { app.sfx("dialog_next"); app.say(text(i), true) }
-        case .speakCurrent, .char("r"), .up, .left: app.say(text(i), true)
+            } else { app.sfx("dialog_next"); speakLine() }
+        case .speakCurrent, .char("r"), .up, .left: speakLine()
         case .ctrl: app.host?.stopSpeech()
         case .f1: app.showHelp()
         default: break
@@ -291,6 +300,15 @@ public final class GameApp {
         history.append(text)
         if history.count > 120 { history.removeFirst(history.count - 120) }
         host?.speak(text, interrupt: interrupt)
+    }
+
+    /// Dialogue speech routed to the speaker's cast voice group.
+    public func sayAs(_ text: String, speaker: String?, _ interrupt: Bool = true) {
+        guard !text.isEmpty else { return }
+        caption = text
+        history.append(text)
+        if history.count > 120 { history.removeFirst(history.count - 120) }
+        host?.speakAs(text, interrupt: interrupt, group: VoiceGroups.group(forSpeaker: speaker, playerName: d.name))
     }
 
     public func sfx(_ key: String, pan: Double = 0, vol: Double = 1) {

@@ -2,6 +2,7 @@
 // Speech: VoiceOver announcements (queued unless interrupting) when VoiceOver is on, otherwise the built-in voice.
 import AVFoundation
 import UIKit
+import ManaCore
 
 final class Speaker: NSObject {
     private let synth = AVSpeechSynthesizer()
@@ -10,6 +11,7 @@ final class Speaker: NSObject {
     /// auto, nz_female, nz_male, mi_female, mi_male (see Settings.voice)
     var voiceChoice = "auto" { didSet { if voiceChoice != oldValue { chosen = nil; picked = false } } }
     private var chosen: AVSpeechSynthesisVoice?
+    var characterVoices: [String: VoiceProfile] = [:]
     private var picked = false
 
     /// The best installed voice for the choice: te reo Maori (mi) or New Zealand English (en-NZ) first, then the
@@ -57,21 +59,68 @@ final class Speaker: NSObject {
 
     var backendName: String { usingVoiceOver ? "VoiceOver" : "built-in voice" }
 
-    func speak(_ text: String, interrupt: Bool) {
+    /// Every installed system voice, provider voices included, NZ/AU/GB
+    /// English first, then by language and name.
+    func installedVoices() -> [InstalledVoice] {
+        func rank(_ language: String) -> Int {
+            switch language { case "en-NZ": return 0; case "en-AU": return 1; case "en-GB": return 2; case "mi-NZ", "mi": return 3; default: return language.hasPrefix("en") ? 4 : 5 }
+        }
+        return AVSpeechSynthesisVoice.speechVoices()
+            .sorted { a, b in
+                let ra = rank(a.language), rb = rank(b.language)
+                if ra != rb { return ra < rb }
+                if a.language != b.language { return a.language < b.language }
+                return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
+            }
+            .map { v in InstalledVoice(identifier: v.identifier, name: v.name, language: v.language,
+                                       quality: v.quality == .premium ? "premium" : v.quality == .enhanced ? "enhanced" : "standard") }
+    }
+
+    private func profile(for group: String) -> VoiceProfile {
+        if let p = characterVoices[group] { return p }
+        if group != "narrator", let n = characterVoices["narrator"] { return n }
+        return VoiceProfile()
+    }
+    private func resolveVoice(_ profile: VoiceProfile) -> AVSpeechSynthesisVoice? {
+        if profile.identifier == "system" { return AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode()) }
+        if !profile.identifier.isEmpty {
+            if let v = AVSpeechSynthesisVoice(identifier: profile.identifier) { return v }
+            // Cast voice was removed: fall back to the narrator choice, loudly in Settings.
+            return voice
+        }
+        return voice
+    }
+    private func speakSynth(_ text: String, interrupt: Bool, profile: VoiceProfile) {
+        if interrupt { synth.stopSpeaking(at: .immediate) }
+        let u = AVSpeechUtterance(string: text)
+        let base = AVSpeechUtteranceDefaultSpeechRate
+        let r = base + Float(rate + profile.rateOffset) * 0.04
+        u.rate = max(AVSpeechUtteranceMinimumSpeechRate, min(AVSpeechUtteranceMaximumSpeechRate, r))
+        u.pitchMultiplier = Float(min(2.0, max(0.5, profile.pitch)))
+        u.volume = Float(min(1.0, max(0.0, profile.volume)))
+        if let v = resolveVoice(profile) { u.voice = v }
+        synth.speak(u)
+    }
+
+    func speak(_ text: String, interrupt: Bool) { speakAs(text, interrupt: interrupt, group: "narrator") }
+
+    func speakAs(_ text: String, interrupt: Bool, group: String) {
         guard !text.isEmpty else { return }
-        if usingVoiceOver {
+        let p = profile(for: group)
+        // An explicitly cast group always speaks in its own installed voice,
+        // even while VoiceOver is on; uncast speech keeps the Speech setting.
+        if p.isExplicit || !usingVoiceOver {
+            speakSynth(text, interrupt: interrupt, profile: p)
+        } else {
             if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
             let s = NSAttributedString(string: text, attributes: [.accessibilitySpeechQueueAnnouncement: NSNumber(value: !interrupt)])
             UIAccessibility.post(notification: .announcement, argument: s)
-        } else {
-            if interrupt { synth.stopSpeaking(at: .immediate) }
-            let u = AVSpeechUtterance(string: text)
-            let base = AVSpeechUtteranceDefaultSpeechRate
-            let r = base + Float(rate) * 0.04
-            u.rate = max(AVSpeechUtteranceMinimumSpeechRate, min(AVSpeechUtteranceMaximumSpeechRate, r))
-            if let v = voice { u.voice = v }
-            synth.speak(u)
         }
+    }
+
+    /// Test always uses the synthesizer so the cast voice itself is heard.
+    func testVoice(group: String, sample: String) {
+        speakSynth(sample, interrupt: true, profile: profile(for: group))
     }
 
     func stop() {
