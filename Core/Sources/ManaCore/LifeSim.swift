@@ -143,13 +143,93 @@ public enum Activities {
 
     public static let outfits = ["shorts and a T-shirt", "a hoodie and jeans", "a warm jumper and beanie", "a raincoat and gumboots", "your good clothes", "pyjamas"]
 
-    public static let kitchen: [(String, Double, Double, String)] = [
-        ("Weet-Bix with cold milk", 40, 10, "crunch"),
-        ("Toast with butter and Marmite", 35, 0, "crunch"),
-        ("A banana", 20, 5, "chew"),
-        ("A glass of water", 0, 50, "gulp"),
-        ("A cup of tea", 0, 30, "sip"),
+    public static let kitchen: [(String, Double, Double, String, Int)] = [
+        ("Weet-Bix with cold milk", 40, 10, "crunch", 10),
+        ("Toast with butter and Marmite", 35, 0, "crunch", 8),
+        ("A banana", 20, 5, "chew", 3),
+        ("A glass of water", 0, 50, "gulp", 3),
+        ("A cup of tea", 0, 30, "sip", 10),
     ]
+}
+
+/// Eating, drinking and showering as staged, realistic-time scenes, like
+/// services: about a real second per game minute on realistic timing,
+/// stage sounds and haptics throughout, Enter skips ahead. Quick and
+/// instant follow the same Settings timing choice as services.
+public enum DailyLife {
+    public struct Stage: Equatable {
+        public let fraction: Double
+        public let title: String
+        public let narration: String
+        public let sound: String
+        public let haptic: String
+        public let pan: Double
+    }
+    public struct Plan: Equatable {
+        public let kind: String          // eat, drink or shower
+        public let title: String
+        public let minutes: Int          // game minutes it takes
+        public let stages: [Stage]
+        public let repeatSound: String
+        public let repeatHaptic: String
+        public func seconds(timing: String) -> Double {
+            switch timing {
+            case "instant": return 0
+            case "quick": return min(30, max(3, Double(minutes) / 4.0))
+            default: return min(120, Double(max(1, minutes)))
+            }
+        }
+    }
+
+    /// How long food really takes: a biscuit is minutes, fish and chips
+    /// is a proper sit-down feed.
+    public static func foodMinutes(id: String, hunger: Double) -> Int {
+        switch id {
+        case "fish_chips": return 25
+        case "pie", "sandwich": return 15
+        case "pavlova", "muffin", "scone", "kumara_chips", "sausage_sizzle": return 10
+        case "hokey_pokey", "feijoas", "lolly_cake", "afghan", "chocolate_bar", "chips_packet": return 5
+        default: return hunger >= 40 ? 20 : hunger >= 25 ? 12 : hunger >= 15 ? 8 : 5
+        }
+    }
+    /// Drinks: water goes down fast, a flat white is savoured.
+    public static func drinkMinutes(id: String) -> Int {
+        switch id {
+        case "water_bottle": return 5
+        case "flat_white", "flat_white_large", "hot_chocolate", "coffee_jar", "tea_box": return 15
+        default: return 10
+        }
+    }
+
+    public static func eating(name: String, minutes: Int, crunchy: Bool = false) -> Plan {
+        let bite = crunchy ? "crunch" : "chew"
+        return Plan(kind: "eat", title: "Eating \(name)", minutes: minutes, stages: [
+            Stage(fraction: 0, title: "First bite", narration: "You unwrap the \(name) and take the first bite. Flavour everywhere.", sound: "wrapper", haptic: "eat", pan: -0.2),
+            Stage(fraction: 0.3, title: "Settling in", narration: "Bite by bite, chewing properly, enjoying it. No rush.", sound: bite, haptic: "eat", pan: 0.15),
+            Stage(fraction: 0.6, title: "Halfway", narration: "Halfway through. Your stomach stops grumbling and starts purring.", sound: bite, haptic: "eat", pan: -0.15),
+            Stage(fraction: 0.85, title: "Last bites", narration: "The last bites are the best. You savour them.", sound: bite, haptic: "eat", pan: 0.1),
+        ], repeatSound: bite, repeatHaptic: "eat")
+    }
+
+    public static func drinking(name: String, minutes: Int, fizzy: Bool = false, hot: Bool = false) -> Plan {
+        let sipSound = hot ? "sip" : "gulp"
+        return Plan(kind: "drink", title: "Drinking \(name)", minutes: minutes, stages: [
+            Stage(fraction: 0, title: "First sip", narration: fizzy ? "The lid hisses, bubbles rush up, and the first cold sip fizzes all the way down." : hot ? "Warmth spreads from the first careful sip. Eeffoc heaven." : "Cool and clean, the first long drink goes straight where it is needed.", sound: fizzy ? "fizz_open" : sipSound, haptic: "water", pan: -0.2),
+            Stage(fraction: 0.35, title: "Drinking", narration: "Sip by sip, feeling more human with every mouthful.", sound: sipSound, haptic: "water", pan: 0.15),
+            Stage(fraction: 0.7, title: "Nearly finished", narration: "Nearly gone. Thirst is a memory now.", sound: sipSound, haptic: "water", pan: -0.1),
+            Stage(fraction: 0.9, title: "Last drop", narration: "The last drop. Ahh.", sound: "gulp", haptic: "water", pan: 0),
+        ], repeatSound: sipSound, repeatHaptic: "water")
+    }
+
+    /// A proper 15-minute shower, every stage sounded and felt.
+    public static let showerPlan = Plan(kind: "shower", title: "Shower", minutes: 15, stages: [
+        Stage(fraction: 0, title: "Water on", narration: "You step in, pull the curtain across, and turn on the water. Cold at first, then lovely and warm.", sound: "shower_on", haptic: "water", pan: -0.25),
+        Stage(fraction: 0.15, title: "Temperature just right", narration: "You adjust the temperature until it is perfect, and stand under the warm rain a moment.", sound: "water_temp", haptic: "water", pan: 0.2),
+        Stage(fraction: 0.3, title: "Washing your hair", narration: "Shampoo massaged in, smelling of mānuka and lemon, bubbles everywhere.", sound: "shampoo", haptic: "scrub", pan: -0.15),
+        Stage(fraction: 0.5, title: "Washing everywhere", narration: "Soap lathered up, scrubbing everywhere, even behind your ears.", sound: "scrub", haptic: "scrub", pan: 0.15),
+        Stage(fraction: 0.75, title: "Rinsing off", narration: "You turn under the water and rinse away every bubble, squeaky clean.", sound: "rinse", haptic: "water", pan: -0.1),
+        Stage(fraction: 0.9, title: "Water off, towel time", narration: "Tap off. Drip, drip. You wrap up in a big fluffy towel and rub yourself dry.", sound: "towel", haptic: "towel", pan: 0.1),
+    ], repeatSound: "rinse", repeatHaptic: "water")
 }
 
 /// What happens when you care for a Joyomon. Returns the reaction text and the effect.

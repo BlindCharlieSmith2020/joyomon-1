@@ -88,3 +88,45 @@ final class BuildingSoundTests: XCTestCase {
         XCTAssertTrue(host.sounds.contains("svc_done_massage"))
     }
 }
+
+extension BuildingSoundTests {
+    func testDailyLifeDurationsStagesAndSkip() {
+        XCTAssertEqual(DailyLife.foodMinutes(id: "fish_chips", hunger: 65), 25)
+        XCTAssertEqual(DailyLife.foodMinutes(id: "pie", hunger: 45), 15)
+        XCTAssertEqual(DailyLife.foodMinutes(id: "afghan", hunger: 15), 5)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "water_bottle"), 5)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "flat_white"), 15)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "lp"), 10)
+        XCTAssertEqual(DailyLife.showerPlan.minutes, 15)
+        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "realistic"), 15)
+        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "quick"), 3.75)
+        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "instant"), 0)
+        XCTAssertEqual(DailyLife.showerPlan.stages.map(\.sound),
+                       ["shower_on", "water_temp", "shampoo", "scrub", "rinse", "towel"])
+        let eat = DailyLife.eating(name: "pie", minutes: 15)
+        XCTAssertEqual(eat.stages.map(\.fraction), eat.stages.map(\.fraction).sorted())
+        XCTAssertTrue(eat.stages.allSatisfy { !$0.narration.isEmpty && !$0.sound.isEmpty && !$0.haptic.isEmpty })
+
+        // The shower scene runs staged, reports progress, and Enter skips
+        // to the outcome: clean, 15 game minutes passed.
+        let host = MockHost()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("mm3-life-\(UUID().uuidString).json")
+        let app = GameApp(store: SaveStore(url: url), host: host)
+        app.launch()
+        app.d.needs.hygiene = 20
+        let before = app.d.minutes
+        app.startActivity(Activities.shower)
+        let screen = app.stack.last as? DailyLifeScreen
+        XCTAssertNotNil(screen)
+        XCTAssertTrue(host.sounds.contains("shower_on"))
+        screen?.update(7.5)
+        XCTAssertEqual(screen?.percent, 50)
+        XCTAssertTrue(host.sounds.contains("scrub"))
+        screen?.key(KeyEvent(.enter))
+        XCTAssertFalse(app.stack.last is DailyLifeScreen)
+        XCTAssertEqual(app.d.needs.hygiene, 100)
+        XCTAssertEqual(app.d.minutes, before + 15)
+        XCTAssertTrue(host.spoken.contains { $0.contains("Skipping ahead") })
+        XCTAssertTrue(host.spoken.contains { $0.contains("squeaky clean") })
+    }
+}

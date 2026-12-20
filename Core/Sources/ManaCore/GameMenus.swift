@@ -293,14 +293,19 @@ extension GameApp {
                 self.growCreature(c, n) { self.resumeQuiet() }
             }
         case .meal(let hunger, let thirst, let mood, let drink):
-            d.add(it.id, -1)
-            if drink { sfx(it.id == "lp" ? "fizz_open" : "sip"); sfx("gulp", vol: 0.8) } else { sfx("wrapper"); sfx("chew", vol: 0.8) }
-            haptic("eat")
-            d.needs.add("hunger", hunger); d.needs.add("thirst", thirst); d.needs.add("mood", mood)
-            d.needs.add("bladder", drink ? -8 : -3)
-            passTime(10)
-            say("You \(drink ? "drink" : "eat") the \(it.name.lowercased()). \(drink ? "Refreshing!" : "Delicious!") Food: \(Needs.word("hunger", d.needs.hunger)). Drink: \(Needs.word("thirst", d.needs.thirst)).", true)
-            resumeQuiet()
+            let plan = drink
+                ? DailyLife.drinking(name: it.name.lowercased(), minutes: DailyLife.drinkMinutes(id: it.id),
+                                     fizzy: it.id == "lp", hot: ["flat_white", "flat_white_large", "hot_chocolate", "coffee_jar", "tea_box"].contains(it.id))
+                : DailyLife.eating(name: it.name.lowercased(), minutes: DailyLife.foodMinutes(id: it.id, hunger: hunger),
+                                   crunchy: ["chips_packet", "kumara_chips", "afghan", "weetbix", "apples_bag"].contains(it.id))
+            startDailyLife(plan) { [unowned self] in
+                self.d.add(it.id, -1)
+                self.d.needs.add("hunger", hunger); self.d.needs.add("thirst", thirst); self.d.needs.add("mood", mood)
+                self.d.needs.add("bladder", drink ? -8 : -3)
+                self.passTime(plan.minutes)
+                self.say("You \(drink ? "drink" : "eat") the \(it.name.lowercased()). \(drink ? "Refreshing!" : "Delicious!") Food: \(Needs.word("hunger", self.d.needs.hunger)). Drink: \(Needs.word("thirst", self.d.needs.thirst)). It is now \(self.d.timeText).", true)
+                self.save(); self.resumeQuiet()
+            }
         case .feed:
             withTarget { [unowned self] c in
                 guard case .feed(let kind) = it.kind else { return }
@@ -490,7 +495,30 @@ extension GameApp {
     // MARK: activities
 
     public func startActivity(_ a: Activity, then: @escaping () -> Void = {}) {
+        if a.id == "shower" {
+            startDailyLife(DailyLife.showerPlan) { [unowned self] in
+                self.d.needs.hygiene = 100
+                self.d.needs.add("mood", 8); self.d.needs.add("energy", 2)
+                self.passTime(DailyLife.showerPlan.minutes)
+                self.sfx("door_open", vol: 0.6); self.updateLoops()
+                self.say("You step out squeaky clean, wrapped in the towel, feeling brand new. It is now \(self.d.timeText).", true)
+                self.save(); then()
+            }
+            return
+        }
         push(ActivityScreen(self, a, done: then))
+    }
+
+    /// Eating, drinking and showering in realistic staged time, with
+    /// sounds and haptics throughout and Enter to skip ahead. The
+    /// completion (needs, time passing) happens at the end or on skip,
+    /// exactly like services. Instant timing finishes straight away.
+    public func startDailyLife(_ plan: DailyLife.Plan, done: @escaping () -> Void) {
+        if instant || plan.seconds(timing: set.service_timing) <= 0 {
+            if let first = plan.stages.first { sfx(first.sound); haptic(first.haptic) }
+            done(); return
+        }
+        push(DailyLifeScreen(self, plan: plan, done: done))
     }
 
     func basinMenu() {
@@ -504,13 +532,17 @@ extension GameApp {
 
     func kitchenMenu() {
         let items = Activities.kitchen.map { k in
-            MenuItem("\(k.0)", { [unowned self] in
-                self.sfx(k.3)
-                self.haptic("eat")
-                self.d.needs.add("hunger", k.1); self.d.needs.add("thirst", k.2); self.d.needs.add("mood", 3)
-                if k.2 > 20 { self.d.needs.add("bladder", -6) }
-                self.passTime(10)
-                self.say("You have \(k.0.lowercased()). Yum. Food: \(Needs.word("hunger", self.d.needs.hunger)). Drink: \(Needs.word("thirst", self.d.needs.thirst)).", true)
+            MenuItem("\(k.0), about \(k.4) minutes", { [unowned self] in
+                let plan = k.1 > 0
+                    ? DailyLife.eating(name: k.0.lowercased(), minutes: k.4, crunchy: k.3 == "crunch")
+                    : DailyLife.drinking(name: k.0.lowercased(), minutes: k.4, hot: k.3 == "sip")
+                self.startDailyLife(plan) { [unowned self] in
+                    self.d.needs.add("hunger", k.1); self.d.needs.add("thirst", k.2); self.d.needs.add("mood", 3)
+                    if k.2 > 20 { self.d.needs.add("bladder", -6) }
+                    self.passTime(k.4)
+                    self.say("You have \(k.0.lowercased()). Yum. Food: \(Needs.word("hunger", self.d.needs.hunger)). Drink: \(Needs.word("thirst", self.d.needs.thirst)). It is now \(self.d.timeText).", true)
+                    self.save()
+                }
             })
         }
         push(menu("Kitchen", items, intro: "Help yourself, it's free at home."))
@@ -599,7 +631,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
-            MenuItem(label: { [unowned self] in "Service timing: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
+            MenuItem(label: { [unowned self] in "Service and daily-life timing, eating, drinking, showering: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
             MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity), like Parallel Blindness. Graphic is rich sensory and body detail, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless."), true) }, ["graphic", "vivid", "gentle"])),
             MenuItem(label: { [unowned self] in "DualSense service haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building and stage patterns during services" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
             MenuItem("Test service haptics, massage, haircut, café, gym", { [unowned self] in self.say("Testing service haptics: massage waves, haircut snips, café steam and cups, gym bounces.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.4) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(2.8) { self.serviceHaptic(kind: .cafe, stage: 2) }; self.after(4.2) { self.serviceHaptic(kind: .sports, stage: 2) } }),
@@ -819,5 +851,89 @@ public final class ActivityScreen: Screen {
         n.say(gained.joined(separator: " "), true)
         n.save()
         done()
+    }
+}
+
+/// Eating, drinking or showering in real time: stage narration, sounds
+/// and haptics as it progresses, gentle repeats between stages, spoken
+/// progress on request, Enter/Space/Escape skips ahead to the outcome.
+public final class DailyLifeScreen: Screen {
+    let plan: DailyLife.Plan
+    let done: () -> Void
+    var elapsed = 0.0
+    var stageIndex = -1
+    var lastRepeat = 0.0
+    var repeatCount = 0
+    var finished = false
+    public var seconds: Double { plan.seconds(timing: app.set.service_timing) }
+
+    public init(_ app: GameApp, plan: DailyLife.Plan, done: @escaping () -> Void) {
+        self.plan = plan; self.done = done; super.init(app)
+    }
+    public override var context: InputContext { .narrate }
+    public override func title() -> String { plan.title }
+    public var fraction: Double { seconds <= 0 ? 1 : min(1, elapsed / seconds) }
+    public var percent: Int { Int((fraction * 100).rounded()) }
+    public var remainingSeconds: Int { max(0, Int((seconds - elapsed).rounded(.up))) }
+
+    public override func onShow() {
+        app.say("\(plan.title). About \(plan.minutes) minutes here, about \(Int(seconds.rounded())) real seconds for you. Listen and feel it happen. Press Enter to skip ahead, or ask for progress any time.", true)
+        advanceStageIfNeeded()
+    }
+
+    func advanceStageIfNeeded() {
+        var next = stageIndex
+        for (i, stage) in plan.stages.enumerated() where fraction >= stage.fraction { next = i }
+        guard next > stageIndex else { return }
+        for i in (stageIndex + 1)...next {
+            app.sfx(plan.stages[i].sound, pan: plan.stages[i].pan)
+            app.haptic(plan.stages[i].haptic)
+        }
+        stageIndex = next
+        lastRepeat = elapsed
+        let stage = plan.stages[next]
+        app.say(next == 0 ? stage.narration : "\(stage.title), \(percent) percent. \(stage.narration)", true)
+    }
+
+    func progressText() -> String {
+        let stage = plan.stages[max(0, stageIndex)]
+        return "\(plan.title): \(stage.title), \(percent) percent done, about \(remainingSeconds) real seconds left. Enter skips ahead."
+    }
+
+    public override func update(_ dt: Double) {
+        guard !finished else { return }
+        elapsed += dt
+        if elapsed >= seconds { finish(skipped: false); return }
+        advanceStageIfNeeded()
+        if elapsed - lastRepeat >= 3.0 {
+            lastRepeat = elapsed
+            repeatCount += 1
+            let pan = [-0.3, 0.0, 0.3, 0.0][repeatCount % 4]
+            app.sfx(plan.repeatSound, pan: pan, vol: 0.6)
+            app.haptic(plan.repeatHaptic)
+        }
+    }
+
+    func finish(skipped: Bool) {
+        guard !finished else { return }
+        finished = true
+        if app.stack.last === self { app.popQuiet() }
+        if skipped { app.say("Skipping ahead to the end of \(plan.title.lowercased()).", true) }
+        done()
+    }
+
+    public override func key(_ ev: KeyEvent) {
+        switch ev.k {
+        case .enter, .space, .escape:
+            app.host?.stopSpeech(); finish(skipped: true)
+        case .speakCurrent, .down, .right, .char("p"):
+            app.say(progressText(), true)
+        case .ctrl:
+            app.host?.stopSpeech()
+        case .f1:
+            app.say("You are \(plan.title.lowercased()). It runs in realistic time with sounds and haptics. Enter skips ahead. Down or P says how far through you are. Settings timing can make daily life quick or instant.", true)
+        default:
+            break
+        }
     }
 }
