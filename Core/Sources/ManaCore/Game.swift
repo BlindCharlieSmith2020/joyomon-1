@@ -144,7 +144,7 @@ extension GameApp {
         get { P(d.x, d.y) }
         set { d.x = newValue.x; d.y = newValue.y }
     }
-    public var stepInterval: Double { self.set.needs != "off" && d.needs.slow ? 0.42 : 0.27 }
+    public var stepInterval: Double { Realified.stepInterval(timing: set.service_timing, slow: set.needs != "off" && d.needs.slow) }
 
     var lastExploreText: String { caption }
 
@@ -456,8 +456,13 @@ extension GameApp {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
         let soundSurface = (s == "footpath" || s == "kerb") ? "concrete" : s
-        sfx("step_\(soundSurface)_\(n % 5)", vol: 0.8)
-        if currentMap.echo { echoes.append((now + 0.14, "step_\(soundSurface)_\(n % 5)", 0.35)); echoes.append((now + 0.30, "step_\(soundSurface)_\((n + 1) % 5)", 0.15)) }
+        // One stride, placed under the matching foot: five recorded heel-toe
+        // variants rotate, with a whisper of left/right placement and weight
+        // variation so walking never becomes a metronome of identical taps.
+        let stridePan = n % 2 == 0 ? -0.07 : 0.07
+        let strideVol = [0.78, 0.82, 0.76, 0.80, 0.74][n % 5]
+        sfx("step_\(soundSurface)_\(n % 5)", pan: stridePan, vol: strideVol)
+        if currentMap.echo { echoes.append((now + 0.16, "step_\(soundSurface)_\(n % 5)", 0.22)); echoes.append((now + 0.34, "step_\(soundSurface)_\((n + 1) % 5)", 0.09)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -922,12 +927,15 @@ extension GameApp {
 
     func clinicCounter() {
         sfx("clinic_counter")
-        dialog([("Nurse Ana", "Kia ora! Welcome to the Joyomon Clinic. I'll look after your team.")]) { [unowned self] in
-            self.healTeam()
-            self.d.lastClinic = self.d.map
-            self.after(2.2) {
+        dialog([("Nurse Ana", "Kia ora! Welcome to the Joyomon Clinic. I'll look after your team. It takes about ten minutes; Enter skips ahead.")]) { [unowned self] in
+            self.music(nil)
+            self.startDailyLife(Realified.clinicHealPlan(teamCount: self.d.team.count)) { [unowned self] in
+                self.healTeam()
+                self.d.lastClinic = self.d.map
+                self.passTime(10)
                 self.enterMapAudio()
                 self.dialog([("Nurse Ana", "All better! Your team is fighting fit. Haere rā, come back any time.")])
+                self.save()
             }
         }
     }
@@ -1037,17 +1045,22 @@ extension GameApp {
         var out = [TravelOption]()
         for t in Story.towns where t.id != here {
             let reachable = d.visited.contains(t.id) || NewRoads.hubs[t.id].map { d.visited.contains($0) } ?? false
+            // Every unlocked way of getting there is offered: Charlie can
+            // savour the coach, car, train, ferry or flight as he pleases.
             if d.unlocked.contains("flight") && d.visited.contains(t.id) && !NewRoads.noAirport.contains(t.id) && !NewRoads.noAirport.contains(here) {
-                out.append(TravelOption(town: t.id, mode: "flight", minutes: 90)); continue
+                out.append(TravelOption(town: t.id, mode: "flight", minutes: 90))
             }
             if d.unlocked.contains("ferry") {
-                if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
-                if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
-                if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
-                if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
+                if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)) }
+                else if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)) }
+                else if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)) }
+                else if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)) }
             }
             if d.unlocked.contains("bus") && reachable && t.island == hereIsland && hereIsland != "rakiura" {
-                out.append(TravelOption(town: t.id, mode: "bus", minutes: 60 * (NewRoads.coachHours[t.id] ?? 3)))
+                let coach = 60 * (NewRoads.coachHours[t.id] ?? 3)
+                out.append(TravelOption(town: t.id, mode: "bus", minutes: coach))
+                out.append(TravelOption(town: t.id, mode: "car", minutes: Realified.carMinutes(coachMinutes: coach)))
+                out.append(TravelOption(town: t.id, mode: "train", minutes: Realified.trainMinutes(coachMinutes: coach)))
             }
         }
         return out
@@ -1056,49 +1069,39 @@ extension GameApp {
     public func openTravel(then: @escaping () -> Void = {}) {
         let opts = travelOptions()
         if opts.isEmpty {
-            dialog([("Travel desk", "Kia ora! Once you earn your third badge, you can catch the intercity coach between towns you've visited. Ferries and flights come later. For now, it's walking boots!")], then: then)
+            dialog([("Travel desk", "Kia ora! Once you earn your third badge, you can catch the intercity coach, go by car or train between towns you've visited. Ferries and flights come later. For now, it's walking boots!")], then: then)
             return
         }
-        let words = ["bus": "Intercity coach", "ferry": "Ferry", "flight": "Flight"]
         let m = menu("Travel desk", opts.map { o in
-            MenuItem("\(words[o.mode]!) to \(Story.townName(o.town)), about \(o.minutes / 60) hours", { [unowned self] in
+            MenuItem("\(Realified.modeWords(o.mode)) to \(Story.townName(o.town)), \(Realified.durationText(minutes: o.minutes))", { [unowned self] in
                 self.popQuiet()
                 self.travel(o, then: then)
             })
-        }, intro: "Where would you like to go?", onBack: { [unowned self] in self.popQuiet(); then() })
+        }, intro: "Where would you like to go, and how? Every journey runs in realistic time with bumps, stops and scenery. Enter skips ahead; Settings, Realistic timing, can make travel quick or instant.", onBack: { [unowned self] in self.popQuiet(); then() })
         push(m)
     }
 
     public func travel(_ o: TravelOption, then: @escaping () -> Void = {}) {
         let name = Story.townName(o.town)
-        var lines: [(String, String?, Double)] = []   // text, sound, seconds
-        switch o.mode {
-        case "bus":
-            lines = [("You climb aboard the intercity coach to \(name) and find a window seat.", "bus_ride", 3.5),
-                     ("The coach winds through farmland and bush. You doze a little, and your Joyomon peer out of the window.", nil, 2.5)]
-        case "ferry":
-            let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
-            lines = [("The ferry horn sounds as you walk up the gangway.", "ferry_horn", 2.5),
-                     ("You sail across \(strait). The sea is lumpy today, and a pod of dolphins races beside the bow.", "ferry_ride", 4.0)]
-        default:
-            lines = [("You board a small plane bound for \(name). Seatbelts on!", "plane_ride", 4.0),
-                     ("Below you, mountains, rivers and coastline slide past. Aotearoa looks beautiful from up here.", nil, 2.5)]
-        }
+        let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
+        let plan = Realified.travelPlan(mode: o.mode, destination: name, minutes: o.minutes, strait: strait)
         music(nil)
         ambience(nil)
         host?.loops([]); silenceSonar()
-        haptic("travel")
-        let ts = TravelScreen(self, lines: lines) { [unowned self] in
+        // The whole journey, staged: boarding, bumps and speedbumps,
+        // stops, halfway, arriving. Arrival happens at the end or on
+        // skip; instant timing arrives straight away.
+        startDailyLife(plan) { [unowned self] in
             self.passTime(o.minutes)
             for _ in 0..<(o.minutes / 2) { self.d.needs.step(rate: self.set.needsRate * 0.6, cold: false) }
             self.sfx("jin_travel")
             self.warp(to: "\(o.town)_clinic", index: 0, silent: true)
             self.d.lastClinic = "\(o.town)_clinic"
-            self.say("You've arrived in \(name). It's \(self.d.timeText). You're in the Joyomon Clinic. \(self.aheadText())", true)
+            self.enterMapAudio()
+            self.say("You've arrived in \(name) by \(Realified.modeWords(o.mode).lowercased()). It's \(self.d.timeText). You're in the Joyomon Clinic. \(self.aheadText())", true)
             then()
             self.checkChapter()
         }
-        push(ts)
     }
 
     // MARK: losing a battle

@@ -220,25 +220,46 @@ extension GameApp {
         m.builder = { [unowned self] in
             [
                 MenuItem(label: { "Feed. Hunger: \(c.careWord(c.hunger))" }, { [unowned self] in self.feedMenu(c) }),
-                MenuItem(label: { "Give water. Thirst: \(c.careWord(c.thirst))" }, { [unowned self] in
-                    self.sfx("bowl_lap"); self.haptic("eat"); self.say(Care.water(c), true)
+                MenuItem(label: { "Give water, about 5 minutes. Thirst: \(c.careWord(c.thirst))" }, { [unowned self] in
+                    let plan = Realified.carePlan(action: "water", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.water(c), true); self.save()
+                    }
                 }),
-                MenuItem(label: { "Groom. Cleanliness: \(c.careWord(c.clean))" }, { [unowned self] in
+                MenuItem(label: { "Groom, about 15 minutes. Cleanliness: \(c.careWord(c.clean))" }, { [unowned self] in
                     guard self.d.count("care_kit") > 0 else { self.say("You need a care kit to groom \(c.name).", true); return }
-                    self.sfx("groom_brush"); self.haptic("brush"); self.say(Care.groom(c), true)
+                    let plan = Realified.carePlan(action: "groom", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.groom(c), true); self.save()
+                    }
                 }),
-                MenuItem("Bathe", { [unowned self] in
+                MenuItem("Bathe, about 20 minutes", { [unowned self] in
                     let m = self.currentMap
                     let ok = m.indoor && (m.id.hasSuffix("_clinic") || m.id.hasSuffix("_home")) || self.nearest(["w", "~"], radius: 1) != nil
                     guard ok else { self.say("Find a clinic, your home, or some water to bathe \(c.name).", true); return }
-                    self.sfx("bathe_splash"); self.haptic("water"); self.say(Care.bathe(c), true)
+                    let plan = Realified.carePlan(action: "bathe", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.bathe(c), true); self.save()
+                    }
                 }),
-                MenuItem(label: { "Play. Happiness: \(c.careWord(c.happy))" }, { [unowned self] in
-                    self.sfx("toy_toss"); self.sfx(c.sp.callKey, vol: 0.7); self.say(Care.play(c), true)
+                MenuItem(label: { "Play, about 15 minutes. Happiness: \(c.careWord(c.happy))" }, { [unowned self] in
+                    self.sfx(c.sp.callKey, vol: 0.7)
+                    let plan = Realified.carePlan(action: "play", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.play(c), true); self.save()
+                    }
                 }),
-                MenuItem("Pat", { [unowned self] in self.sfx("pat"); self.haptic("pat"); self.sfx("happy_chirp", vol: 0.6); self.say(Care.pat(c), true) }),
+                MenuItem("Pat, a few minutes", { [unowned self] in
+                    let plan = Realified.carePlan(action: "pat", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.pat(c), true); self.save()
+                    }
+                }),
                 MenuItem(label: { "Rest for half an hour. Energy: \(c.careWord(c.energy))" }, { [unowned self] in
-                    self.passTime(30); self.say(Care.rest(c), true)
+                    let plan = Realified.carePlan(action: "rest", name: c.name)
+                    self.startDailyLife(plan) { [unowned self] in
+                        self.passTime(plan.minutes); self.say(Care.rest(c), true); self.save()
+                    }
                 }),
                 MenuItem(label: { "How \(c.name) is doing" }, { [unowned self] in self.say("\(c.careSummary()) Bond: \(c.bondWord). Favourite foods: \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true) }),
             ]
@@ -250,12 +271,20 @@ extension GameApp {
         let foods = Items.all.filter { if case .feed = $0.kind { return self.d.count($0.id) > 0 }; return false }
         if foods.isEmpty { say("You don't have any Joyomon food. Clinic shops sell it. \(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted())).", true); return }
         let items = foods.map { it in
-            MenuItem(label: { [unowned self] in "\(it.name), \(self.d.count(it.id)) left" }, { [unowned self] in
+            MenuItem(label: { [unowned self] in "\(it.name), \(self.d.count(it.id)) left, about 10 minutes" }, { [unowned self] in
                 guard case .feed(let kind) = it.kind else { return }
-                let (text, ok) = Care.feed(c, food: kind)
-                if ok { self.d.add(it.id, -1); self.sfx("feed_munch"); self.haptic("eat") } else { self.sfx("menu_edge") }
-                self.say(text, true)
-                if ok { self.popQuiet(); self.resumeQuiet() }
+                guard c.sp.diet.contains(kind) else {
+                    let (text, _) = Care.feed(c, food: kind)
+                    self.sfx("menu_edge"); self.say(text, true); return
+                }
+                let plan = Realified.carePlan(action: "feed", name: c.name)
+                self.startDailyLife(plan) { [unowned self] in
+                    let (text, ok) = Care.feed(c, food: kind)
+                    if ok { self.d.add(it.id, -1) }
+                    self.passTime(plan.minutes)
+                    self.say(text, true); self.save()
+                    if ok { self.popQuiet(); self.resumeQuiet() }
+                }
             }, info: { it.desc })
         }
         push(menu("Feed \(c.name)", items, intro: "\(c.name) likes \(joinAnd(c.sp.diet.map { $0.rawValue }.sorted()))."))
@@ -309,10 +338,17 @@ extension GameApp {
         case .feed:
             withTarget { [unowned self] c in
                 guard case .feed(let kind) = it.kind else { return }
-                let (text, ok) = Care.feed(c, food: kind)
-                if ok { self.d.add(it.id, -1); self.sfx("feed_munch"); self.haptic("eat") }
-                self.say(text, true)
-                self.resumeQuiet()
+                guard c.sp.diet.contains(kind) else {
+                    let (text, _) = Care.feed(c, food: kind)
+                    self.sfx("menu_edge"); self.say(text, true); self.resumeQuiet(); return
+                }
+                let plan = Realified.carePlan(action: "feed", name: c.name)
+                self.startDailyLife(plan) { [unowned self] in
+                    let (text, ok) = Care.feed(c, food: kind)
+                    if ok { self.d.add(it.id, -1) }
+                    self.passTime(plan.minutes)
+                    self.say(text, true); self.save(); self.resumeQuiet()
+                }
             }
         case .heal, .revive, .cure:
             withTarget { [unowned self] c in
@@ -550,12 +586,15 @@ extension GameApp {
 
     func wardrobeMenu() {
         let items = Activities.outfits.map { o in
-            MenuItem(label: { [unowned self] in o + (self.d.needs.outfit == o ? ", wearing now" : "") }, { [unowned self] in
-                self.sfx("clothes"); self.sfx("zip", vol: 0.7)
-                self.d.needs.outfit = o
-                self.d.needs.add("mood", 2)
-                self.passTime(5)
-                self.say("You get changed into \(o)." + (Needs.warmOutfits.contains(o) ? " Nice and warm for the mountains and the deep south." : ""), true)
+            MenuItem(label: { [unowned self] in o + (self.d.needs.outfit == o ? ", wearing now" : ", about 5 minutes to change") }, { [unowned self] in
+                let plan = Realified.wardrobePlan(outfit: o)
+                self.startDailyLife(plan) { [unowned self] in
+                    self.d.needs.outfit = o
+                    self.d.needs.add("mood", 2)
+                    self.passTime(plan.minutes)
+                    self.say("You get changed into \(o)." + (Needs.warmOutfits.contains(o) ? " Nice and warm for the mountains and the deep south." : ""), true)
+                    self.save()
+                }
             })
         }
         push(menu("Wardrobe", items, intro: "What would you like to wear?"))
@@ -570,27 +609,25 @@ extension GameApp {
     }
 
     func sleep(full: Bool) {
-        sfx("bed_lie")
-        haptic("sleep")
-        music(nil)
         let mins: Int
         if full {
             let h = d.minutes
             mins = h < 7 * 60 ? 7 * 60 - h : 24 * 60 - h + 7 * 60
         } else { mins = 60 }
-        passTime(mins)
-        d.needs.add("energy", full ? 100 : 30)
-        d.needs.add("mood", full ? 10 : 3)
-        d.needs.add("hunger", full ? -15 : -3)
-        d.needs.add("thirst", full ? -15 : -3)
-        d.needs.add("bladder", full ? -25 : -5)
-        d.needs.add("hygiene", full ? -10 : -2)
-        for c in d.team { c.energy = 100 }
-        let home = d.map == "whangarei_home" || d.map.hasSuffix("_clinic")
-        if home { for c in d.team { c.healFully() } }
-        sfx("jin_sleep")
-        say(full ? "You snuggle under the covers and drift off to sleep. Zzz..." : "You lie down for a quick nap.", true)
-        after(3.0) { [unowned self] in
+        music(nil)
+        let plan = Realified.sleepPlan(full: full, minutes: mins)
+        startDailyLife(plan) { [unowned self] in
+            self.passTime(mins)
+            self.d.needs.add("energy", full ? 100 : 30)
+            self.d.needs.add("mood", full ? 10 : 3)
+            self.d.needs.add("hunger", full ? -15 : -3)
+            self.d.needs.add("thirst", full ? -15 : -3)
+            self.d.needs.add("bladder", full ? -25 : -5)
+            self.d.needs.add("hygiene", full ? -10 : -2)
+            for c in self.d.team { c.energy = 100 }
+            let home = self.d.map == "whangarei_home" || self.d.map.hasSuffix("_clinic")
+            if home { for c in self.d.team { c.healFully() } }
+            self.sfx("jin_sleep")
             if full { self.sfx("morning_birds") }
             self.enterMapAudio()
             let life = self.sicknessAfterSleep(full: full)
@@ -631,10 +668,10 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
-            MenuItem(label: { [unowned self] in "Service and daily-life timing, eating, drinking, showering: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
+            MenuItem(label: { [unowned self] in "Realistic timing for everything, travel, walking, services, eating, drinking, showering, care and sleep: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
             MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity), like Parallel Blindness. Graphic is rich sensory and body detail, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless."), true) }, ["graphic", "vivid", "gentle"])),
-            MenuItem(label: { [unowned self] in "DualSense service haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building and stage patterns during services" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
-            MenuItem("Test service haptics, massage, haircut, café, gym", { [unowned self] in self.say("Testing service haptics: massage waves, haircut snips, café steam and cups, gym bounces.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.4) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(2.8) { self.serviceHaptic(kind: .cafe, stage: 2) }; self.after(4.2) { self.serviceHaptic(kind: .sports, stage: 2) } }),
+            MenuItem(label: { [unowned self] in "DualSense service and travel haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building, stage and vehicle patterns during services and travel" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
+            MenuItem("Test service and travel haptics, massage, haircut, bus bumps, speedbump, train, ferry", { [unowned self] in self.say("Testing haptics: massage waves, haircut snips, coach road rumble, a bump, a speedbump, train clickety-clack, ferry waves.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.6) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(3.2) { self.haptic("travel_road") }; self.after(5.0) { self.haptic("travel_bump") }; self.after(6.2) { self.haptic("travel_speedbump") }; self.after(7.8) { self.haptic("travel_rails") }; self.after(9.8) { self.haptic("travel_waves") } }),
             MenuItem(label: { [unowned self] in "Sicknesses, flu, cold, gastro, Covid and friends: \(self.set.sickness_frequency). Gentle recovery, never punished" }, adjust: cyc({ [unowned self] in self.set.sickness_frequency }, { [unowned self] in self.set.sickness_frequency = $0; apply() }, ["normal", "low", "off"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
@@ -811,26 +848,35 @@ public final class ActivityScreen: Screen {
     func finish() {
         let missing = a.required.filter { !doneSteps.contains($0) }
         let n = app
+        let steps = doneSteps
+        let chosenTemp = temp
+        let activity = a
+        let completion = done
         n.popQuiet()   // the menu
         n.popQuiet()   // this screen
-        var gained = [String]()
-        switch a.id {
+        // Choosing the steps was the menu; now the activity itself takes
+        // its real minutes, sounded and felt, before needs change.
+        // Shower has its own longer plan and never reaches here.
+        let plan = Realified.activityPlan(id: activity.id)
+        n.startDailyLife(plan) {
+            var gained = [String]()
+        switch activity.id {
         case "shower":
-            if doneSteps.contains("on") && !doneSteps.contains("off") { n.sfx("shower_off"); gained.append("You turn the water off on your way out.") }
-            if doneSteps.contains("body") && doneSteps.contains("rinse") {
+            if steps.contains("on") && !steps.contains("off") { n.sfx("shower_off"); gained.append("You turn the water off on your way out.") }
+            if steps.contains("body") && steps.contains("rinse") {
                 n.d.needs.hygiene = 100
-                n.d.needs.add("mood", temp >= 2 ? 8 : 3)
-                n.d.needs.add("energy", temp == 0 ? 6 : 2)
+                n.d.needs.add("mood", chosenTemp >= 2 ? 8 : 3)
+                n.d.needs.add("energy", chosenTemp == 0 ? 6 : 2)
                 gained.append("You feel squeaky clean.")
-                if !doneSteps.contains("towel") { gained.append("You're dripping a bit. A towel next time!") }
+                if !steps.contains("towel") { gained.append("You're dripping a bit. A towel next time!") }
             } else { n.d.needs.add("hygiene", 10); gained.append("Not much of a wash, but a little fresher.") }
             n.passTime(15)
         case "toilet":
-            if doneSteps.contains("sit") {
+            if steps.contains("sit") {
                 n.d.needs.bladder = 100
-                gained.append(doneSteps.contains("flush") ? "Much better." : "Much better. You flush on your way out.")
-                if !doneSteps.contains("flush") { n.sfx("flush") }
-                if doneSteps.contains("wash") { n.d.needs.add("hygiene", 3) } else { gained.append("Don't forget to wash your hands next time.") }
+                gained.append(steps.contains("flush") ? "Much better." : "Much better. You flush on your way out.")
+                if !steps.contains("flush") { n.sfx("flush") }
+                if steps.contains("wash") { n.d.needs.add("hygiene", 3) } else { gained.append("Don't forget to wash your hands next time.") }
             } else { gained.append("You didn't need to go after all.") }
             n.passTime(5)
         case "teeth":
@@ -846,11 +892,12 @@ public final class ActivityScreen: Screen {
             gained.append("Clean hands.")
             n.passTime(1)
         }
-        n.sfx("door_open", vol: 0.6)
-        n.updateLoops()
-        n.say(gained.joined(separator: " "), true)
-        n.save()
-        done()
+            n.sfx("door_open", vol: 0.6)
+            n.updateLoops()
+            n.say(gained.joined(separator: " "), true)
+            n.save()
+            completion()
+        }
     }
 }
 
@@ -877,6 +924,7 @@ public final class DailyLifeScreen: Screen {
     public var remainingSeconds: Int { max(0, Int((seconds - elapsed).rounded(.up))) }
 
     public override func onShow() {
+        if let amb = plan.ambience { app.ambience(amb) }
         app.say("\(plan.title). About \(plan.minutes) minutes here, about \(Int(seconds.rounded())) real seconds for you. Listen and feel it happen. Press Enter to skip ahead, or ask for progress any time.", true)
         advanceStageIfNeeded()
     }
@@ -905,12 +953,16 @@ public final class DailyLifeScreen: Screen {
         elapsed += dt
         if elapsed >= seconds { finish(skipped: false); return }
         advanceStageIfNeeded()
-        if elapsed - lastRepeat >= 3.0 {
+        if elapsed - lastRepeat >= plan.repeatInterval {
             lastRepeat = elapsed
             repeatCount += 1
             let pan = [-0.3, 0.0, 0.3, 0.0][repeatCount % 4]
-            app.sfx(plan.repeatSound, pan: pan, vol: 0.6)
-            app.haptic(plan.repeatHaptic)
+            let sound = plan.repeatSounds.isEmpty ? plan.repeatSound
+                : plan.repeatSounds[repeatCount % plan.repeatSounds.count]
+            let hap = plan.repeatHaptics.isEmpty ? plan.repeatHaptic
+                : plan.repeatHaptics[repeatCount % plan.repeatHaptics.count]
+            app.sfx(sound, pan: pan, vol: 0.6)
+            app.haptic(hap)
         }
     }
 
@@ -918,6 +970,7 @@ public final class DailyLifeScreen: Screen {
         guard !finished else { return }
         finished = true
         if app.stack.last === self { app.popQuiet() }
+        if plan.ambience != nil { app.ambience(nil) }
         if skipped { app.say("Skipping ahead to the end of \(plan.title.lowercased()).", true) }
         done()
     }
@@ -931,7 +984,7 @@ public final class DailyLifeScreen: Screen {
         case .ctrl:
             app.host?.stopSpeech()
         case .f1:
-            app.say("You are \(plan.title.lowercased()). It runs in realistic time with sounds and haptics. Enter skips ahead. Down or P says how far through you are. Settings timing can make daily life quick or instant.", true)
+            app.say("You are \(plan.title.lowercased()). It runs in realistic time with sounds and haptics. Enter skips ahead. Down or P says how far through you are. Settings, Realistic timing, can make travel, services and daily life quick or instant.", true)
         default:
             break
         }

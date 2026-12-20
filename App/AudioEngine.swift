@@ -274,6 +274,7 @@ final class AudioEngine {
         if let b = buffer(key) { buf = b }
         else if WallSonar.slotKeys.contains(key), let b = Self.generatedSonarBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("bump_"), let b = Self.generatedBumpBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
         var node: AVAudioPlayerNode?
@@ -330,7 +331,9 @@ final class AudioEngine {
             refreshVolumes()
             pl.play()
         } else if let k = key, k.hasPrefix("amb_"), let node = ambNode,
-                  let b = Self.generatedBuildingBuffer(k, format: format, loop: true) {
+                  let b = Self.isTravelAmbience(k)
+                    ? Self.generatedTravelBuffer(k, format: format, loop: true)
+                    : Self.generatedBuildingBuffer(k, format: format, loop: true) {
             // Ship-empty building ambience: generated loop until Charlie
             // supplies e.g. amb_library.wav in the Sounds folder.
             ambGeneratedKey = k
@@ -754,6 +757,153 @@ final class AudioEngine {
         }
         if loop && fadeFrames > 0 {
             // Bake the tail into the head so the loop wraps seamlessly.
+            for i in 0..<fadeFrames {
+                let a: Double = Double(i) / Double(fadeFrames)
+                values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+            }
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
+        return buf
+    }
+
+    static func isTravelAmbience(_ key: String) -> Bool {
+        ["amb_bus", "amb_car", "amb_train", "amb_ferry", "amb_flight",
+         "amb_sleep", "amb_clinic"].contains(key.lowercased())
+    }
+
+    /// Generated travel and sleep sounds (ship-empty slots): physical
+    /// filtered-noise models, never sine beeps. Engines are low rumble
+    /// with uneven firing, roads are tyre noise with bump thumps, rails
+    /// click in pairs, waves swell and slap, cabin air hisses softly,
+    /// and sleep is slow breathing. Charlie's own travel_*.wav or
+    /// amb_bus.wav in the Sounds folder replaces any of them.
+    static func generatedTravelBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let seconds: Double = loop ? 8.0 : 2.8
+        let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = loop ? Int(sampleRate * 0.6) : 0
+        let totalFrames: Int = frameCount + fadeFrames
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        let k: String = key.lowercased()
+        func has(_ words: [String]) -> Bool { words.contains { k.contains($0) } }
+        let isBus = has(["bus"])
+        let isCar = has(["car"])
+        let isTrain = has(["train"])
+        let isFerry = has(["ferry"])
+        let isFlight = has(["flight"])
+        let isSleep = has(["sleep"])
+        let isClinic = has(["clinic"])
+        let isBump = k == "travel_bump"
+        let isSpeedbump = k == "travel_speedbump"
+        let isStop = k == "travel_stop" || has(["_stop"])
+        let isStart = has(["_start", "board", "leave"])
+
+        var hash: UInt64 = 1469598103934665603
+        for byte in k.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
+        var seed: UInt64 = hash | 1
+        var lowNoise: Double = 0.0
+        var midNoise: Double = 0.0
+        var lastNoise: Double = 0.0
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+
+        func burst(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+
+        for i in 0..<totalFrames {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.035 * (noise - lowNoise)      // engine / hull / body
+            midNoise += 0.22 * (noise - midNoise)       // road / air / water
+            let highNoise: Double = noise - lastNoise   // grit / clicks / spray
+            lastNoise = noise
+            var value: Double = 0.0
+            // Journey envelope: starts gather speed, stops ease down.
+            var travelGate: Double = 1.0
+            if !loop && isStart { travelGate = min(1.0, 0.25 + t / 1.6) }
+            if !loop && isStop { travelGate = max(0.12, 1.0 - t / 2.4) }
+
+            if isBus || isCar {
+                // Uneven engine firing under tyre noise; a coach is deeper
+                // and rattlier than a car.
+                let firing: Double = 0.72 + 0.28 * sin(2.0 * Double.pi * (isBus ? 23.0 : 31.0) * t)
+                value += lowNoise * (isBus ? 0.85 : 0.55) * firing
+                value += midNoise * (isBus ? 0.34 : 0.42)
+                value += highNoise * 0.05
+                if isBus { value += highNoise * 0.10 * burst(t, 0.9, 0.08) }  // luggage rack rattle
+                if isStart {
+                    value += highNoise * 0.35 * burst(t, 0.05, 0.10)          // door / seatbelt
+                    value += lowNoise * 0.8 * burst(t, 0.25, 0.5)             // engine waking
+                }
+                if isStop { value += highNoise * 0.22 * burst(t, 1.9, 0.25) } // brake sigh (noise)
+            }
+            if isTrain {
+                value += lowNoise * 0.55
+                value += midNoise * 0.22
+                // Clickety-clack: pairs of rail-joint clicks.
+                let railPhase: Double = t.truncatingRemainder(dividingBy: 0.84)
+                if railPhase < 0.035 || (railPhase > 0.16 && railPhase < 0.195) {
+                    value += highNoise * 0.55
+                    value += lowNoise * 0.45
+                }
+                if k.contains("tunnel") { value += midNoise * 0.55 + lowNoise * 0.5 }
+                if isStop { value += highNoise * 0.16 * burst(t, 0.4, 1.6) }  // brake squeal wash
+                if isStart { value += highNoise * 0.30 * burst(t, 0.1, 0.3) } // doors and jolt
+            }
+            if isFerry {
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.14 * t)
+                value += lowNoise * 0.75                              // engines through the deck
+                value += midNoise * 0.38 * swell                      // waves along the hull
+                value += highNoise * 0.10 * swell * swell             // spray
+                if k.contains("lounge") { value += midNoise * 0.16 }  // cups and murmur wash
+                if k.contains("leave") { value += highNoise * 0.25 * burst(t, 0.3, 0.8) }
+            }
+            if isFlight {
+                value += lowNoise * 0.42                              // engines far below
+                value += midNoise * 0.30                              // cabin air
+                value += highNoise * 0.045
+                if k.contains("land") {
+                    value += lowNoise * 1.4 * burst(t, 0.35, 0.35)    // touchdown thump
+                    value += highNoise * 0.40 * burst(t, 0.35, 0.10) // tyre chirp (noise)
+                }
+                if isStart { value += highNoise * 0.28 * burst(t, 0.08, 0.08) } // seatbelt click
+            }
+            if isSleep {
+                // Slow breaths: filtered noise swelling in and out.
+                let breath: Double = 0.5 + 0.5 * sin(2.0 * Double.pi * 0.16 * t - Double.pi / 2.0)
+                value += midNoise * 0.34 * breath * breath
+                value += lowNoise * 0.20
+            }
+            if isClinic {
+                value += lowNoise * 0.22
+                value += midNoise * 0.10
+                value += highNoise * 0.06 * burst(t, 1.2, 0.4)
+            }
+            if isBump || isSpeedbump {
+                // Up, over, down: two axle thumps, speedbump slower/bigger.
+                let gap: Double = isSpeedbump ? 0.62 : 0.34
+                let size: Double = isSpeedbump ? 1.25 : 0.9
+                value += lowNoise * size * burst(t, 0.25, isSpeedbump ? 0.55 : 0.34)
+                value += midNoise * 0.45 * size * burst(t, 0.25, 0.30)
+                value += lowNoise * size * burst(t, 0.25 + gap, isSpeedbump ? 0.55 : 0.34)
+                value += midNoise * 0.40 * size * burst(t, 0.25 + gap, 0.30)
+                value += highNoise * 0.14 * burst(t, 0.25 + gap, 0.12)  // suspension creak
+            }
+            if k == "travel_stop" {
+                value += lowNoise * 0.55 * travelGate
+                value += midNoise * 0.28 * travelGate
+                value += highNoise * 0.25 * burst(t, 1.7, 0.35)
+            }
+            values[i] = max(-0.82, min(0.82, value * travelGate))
+        }
+        if loop && fadeFrames > 0 {
             for i in 0..<fadeFrames {
                 let a: Double = Double(i) / Double(fadeFrames)
                 values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)

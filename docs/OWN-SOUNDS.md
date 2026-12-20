@@ -16,6 +16,22 @@ file with that exact name in Sounds or its category folder, for example
 Settings > Reload sounds. WAV, M4A, MP3, AAC, CAF, AIFF and FLAC play on iOS;
 OGG does not, so convert those first.
 
+### Footstep slots
+
+Built-in footsteps are recorded CC0 steps rebuilt as one physical stride:
+clothing rustle, heel strike, sole roll, surface grains (grass blades,
+gravel stones, snow crystals, mud suction, water droplets and so on) and a
+quieter toe-off. Five variants rotate for every surface, placed slightly
+under the left and right foot. No pure sine tone or beep is added; hollow
+wood, ramps and metal use noise-excited resonance.
+
+Every variant is still your import slot. Replace any or all of
+`step_grass_0.wav` to `step_grass_4.wav`, `step_wood_0.wav`,
+`step_gravel_3.wav` and the rest in `Sounds` or `Sounds/footsteps`, use a
+sound pack, or map your own recordings in `sound-map.txt`. Reload sounds
+reports the heel-toe built-in version, and Preview sounds says for each step
+whether it is built-in or yours.
+
 ## 2. A sound pack (a folder of your sounds)
 
 Any folder inside Sounds that is not a category folder (music, ambience,
@@ -89,3 +105,54 @@ extra folders and keep only the pack.
 Music works the same way, and MIDI music through your own soundfont is
 separate: see `docs/MIDI-TRACKS.md`. Haptics are separate and keep working
 with your own sounds.
+
+
+### Travel and sleep slots
+
+Coach, car, train, ferry and flight journeys run in realistic time with
+boarding, bumps, speedbumps, stops, halfway and arrival stages. Their
+sounds are ship-empty import slots: `amb_bus.wav`, `amb_car.wav`,
+`amb_train.wav`, `amb_ferry.wav`, `amb_flight.wav`, `travel_bump.wav`,
+`travel_speedbump.wav`, `travel_train_rails.wav`,
+`travel_ferry_waves.wav` and friends, all listed in `Sound list.txt`.
+Until you supply your own, the game generates physical filtered-noise
+models: engine and road rumble, rail clickety-clack, waves against the
+hull, cabin air and slow sleeping breaths (`amb_sleep.wav`,
+`sleep_breath.wav`). No sine beeps.
+
+
+### Adobe Audition free sound effects (your own download)
+
+Adobe offers thousands of royalty-free sound effects as free ZIP packs
+at <https://www.adobe.com/products/audition/offers/adobeauditiondlcsfx.html>
+— Foley Footsteps (128 MB), Foley, Transportation (1.4 GB), Ambience,
+Liquid and Water, Weather, Animals and more.
+
+Licence, checked 2026-12-20: Adobe's page says download and use are
+governed by the Adobe Software License Agreement (EULA) for Audition;
+you may use, display, modify, reproduce and distribute the content,
+but **you may not distribute it on a standalone basis** (where the
+sound files themselves are the primary value), and you may not claim
+trademark rights in it. The EULA's Content Files clause grants a
+personal, non-exclusive, non-sublicensable, non-transferable licence
+to embed the files in your own end use, and forbids distributing them
+stand-alone outside that end use.
+
+That is why no Adobe files are bundled in Joyomon: the game is open
+source, its sounds can be exported and previewed as files, and
+committing Adobe WAVs to the repository would hand them out raw.
+Instead, every slot is ready for your own download:
+
+1. Download the packs you want from Adobe's page yourself (Foley
+   Footsteps first for footsteps; Transportation for coach, car,
+   train, ferry and plane; Ambience and Liquid and Water for places).
+2. Unzip them on your computer. Do not copy a whole pack into the
+   game's Sounds folder, and do not share the raw files or zips on.
+3. Pick the files you like and either rename copies to Joyomon slot
+   names (`step_wood_0.wav`, `amb_bus.wav`, `travel_bump.wav` — see
+   `Sound list.txt`) in Files > Joyomon > Sounds, or keep their names
+   and map them with `sound-map.txt` / `tools/sound_map_tool.py`
+   (its suggestions now cover the travel, service and sonar slots).
+4. Choose Settings > Reload sounds. Preview sounds then says each
+   sound is yours, and your recordings replace the built-in CC0 and
+   generated sounds one for one.

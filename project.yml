@@ -8,8 +8,8 @@ packages:
     path: Core
 settings:
   base:
-    MARKETING_VERSION: "1.4.7"
-    CURRENT_PROJECT_VERSION: "27"
+    MARKETING_VERSION: "1.4.8"
+    CURRENT_PROJECT_VERSION: "28"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:

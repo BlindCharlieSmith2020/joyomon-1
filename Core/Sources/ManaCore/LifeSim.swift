@@ -166,17 +166,41 @@ public enum DailyLife {
         public let pan: Double
     }
     public struct Plan: Equatable {
-        public let kind: String          // eat, drink or shower
+        public let kind: String          // eat, drink, shower, travel, care...
         public let title: String
         public let minutes: Int          // game minutes it takes
         public let stages: [Stage]
         public let repeatSound: String
         public let repeatHaptic: String
+        /// Looping place/vehicle ambience under the scene, if any.
+        public let ambience: String?
+        /// Seconds between gentle repeat sounds/haptics between stages.
+        public let repeatInterval: Double
+        /// Rotating repeat sounds/haptics (bumps, stops, waves, snips...).
+        /// Empty means just repeatSound/repeatHaptic.
+        public let repeatSounds: [String]
+        public let repeatHaptics: [String]
+        /// Longest realistic scene, in real seconds. Daily life caps at
+        /// two minutes; a ferry crossing Charlie wants to savour caps at
+        /// five. Quick is always a quarter, capped at 30 seconds.
+        public let realisticCap: Double
+        public init(kind: String, title: String, minutes: Int, stages: [Stage],
+                    repeatSound: String, repeatHaptic: String,
+                    ambience: String? = nil, repeatInterval: Double = 3.0,
+                    repeatSounds: [String] = [], repeatHaptics: [String] = [],
+                    realisticCap: Double = 120) {
+            self.kind = kind; self.title = title; self.minutes = minutes
+            self.stages = stages; self.repeatSound = repeatSound
+            self.repeatHaptic = repeatHaptic; self.ambience = ambience
+            self.repeatInterval = repeatInterval
+            self.repeatSounds = repeatSounds; self.repeatHaptics = repeatHaptics
+            self.realisticCap = realisticCap
+        }
         public func seconds(timing: String) -> Double {
             switch timing {
             case "instant": return 0
             case "quick": return min(30, max(3, Double(minutes) / 4.0))
-            default: return min(120, Double(max(1, minutes)))
+            default: return min(realisticCap, Double(max(1, minutes)))
             }
         }
     }

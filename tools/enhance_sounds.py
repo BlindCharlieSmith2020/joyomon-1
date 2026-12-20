@@ -2,9 +2,11 @@
 """Build realistic sounds from the CC0 recordings already bundled.
 
 Run by organise_sounds.py in CI (binary sounds cannot be snapshot-pushed):
-- all five footstep variants per surface rebuilt with heel-toe layering, a body
-  thump and surface filtering, so every step sounds fuller than the plain
-  recordings (not just two extra variants among three unchanged ones);
+- all five footstep variants per surface rebuilt from the recorded CC0 steps
+  as one physical stride: clothing rustle, recorded heel strike, sole roll,
+  surface grains, filtered-noise body weight and a quieter recorded toe-off.
+  No pure sine tone is added to any footstep; hollow surfaces use
+  noise-excited resonance instead of oscillator rings;
 - door_open: handle click, the recorded door, and a soft swing;
 - door_close: the recorded door, reversed swing plus latch and frame thud;
 - shop_bell: door swing into the recorded shop bell;
@@ -111,38 +113,193 @@ def brighten(x, amount=0.6):
     return [v + amount * (v - low[i]) for i, v in enumerate(x)]
 
 
-def footstep(surface, variant, srcs):
-    """Heel strike, a layered second recording, then a quieter toe tap."""
-    factors = (0.90, 0.96, 1.03, 0.93, 1.09)
-    toe_delays = (0.085, 0.095, 0.075, 0.090, 0.070)  # heel and toe clearly separate
-    factor = factors[variant]
-    base = resample(srcs[variant % len(srcs)], factor)
-    layer = [v * 0.45 for v in resample(srcs[(variant + 1) % len(srcs)], factor * 1.04)]
-    toe = [v * 0.55 for v in resample(srcs[(variant + 2) % len(srcs)], factor * 1.12)]
-    parts = [(0, base), (0.012, layer), (toe_delays[variant], toe)]
-    if surface in CRUNCHY:
-        parts.append((0.010, noise(0.14, 500 + variant * 7 + len(surface), 0.34, 1)))
-    # Surface signature layer, loud enough to name the surface blind:
-    if surface == 'wood':
-        parts.append((0.0, tone(165 + variant * 9, 0.22, 0.42, 14)))       # hollow board
-    elif surface == 'metal':
-        parts.append((0.0, tone(1240 + variant * 70, 0.35, 0.30, 9)))      # clang ring
-        parts.append((0.0, tone(1870 + variant * 90, 0.28, 0.20, 11)))
-    elif surface == 'tile':
-        parts.append((0.0, tone(2300 + variant * 120, 0.10, 0.28, 30)))    # hard click ring
-    elif surface == 'water':
-        parts.append((0.02, droplets(0.30, 900 + variant, 0.30, 10)))      # splash droplets
-    elif surface == 'mud':
-        parts.append((0.16, tone(95, 0.16, 0.45, 18)))                     # suck and pop
-    elif surface in ('grass', 'tallgrass'):
-        parts.append((0.0, noise(0.22, 700 + variant, 0.26, 5)))           # swish through grass
-    elif surface == 'carpet':
-        parts.append((0.0, noise(0.16, 800 + variant, 0.10, 9)))           # muffled pad
-    x = mix(parts)
-    x = smooth(x, 3) if surface in SOFT else brighten(x, 0.9)
-    thump_gain = 0.38 if surface in SOFT else 0.65
-    return mix([(0, x), (0, tone(68 + variant * 6, 0.12, thump_gain, 28))])
+def _envelope(x, attack=0.006, release=0.05):
+    """Short raised-cosine edges: no clicks, and no abrupt synth-like cut."""
+    if not x:
+        return []
+    a = max(1, int(attack * RATE)); r = max(1, int(release * RATE))
+    out = []
+    for i, v in enumerate(x):
+        g = 1.0
+        if i < a:
+            g *= 0.5 - 0.5 * math.cos(math.pi * i / a)
+        left = len(x) - 1 - i
+        if left < r:
+            g *= 0.5 - 0.5 * math.cos(math.pi * max(0, left) / r)
+        out.append(v * g)
+    return out
 
+
+def _lowpass(x, alpha):
+    out = []; y = 0.0
+    for v in x:
+        y += alpha * (v - y); out.append(y)
+    return out
+
+
+def _band_noise(dur, seed, gain, low_alpha=0.35, high_mix=0.45):
+    """Filtered noise only. This is the physical texture layer: shoe leather,
+    clothing, grit, blades, splash and fabric, never a sine beep."""
+    r = random.Random(seed)
+    raw = [r.uniform(-1, 1) for _ in range(max(1, int(dur * RATE)))]
+    low = _lowpass(raw, low_alpha)
+    out = []
+    for i, v in enumerate(raw):
+        # A little of the raw edge over a smoothed body sounds like a real
+        # contact patch rather than white-noise hiss.
+        swell = math.sin(math.pi * i / max(1, len(raw))) ** 1.4
+        out.append(gain * swell * ((1 - high_mix) * low[i] + high_mix * (v - low[i])))
+    return out
+
+
+def _grains(dur, seed, count, gain, low_alpha=0.55, high_mix=0.65):
+    """Many tiny irregular contact grains: gravel stones, snow crystals,
+    grass blades, sand, mud bubbles or water droplets."""
+    r = random.Random(seed)
+    parts = []
+    for i in range(count):
+        at = r.uniform(0, max(0.01, dur - 0.035))
+        length = r.uniform(0.008, 0.038)
+        parts.append((at, _band_noise(length, seed + i * 131, gain * r.uniform(0.45, 1.0),
+                                      low_alpha, high_mix)))
+    return mix(parts)
+
+
+def _resonant_noise(dur, seed, freq, gain, q=7.0):
+    """Noise-excited resonance for hollow wood, a ramp or a metal plate.
+    The excitation is a short noise contact, so it knocks and dies away
+    naturally instead of presenting a clean oscillator tone."""
+    r = random.Random(seed)
+    n = max(1, int(dur * RATE))
+    # Two-pole resonator, kept well inside stability.
+    radius = math.exp(-math.pi * freq / (q * RATE))
+    coeff = 2 * radius * math.cos(2 * math.pi * freq / RATE)
+    y1 = y2 = 0.0; out = []
+    for i in range(n):
+        excite = r.uniform(-1, 1) if i < int(0.018 * RATE) else 0.0
+        y = excite + coeff * y1 - radius * radius * y2
+        y2, y1 = y1, y
+        out.append(y * math.exp(-3.2 * i / n))
+    peak = max((abs(v) for v in out), default=0) or 1.0
+    return _envelope([gain * v / peak for v in out], 0.002, min(0.08, dur * 0.45))
+
+
+def _body_thump(surface, variant):
+    """Weight arriving through the shoe: low, irregular filtered noise with
+    a fast heel attack and a soft decay. Deliberately not a sine thump."""
+    soft = surface in SOFT
+    dur = 0.20 if soft else 0.16
+    x = _band_noise(dur, 4100 + variant * 17 + len(surface) * 101,
+                    0.42 if soft else 0.52, 0.045, 0.08)
+    out = []
+    for i, v in enumerate(x):
+        t = i / RATE
+        out.append(v * min(1.0, t / 0.008) * math.exp(-t * (13 if soft else 18)))
+    return out
+
+
+def _slice(x, seconds, gain=1.0, fade=0.035):
+    n = min(len(x), int(seconds * RATE))
+    return _envelope([v * gain for v in x[:n]], 0.003, fade)
+
+
+def footstep(surface, variant, srcs):
+    """A recorded CC0 step rebuilt as one physical stride.
+
+    Layers, in time order: a breath of clothing/shoe rustle, the recorded
+    heel strike, sole roll and surface grains under the foot, then a quieter
+    recorded toe-off. Five variants differ in timing, balance and grain seed.
+    No pure sine tone is added anywhere in a footstep; hollow surfaces use
+    noise-excited resonance and weight uses filtered-noise body thump.
+    Charlie can still replace every slot with his own recording, for example
+    Sounds/footsteps/step_wood_0.wav, or map one in sound-map.txt.
+    """
+    if not srcs:
+        return []
+    # Gentle speed differences only: big resampling factors are one of the
+    # things that made the old steps sound processed and game-like.
+    factors = (0.985, 1.0, 1.018, 0.995, 1.03)
+    heel_at = 0.026
+    toe_delays = (0.118, 0.132, 0.108, 0.126, 0.112)
+    factor = factors[variant]
+    heel_src = resample(srcs[variant % len(srcs)], factor)
+    roll_src = resample(srcs[(variant + 1) % len(srcs)], factor * 0.995)
+    toe_src = resample(srcs[(variant + 2) % len(srcs)], factor * 1.012)
+
+    # The heel is the opening contact of one recording; the toe is the
+    # opening contact of another, quieter and a stride-roll later. Keeping
+    # both slices short stops three complete steps stacking into a flam.
+    heel = _slice(heel_src, 0.19, 0.88, 0.055)
+    roll = _slice(roll_src, 0.24, 0.30, 0.09)
+    roll = _lowpass(roll, 0.22 if surface in SOFT else 0.42)
+    toe = _slice(toe_src, 0.16, 0.52, 0.05)
+
+    seed = 7000 + variant * 997 + sum(ord(c) * (i + 3) for i, c in enumerate(surface))
+    parts = [
+        (0.0, _band_noise(0.075, seed, 0.10, 0.16, 0.35)),          # clothing / shoe rustle
+        (heel_at, heel),                                            # recorded heel strike
+        (heel_at + 0.018, roll),                                    # sole rolling forward
+        (heel_at, _body_thump(surface, variant)),                   # weight, filtered noise
+        (heel_at + toe_delays[variant], toe),                       # recorded toe-off
+    ]
+
+    # Surface contact texture. Every layer is filtered noise or grains.
+    if surface == 'grass':
+        parts.append((heel_at, _grains(0.30, seed + 1, 34, 0.16, 0.30, 0.55)))
+        parts.append((heel_at + 0.03, _band_noise(0.26, seed + 2, 0.16, 0.20, 0.45)))
+    elif surface == 'tallgrass':
+        parts.append((0.0, _grains(0.42, seed + 1, 58, 0.17, 0.28, 0.58)))
+        parts.append((heel_at, _band_noise(0.38, seed + 2, 0.20, 0.18, 0.48)))
+    elif surface in ('gravel', 'driveway', 'rock'):
+        count = 72 if surface == 'gravel' else 52
+        parts.append((heel_at, _grains(0.34, seed + 1, count, 0.20, 0.62, 0.78)))
+        parts.append((heel_at + toe_delays[variant], _grains(0.18, seed + 2, 22, 0.10, 0.62, 0.78)))
+    elif surface == 'sand':
+        parts.append((heel_at, _band_noise(0.36, seed + 1, 0.24, 0.24, 0.52)))
+        parts.append((heel_at + 0.04, _grains(0.30, seed + 2, 42, 0.10, 0.38, 0.60)))
+    elif surface == 'snow':
+        parts.append((heel_at, _grains(0.34, seed + 1, 64, 0.19, 0.42, 0.70)))
+        parts.append((heel_at + 0.02, _band_noise(0.28, seed + 2, 0.15, 0.22, 0.42)))
+    elif surface == 'mud':
+        parts.append((heel_at, _band_noise(0.34, seed + 1, 0.28, 0.075, 0.18)))
+        parts.append((heel_at + 0.05, _grains(0.28, seed + 2, 26, 0.16, 0.16, 0.35)))
+        # Suction release as the toe leaves: a swelling wet noise burst.
+        parts.append((heel_at + toe_delays[variant] + 0.035,
+                      _band_noise(0.17, seed + 3, 0.30, 0.10, 0.28)))
+    elif surface == 'water':
+        parts.append((heel_at, _band_noise(0.38, seed + 1, 0.30, 0.30, 0.62)))
+        parts.append((heel_at + 0.025, _grains(0.42, seed + 2, 46, 0.17, 0.58, 0.82)))
+    elif surface == 'carpet':
+        parts.append((heel_at, _band_noise(0.24, seed + 1, 0.13, 0.075, 0.16)))
+    elif surface in ('wood', 'ramp'):
+        freq = (142 if surface == 'wood' else 118) + variant * 7
+        parts.append((heel_at, _resonant_noise(0.34, seed + 1, freq, 0.34, 6.5)))
+        parts.append((heel_at + toe_delays[variant],
+                      _resonant_noise(0.24, seed + 2, freq * 1.18, 0.20, 6.0)))
+        parts.append((heel_at + 0.035, _grains(0.24, seed + 3, 18, 0.10, 0.35, 0.55)))  # creak grains
+    elif surface == 'metal':
+        for j, freq in enumerate((760, 1180, 1740)):
+            parts.append((heel_at, _resonant_noise(0.38, seed + j, freq + variant * 23,
+                                                   0.20 / (j + 1), 11.0)))
+        parts.append((heel_at, _grains(0.26, seed + 5, 34, 0.14, 0.65, 0.82)))
+    elif surface in ('tile', 'concrete'):
+        parts.append((heel_at, _grains(0.28, seed + 1, 38, 0.13, 0.68, 0.85)))
+        # Short room reflections are delayed, dulled copies of the recording,
+        # not an added ring tone.
+        reflection = _lowpass(_slice(heel_src, 0.16, 0.20, 0.06), 0.35)
+        parts.append((heel_at + (0.038 if surface == 'tile' else 0.052), reflection))
+        if surface == 'tile':
+            parts.append((heel_at + 0.082, _lowpass(_slice(toe_src, 0.12, 0.11, 0.05), 0.30)))
+
+    x = mix(parts)
+    # Final surface balance: soft ground loses top edge; hard ground keeps a
+    # little contact brightness without the old harsh brightening.
+    if surface in SOFT:
+        x = _lowpass(x, 0.48)
+    elif surface in ('tile', 'concrete', 'metal', 'rock'):
+        low = _lowpass(x, 0.30)
+        x = [v + 0.28 * (v - low[i]) for i, v in enumerate(x)]
+    return _envelope(x, 0.004, 0.055)
 
 def main():
     if any(sha256(find(name)) != want for name, want in SENTINELS.items()):

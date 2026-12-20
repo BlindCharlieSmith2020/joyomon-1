@@ -104,6 +104,24 @@ public enum HapticPatterns {
         case "eat": return [HS(0, 40, 0.3, 0.2), HS(200, 40, 0.3, 0.2), HS(400, 40, 0.3, 0.2)]
         case "sleep": return ramp(0, 1500, 0.3, 0.0, 0.0, 0.0, 100)
         case "travel": return ramp(0, 1500, 0.1, 0.4, 0.05, 0.1, 50) + ramp(1500, 1500, 0.4, 0.05, 0.1, 0.0, 50)
+        // Realified travel: the vehicle moving under you. Road rumble is
+        // low and uneven, a bump is a lift and a landing, a speedbump is
+        // slower and bigger, rails click in pairs, waves roll, and
+        // turbulence shakes both handles at once.
+        case "travel_road": return ramp(0, 900, 0.28, 0.42, 0.10, 0.18, 45) + [HS(420, 45, 0.55, 0.30, 0.5)] + ramp(900, 700, 0.42, 0.25, 0.18, 0.08, 45)
+        case "travel_bump": return ramp(0, 180, 0.25, 0.75, 0.10, 0.35, 30) + [HS(190, 70, 0.95, 0.55, 0.55)] + ramp(280, 260, 0.55, 0.15, 0.25, 0.05, 40)
+        case "travel_speedbump": return ramp(0, 420, 0.20, 0.85, 0.05, 0.30, 35) + [HS(440, 110, 1.0, 0.45, 0.4)] + ramp(580, 420, 0.80, 0.18, 0.30, 0.05, 35) + [HS(1030, 80, 0.85, 0.40, 0.5)]
+        case "travel_bus": return ramp(0, 1200, 0.15, 0.55, 0.05, 0.20, 60) + ramp(1200, 900, 0.55, 0.35, 0.20, 0.12, 60)
+        case "travel_car": return [HS(0, 60, 0.45, 0.65, 0.7), HS(180, 50, 0.35, 0.45, 0.6)] + ramp(320, 900, 0.12, 0.45, 0.05, 0.18, 50)
+        case "travel_train": return ramp(0, 700, 0.20, 0.55, 0.15, 0.40, 50) + (0..<6).map { HS(750 + Double($0 * 190), 45, 0.45, 0.70, 0.8) }
+        case "travel_rails": return (0..<8).map { i in HS(Double(i * 210), 42, i % 2 == 0 ? 0.55 : 0.35, i % 2 == 0 ? 0.75 : 0.55, 0.85) }
+        case "travel_ferry": return ramp(0, 1100, 0.18, 0.55, 0.05, 0.18, 70) + ramp(1100, 1100, 0.55, 0.20, 0.18, 0.05, 70)
+        case "travel_waves": return ramp(0, 800, 0.15, 0.70, 0.05, 0.25, 60) + [HS(830, 90, 0.80, 0.40, 0.35)] + ramp(950, 800, 0.65, 0.15, 0.25, 0.05, 60)
+        case "travel_flight": return ramp(0, 1400, 0.22, 0.38, 0.10, 0.20, 70)
+        case "travel_takeoff": return ramp(0, 900, 0.20, 0.95, 0.10, 0.55, 45) + ramp(900, 700, 0.95, 0.35, 0.55, 0.20, 50)
+        case "travel_turbulence": return [HS(0, 80, 0.75, 0.65, 0.6), HS(150, 60, 0.45, 0.85, 0.7), HS(300, 90, 0.90, 0.55, 0.6), HS(470, 60, 0.55, 0.80, 0.7), HS(620, 110, 0.80, 0.70, 0.55)]
+        case "travel_landing": return [HS(0, 90, 1.0, 0.70, 0.6)] + ramp(120, 800, 0.75, 0.20, 0.45, 0.08, 50)
+        case "travel_stop": return ramp(0, 700, 0.55, 0.12, 0.25, 0.05, 50) + [HS(760, 70, 0.50, 0.35, 0.5)]
         case "near": return [HS(0, 30, 0.0, 0.3, 0.9)]
         // Advanced-haptics showcase: transient rain sweeping left to right,
         // a rolling wave through both handles, then a deep heartbeat. Short
@@ -144,7 +162,9 @@ public enum HapticPatterns {
     public static let patternNames = ["bump", "door", "encounter", "legend", "hit_foe", "hit_foe_big", "hit_me", "hit_me_big", "faint_foe", "faint_me",
                                       "pod_throw", "shake_left", "shake_right", "caught", "breakout", "level_up", "evolve", "heal", "stun_me",
                                       "type_change", "item", "badge", "water", "scrub", "towel", "flush", "brush", "pat", "eat", "sleep", "travel", "near", "grass_rustle", "speed_bump", "metal_step", "ramp", "corner", "driveway", "street", "kerb", "trade",
-                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart"]
+                                      "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart",
+                                      "travel_road", "travel_bump", "travel_speedbump", "travel_bus", "travel_car", "travel_train", "travel_rails",
+                                      "travel_ferry", "travel_waves", "travel_flight", "travel_takeoff", "travel_turbulence", "travel_landing", "travel_stop"]
 }
 
 /// DualSense patterns for using a service, by building kind and stage.

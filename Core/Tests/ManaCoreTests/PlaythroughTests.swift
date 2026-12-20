@@ -297,7 +297,7 @@ final class PlaythroughTests: XCTestCase {
         tm.i = tm.items.firstIndex { $0.label().hasPrefix("Flight to Auckland") }!
         dr.press(.enter); dr.settle()
         XCTAssertEqual(app.d.map, "auckland_clinic")
-        XCTAssertTrue(dr.host.sounds.contains("plane_ride"))
+        XCTAssertTrue(dr.host.sounds.contains("travel_flight_board"))   // staged flight: boarding first, plane_ride at take-off
     }
 
     func testCatchNicknameRenameCareAndEvolution() {
