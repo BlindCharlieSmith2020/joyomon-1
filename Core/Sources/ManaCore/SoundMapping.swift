@@ -21,6 +21,7 @@ public struct SoundMapProblem: Equatable {
 }
 
 public struct SoundMapResult: Equatable {
+    public init() {}
     /// Slot key (lowercase) to the player's file.
     public var files: [String: URL] = [:]
     public var problems: [SoundMapProblem] = []
