@@ -37,6 +37,11 @@ public struct Settings: Codable, Equatable {
     public var wall_sonar_range = 8      // steps, 3 ... 15
     /// Soft chime from the nearest door or exit, louder as you approach.
     public var door_beacon = true
+    /// Manamon-style continuous spatial beacon loops (1.4.10): people,
+    /// doors, chests, healing places, shops and useful objects.
+    public var beacon_sounds = true
+    public var beacon_volume = 0.55
+    public var beacon_range = 10
     /// Duck music under speech. Off by default (Charlie: no need).
     public var duck_speech = false
     public var announce_health = true
@@ -55,7 +60,7 @@ public struct Settings: Codable, Equatable {
     /// DualSense service-stage haptics intensity, 0...1.5 (default 100 percent).
     public var service_haptic_intensity = 1.0
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing, description_intensity, sickness_frequency, service_haptic_intensity }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, beacon_sounds, beacon_volume, beacon_range, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing, description_intensity, sickness_frequency, service_haptic_intensity }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -81,6 +86,9 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: wall_sonar_volume), forKey: .wall_sonar_volume) { wall_sonar_volume = min(1.0, max(0.0, v)) }
         if let v = try c.decodeIfPresent(type(of: wall_sonar_range), forKey: .wall_sonar_range) { wall_sonar_range = clampInt(v, WallSonar.minRange, WallSonar.maxRange) }
         if let v = try c.decodeIfPresent(type(of: door_beacon), forKey: .door_beacon) { door_beacon = v }
+        if let v = try c.decodeIfPresent(type(of: beacon_sounds), forKey: .beacon_sounds) { beacon_sounds = v }
+        if let v = try c.decodeIfPresent(type(of: beacon_volume), forKey: .beacon_volume) { beacon_volume = min(1.0, max(0.0, v)) }
+        if let v = try c.decodeIfPresent(type(of: beacon_range), forKey: .beacon_range) { beacon_range = clampInt(v, BeaconSounds.minRange, BeaconSounds.maxRange) }
         if let v = try c.decodeIfPresent(type(of: duck_speech), forKey: .duck_speech) { duck_speech = v }
         if let v = try c.decodeIfPresent(type(of: announce_health), forKey: .announce_health) { announce_health = v }
         if let v = try c.decodeIfPresent(type(of: encounter_rate), forKey: .encounter_rate) { encounter_rate = v }

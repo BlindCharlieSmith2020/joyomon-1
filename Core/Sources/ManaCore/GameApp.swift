@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.9"
-public let APP_BUILD = 29
+public let APP_VERSION = "1.4.10"
+public let APP_BUILD = 30
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -14,6 +14,9 @@ public struct LoopVoice: Equatable {
     public let key: String
     public let pan: Double
     public let vol: Double
+    public init(id: String, key: String, pan: Double, vol: Double) {
+        self.id = id; self.key = key; self.pan = pan; self.vol = vol
+    }
 }
 
 public protocol GameHost: AnyObject {

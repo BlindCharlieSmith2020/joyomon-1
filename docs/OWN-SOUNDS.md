@@ -107,6 +107,18 @@ separate: see `docs/MIDI-TRACKS.md`. Haptics are separate and keep working
 with your own sounds.
 
 
+### Beacon loop slots (Manamon-style)
+
+People, doors, chests and hidden treasures, healing places, shops and
+useful objects sing continuously from where they stand, panning towards
+them, swelling as you approach and fading as you leave. Settings >
+**Learn sounds** teaches each loop by ear, and Settings controls beacon
+sounds on/off, volume and range. The ship-empty slots are
+`loop_npc.wav`, `loop_door.wav`, `loop_chest.wav`, `loop_healing.wav`,
+`loop_shop.wav` and `loop_object.wav`; until you supply your own, the
+game generates a distinct seamless loop for each kind. Imported loops
+get a head/tail crossfade baked in, so repeats have no gap or click.
+
 ### Travel and sleep slots
 
 Coach, car, train, ferry and flight journeys run in realistic time with

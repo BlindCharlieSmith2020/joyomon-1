@@ -480,13 +480,8 @@ extension GameApp {
             let ahead = pos + d.facing.delta
             if GameMap.solid.contains(currentMap.tile(ahead)) && !currentMap.tile(ahead).isNumber { sfx("wall_near", pan: 0, vol: 0.35) }
         }
-        // People next to you.
-        for dir in Dir.allCases {
-            if let (_, n) = npcAt(pos + dir.delta) {
-                sfx(n.sound ?? "npc_near", pan: Double(dir.delta.x) * 0.7, vol: 0.6)
-                break
-            }
-        }
+        // People sing continuously through the Manamon-style NPC beacon
+        // loop (updateLoops above), panned and swelling as you approach.
         if t == "\"" { sfx("step_tallgrass_\(d.steps % 5)", vol: 0.4) }
         checkHiddenItem()
         if runTriggers() { return }
@@ -545,21 +540,75 @@ extension GameApp {
                 voices.append(LoopVoice(id: key, key: key, pan: panFor(p), vol: (1 / (1 + 0.45 * dist)) * 0.9))
             }
         }
-        // Door beacon: the nearest door, exit or building entrance chimes
-        // softly from its direction, swelling as you approach it and fading
-        // as you leave it behind, indoors and out.
-        if set.door_beacon {
-            let doors = m.warpPositions + Array(m.entrances.keys)
-            if let p = doors.min(by: { abs($0.x - pos.x) + abs($0.y - pos.y) < abs($1.x - pos.x) + abs($1.y - pos.y) }) {
-                let dist = abs(p.x - pos.x) + abs(p.y - pos.y)
-                if dist <= 10 {
-                    let vol = 0.55 / (1 + 0.35 * Double(dist))
-                    voices.append(LoopVoice(id: "loop_door", key: "loop_door", pan: panFor(p), vol: vol))
-                }
-            }
+        // Manamon-style beacon loops: people, doors, chests, healing
+        // places, shops and useful objects sing continuously from where
+        // they stand, panned towards them, swelling as you approach and
+        // fading as you leave. The old door-beacon toggle still silences
+        // doors alone; beacon_sounds is the master switch.
+        if set.beacon_sounds {
+            var sources = beaconSources()
+            if !set.door_beacon { sources.removeAll { $0.kind == .door } }
+            voices += BeaconSounds.voices(sources, from: pos,
+                                          range: clampInt(set.beacon_range, BeaconSounds.minRange, BeaconSounds.maxRange),
+                                          volume: set.beacon_volume)
         }
         host?.loops(voices)
         updateSonar()
+    }
+
+
+    /// Every continuously singing thing on this map, classified Manamon-
+    /// style. Entrances to clinics and shops sing as healing/shop; other
+    /// entrances and warps sing as doors. The Item Detector's hidden spot
+    /// sings as a chest once the detector is installed and unfound today.
+    public func beaconSources() -> [BeaconSource] {
+        let m = currentMap
+        var out: [BeaconSource] = []
+        var seen = Set<String>()
+        func add(_ kind: BeaconKind, _ name: String, _ at: P) {
+            let slot = "\(kind.rawValue):\(at.x):\(at.y)"
+            guard seen.insert(slot).inserted else { return }
+            out.append(BeaconSource(kind: kind, name: name, at: at))
+        }
+        for (c, p) in m.npcPositions {
+            if let n = m.npcs[c], npcVisible(n) { add(.npc, n.what, p) }
+        }
+        for (i, p) in m.warpPositions.enumerated() where i < m.warps.count {
+            let name = m.warps[i].name
+            let kind = BeaconSounds.kind(forName: name)
+            add(kind == .object ? .door : kind, name, p)
+        }
+        for (p, e) in m.entrances {
+            let name = m.placeAt[p]?.what ?? e.name
+            let kind = BeaconSounds.kind(forName: name)
+            add(kind == .object ? .door : kind, name, p)
+        }
+        for pl in m.streetTown?.places ?? [] where m.entrances[pl.p] == nil {
+            add(BeaconSounds.kind(forName: pl.what), pl.what, pl.p)
+        }
+        let fixtureKinds: [Character: BeaconKind] = [
+            "C": .healing, "$": .shop, "Q": .shop,
+            "L": .object, "H": .object, "K": .object, "B": .object,
+            "F": .object, "P": .object, "W": .object, "S": .object,
+            "R": .object, "J": .object,
+        ]
+        for (y, row) in m.rows.enumerated() {
+            for (x, t) in row.enumerated() {
+                let at = P(x, y)
+                if t == "Z" {
+                    let name = fixtureName(t, at: at)
+                    let kind = BeaconSounds.kind(forName: name + " " + m.name)
+                    add(kind == .door ? .object : kind, name, at)
+                } else if let kind = fixtureKinds[t] {
+                    add(kind, fixtureName(t, at: at), at)
+                }
+            }
+        }
+        if hasIPad, d.flags.contains("ipad_setup"), ipadHas("item_detector"),
+           !d.flags.contains(hiddenFlag), let p = hiddenSpot(m) {
+            add(.chest, "hidden treasure", p)
+        }
+        return out
     }
 
     /// Cardinal wall sonar for where you stand now. Doors you can walk

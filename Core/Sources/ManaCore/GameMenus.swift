@@ -10,6 +10,7 @@ public let HELP_LINES: [String] = [
     "Wall sonar. While you explore, four soft continuous tones tell you where the walls are, Manamon-style: north is a low 220 hertz tone in the centre, south is lower still at about 147 hertz in the centre, west is 440 hertz in your left ear and east is 880 hertz in your right ear. The closer a wall, building, tree or deep water is in that direction, the louder its tone; walk towards it and it swells, walk away and it fades. Doors you can walk through do not sing. Settings has Wall sonar on or off, its volume and how many steps it can hear. The nearest door or exit also chimes softly from its direction, louder as you approach: that is the door beacon, and Settings can turn it off too. To use your own sonar sounds, put wall_north.wav, wall_south.wav, wall_west.wav or wall_east.wav in the Sounds folder (land.wav and water.wav work too) and choose Reload sounds; with no files there, the game generates the tones itself.",
     "Walk into doors and exits to go through them. Footsteps change with the ground: grass, tall grass, gravel, sand, boardwalk, tiles, carpet, snow, mud, water, road and rock. A soft thud means a wall ahead.",
     "Interact. Enter or Space, Cross on the controller, or a one-finger double tap: talk to the person in front of you, read a sign, or use what's ahead, like a shower, toilet, basin, bed, kitchen, wardrobe, clinic counter, shop counter or storage terminal.",
+    "Beacon sounds. Like Manamon, people, doors, chests and hidden treasures, healing places, shops and useful objects each sing continuously from where they stand: the sound pans towards them, swells as you approach and fades as you leave. Settings has Beacon sounds on or off, volume and range, and Learn sounds teaches every loop by ear.",
     "Looking around. L, Circle, or a two-finger swipe down: what's north, east, south and west. V, Square, or a two-finger tap: beacon scan, people, doors and objects nearest first, each with its distance in steps and compass bearing. C, L2, or a three-finger tap: where you are. O, Triangle, or a two-finger swipe up: your current goal.",
     "Getting places. Left and right brackets, L1 and R1, or two-finger swipes left and right: pick a nearby place, person or door. G, L3, or a two-finger double tap: walk there automatically. Any key stops.",
     "Status. N, the touchpad button, or a three-finger swipe down: how you're feeling. K: your team's health and care. T, R2, or a three-finger swipe up: the time and your money. R, R3, or a three-finger swipe right: repeat the last message. Shift R or a three-finger swipe left: recent messages.",
@@ -691,7 +692,11 @@ extension GameApp {
                 }
                 self.push(self.menu("Test wall sonar", items, intro: "Enter plays that direction's tone for a moment. North 220 hertz centre, south about 147 centre, west 440 left ear, east 880 right ear. Your own wall_north.wav and friends in the Sounds folder replace the generated tones."))
             }),
-            MenuItem(label: { [unowned self] in "Door beacon chime: \(onoff(self.set.door_beacon))" }, adjust: { [unowned self] _ in self.set.door_beacon.toggle(); apply(); self.updateLoops() }),
+            MenuItem(label: { [unowned self] in "Beacon sounds, Manamon-style looped people, doors, chests, healing, shops and objects: \(onoff(self.set.beacon_sounds))" }, adjust: { [unowned self] _ in self.set.beacon_sounds.toggle(); apply(); self.updateLoops() }),
+            MenuItem(label: { [unowned self] in "Beacon sounds volume: \(Int((self.set.beacon_volume * 100).rounded())) percent" }, adjust: { [unowned self] dd in self.set.beacon_volume = min(1.0, max(0.0, ((self.set.beacon_volume + Double(dd) * 0.1) * 100).rounded() / 100)); apply(); self.updateLoops() }),
+            MenuItem(label: { [unowned self] in "Beacon sounds range: \(self.set.beacon_range) steps" }, adjust: { [unowned self] dd in self.set.beacon_range = clampInt(self.set.beacon_range + dd, BeaconSounds.minRange, BeaconSounds.maxRange); apply(); self.updateLoops() }),
+            MenuItem(label: { [unowned self] in "Door beacon loop: \(onoff(self.set.door_beacon))" }, adjust: { [unowned self] _ in self.set.door_beacon.toggle(); apply(); self.updateLoops() }),
+            MenuItem("Learn sounds", { [unowned self] in self.push(self.learnSoundsMenu()) }),
             MenuItem(label: { [unowned self] in "Say health after each hit: \(onoff(self.set.announce_health))" }, adjust: { [unowned self] _ in self.set.announce_health.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "Controller haptics: \(onoff(self.set.haptics)). \(self.host?.hapticsStateText() ?? "")" }, adjust: { [unowned self] _ in self.set.haptics.toggle(); apply() }),
             MenuItem(label: { [unowned self] in "iPhone vibration: \(onoff(self.set.device_haptics))" }, adjust: { [unowned self] _ in self.set.device_haptics.toggle(); apply() }),
@@ -780,6 +785,35 @@ extension GameApp {
         }
         return menu("Choose voice for \(VoiceGroups.title(group))", items,
                     intro: "\(voices.count) installed voices. Enter casts a voice and speaks a sample straight away. Type a letter to jump to voices starting with it.")
+    }
+
+
+    /// Manamon-style Learn Sounds submenu: hear each continuous beacon
+    /// loop and wall-sonar tone by name, with what it means and how its
+    /// pan and volume behave as you approach or leave.
+    func learnSoundsMenu() -> MenuScreen {
+        var items: [MenuItem] = BeaconKind.allCases.map { kind in
+            MenuItem("\(kind.title) beacon", { [unowned self] in
+                let source = self.host?.previewSound(kind.key) ?? ""
+                self.say("\(kind.title). \(kind.learnText) \(source)", true)
+            }, info: { kind.learnText })
+        }
+        for dir in [Dir.north, .south, .west, .east] {
+            items.append(MenuItem("Wall sonar \(dir.rawValue), \(Int(WallSonar.frequency(dir))) hertz", { [unowned self] in
+                let source = self.host?.previewSound(WallSonar.key(dir)) ?? ""
+                self.say("Wall \(dir.rawValue). \(dir == .west ? "Left ear." : dir == .east ? "Right ear." : "Centre.") Louder nearer a wall \(dir.rawValue), quieter as you leave it. \(source)", true)
+            }))
+        }
+        items.append(MenuItem("Land sonar", { [unowned self] in
+            let source = self.host?.previewSound("land") ?? ""
+            self.say("Land sonar. A soft high hiss for land nearby. \(source)", true)
+        }))
+        items.append(MenuItem("Water sonar", { [unowned self] in
+            let source = self.host?.previewSound("water") ?? ""
+            self.say("Water sonar. Bubbly chirps for water nearby. \(source)", true)
+        }))
+        return menu("Learn sounds", items,
+                    intro: "Like Manamon's Learn Sounds submenu. Enter plays each loop and explains it. In the world these sounds are continuous: they pan towards their person, door, chest, healing place, shop or object, swell as you approach and fade as you leave. Your own loop_npc.wav, loop_door.wav, loop_chest.wav, loop_healing.wav, loop_shop.wav and loop_object.wav in the Sounds folder replace the generated loops.")
     }
 
     func previewMenu() -> MenuScreen {

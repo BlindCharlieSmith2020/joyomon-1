@@ -22,6 +22,7 @@ final class AudioEngine {
     private var ambGeneratedKey: String?
     private var loopNodes: [String: AVAudioPlayerNode] = [:]
     private var loopPlaying: Set<String> = []
+    private var loopVoiceKeys: [String: String] = [:]
     // Cardinal wall sonar: one generated-tone source node and one player node
     // (for the player's own wall_north.wav etc.) per direction. Ship-empty:
     // no sonar file is bundled; with no custom file the tone is generated.
@@ -60,11 +61,9 @@ final class AudioEngine {
     init() {
         for _ in 0..<12 { pool.append(AVAudioPlayerNode()) }
         for n in pool { attach(n) }
-        for k in ["loop_water", "loop_geyser", "loop_waterfall", "loop_door"] {
-            let n = AVAudioPlayerNode()
-            loopNodes[k] = n
-            attach(n)
-        }
+        // World/beacon loop nodes are created per source id in loops():
+        // several people, doors and objects can sing at once, each with
+        // its own pan and volume, Manamon-style.
         for dir in Dir.allCases {
             let key = WallSonar.key(dir)
             let player = AVAudioPlayerNode()
@@ -92,6 +91,7 @@ final class AudioEngine {
         let m = musicKey, a = ambKey
         musicKey = nil; ambKey = nil
         loopPlaying = []
+        loopVoiceKeys = [:]
         sonarCustomPlaying = []
         music(m); ambience(a)
         wallSonar(lastSonar)
@@ -174,7 +174,7 @@ final class AudioEngine {
     private func evictBuffers(keeping keep: String) {
         var bytes = buffers.values.reduce(0) { $0 + Self.bytes($1) }
         while bytes > Self.bufferByteBudget {
-            guard let victim = bufferOrder.first(where: { $0 != keep && !loopPlaying.contains($0) }) else { break }
+            guard let victim = bufferOrder.first(where: { $0 != keep && !loopVoiceKeys.values.contains($0) }) else { break }
             bufferOrder.removeAll { $0 == victim }
             if let b = buffers[victim] { bytes -= Self.bytes(b) }
             buffers[victim] = nil
@@ -197,7 +197,7 @@ final class AudioEngine {
         // A scheduled sonar buffer is retained by its player node; dropping
         // our cache reference is safe and frees the crossfaded copy.
         sonarLoopBuffers = [:]
-        for k in Array(buffers.keys) where !loopPlaying.contains(k) { buffers[k] = nil }
+        for k in Array(buffers.keys) where !loopVoiceKeys.values.contains(k) { buffers[k] = nil }
         bufferOrder = bufferOrder.filter { buffers[$0] != nil }
     }
 
@@ -274,6 +274,7 @@ final class AudioEngine {
         if let b = buffer(key) { buf = b }
         else if WallSonar.slotKeys.contains(key), let b = Self.generatedSonarBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("bump_"), let b = Self.generatedBumpBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("loop_"), let b = Self.generatedBeaconBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
@@ -350,21 +351,55 @@ final class AudioEngine {
         ambNode?.volume = Float(min(1.0, volumes.master * volumes.ambience * 0.55))
     }
 
+    /// Continuous spatial loops, one player node per source id, so every
+    /// nearby person, door, chest, healing place, shop and object sings
+    /// from its own direction at its own distance volume. Imported loop
+    /// files get the same head/tail crossfade as wall sonar, so repeats
+    /// have no gap or click; ship-empty beacon slots use generated loops.
     func loops(_ voices: [LoopVoice]) {
         guard ok, engine.isRunning else { return }
-        let want = Dictionary(uniqueKeysWithValues: voices.map { ($0.key, $0) })
-        for (k, n) in loopNodes {
-            if let v = want[k] {
-                n.volume = Float(min(1, gain(k) * v.vol))
-                n.pan = Float(v.pan)
-                if !loopPlaying.contains(k), let b = buffer(k) {
-                    n.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
-                    n.play()
-                    loopPlaying.insert(k)
+        var want: [String: LoopVoice] = [:]
+        for v in voices { want[v.id] = v }
+        for (id, n) in loopNodes {
+            if let v = want[id] {
+                n.volume = Float(min(1, gain(v.key) * v.vol))
+                n.pan = Float(max(-1.0, min(1.0, v.pan)))
+                if !loopPlaying.contains(id) || loopVoiceKeys[id] != v.key {
+                    var b: AVAudioPCMBuffer? = nil
+                    if urls[v.key] != nil, let raw = buffer(v.key) { b = seamlessImportedSonarLoop(v.key, raw) }
+                    if b == nil { b = Self.generatedBeaconBuffer(v.key, format: format) }
+                    if let b = b {
+                        n.stop()
+                        n.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+                        n.play()
+                        loopPlaying.insert(id)
+                        loopVoiceKeys[id] = v.key
+                    }
                 }
-            } else if loopPlaying.contains(k) {
+            } else if loopPlaying.contains(id) {
                 n.stop()
-                loopPlaying.remove(k)
+                loopPlaying.remove(id)
+                loopVoiceKeys[id] = nil
+            }
+        }
+        for v in voices where loopNodes[v.id] == nil {
+            let n = AVAudioPlayerNode()
+            loopNodes[v.id] = n
+            attach(n)
+        }
+        if voices.contains(where: { !loopPlaying.contains($0.id) }) {
+            // Newly attached nodes join on this same call.
+            loops(voices)
+            return
+        }
+        // Keep the node cache bounded as the player crosses maps.
+        if loopNodes.count > 32 {
+            for (id, n) in loopNodes where want[id] == nil && loopNodes.count > 24 {
+                n.stop()
+                engine.detach(n)
+                loopNodes[id] = nil
+                loopPlaying.remove(id)
+                loopVoiceKeys[id] = nil
             }
         }
     }
@@ -524,6 +559,111 @@ final class AudioEngine {
             }
             data[i] = Float(value * edge)
         }
+        return buf
+    }
+
+
+    /// Generated Manamon-style beacon loops (ship-empty slots). Each kind
+    /// has its own unmistakable signature over a four-second seamless loop:
+    /// person murmur, door latch and knock, chest sparkle, healing bell,
+    /// shop bell and till, object tick. Charlie's loop_npc.wav etc.
+    /// replace any of them.
+    static func generatedBeaconBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let seconds: Double = 4.0
+        let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = Int(sampleRate * 0.4)
+        let totalFrames: Int = frameCount + fadeFrames
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        let k: String = key.lowercased()
+        var seed: UInt64 = 0xA0761D6478BD642F
+        var lowNoise: Double = 0.0
+        var lastNoise: Double = 0.0
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+        func pulse(_ t: Double, _ start: Double, _ duration: Double,
+                   _ frequency: Double, _ amplitude: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            let attack: Double = min(1.0, local / 0.01)
+            return sin(2.0 * Double.pi * frequency * local) * amplitude * attack * exp(-local * 7.0)
+        }
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+        for i in 0..<totalFrames {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.06 * (noise - lowNoise)
+            let highNoise: Double = noise - lastNoise
+            lastNoise = noise
+            var value: Double = 0.0
+            switch k {
+            case "loop_npc":
+                // Friendly murmur: two soft voice-like tones breathing.
+                let breath: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.5 * t)
+                value += sin(2.0 * Double.pi * 196.0 * t) * 0.10 * breath
+                value += sin(2.0 * Double.pi * 294.0 * t + 0.7) * 0.07 * breath
+                value += lowNoise * 0.16 * breath
+                value += pulse(t, 0.4, 0.5, 392.0, 0.08)
+                value += pulse(t, 2.4, 0.5, 330.0, 0.08)
+            case "loop_door":
+                // Latch tick, wooden knock, soft chime, twice per loop.
+                for start in [0.2, 2.2] {
+                    value += highNoise * 0.30 * gate(t, start, 0.05)
+                    value += pulse(t, start + 0.08, 0.35, 180.0, 0.30)
+                    value += pulse(t, start + 0.30, 0.8, 659.0, 0.12)
+                    value += pulse(t, start + 0.55, 0.8, 880.0, 0.09)
+                }
+                value += lowNoise * 0.04
+            case "loop_chest":
+                // Treasure sparkle arpeggio with coin ticks.
+                for (index, start) in [0.2, 0.55, 0.9, 1.25, 2.2, 2.55, 2.9, 3.25].enumerated() {
+                    let freq: Double = [1318.0, 1568.0, 2093.0, 2637.0][index % 4]
+                    value += pulse(t, start, 0.55, freq, 0.14)
+                    value += highNoise * 0.10 * gate(t, start, 0.04)
+                }
+            case "loop_healing":
+                // Warm bell over a slow breathing swell.
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.25 * t)
+                value += sin(2.0 * Double.pi * 262.0 * t) * 0.08 * swell
+                value += sin(2.0 * Double.pi * 392.0 * t) * 0.05 * swell
+                value += pulse(t, 0.3, 1.8, 523.0, 0.16)
+                value += pulse(t, 2.3, 1.8, 659.0, 0.13)
+                value += lowNoise * 0.05 * swell
+            case "loop_shop":
+                // Shop bell, scanner beep and coin ticks.
+                for start in [0.2, 2.2] {
+                    value += pulse(t, start, 0.7, 1175.0, 0.16)
+                    value += pulse(t, start + 0.45, 0.25, 1568.0, 0.12)
+                    value += pulse(t, start + 0.85, 0.18, 2093.0, 0.10)
+                    value += highNoise * 0.12 * gate(t, start + 1.05, 0.05)
+                    value += highNoise * 0.10 * gate(t, start + 1.18, 0.05)
+                }
+                value += lowNoise * 0.05
+            case "loop_object":
+                // Quiet wooden/metal tick, twice per loop.
+                for start in [0.5, 2.5] {
+                    value += pulse(t, start, 0.30, 240.0, 0.22)
+                    value += pulse(t, start + 0.12, 0.35, 980.0, 0.10)
+                    value += highNoise * 0.08 * gate(t, start, 0.04)
+                }
+            default:
+                return nil
+            }
+            values[i] = max(-0.82, min(0.82, value))
+        }
+        for i in 0..<fadeFrames {
+            let a: Double = Double(i) / Double(fadeFrames)
+            values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
         return buf
     }
 
@@ -921,6 +1061,7 @@ final class AudioEngine {
         musicKey = nil; ambKey = nil
         for (_, n) in loopNodes { n.stop() }
         loopPlaying = []
+        loopVoiceKeys = [:]
         stopSonar()
         for n in pool { n.stop() }
     }

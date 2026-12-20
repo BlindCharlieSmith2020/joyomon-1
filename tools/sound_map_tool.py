@@ -70,7 +70,7 @@ def slot_rows(repo=None):
         # Ship-empty slots defined as SoundRow values (travel, services,
         # phone life, wall sonar): Charlie's own files, for example from
         # the Adobe Audition packs he downloads himself, map onto these.
-        for name in ("Realified.swift", "BuildingSounds.swift", "PhoneLife.swift", "Sonar.swift"):
+        for name in ("Realified.swift", "BuildingSounds.swift", "PhoneLife.swift", "Sonar.swift", "BeaconSounds.swift"):
             path = os.path.join(root, "Core", "Sources", "ManaCore", name)
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as fh:
