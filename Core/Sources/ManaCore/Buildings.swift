@@ -247,6 +247,8 @@ public enum Buildings {
 extension GameApp {
     /// Services inside the building you are standing in, offered by its staff.
     public func openBuildingServices(done: @escaping () -> Void = {}) {
+        let kind = Buildings.kind(name: currentMap.name, what: currentMap.npcs["1"]?.what ?? "", intro: currentMap.intro ?? "")
+        sfx(BuildingSounds.action(kind)); ambience(BuildingSounds.ambience(kind))
         let services = Buildings.services(for: currentMap)
         let items = services.map { svc in
             MenuItem(label: { svc.label }, { [unowned self] in self.openService(svc) },
@@ -260,6 +262,7 @@ extension GameApp {
 
     /// Outdoor landmarks: sit, reflect, hear the story — explored from outside.
     public func openLandmarkServices(at p: P) {
+        sfx(BuildingSounds.action(.landmark))
         let place = currentMap.placeAt[p]
         let name = place?.name ?? currentMap.name
         let services = Buildings.services(kind: .landmark, place: name)
@@ -291,7 +294,7 @@ extension GameApp {
         visit.name = kind == .house ? "A house on \(street)" : name
         visit.ground = kind == .park ? "grass" : kind == .marae || kind == .worship ? "carpet" : "wood"
         visit.music = m.music
-        visit.ambience = kind == .park ? "amb_town" : "amb_indoor"
+        visit.ambience = BuildingSounds.ambience(kind)
         visit.intro = introText(kind: kind, name: name, what: what, street: street)
         visit.warps = [Warp(m.id, 0, "the way out to \(street)", at: pos)]
         visit.fixtures = fixtures(kind: kind)

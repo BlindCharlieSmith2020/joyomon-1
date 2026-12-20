@@ -406,7 +406,8 @@ extension GameApp {
 
     public func openShop(_ kind: String, then: @escaping () -> Void = {}) {
         sfx("shop_bell")
-        ambience("amb_shop")
+        let buildingKind: BuildingKind = kind == "cafe" ? .cafe : kind == "chemist" ? .pharmacy : kind == "noel_leeming" ? .tech : kind == "dairy" ? .dairy : kind == "clinic" ? .health : .shop
+        ambience(BuildingSounds.ambience(buildingKind)); sfx(BuildingSounds.action(buildingKind), vol: 0.7)
         let stock = Shops.stock(kind, badges: d.badges, town: currentMap.town ?? "", cleared: d.flags.contains("game_clear"))
         let title = kind == "dairy" ? "Dairy" : kind == "cafe" ? "Café" : kind == "trading" ? "Swap shop" : kind == "chemist" ? "Chemist Warehouse" : kind == "noel_leeming" ? "Noel Leeming" : "Clinic shop"
         sfx("advert_jingle")
@@ -652,12 +653,12 @@ extension GameApp {
         host?.applySettings(set); store.save()
     }
     func voiceName(_ identifier: String, group: String) -> String {
-        if identifier.isEmpty { return group == "narrator" ? "built-in voice choice above" : "same as narrator" }
+        if identifier.isEmpty { return group == "narrator" ? "built-in voice choice above" : "automatic distinct character voice" }
         if identifier == "system" { return "system default voice" }
         return host?.installedVoices().first { $0.identifier == identifier }?.label ?? "voice no longer installed, narrator will be used"
     }
     func characterVoicesMenu() -> MenuScreen {
-        let m = menu("Character voices", [], intro: "Cast an installed voice for each character group. Sapple, Classic TTS, ToBe Said and Apple voices all appear in each picker. A cast group speaks in its own voice even while VoiceOver is on; uncast groups keep using VoiceOver or the narrator.")
+        let m = menu("Character voices", [], intro: "Cast an installed voice for each character group. Sapple, Classic TTS, ToBe Said and Apple voices all appear in each picker. Cast groups speak in their own voice even while VoiceOver is on. Uncast character groups use an automatic distinct installed voice, never the narrator.")
         m.builder = { [unowned self] in
             VoiceGroups.all.map { g in
                 MenuItem(label: { [unowned self] in "\(g.title): \(self.voiceName(self.voiceProfile(g.id).identifier, group: g.id))" },
@@ -690,7 +691,7 @@ extension GameApp {
     func voicePickerMenu(_ group: String) -> MenuScreen {
         let voices = host?.installedVoices() ?? []
         var items: [MenuItem] = [
-            MenuItem(label: { [unowned self] in "\(group == "narrator" ? "Built-in voice choice" : "Same as narrator")\(self.voiceProfile(group).identifier.isEmpty ? ", selected" : "")" },
+            MenuItem(label: { [unowned self] in "\(group == "narrator" ? "Built-in voice choice" : "Automatic distinct character voice")\(self.voiceProfile(group).identifier.isEmpty ? ", selected" : "")" },
                      { [unowned self] in var p = self.voiceProfile(group); p.identifier = ""; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
             MenuItem(label: { [unowned self] in "System default voice\(self.voiceProfile(group).identifier == "system" ? ", selected" : "")" },
                      { [unowned self] in var p = self.voiceProfile(group); p.identifier = "system"; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),

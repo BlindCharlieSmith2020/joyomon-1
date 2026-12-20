@@ -18,6 +18,8 @@ final class AudioEngine {
     /// inside LiveContainer's shared memory limit.
     private var musicPlayer: AVAudioPlayer?
     private var ambPlayer: AVAudioPlayer?
+    private var ambNode: AVAudioPlayerNode?
+    private var ambGeneratedKey: String?
     private var loopNodes: [String: AVAudioPlayerNode] = [:]
     private var loopPlaying: Set<String> = []
     // Cardinal wall sonar: one generated-tone source node and one player node
@@ -70,6 +72,9 @@ final class AudioEngine {
             sonarPlayers[key] = player
             attach(player)
         }
+        let generatedAmbience = AVAudioPlayerNode()
+        ambNode = generatedAmbience
+        attach(generatedAmbience)
         midi = MidiMusic(engine: engine)
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             self?.restart()
@@ -269,6 +274,7 @@ final class AudioEngine {
         if let b = buffer(key) { buf = b }
         else if WallSonar.slotKeys.contains(key), let b = Self.generatedSonarBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("bump_"), let b = Self.generatedBumpBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
         var node: AVAudioPlayerNode?
         for k in 0..<pool.count {
@@ -317,11 +323,20 @@ final class AudioEngine {
         if key == ambKey { refreshVolumes(); return }
         ambKey = key
         ambPlayer?.stop(); ambPlayer = nil
+        ambNode?.stop(); ambGeneratedKey = nil
         if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
             pl.numberOfLoops = -1
             ambPlayer = pl
             refreshVolumes()
             pl.play()
+        } else if let k = key, k.hasPrefix("amb_"), let node = ambNode,
+                  let b = Self.generatedBuildingBuffer(k, format: format, loop: true) {
+            // Ship-empty building ambience: generated loop until Charlie
+            // supplies e.g. amb_library.wav in the Sounds folder.
+            ambGeneratedKey = k
+            node.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+            refreshVolumes()
+            node.play()
         }
     }
 
@@ -329,6 +344,7 @@ final class AudioEngine {
         musicPlayer?.volume = Float(volumes.master * volumes.music)
         midi.setBaseVolume(Float(volumes.master * volumes.music))
         ambPlayer?.volume = Float(volumes.master * volumes.ambience * 0.8)
+        ambNode?.volume = Float(min(1.0, volumes.master * volumes.ambience * 0.55))
     }
 
     func loops(_ voices: [LoopVoice]) {
@@ -541,9 +557,61 @@ final class AudioEngine {
         return buf
     }
 
+    /// Generated building/service earcons and ambience (ship-empty slots).
+    /// Each key gets a stable pitch family; steam/scissors/tools add noise,
+    /// bells/monitor/scanner add bright pings, done keys resolve upwards.
+    static func generatedBuildingBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let seconds: Double = loop ? 4.0 : 0.9
+        let frameCount: Int = Int(sampleRate * seconds)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        var hash: UInt64 = 1469598103934665603
+        for byte in key.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
+        let base: Double = 220.0 * pow(2.0, Double(hash % 12) / 12.0)
+        var seed: UInt64 = hash | 1
+        var lastNoise: Double = 0.0
+        for i in 0..<frameCount {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            let softNoise: Double = (noise + lastNoise) * 0.5
+            lastNoise = noise
+            var value: Double = 0.0
+            if loop {
+                let swell: Double = 0.65 + 0.35 * sin(2.0 * Double.pi * t / seconds)
+                let murmur: Double = sin(2.0 * Double.pi * base * t) * 0.10
+                    + sin(2.0 * Double.pi * base * 1.5 * t) * 0.06
+                    + sin(2.0 * Double.pi * base * 2.0 * t) * 0.04
+                value = (murmur + softNoise * 0.10) * swell
+                // Crossfade the loop edges so repeats have no click.
+                let fade: Double = min(1.0, min(t, seconds - t) / 0.25)
+                value *= 0.35 + 0.65 * fade
+            } else {
+                let step: Int = min(2, Int(t / 0.28))
+                let ratios: [Double] = key.contains("done") || key.contains("booking_chime") ? [1.0, 1.25, 1.5] : [1.0, 1.5, 1.25]
+                let local: Double = t - Double(step) * 0.28
+                let decay: Double = exp(-local * 7.0)
+                value = sin(2.0 * Double.pi * base * ratios[step] * t) * 0.42 * decay
+                if key.contains("steam") || key.contains("scissors") || key.contains("tools") || key.contains("curtain") || key.contains("chairs") {
+                    value += softNoise * 0.22 * exp(-t * 3.0)
+                }
+                if key.contains("bell") || key.contains("monitor") || key.contains("scanner") || key.contains("whistle") {
+                    value += sin(2.0 * Double.pi * base * 4.0 * t) * 0.18 * decay
+                }
+            }
+            data[i] = Float(max(-0.8, min(0.8, value)))
+        }
+        return buf
+    }
+
     func stopAll() {
         musicPlayer?.stop(); musicPlayer = nil
         ambPlayer?.stop(); ambPlayer = nil
+        ambNode?.stop(); ambGeneratedKey = nil
         midi.stop()
         musicKey = nil; ambKey = nil
         for (_, n) in loopNodes { n.stop() }

@@ -198,7 +198,11 @@ extension GameApp {
     func enterMapAudio() {
         let m = currentMap
         music(m.music)
-        ambience(m.ambience)
+        if m.indoor && m.ambience == "amb_indoor" {
+            ambience(BuildingSounds.ambience(Buildings.kind(name: m.name, what: m.npcs["1"]?.what ?? "", intro: m.intro ?? "")))
+        } else {
+            ambience(m.ambience)
+        }
     }
 
     public func whereText(short: Bool) -> String {
@@ -679,7 +683,7 @@ extension GameApp {
     public func talk(_ n: NPC) {
         if let tid = n.trainer, let t = Trainers.byId[tid] {
             if d.beaten.contains(tid) {
-                say("\(t.title): \(fill(t.lose))", true)
+                sayDialogue(caption: "\(t.title): \(fill(t.lose))", spoken: fill(t.lose), speaker: t.title)
             } else {
                 challenge(t)
             }

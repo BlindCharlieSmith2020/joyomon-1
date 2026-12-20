@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.2"
-public let APP_BUILD = 22
+public let APP_VERSION = "1.4.3"
+public let APP_BUILD = 23
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -206,7 +206,7 @@ public final class DialogScreen: Screen {
         return who.map { "\($0): \(t)" } ?? t
     }
     public override func onShow() { if i < lines.count { speakLine() } }
-    func speakLine() { app.sayAs(text(i), speaker: lines[i].0) }
+    func speakLine() { app.sayDialogue(caption: text(i), spoken: lines[i].1, speaker: lines[i].0) }
     public override func key(_ ev: KeyEvent) {
         switch ev.k {
         case .enter, .space, .escape, .down, .right:
@@ -304,11 +304,16 @@ public final class GameApp {
 
     /// Dialogue speech routed to the speaker's cast voice group.
     public func sayAs(_ text: String, speaker: String?, _ interrupt: Bool = true) {
-        guard !text.isEmpty else { return }
-        caption = text
-        history.append(text)
+        sayDialogue(caption: text, spoken: text, speaker: speaker, interrupt)
+    }
+    /// Caption keeps "Name: line" for the screen/history, while a character
+    /// voice speaks only its own line. Narration (speaker nil) stays narrator.
+    public func sayDialogue(caption captionText: String, spoken: String, speaker: String?, _ interrupt: Bool = true) {
+        guard !spoken.isEmpty else { return }
+        caption = captionText
+        history.append(captionText)
         if history.count > 120 { history.removeFirst(history.count - 120) }
-        host?.speakAs(text, interrupt: interrupt, group: VoiceGroups.group(forSpeaker: speaker, playerName: d.name))
+        host?.speakAs(spoken, interrupt: interrupt, group: VoiceGroups.group(forSpeaker: speaker, playerName: d.name))
     }
 
     public func sfx(_ key: String, pan: Double = 0, vol: Double = 1) {

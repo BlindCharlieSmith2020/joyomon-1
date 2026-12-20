@@ -478,7 +478,7 @@ extension GameApp {
                                        day: day, minutes: minutes, duration: svc.minutes, priceCents: svc.cents, accessNotes: svc.access)
             self.d.appointments.removeAll { $0.id == appt.id }
             self.d.appointments.append(appt)
-            self.save(); self.sfx("save"); self.haptic("encourage")
+            self.save(); self.sfx("svc_booking_chime"); self.sfx("save", vol: 0.6); self.haptic("encourage")
             self.say("Booked. \(appt.label). A reminder will be in My appointments in Services. Arrive ten minutes early; staff can guide you from the door.", true)
             self.after(1.0) { self.openMyAppointments() }
         }
@@ -514,7 +514,7 @@ extension GameApp {
                 self.ask("Cancel \(appt.label)?", yes: "Cancel it", no: "Keep it") { yes in
                     guard yes else { self.resumeQuiet(); return }
                     self.d.appointments.removeAll { $0.id == appt.id }
-                    self.save(); self.sfx("menu_edge")
+                    self.save(); self.sfx("svc_booking_cancel")
                     self.say("Cancelled. You can rebook any time in Services.", true)
                     self.popQuiet(); self.openMyAppointments()
                 }
@@ -534,13 +534,14 @@ extension GameApp {
         if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
         while let top = stack.last, !(top is ExploreScreen) { popQuiet() }
         _ = d.spendCents(svc.cents)
-        sfx("shop_bell"); ambience("amb_indoor")
+        let kind = BuildingSounds.kind(forService: svc)
+        sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind)); ambience(BuildingSounds.ambience(kind))
         passTime(svc.minutes)
         d.needs.add("mood", svc.mood)
         d.needs.add("energy", svc.energy)
         d.needs.add("hygiene", svc.hygiene)
         if svc.id == "clinic_groom_care" { for c in d.team { c.healFully() } }
-        save(); sfx("heal_hp"); haptic("encourage")
+        save(); sfx(BuildingSounds.done(kind)); if svc.cents > 0 { sfx("shop_till", vol: 0.55) }; sfx("heal_hp", vol: 0.6); haptic("encourage")
         let paid = svc.cents == 0 ? "Free." : "Paid \(svc.priceText). You have \(d.moneyText) left."
         say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).", true)
         after(1.2) { [unowned self] in self.enterMapAudio(); self.resumeQuiet() }

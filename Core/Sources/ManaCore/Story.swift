@@ -103,11 +103,11 @@ public enum World {
     }
 
     static func addInteriors(_ m: inout [String: GameMap], town: String, name: String, music: String, clinicIdx: Int, gymIdx: Int, cafeIdx: Int?, leader: NPC, gymA: String, gymB: String, guide: [String]) {
-        let c = make("\(town)_clinic", "\(name) Joyomon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_indoor", town: town, region: town)
+        let c = make("\(town)_clinic", "\(name) Joyomon Clinic", ground: "tile", indoor: true, music: "mus_clinic", amb: "amb_clinic", town: town, region: town)
         c.warps = [Warp(town, clinicIdx, "the door out to \(name)")]
         c.npcs["1"] = NPC("Travel desk", "the travel desk, for the coach, ferry and flights", [Talk([.travel])])
         m[c.id] = c
-        let d = make("\(town)_dairy", "\(name) Dairy", ground: "wood", indoor: true, music: music, amb: "amb_indoor", town: town, region: town)
+        let d = make("\(town)_dairy", "\(name) Dairy", ground: "wood", indoor: true, music: music, amb: "amb_food_shop", town: town, region: town)
         d.warps = [Warp(town, clinicIdx + 1, "the door out to \(name)")]
         d.npcs["1"] = NPC("Shopkeeper", "the dairy owner", [Talk([.say("Kia ora! Pies are hot, drinks are cold. What can I get you?"), .shop("dairy")])])
         m[d.id] = d

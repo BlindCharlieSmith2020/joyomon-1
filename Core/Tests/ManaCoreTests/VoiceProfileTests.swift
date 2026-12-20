@@ -19,6 +19,28 @@ final class VoiceProfileTests: XCTestCase {
         XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Huia", playerName: "Charlie"), "elder")
         XCTAssertEqual(VoiceGroups.group(forSpeaker: "Busker Manaia", playerName: "Charlie"), "npc")
     }
+    func testAutomaticCharacterVoiceNeverInheritsNarrator() {
+        let ids = ["ivy", "voice-a", "voice-b", "voice-c", "voice-d", "voice-e", "voice-f", "voice-g", "voice-h"]
+        for group in VoiceGroups.all.map(\.id) where group != "narrator" {
+            let p = VoiceProfile.automatic(group: group, installedIdentifiers: ids, narratorIdentifier: "ivy")
+            XCTAssertTrue(p.isExplicit, group)
+            XCTAssertNotEqual(p.identifier, "ivy", group)
+        }
+    }
+    func testDialogueRoutesCharacterLineAndNarratorSeparately() {
+        let host = MockHost()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("joyomon-voice-\(UUID().uuidString).json")
+        let app = GameApp(store: SaveStore(url: url), host: host)
+        app.d.name = "Charlie"
+        app.say("Menu description", true)
+        let dialog = DialogScreen(app, [(nil, "Rain falls."), ("Professor Kingi", "Welcome!"), ("Mum", "Have you eaten?")], done: {})
+        dialog.onShow()
+        dialog.key(KeyEvent(.enter))
+        dialog.key(KeyEvent(.enter))
+        XCTAssertEqual(host.spokenAs.map(\.group), ["narrator", "professor", "mum"])
+        XCTAssertEqual(host.spokenAs.map(\.text), ["Rain falls.", "Welcome!", "Have you eaten?"])
+        XCTAssertEqual(app.caption, "Mum: Have you eaten?")
+    }
     func testProfileClampsAndSettingsRoundTrip() throws {
         let wild = VoiceProfile(identifier: "x", pitch: 9, rateOffset: 99, volume: 4)
         XCTAssertEqual(wild.pitch, 2); XCTAssertEqual(wild.rateOffset, 10); XCTAssertEqual(wild.volume, 1)

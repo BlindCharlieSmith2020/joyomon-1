@@ -6,16 +6,19 @@ import XCTest
 
 final class MockHost: GameHost {
     var spoken: [String] = []
+    var spokenAs: [(group: String, text: String)] = []
     var sounds: [String] = []
     var haptics: [String] = []
     var musicKeys: [String] = []
+    var ambienceKeys: [String] = []
     var textAnswers: [String] = []
     var useFallbackText = true
     func speak(_ text: String, interrupt: Bool) { spoken.append(text) }
+    func speakAs(_ text: String, interrupt: Bool, group: String) { spoken.append(text); spokenAs.append((group, text)) }
     func stopSpeech() {}
     func play(_ key: String, pan: Double, vol: Double) { sounds.append(key) }
     func music(_ key: String?) { if let k = key { musicKeys.append(k) } }
-    func ambience(_ key: String?) {}
+    func ambience(_ key: String?) { if let k = key { ambienceKeys.append(k) } }
     func loops(_ voices: [LoopVoice]) {}
     func haptic(_ name: String, _ steps: [HStep]) { haptics.append(name) }
     func triggerProfile(_ kind: String?) {}

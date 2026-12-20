@@ -77,9 +77,21 @@ final class Speaker: NSObject {
     }
 
     private func profile(for group: String) -> VoiceProfile {
-        if let p = characterVoices[group] { return p }
-        if group != "narrator", let n = characterVoices["narrator"] { return n }
-        return VoiceProfile()
+        if let p = characterVoices[group], p.isExplicit { return p }
+        if group == "narrator" { return characterVoices[group] ?? VoiceProfile() }
+        // Uncast characters get their own automatic installed voice. They
+        // never inherit an explicitly cast narrator such as Ivy.
+        let narratorID = characterVoices["narrator"]?.identifier ?? ""
+        let ids = AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language.hasPrefix("en") || $0.language.hasPrefix("mi") }
+            .filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .sorted { $0.identifier < $1.identifier }
+            .map(\.identifier)
+        var automatic = VoiceProfile.automatic(group: group, installedIdentifiers: ids, narratorIdentifier: narratorID)
+        if let saved = characterVoices[group] {
+            automatic.pitch = saved.pitch; automatic.rateOffset = saved.rateOffset; automatic.volume = saved.volume
+        }
+        return automatic
     }
     private func resolveVoice(_ profile: VoiceProfile) -> AVSpeechSynthesisVoice? {
         if profile.identifier == "system" { return AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode()) }
@@ -107,9 +119,10 @@ final class Speaker: NSObject {
     func speakAs(_ text: String, interrupt: Bool, group: String) {
         guard !text.isEmpty else { return }
         let p = profile(for: group)
-        // An explicitly cast group always speaks in its own installed voice,
-        // even while VoiceOver is on; uncast speech keeps the Speech setting.
-        if p.isExplicit || !usingVoiceOver {
+        // Cast and automatic character voices always speak through the
+        // synthesizer, even while VoiceOver is on. Only narrator/menu speech
+        // follows the Speech setting, so VoiceOver cannot suppress dialogue.
+        if group != "narrator" || p.isExplicit || !usingVoiceOver {
             speakSynth(text, interrupt: interrupt, profile: p)
         } else {
             if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }

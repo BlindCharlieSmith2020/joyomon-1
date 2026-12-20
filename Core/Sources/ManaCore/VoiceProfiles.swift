@@ -26,6 +26,19 @@ public struct VoiceProfile: Codable, Equatable {
         volume = min(1.0, max(0.0, try c.decodeIfPresent(Double.self, forKey: .volume) ?? 1.0))
     }
     public var isExplicit: Bool { !identifier.isEmpty }
+    /// A character group with no explicit casting must not silently inherit
+    /// the narrator. Pick a stable, distinct installed voice instead, so
+    /// setting only the narrator (for example Ivy) does not make Ivy read
+    /// every character's lines.
+    public static func automatic(group: String, installedIdentifiers: [String], narratorIdentifier: String) -> VoiceProfile {
+        let candidates = installedIdentifiers.filter { !$0.isEmpty && $0 != narratorIdentifier }
+        guard !candidates.isEmpty else { return VoiceProfile(identifier: "system") }
+        let groupIndex = VoiceGroups.all.firstIndex { $0.id == group } ?? VoiceGroups.all.count - 1
+        // A stride keeps neighbouring groups apart when many voices exist.
+        let chosen = candidates[(groupIndex * 7 + 3) % candidates.count]
+        let pitches = [1.0, 0.9, 1.1, 0.8, 1.2, 0.95, 1.05, 0.85, 1.15, 0.75, 1.25, 1.3, 0.7, 1.0, 0.92]
+        return VoiceProfile(identifier: chosen, pitch: pitches[min(groupIndex, pitches.count - 1)])
+    }
 }
 
 public struct InstalledVoice: Equatable {

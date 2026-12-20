@@ -55,7 +55,11 @@ public enum SoundCatalog {
         SoundRow(key: "land", desc: "Land sonar hiss. Generated unless you supply land.wav", loops: true, ext: "wav"),
         SoundRow(key: "water", desc: "Water sonar, bubbly. Generated unless you supply water.wav", loops: true, ext: "wav"),
     ]
-    public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
+    public static let rows: [SoundRow] = {
+        let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
+        let known = Set(base.map(\.key))
+        return base + BuildingSounds.catalogueRows.filter { !known.contains($0.key) }
+    }()
     public static var keys: [String] { rows.map { $0.key } }
     /// Every looping music track that a supplied MIDI file can replace (29 tracks).
     public static var musicRows: [SoundRow] { rows.filter { $0.key.hasPrefix("mus_") } }
