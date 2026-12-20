@@ -43,6 +43,32 @@ final class SonarTests: XCTestCase {
         XCTAssertEqual(voices.first { $0.dir == .east }?.gain, 0)
     }
 
+    func testGeneratedSonarLoopsAreExactWholeCycles() {
+        let sampleRate = 22050.0
+        for dir in Dir.allCases {
+            let nominal = WallSonar.frequency(dir)
+            let loop = WallSonar.seamlessLoop(frequency: nominal, sampleRate: sampleRate)
+            XCTAssertGreaterThan(loop.frameCount, 0, "\(dir)")
+            XCTAssertGreaterThan(loop.cycles, 0, "\(dir)")
+            // The defining seamless property: an integer number of cycles in
+            // the buffer, so the wrap continues the sine's phase exactly.
+            XCTAssertEqual(loop.actualFrequency * Double(loop.frameCount) / sampleRate,
+                           Double(loop.cycles), accuracy: 0.000000001, "\(dir)")
+            XCTAssertEqual(loop.actualFrequency, nominal, accuracy: 0.05, "\(dir)")
+        }
+        // South is the interesting case: 146.83 Hz cannot be exact in a short
+        // buffer, so it gets five seconds and 734 whole cycles (146.8 Hz).
+        let south = WallSonar.seamlessLoop(frequency: WallSonar.frequency(.south), sampleRate: sampleRate)
+        XCTAssertEqual(south.frameCount, 110250)
+        XCTAssertEqual(south.cycles, 734)
+        XCTAssertEqual(south.actualFrequency, 146.8, accuracy: 0.000000001)
+        // Imported files get a roughly 120 ms baked-in crossfade, capped for
+        // short files so a loop body remains.
+        XCTAssertEqual(WallSonar.importedCrossfadeFrameCount(frameCount: 44100, sampleRate: sampleRate), 2646)
+        XCTAssertEqual(WallSonar.importedCrossfadeFrameCount(frameCount: 4000, sampleRate: sampleRate), 1000)
+        XCTAssertEqual(WallSonar.importedCrossfadeFrameCount(frameCount: 3, sampleRate: sampleRate), 0)
+    }
+
     func testBeaconBearingAndSorting() {
         XCTAssertEqual(Beacon.bearing(P(0, -3)), "north")
         XCTAssertEqual(Beacon.bearing(P(2, -2)), "north-east")

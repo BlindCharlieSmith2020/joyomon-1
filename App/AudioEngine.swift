@@ -27,6 +27,10 @@ final class AudioEngine {
     private var sonarPlaying: Set<String> = []
     private var sonarCustomPlaying: Set<String> = []
     private var sonarGenerated: [String: AVAudioPCMBuffer] = [:]
+    /// Imported wall_*.wav buffers with a head/tail crossfade baked in, so
+    /// scheduling them with `.loops` has no end-to-start click or gap even
+    /// when the player's file was not itself cut as a perfect loop.
+    private var sonarLoopBuffers: [String: AVAudioPCMBuffer] = [:]
     private var lastSonar: [WallSonarVoice] = []
     /// Short sounds decode on first use into a small LRU cache. Preloading all
     /// ~340 of them held ~23 MB before a note of MIDI played; inside
@@ -113,6 +117,7 @@ final class AudioEngine {
         urls = newUrls
         buffers = [:]; bufferOrder = []
         sonarCustomPlaying = []
+        sonarLoopBuffers = [:]
         lastSonar = keepSonar
         lazyCache = [:]; lazyOrder = []
         var failed = [String]()
@@ -126,6 +131,7 @@ final class AudioEngine {
     func replace(_ key: String, _ url: URL) -> Bool {
         urls[key] = url
         lazyCache[key] = nil
+        sonarLoopBuffers[key] = nil
         if Self.isLazy(key) { return (try? AVAudioFile(forReading: url)) != nil }
         buffers[key] = nil
         bufferOrder.removeAll { $0 == key }
@@ -183,6 +189,9 @@ final class AudioEngine {
     /// actually playing. They re-decode on next use.
     func purgeCaches() {
         lazyCache = [:]; lazyOrder = []
+        // A scheduled sonar buffer is retained by its player node; dropping
+        // our cache reference is safe and frees the crossfaded copy.
+        sonarLoopBuffers = [:]
         for k in Array(buffers.keys) where !loopPlaying.contains(k) { buffers[k] = nil }
         bufferOrder = bufferOrder.filter { buffers[$0] != nil }
     }
@@ -346,6 +355,10 @@ final class AudioEngine {
     /// headroom so four tones together stay gentle. A custom wall_*.wav in
     /// the Sounds folder loops instead of the generated tone for that
     /// direction; removing it and reloading brings the generated tone back.
+    /// Both routes are seamless: generated buffers contain an exact whole
+    /// number of sine cycles with no edge fade, and imported files get a
+    /// head/tail crossfade baked in before `.loops` scheduling, so there is
+    /// no nanosecond gap, dip or click between repeats.
     func wallSonar(_ voices: [WallSonarVoice]) {
         lastSonar = voices
         guard ok, engine.isRunning else { return }
@@ -361,7 +374,7 @@ final class AudioEngine {
                 if g > 0.001 {
                     if !sonarCustomPlaying.contains(key) {
                         var b: AVAudioPCMBuffer? = nil
-                        if urls[key] != nil { b = buffer(key) }
+                        if urls[key] != nil, let raw = buffer(key) { b = seamlessImportedSonarLoop(key, raw) }
                         if b == nil { b = generatedSonarLoop(key) }
                         if let b = b {
                             player.stop()
@@ -389,25 +402,57 @@ final class AudioEngine {
     /// Looping generated tone buffer for a direction, cached per key.
     func generatedSonarLoop(_ key: String) -> AVAudioPCMBuffer? {
         if let b = sonarGenerated[key] { return b }
-        let b = Self.generatedSonarBuffer(key, format: format)
+        let b = Self.generatedSonarBuffer(key, format: format, seamlessLoop: true)
         if let b = b { sonarGenerated[key] = b }
         return b
     }
 
-    /// One-shot generated preview for a ship-empty sonar slot: the direction
-    /// tone with soft edges, land as a high hiss, water as bubbly chirps.
-    /// Written with explicit Double types and one simple loop: the earlier
-    /// nested-closure / untyped-literal version is the prime suspect for the
-    /// run 27 Xcode (Swift 5 language mode) compile failure, which the Linux
-    /// Swift 6 toolchain and a syntax parse both let through.
-    static func generatedSonarBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+    /// Bake a linear head/tail crossfade into an imported wall tone.
+    ///
+    /// For a source of N frames and a fade of X frames the result is N-X
+    /// frames: its first X frames crossfade from the source tail
+    /// [N-X, N) into the source head [0, X), and the rest is the source
+    /// body [X, N-X). The wrap is then sample-continuous by construction —
+    /// the last output sample is source[N-X-1] and the first is source[N-X],
+    /// its exact successor — while the crossfade hides whatever jump the
+    /// file's own end-to-start join would have made. Linear weights keep a
+    /// phase-aligned tone at constant amplitude through the fade. The
+    /// result is cached and scheduled with `.loops`, so repeats are
+    /// back-to-back with no scheduling gap.
+    func seamlessImportedSonarLoop(_ key: String, _ raw: AVAudioPCMBuffer) -> AVAudioPCMBuffer {
+        if let b = sonarLoopBuffers[key] { return b }
+        let total: Int = Int(raw.frameLength)
+        let fade: Int = WallSonar.importedCrossfadeFrameCount(frameCount: total, sampleRate: format.sampleRate)
+        guard fade > 0, total > fade * 2,
+              let srcData = raw.floatChannelData,
+              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(total - fade)),
+              let outData = out.floatChannelData else { return raw }
+        let src = srcData[0]
+        let dst = outData[0]
+        let outCount: Int = total - fade
+        out.frameLength = AVAudioFrameCount(outCount)
+        for i in 0..<outCount {
+            if i < fade {
+                let progress: Double = Double(i) / Double(fade)
+                let tail: Double = Double(src[total - fade + i]) * (1.0 - progress)
+                let head: Double = Double(src[i]) * progress
+                dst[i] = Float(tail + head)
+            } else {
+                dst[i] = src[i]
+            }
+        }
+        sonarLoopBuffers[key] = out
+        return out
+    }
+
+    /// Generated buffer for a ship-empty sonar slot. With `seamlessLoop` a
+    /// wall tone is an exact whole number of sine cycles with no edge fade,
+    /// so `.loops` repeats it phase-continuously — no gap, dip or click.
+    /// Without it (the Preview sounds one-shot) the tone keeps soft edges,
+    /// land is a high hiss and water is bubbly chirps. Written with explicit
+    /// Double types and one simple loop for Xcode's Swift 5 language mode.
+    static func generatedSonarBuffer(_ key: String, format: AVAudioFormat, seamlessLoop: Bool = false) -> AVAudioPCMBuffer? {
         let sampleRate: Double = format.sampleRate
-        let frameCount: Int = Int(sampleRate * 1.2)
-        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
-        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
-        guard let channelData = buf.floatChannelData else { return nil }
-        let data = channelData[0]
-        buf.frameLength = frames
         var frequency: Double = 0.0
         switch key {
         case "wall_north": frequency = 220.0
@@ -416,6 +461,16 @@ final class AudioEngine {
         case "wall_east": frequency = 880.0
         default: frequency = 0.0
         }
+        var loopSpec: SeamlessSonarLoop? = nil
+        if seamlessLoop && frequency > 0.0 {
+            loopSpec = WallSonar.seamlessLoop(frequency: frequency, sampleRate: sampleRate)
+        }
+        let frameCount: Int = loopSpec?.frameCount ?? Int(sampleRate * 1.2)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        guard let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
         var seed: UInt64 = 0x9E3779B97F4A7C15
         var lastNoise: Double = 0.0
         var phase: Double = 0.0
@@ -425,7 +480,14 @@ final class AudioEngine {
             if edge > 1.0 { edge = 1.0 }
             if edge < 0.0 { edge = 0.0 }
             var value: Double = 0.0
-            if frequency > 0.0 {
+            if let spec = loopSpec {
+                // Exact whole cycles, phase computed from the sample index
+                // (no accumulation drift) and no edge fade: sample
+                // frameCount would be sin(2*pi*cycles) = sample 0, so the
+                // loop wrap is the sine's own next sample.
+                edge = 1.0
+                value = sin(2.0 * Double.pi * Double(spec.cycles) * Double(i) / Double(frameCount)) * 0.5
+            } else if frequency > 0.0 {
                 phase += 2.0 * Double.pi * frequency / sampleRate
                 value = sin(phase) * 0.5
             } else if key == "land" {

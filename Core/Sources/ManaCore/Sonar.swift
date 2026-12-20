@@ -28,10 +28,63 @@ public struct WallSonarVoice: Equatable {
     }
 }
 
+/// A generated wall-tone loop whose buffer contains a whole number of sine
+/// cycles. Scheduling that buffer with AVAudioPlayerNode's `.loops` option is
+/// therefore phase-continuous at the wrap: the sample after the last one is
+/// exactly the first sample of the next cycle, with no fade, click or gap.
+public struct SeamlessSonarLoop: Equatable {
+    public let frameCount: Int
+    public let cycles: Int
+    public let actualFrequency: Double
+    public init(frameCount: Int, cycles: Int, actualFrequency: Double) {
+        self.frameCount = frameCount
+        self.cycles = cycles
+        self.actualFrequency = actualFrequency
+    }
+}
+
 public enum WallSonar {
     public static let defaultRange = 8
     public static let minRange = 3
     public static let maxRange = 15
+
+    /// Choose a one-to-ten-second generated loop containing an exact whole
+    /// number of cycles at (or extremely near) `frequency`. North, west and
+    /// east are exact in one second. South's nominal 146.83 Hz becomes
+    /// 734 exact cycles in five seconds (146.8 Hz), rather than a 1.2-second
+    /// buffer ending part-way through a cycle and audibly dipping at every
+    /// repeat. The host renders sample i as sin(2*pi*cycles*i/frameCount).
+    public static func seamlessLoop(frequency: Double, sampleRate: Double) -> SeamlessSonarLoop {
+        let safeFrequency: Double = max(1.0, frequency)
+        let safeSampleRate: Double = max(1.0, sampleRate)
+        var best = SeamlessSonarLoop(frameCount: Int(safeSampleRate.rounded()),
+                                     cycles: max(1, Int(safeFrequency.rounded())),
+                                     actualFrequency: 0)
+        var bestError: Double = Double.greatestFiniteMagnitude
+        for seconds in 1...10 {
+            let frameCount: Int = max(1, Int((safeSampleRate * Double(seconds)).rounded()))
+            let cycles: Int = max(1, Int((safeFrequency * Double(frameCount) / safeSampleRate).rounded()))
+            let actual: Double = Double(cycles) * safeSampleRate / Double(frameCount)
+            let error: Double = abs(actual - safeFrequency)
+            if error < bestError {
+                best = SeamlessSonarLoop(frameCount: frameCount, cycles: cycles, actualFrequency: actual)
+                bestError = error
+                if error <= 0.05 { break }
+            }
+        }
+        return best
+    }
+
+    /// Length of the head/tail crossfade baked into an imported wall_*.wav
+    /// before it is scheduled as a loop. About 120 ms is long enough to hide
+    /// a non-looping file's end-to-start discontinuity without turning the
+    /// tone into a slow swell; very short files use at most a quarter of
+    /// their length so the crossfaded loop still has a body.
+    public static func importedCrossfadeFrameCount(frameCount: Int, sampleRate: Double) -> Int {
+        guard frameCount >= 4, sampleRate > 0 else { return 0 }
+        let wanted: Int = Int((sampleRate * 0.12).rounded())
+        return min(wanted, frameCount / 4)
+    }
 
     public static func frequency(_ dir: Dir) -> Double {
         switch dir {
