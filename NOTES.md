@@ -61,6 +61,16 @@
 - Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
 - MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).
 
+## Version 1.4.12 (build 32), 21 Dec 2026
+- Pause-like navigation audio: cardinal wall sonar, land/water sonar and every looped beacon/world
+  loop now play only while exploring. Talking to people, dialogue choices, menus, bag/team/settings,
+  shops and services, phone/messages, Windows setup, keypad entry, battles and staged
+  service/travel/eating/showering scenes silence that navigation layer; nested screens cannot resume
+  it early. Returning to exploration resumes sonar/beacons at the current position without a step.
+  Music/MIDI, ambience, character voices, menu earcons, service/travel sounds and explicit
+  Learn sounds / Test wall sonar previews are not silenced. Held movement and footstep echoes are
+  cleared when dialogue or a menu opens.
+
 ## Version 1.4.11 (build 31), 20 Dec 2026
 - CI run 35 built the app but failed "Check the bundled sounds are the CC0 pack": the 1.4.8 heel-toe
   footstep rebuild changed the CI-generated footstep derivatives, while tools/cc0_sounds.sha256 still

@@ -13,19 +13,25 @@ final class MockHost: GameHost {
     var ambienceKeys: [String] = []
     var textAnswers: [String] = []
     var useFallbackText = true
+    var loopHistory: [[LoopVoice]] = []
+    var sonarHistory: [[WallSonarVoice]] = []
+    var previewedSounds: [String] = []
+    var onRequestText: (() -> Void)?
     func speak(_ text: String, interrupt: Bool) { spoken.append(text) }
     func speakAs(_ text: String, interrupt: Bool, group: String) { spoken.append(text); spokenAs.append((group, text)) }
     func stopSpeech() {}
     func play(_ key: String, pan: Double, vol: Double) { sounds.append(key) }
     func music(_ key: String?) { if let k = key { musicKeys.append(k) } }
     func ambience(_ key: String?) { if let k = key { ambienceKeys.append(k) } }
-    func loops(_ voices: [LoopVoice]) {}
+    func loops(_ voices: [LoopVoice]) { loopHistory.append(voices) }
+    func wallSonar(_ voices: [WallSonarVoice]) { sonarHistory.append(voices) }
     func haptic(_ name: String, _ steps: [HStep]) { haptics.append(name) }
     func triggerProfile(_ kind: String?) {}
     func applySettings(_ s: Settings) {}
     func voiceDescription() -> String { "test voice" }
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
         if useFallbackText { return false }
+        onRequestText?()
         done(textAnswers.isEmpty ? "" : textAnswers.removeFirst())
         return true
     }
@@ -43,7 +49,7 @@ final class MockHost: GameHost {
     func exportDefaultSounds() -> String { "" }
     func reloadSounds() -> String { "" }
     func soundsFolderText() -> String { "" }
-    func previewSound(_ key: String) -> String { "" }
+    func previewSound(_ key: String) -> String { previewedSounds.append(key); return "preview" }
     func randomSeed() -> UInt64 { 42 }
 }
 

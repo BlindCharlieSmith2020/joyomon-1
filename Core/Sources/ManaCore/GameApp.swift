@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.11"
-public let APP_BUILD = 31
+public let APP_VERSION = "1.4.12"
+public let APP_BUILD = 32
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -270,6 +270,17 @@ public final class GameApp {
     var lastBumpText = ""
     var lastBumpTime = 0.0
     var pendingFace: P?
+    /// Native text/number alerts do not push a Screen, so count them as
+    /// pause-like interaction too. Nested prompts must all finish before
+    /// navigation audio can resume.
+    var hostPromptDepth = 0
+    /// Explicit Settings/Learn sonar previews may sound while paused;
+    /// when the last preview ends the gate silences sonar again.
+    var navigationAudioPreviewDepth = 0
+    /// Set when a quiet pop lands back on exploration. Resuming on the
+    /// next update tick avoids a blip if the callback immediately opens
+    /// another dialogue or menu in the same call stack.
+    var navigationAudioResumePending = false
     var lastTriggerProfile: String?
     var lastStreet: String?
     var lastStreetName: String?
@@ -390,23 +401,71 @@ public final class GameApp {
         host?.ambience(key)
     }
 
+    /// Pause-like state (1.4.12): navigation audio — cardinal wall,
+    /// land/water sonar and every looped beacon/world loop — plays only
+    /// while the explore screen itself is on top. Dialogue, menus,
+    /// shops, services, phone/Windows, keypads, battles and staged
+    /// scenes are all non-explore screens, so this one gate covers them
+    /// and nested screens cannot resume early. Music, ambience, voices,
+    /// earcons and explicit previews are deliberately not gated.
+    public var navigationAudioActive: Bool {
+        hostPromptDepth == 0 && stack.last is ExploreScreen
+    }
+
     public func push(_ s: Screen) {
+        if !(s is ExploreScreen) {
+            // No stale held direction, auto-walk path or footstep echo
+            // may carry on behind dialogue or a menu.
+            explore?.releaseHeld()
+            echoes = []
+        }
         stack.append(s)
+        if navigationAudioActive {
+            navigationAudioResumePending = false
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
         s.onShow()
     }
     public func pop() {
         if !stack.isEmpty { stack.removeLast() }
-        if let top = stack.last { top.onShow() } else { push(titleMenu()) }
+        if let top = stack.last {
+            if navigationAudioActive {
+                navigationAudioResumePending = false
+            } else {
+                navigationAudioResumePending = false
+                silenceNavigationAudio()
+            }
+            top.onShow()
+        } else { push(titleMenu()) }
     }
     /// Remove the top screen without re-announcing the one below (used when a callback takes over).
     public func popQuiet() {
         if !stack.isEmpty { stack.removeLast() }
+        if navigationAudioActive {
+            // Defer to the next update tick: callbacks often pop one
+            // screen only to push dialogue/a menu immediately, and that
+            // must not produce even a blip of sonar/beacons.
+            navigationAudioResumePending = true
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
     }
     public func replaceTop(_ s: Screen) {
         popQuiet()
         push(s)
     }
-    public func resumeTop() { stack.last?.onShow() }
+    public func resumeTop() {
+        if navigationAudioActive {
+            navigationAudioResumePending = false
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
+        stack.last?.onShow()
+    }
 
     public var topTitle: String { stack.last?.title() ?? APP_TITLE }
     public var explore: ExploreScreen? { stack.first { $0 is ExploreScreen } as? ExploreScreen }
@@ -436,13 +495,23 @@ public final class GameApp {
     /// Typed text through the host's accessible text field, or the built-in fallback.
     public func requestText(title: String, message: String, initial: String, _ done: @escaping (String?) -> Void) {
         sfx("text_prompt")
+        hostPromptDepth += 1
+        silenceNavigationAudio()
         if let h = host, h.requestText(title: title, message: message, initial: initial, done: { [weak self] t in
+            guard let self else { done(t); return }
+            self.hostPromptDepth = max(0, self.hostPromptDepth - 1)
             done(t)
-            _ = self
+            if self.navigationAudioActive {
+                self.navigationAudioResumePending = true
+            } else {
+                self.navigationAudioResumePending = false
+                self.silenceNavigationAudio()
+            }
         }) {
             say("\(title). \(message)", true)
             return
         }
+        hostPromptDepth = max(0, hostPromptDepth - 1)
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: initial, done: done))
     }
 
@@ -467,10 +536,23 @@ public final class GameApp {
                 }
             }
         }
-        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: answer) {
+        hostPromptDepth += 1
+        silenceNavigationAudio()
+        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: { [weak self] t in
+            guard let self else { answer(t); return }
+            self.hostPromptDepth = max(0, self.hostPromptDepth - 1)
+            answer(t)
+            if self.navigationAudioActive {
+                self.navigationAudioResumePending = true
+            } else {
+                self.navigationAudioResumePending = false
+                self.silenceNavigationAudio()
+            }
+        }) {
             say("\(title). \(message)", true)
             return
         }
+        hostPromptDepth = max(0, hostPromptDepth - 1)
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: "\(initial)", done: answer))
     }
 
@@ -524,6 +606,10 @@ public final class GameApp {
             for e in due { sfx(e.1, vol: e.2) }
         }
         if d.started && explore != nil { d.playSeconds += dt }
+        if navigationAudioActive && navigationAudioResumePending {
+            navigationAudioResumePending = false
+            updateLoops()
+        }
         stack.last?.update(dt)
     }
 

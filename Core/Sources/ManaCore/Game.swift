@@ -534,7 +534,35 @@ extension GameApp {
 
     // MARK: world sounds
 
+    /// Silence the whole navigation loop layer without touching music,
+    /// ambience, speech, earcons or an explicit sonar preview.
+    public func silenceNavigationAudio() {
+        host?.loops([])
+        if navigationAudioPreviewDepth == 0 { silenceSonar() }
+    }
+
+    /// Explicit preview exception for Settings, Test wall sonar: play the
+    /// requested tone, then return to pause-like silence if still in a
+    /// menu/dialogue. Learn sounds uses one-shot previews instead.
+    public func previewSonar(_ voices: [WallSonarVoice], seconds: Double = 1.6) {
+        navigationAudioPreviewDepth += 1
+        host?.wallSonar(voices)
+        after(seconds) { [weak self] in
+            guard let self else { return }
+            self.navigationAudioPreviewDepth = max(0, self.navigationAudioPreviewDepth - 1)
+            if self.navigationAudioActive {
+                self.updateLoops()
+            } else {
+                self.silenceNavigationAudio()
+            }
+        }
+    }
+
     public func updateLoops() {
+        guard navigationAudioActive else {
+            silenceNavigationAudio()
+            return
+        }
         let m = currentMap
         var voices = [LoopVoice]()
         let kinds: [(Set<Character>, String, Int)] = [(["~"], "loop_water", 7), (["g"], "loop_geyser", 8), (["f"], "loop_waterfall", 9)]
@@ -620,6 +648,10 @@ extension GameApp {
     /// through and people do not sing; walls, building fronts, trees and
     /// deep water do. Called after every step, warp and settings change.
     public func updateSonar() {
+        guard navigationAudioActive else {
+            if navigationAudioPreviewDepth == 0 { host?.wallSonar([]) }
+            return
+        }
         guard set.wall_sonar, explore != nil else { host?.wallSonar([]); return }
         let range = clampInt(set.wall_sonar_range, WallSonar.minRange, WallSonar.maxRange)
         let vol: Double = min(1.0, max(0.0, set.wall_sonar_volume))
