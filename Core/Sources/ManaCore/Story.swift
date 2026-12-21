@@ -474,6 +474,8 @@ public enum World {
         buildV13(&m)
         Regional.addEncounters(&m)
         Interiors.build(&m)
+        WhangareiHospital.build(&m)
+        KingdomHalls.build(&m)
         // One reusable interior for houses, landmark buildings, parks and marae without
         // their own map (Buildings.swift re-dresses it per building, so memory stays flat).
         let visit = GameMap(id: "building_visit", name: "Inside a building",

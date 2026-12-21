@@ -103,6 +103,7 @@ extension GameApp {
                 self.d.map = "whangarei_home"
                 self.d.x = 2; self.d.y = 2; self.d.facing = .south
                 self.d.lastClinic = "whangarei_home"
+                self.ensureOptislimStarterStock()
                 self.save()
                 self.music(nil)
                 self.enterWorld()
@@ -455,7 +456,10 @@ extension GameApp {
         sfx("advert_jingle")
         let m = MenuScreen(self, title, [], intro: shopAdvert() + "You have \(d.moneyText). Prices are representative New Zealand prices, December 2026. Enter on an item to buy one, buy a quantity, or sell. I describes an item.")
         m.builder = { [unowned self] in
-            [MenuItem("Services at this shop, book or go now", { [unowned self] in self.openServicesForShop(kind) })] + stock.map { id in
+            [MenuItem("Services at this shop, book or go now", { [unowned self] in self.openServicesForShop(kind) })]
+            + (kind == "chemist" ? [MenuItem(label: { [unowned self] in "Optislim teleporter, choose who makes it. You have \(self.optislimStockText)." },
+                                             { [unowned self] in self.openOptislimTeleporter(source: "chemist") })] : [])
+            + stock.map { id in
                 let it = Items.get(id)
                 return MenuItem(label: { [unowned self] in "\(it.name), \(it.priceText). You have \(self.d.count(id))." },
                                 { [unowned self] in self.shopItemMenu(it) }, info: { it.desc })
@@ -477,9 +481,15 @@ extension GameApp {
                 say("You can't afford \(n) \(it.name). That is \(MoneyText.format(cents: total)) and you have \(d.moneyText).", true)
                 return
             }
-            d.add(it.id, n)
-            sfx("shop_till"); sfx("shop_bag", vol: 0.7)
-            say("Bought \(n) \(it.name) for \(MoneyText.format(cents: total)). You now have \(d.count(it.id)). Money left: \(d.moneyText).", true)
+            if let product = RetailCatalogue.product(it.id), product.servings > 0, let flavour = product.flavour {
+                d.add(Optislim.servingID(flavour: flavour), product.servings * n)
+                sfx("shop_till"); sfx("shop_bag", vol: 0.7)
+                say("Bought \(n) \(it.name) for \(MoneyText.format(cents: total)). Added \(product.servings * n) \(flavour) Optislim servings to your bag. You now have \(optislimStockText). Money left: \(d.moneyText).", true)
+            } else {
+                d.add(it.id, n)
+                sfx("shop_till"); sfx("shop_bag", vol: 0.7)
+                say("Bought \(n) \(it.name) for \(MoneyText.format(cents: total)). You now have \(d.count(it.id)). Money left: \(d.moneyText).", true)
+            }
             save()
         }
         func sell(_ n: Int) {
@@ -563,26 +573,14 @@ extension GameApp {
             MenuItem("Brush your teeth", { [unowned self] in self.popQuiet(); self.startActivity(Activities.teeth) }),
             MenuItem("Wash your face", { [unowned self] in self.popQuiet(); self.startActivity(Activities.face) }),
             MenuItem("Wash your hands", { [unowned self] in self.popQuiet(); self.startActivity(Activities.hands) }),
+            MenuItem("Bathroom scales, weigh myself or my Joyomon", { [unowned self] in self.scalesMenu() }),
         ]
         push(menu("The basin", items))
     }
 
     func kitchenMenu() {
-        let items = Activities.kitchen.map { k in
-            MenuItem("\(k.0), about \(k.4) minutes", { [unowned self] in
-                let plan = k.1 > 0
-                    ? DailyLife.eating(name: k.0.lowercased(), minutes: k.4, crunchy: k.3 == "crunch")
-                    : DailyLife.drinking(name: k.0.lowercased(), minutes: k.4, hot: k.3 == "sip")
-                self.startDailyLife(plan) { [unowned self] in
-                    self.d.needs.add("hunger", k.1); self.d.needs.add("thirst", k.2); self.d.needs.add("mood", 3)
-                    if k.2 > 20 { self.d.needs.add("bladder", -6) }
-                    self.passTime(k.4)
-                    self.say("You have \(k.0.lowercased()). Yum. Food: \(Needs.word("hunger", self.d.needs.hunger)). Drink: \(Needs.word("thirst", self.d.needs.thirst)). It is now \(self.d.timeText).", true)
-                    self.save()
-                }
-            })
-        }
-        push(menu("Kitchen", items, intro: "Help yourself, it's free at home."))
+        // Instead of generic food in the kitchen: Optislim, plus water/tea.
+        openKitchenOptislim()
     }
 
     func wardrobeMenu() {
@@ -669,11 +667,15 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
-            MenuItem(label: { [unowned self] in "Realistic timing for everything, travel, walking, services, eating, drinking, showering, care and sleep: \(self.set.service_timing == "realistic" ? "realistic, about a real second per minute, Enter skips" : self.set.service_timing == "quick" ? "quick" : "instant")" }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "quick", "instant"])),
-            MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity), like Parallel Blindness. Graphic is rich sensory and body detail, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless."), true) }, ["graphic", "vivid", "gentle"])),
+            MenuItem(label: { [unowned self] in "Service timing, shorten the time if necessary: \(self.set.service_timing == "realistic" ? "realistic, 1 real minute per game minute, a 15-minute haircut takes 15 real minutes and a 60-minute massage takes 1 real hour" : self.set.service_timing == "shorter" ? "shorter, 1 real second per game minute, a 15-minute haircut takes 15 real seconds and a 60-minute massage takes 1 real minute" : self.set.service_timing == "quick" ? "quick, about a quarter of the shorter pace" : "instant, scenes finish straight away"). Travel, eating, drinking, showering, care, sleep and walking stay gentler. Enter skips a scene either way." }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "shorter", "quick", "instant"])),
+            MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity == "ultra" ? "ultra graphic, real life, as real life" : self.set.description_intensity). Ultra graphic is the richest sensory and body detail in services, sickness, eating, Optislim, showering, travel, weather, buildings and bodily needs. Graphic is rich, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0 == "ultra" ? "ultra graphic, real life, as real life" : $0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless.", ultra: "Ultra graphic: every smell, texture, temperature, ache, gurgle, shiver, sweat bead and stomach churn, real life, as real life, with dignity and no gore."), true) }, ["graphic", "ultra", "vivid", "gentle"])),
             MenuItem(label: { [unowned self] in "DualSense service and travel haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building, stage and vehicle patterns during services and travel" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
             MenuItem("Test service and travel haptics, massage, haircut, bus bumps, speedbump, train, ferry", { [unowned self] in self.say("Testing haptics: massage waves, haircut snips, coach road rumble, a bump, a speedbump, train clickety-clack, ferry waves.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.6) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(3.2) { self.haptic("travel_road") }; self.after(5.0) { self.haptic("travel_bump") }; self.after(6.2) { self.haptic("travel_speedbump") }; self.after(7.8) { self.haptic("travel_rails") }; self.after(9.8) { self.haptic("travel_waves") } }),
-            MenuItem(label: { [unowned self] in "Sicknesses, flu, cold, gastro, Covid and friends: \(self.set.sickness_frequency). Gentle recovery, never punished" }, adjust: cyc({ [unowned self] in self.set.sickness_frequency }, { [unowned self] in self.set.sickness_frequency = $0; apply() }, ["normal", "low", "off"])),
+            MenuItem(label: { [unowned self] in "Sicknesses, flu, cold, gastro, Covid and friends, how often: \(self.set.sickness_frequency)" }, adjust: cyc({ [unowned self] in self.set.sickness_frequency }, { [unowned self] in self.set.sickness_frequency = $0; apply() }, ["normal", "low", "off"])),
+            MenuItem(label: { [unowned self] in "Narration verbosity: \(self.set.narration_verbosity == "every_action" ? "every action described in services and daily-life actions" : "stage summaries only"). Progress names the current action either way" }, adjust: cyc({ [unowned self] in self.set.narration_verbosity }, { [unowned self] in self.set.narration_verbosity = $0; apply(); self.say("Narration verbosity: \($0 == "every_action" ? "every action" : "stage summaries").", true) }, ["every_action", "stage_summaries"])),
+            MenuItem(label: { [unowned self] in "Incoming calls from anyone: \(self.set.incoming_call_frequency). Family, friends, shops, hospital, district nurses, Kingdom Hall, anyone" }, adjust: cyc({ [unowned self] in self.set.incoming_call_frequency }, { [unowned self] in self.set.incoming_call_frequency = $0; apply(); self.say("Incoming calls from anyone: \($0).", true) }, ["off", "low", "normal", "chatty"])),
+            MenuItem(label: { [unowned self] in "Cyber-attack events: \(self.set.cyber_attack_events). Drill in Phone whenever you choose; recovery always possible, nothing permanently lost" }, adjust: cyc({ [unowned self] in self.set.cyber_attack_events }, { [unowned self] in self.set.cyber_attack_events = $0; apply(); self.say("Cyber-attack events: \($0).", true) }, ["off", "rare", "normal"])),
+            MenuItem(label: { [unowned self] in "Sickness intensity: \(self.set.sickness_intensity). Gentle is the old kind recovery. Realistic lasts longer and drains more. Punishing is real life: stronger symptoms, slower walking, faster needs drain, harder Joyomon care, relapse if you push through, and rest, fluids, kai and Optislim really matter. No game over, ever" }, adjust: cyc({ [unowned self] in self.set.sickness_intensity }, { [unowned self] in self.set.sickness_intensity = $0; apply(); self.say("Sickness intensity: \($0).", true) }, ["gentle", "realistic", "punishing"])),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),
@@ -807,6 +809,12 @@ extension GameApp {
             let source = self.host?.previewSound("land") ?? ""
             self.say("Land sonar. A soft high hiss for land nearby. \(source)", true)
         }))
+        for row in Optislim.catalogueRows {
+            items.append(MenuItem("\(row.key): \(row.desc)", { [unowned self] in
+                let source = self.host?.previewSound(row.key) ?? ""
+                self.say("\(row.desc) \(source)", true)
+            }, info: { row.desc }))
+        }
         items.append(MenuItem("Water sonar", { [unowned self] in
             let source = self.host?.previewSound("water") ?? ""
             self.say("Water sonar. Bubbly chirps for water nearby. \(source)", true)
@@ -939,6 +947,7 @@ public final class ActivityScreen: Screen {
 /// progress on request, Enter/Space/Escape skips ahead to the outcome.
 public final class DailyLifeScreen: Screen {
     let plan: DailyLife.Plan
+    let stages: [DailyLife.Stage]
     let done: () -> Void
     var elapsed = 0.0
     var stageIndex = -1
@@ -948,7 +957,10 @@ public final class DailyLifeScreen: Screen {
     public var seconds: Double { plan.seconds(timing: app.set.service_timing) }
 
     public init(_ app: GameApp, plan: DailyLife.Plan, done: @escaping () -> Void) {
-        self.plan = plan; self.done = done; super.init(app)
+        self.plan = plan
+        self.stages = DailyLife.actionStages(plan: plan, intensity: app.set.description_intensity,
+                                             verbosity: app.set.narration_verbosity)
+        self.done = done; super.init(app)
     }
     public override var context: InputContext { .narrate }
     public override func title() -> String { plan.title }
@@ -964,21 +976,22 @@ public final class DailyLifeScreen: Screen {
 
     func advanceStageIfNeeded() {
         var next = stageIndex
-        for (i, stage) in plan.stages.enumerated() where fraction >= stage.fraction { next = i }
+        for (i, stage) in stages.enumerated() where fraction >= stage.fraction { next = i }
         guard next > stageIndex else { return }
-        for i in (stageIndex + 1)...next {
-            app.sfx(plan.stages[i].sound, pan: plan.stages[i].pan)
-            app.haptic(plan.stages[i].haptic)
+        let crossed = Array((stageIndex + 1)...next)
+        for i in (crossed.count > 2 ? [next] : crossed) {
+            app.sfx(stages[i].sound, pan: stages[i].pan)
+            app.haptic(stages[i].haptic)
         }
         stageIndex = next
         lastRepeat = elapsed
-        let stage = plan.stages[next]
+        let stage = stages[next]
         app.say(next == 0 ? stage.narration : "\(stage.title), \(percent) percent. \(stage.narration)", true)
     }
 
     func progressText() -> String {
-        let stage = plan.stages[max(0, stageIndex)]
-        return "\(plan.title): \(stage.title), \(percent) percent done, about \(remainingSeconds) real seconds left. Enter skips ahead."
+        let stage = stages[max(0, stageIndex)]
+        return "\(plan.title): current action, \(stage.title). \(percent) percent done, about \(BuildingSounds.realDurationText(seconds: Double(remainingSeconds))) left. Enter skips ahead."
     }
 
     public override func update(_ dt: Double) {

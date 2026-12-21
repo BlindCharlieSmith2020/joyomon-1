@@ -194,6 +194,7 @@ extension GameApp {
             ("ASB, banking app", { self.asbApp() }),
             ("Joyomon Storage", { self.ipadStorage() }),
             ("Settings" + (available ? ", 1 update available" : ""), { self.ipadSettings() }),
+            ("DoorDash, Noel Leeming, Trade Me, Messenger, Facebook", { self.deviceAppMenu(device: "iPad", back: { self.ipadHome() }) }),
         ]
         if ipadHas("manamon_detector") { apps.append(("Joyomon Detector", { self.manamonDetector() })) }
         if ipadHas("item_detector") { apps.append(("Item Detector", { self.itemDetector() })) }
@@ -216,6 +217,7 @@ extension GameApp {
         let os = ExtrasData.ipadOS[d.ipadOS]
         ipadScreen("Settings", "General, Software Update, and About.", [
             ("Software Update", { self.softwareUpdate() }),
+            ("Software Update and iPadOS betas, with file sizes", { self.betaUpdates(device: "iPad", back: { self.ipadSettings() }) }),
             ("About", { self.say("Name: \(self.d.ipadName). Model: iPad Air, third generation. Software version: iPadOS \(os.version). Capacity: 64 gigabytes. Wi-Fi: \(ExtrasData.wifiNetworks[0]).", true); self.after(0.5) { self.ipadSettings() } }),
             ("Apple ID, " + (d.appleIDEmail.isEmpty ? "not signed in" : d.appleIDEmail), { self.appleIDSettings(device: "iPad") { self.ipadSettings() } }),
             ("Accessibility, VoiceOver and TTS voices", { self.voiceOverSettings { self.ipadSettings() } }),

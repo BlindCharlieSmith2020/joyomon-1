@@ -143,10 +143,8 @@ public enum Activities {
 
     public static let outfits = ["shorts and a T-shirt", "a hoodie and jeans", "a warm jumper and beanie", "a raincoat and gumboots", "your good clothes", "pyjamas"]
 
+    /// Kitchen food is Optislim now (see Optislim.swift); only drinks remain here.
     public static let kitchen: [(String, Double, Double, String, Int)] = [
-        ("Weet-Bix with cold milk", 40, 10, "crunch", 10),
-        ("Toast with butter and Marmite", 35, 0, "crunch", 8),
-        ("A banana", 20, 5, "chew", 3),
         ("A glass of water", 0, 50, "gulp", 3),
         ("A cup of tea", 0, 30, "sip", 10),
     ]
@@ -203,6 +201,105 @@ public enum DailyLife {
             default: return min(realisticCap, Double(max(1, minutes)))
             }
         }
+    }
+
+    /// Every-action narration: expand a plan's broad stages into each
+    /// distinct action, in order, with no duplicate consecutive lines.
+    /// At shorter paces the same sequence compresses proportionally;
+    /// stage_summaries keeps the broad stages only.
+    public static func actionStages(plan: Plan, intensity: String = "graphic",
+                                    verbosity: String = "every_action") -> [Stage] {
+        if verbosity != "every_action" { return plan.stages }
+        let sub: [(String, String, String, String)]
+        switch plan.kind {
+        case "eat":
+            sub = [("Unwrapping", "You unwrap it; the smell reaches you first.", "wrapper", "eat"),
+                   ("First bite", "First bite: texture, temperature and flavour all at once.", "chew", "eat"),
+                   ("Chewing", "You chew properly, jaw working, flavour spreading.", "chew", "eat"),
+                   ("Swallowing", "You swallow; warmth travels down to your stomach.", "gulp", "eat"),
+                   ("Next bite", "Next bite, a little different from the last.", "chew", "eat"),
+                   ("A sip alongside", "A sip of drink alongside clears your mouth.", "sip", "water"),
+                   ("Stomach settling", "Your stomach settles, grumbling happily instead of hungrily.", "chew", "eat"),
+                   ("Last bites", "The last bites, savoured properly.", "chew", "eat")]
+        case "drink":
+            sub = [("Lifting the cup", "You lift the cup carefully, feeling its weight and warmth or coolness.", "sip", "water"),
+                   ("Smelling", "You smell it before the first sip.", "sip", "water"),
+                   ("First sip", "First sip coats your mouth and throat.", "gulp", "water"),
+                   ("Swallowing", "You swallow; coolness or warmth spreads through you.", "gulp", "water"),
+                   ("Next sip", "Another sip, slower this time.", "sip", "water"),
+                   ("Setting it down", "You set the cup down exactly where your hand expects it.", "sip", "water"),
+                   ("Last drop", "The last drop. Ahh.", "gulp", "water")]
+        case "shower":
+            sub = [("Water on", "Water rushes out, cold at first, then warming.", "shower_on", "water"),
+                   ("Temperature", "You adjust the temperature until it is just right.", "water_temp", "water"),
+                   ("Wet hair", "Water soaks your hair flat against your head.", "rinse", "water"),
+                   ("Shampoo", "Shampoo massaged into your scalp, bubbles everywhere.", "shampoo", "scrub"),
+                   ("Scrubbing", "Soap lathered up; you scrub arms, chest, back and legs.", "scrub", "scrub"),
+                   ("Rinsing hair", "Rinsing your hair until the water runs clear.", "rinse", "water"),
+                   ("Rinsing everywhere", "You turn under the water and rinse away every bubble.", "rinse", "water"),
+                   ("Water off", "Tap off. Drip, drip, steam rising.", "shower_off", "water"),
+                   ("Towelling", "A big fluffy towel rubs you dry, head to toes.", "towel", "towel")]
+        case "optislim", "optislim_teleporter":
+            sub = [("Packet opening", "The Optislim packet tears open with a crisp rip.", "optislim_sachet", "optislim_shake"),
+                   ("Powder pouring", "Powder pours into the shaker in a soft dusty stream.", "optislim_sachet", "optislim_shake"),
+                   ("Water pouring", "Cold water pours in over the powder.", "gulp", "water"),
+                   ("Lid clicking", "The lid clicks shut, sealed tight.", "optislim_shake", "optislim_shake"),
+                   ("Shaking", "Shake shake shake, the shaker rattling in both hands.", "optislim_shake", "optislim_shake"),
+                   ("Texture check", "You check the texture with a cautious first taste.", "optislim_gulp_nice", "optislim_happy"),
+                   ("First sip", "First proper sip: flavour and texture announce themselves.", "optislim_gulp_nice", "optislim_happy"),
+                   ("Swallowing", "You swallow; the shake coats your mouth and throat.", "gulp", "water"),
+                   ("Drinking on", "Sip by sip, your stomach filling and settling.", "optislim_gulp_nice", "optislim_happy"),
+                   ("Last mouthful", "The last mouthful, then the shaker is rinsed.", "gulp", "water")]
+        case "travel":
+            sub = [("Boarding", "You board and are shown to your seat.", "travel_stop", "travel"),
+                   ("Sitting down", "You sit, bag stowed, cane where your hand expects it.", "travel_stop", "travel"),
+                   ("Setting off", "The engine rises and you pull away, body swaying gently.", "travel_road", "travel_road"),
+                   ("On the way", "Road, rail or water sounds roll underneath you.", "travel_road", "travel_road"),
+                   ("A bump or stop", "A bump, a stop, doors and voices, then moving again.", "travel_bump", "travel_bump"),
+                   ("Traffic lights", "Traffic lights: cars brake to a stop on red, indicators click for turning traffic, then engines rise as the light goes green. Pedestrian beeps tick fast for the crossing.", "svc_traffic_brake", "travel_bump"),
+                   ("Nearly there", "Slowing and turning; the destination is close.", "travel_stop", "travel"),
+                   ("Arriving", "You arrive, stand, gather your things and step out.", "travel_stop", "travel")]
+        case "care":
+            sub = [("Approaching", "You approach slowly, talking softly so there are no surprises.", "pat", "pat"),
+                   ("First touch", "First touch: warmth, fur, feathers or scales under your hand.", "pat", "pat"),
+                   ("The care itself", "The care itself, done gently and thoroughly.", "groom_brush", "pat"),
+                   ("Reaction", "Your Joyomon reacts: sounds, wiggles and happy movements.", "pat", "pat"),
+                   ("Finishing", "Finishing touches and a final pat.", "pat", "pat")]
+        case "sleep":
+            sub = [("Lying down", "You lie down and arrange the blanket and pillow.", "sleep_breath", "sleep"),
+                   ("Breathing slows", "Breathing slows; the house ticks and settles.", "sleep_breath", "sleep"),
+                   ("Drifting", "Drifting in and out, dreams arriving in sounds and feelings.", "sleep_breath", "sleep"),
+                   ("Deep sleep", "Deep sleep; your body does its quiet repair work.", "sleep_breath", "sleep"),
+                   ("Waking", "You surface slowly, warm and a bit fuzzy, and stretch.", "morning_birds", "pat")]
+        default:
+            sub = [("Beginning", "You begin, step by step.", plan.repeatSound, plan.repeatHaptic),
+                   ("Continuing", "Continuing, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
+                   ("Checking", "A quick check of how it is going.", plan.repeatSound, plan.repeatHaptic),
+                   ("Finishing", "Finishing touches, done properly.", plan.repeatSound, plan.repeatHaptic)]
+        }
+        let suffix = intensity == "ultra"
+            ? " Ultra graphic, real life: every smell, texture, temperature, ache, gurgle, shiver and sweat bead in full."
+            : intensity == "graphic"
+            ? " Rich sensory detail in every small movement."
+            : intensity == "vivid" ? " Sounds and textures are clear." : ""
+        var out: [Stage] = []
+        for (i, stage) in plan.stages.enumerated() {
+            out.append(Stage(fraction: stage.fraction, title: stage.title,
+                             narration: stage.narration + suffix, sound: stage.sound,
+                             haptic: stage.haptic, pan: stage.pan))
+            let nextFraction = i + 1 < plan.stages.count ? plan.stages[i + 1].fraction : 1.0
+            let count = 2
+            for j in 0..<count {
+                let action = sub[(i * count + j) % sub.count]
+                let fraction = stage.fraction + (nextFraction - stage.fraction) * Double(j + 1) / Double(count + 1)
+                let narration = action.1 + suffix
+                if out.last?.narration == narration { continue }
+                out.append(Stage(fraction: fraction, title: action.0, narration: narration,
+                                 sound: action.2, haptic: action.3,
+                                 pan: [-0.2, 0.2, 0.0][(i + j) % 3]))
+            }
+        }
+        return out.sorted { $0.fraction < $1.fraction }
     }
 
     /// How long food really takes: a biscuit is minutes, fish and chips

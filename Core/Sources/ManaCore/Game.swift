@@ -144,7 +144,11 @@ extension GameApp {
         get { P(d.x, d.y) }
         set { d.x = newValue.x; d.y = newValue.y }
     }
-    public var stepInterval: Double { Realified.stepInterval(timing: set.service_timing, slow: set.needs != "off" && d.needs.slow) }
+    public var stepInterval: Double {
+        let base = Realified.stepInterval(timing: set.service_timing, slow: set.needs != "off" && d.needs.slow)
+        guard currentSickness != nil else { return base }
+        return base * (set.sickness_intensity == "punishing" ? 1.8 : set.sickness_intensity == "realistic" ? 1.35 : 1.0)
+    }
 
     var lastExploreText: String { caption }
 
@@ -216,6 +220,7 @@ extension GameApp {
         if !short {
             s += " Column \(d.x + 1) of \(m.width), row \(d.y + 1) of \(m.height), facing \(d.facing.rawValue)."
             if let st = m.streetTown?.label(at: pos) { s += " On \(st)." }
+            s += " " + mapRealText()
             if let town = m.town, !m.indoor || true { s += " " + regionText(town) }
         }
         s += " " + aheadText()
@@ -293,8 +298,8 @@ extension GameApp {
     public func scanText() -> String {
         let hits = Beacon.sorted(pointsOfInterest().filter { !$0.street }
             .map { Beacon.hit(name: $0.name, at: $0.at, from: pos) })
-        if hits.isEmpty { return "Nothing nearby." }
-        return "Nearby, nearest first: " + hits.prefix(8).map { $0.text }.joined(separator: ". ") + "."
+        if hits.isEmpty { return mapRealText() + " Nothing else nearby." }
+        return mapRealText() + " Nearby, nearest first: " + hits.prefix(8).map { $0.text }.joined(separator: ". ") + "."
     }
 
     /// Turn on the spot without stepping (comma turns left, full stop turns
@@ -426,8 +431,18 @@ extension GameApp {
             var text = label
             if t == "p" { text = "Footpath, " + label }
             if t == "k" { text = "Kerb crossing, " + label }
-            if street != lastStreetName, let kind = st.kind(at: pos) { text += ", " + kind }
+            if street != lastStreetName, let kind = st.kind(at: pos), st.corner(at: pos) == nil { text += ", " + kind }
             say(text + ".", true)
+            if let light = RealisticLayout.trafficLights(map: m).first(where: { $0.at == pos }) {
+                let phase = light.phase(atSeconds: Double(d.minutes * 60) + now)
+                sfx(phase.pedestrianWalk ? "svc_traffic_walk_beeps" : "svc_traffic_locator_tick", vol: 0.8)
+                haptic("kerb")
+                var traffic = light.status(atSeconds: Double(d.minutes * 60) + now)
+                if !phase.pedestrianWalk {
+                    traffic += " Crossing against the red is possible in-game, but it feels risky: cars brake and horns blare."
+                }
+                say(traffic, true)
+            }
         } else if t == "k" && lastTile != "k" {
             haptic("kerb")
             say("Kerb crossing.", true)
@@ -479,6 +494,7 @@ extension GameApp {
         d.steps += 1
         if d.steps % 2 == 0 { passTime(1, quiet: false) }
         d.needs.step(rate: set.needsRate, cold: currentMap.warmth < 0.35)
+        applySicknessStep()
         for c in d.team { Care.step(c, rate: set.careRate) }
         updateLoops()
         if set.wall_sounds {

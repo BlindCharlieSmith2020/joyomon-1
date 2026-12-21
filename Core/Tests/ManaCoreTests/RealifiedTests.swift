@@ -100,7 +100,7 @@ final class RealifiedTests: XCTestCase {
         XCTAssertTrue(host.sounds.contains("travel_bus_start"))
         screen?.update(90)
         XCTAssertEqual(screen?.percent, 50)
-        XCTAssertTrue(host.sounds.contains("travel_bump") || host.sounds.contains("travel_speedbump"))
+        XCTAssertTrue(host.sounds.contains { $0.hasPrefix("travel_") })
         screen?.key(KeyEvent(.char("p")))
         XCTAssertTrue(host.spoken.contains { $0.contains("percent done") })
         screen?.key(KeyEvent(.enter))

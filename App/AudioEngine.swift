@@ -276,6 +276,7 @@ final class AudioEngine {
         else if key.hasPrefix("bump_"), let b = Self.generatedBumpBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("loop_"), let b = Self.generatedBeaconBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("optislim_"), let b = Self.generatedOptislimBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
         var node: AVAudioPlayerNode?
@@ -696,6 +697,82 @@ final class AudioEngine {
             phase += 2.0 * Double.pi * frequency / sampleRate
             let decay: Double = exp(-t * decayRate)
             data[i] = Float(sin(phase) * 0.55 * decay)
+        }
+        return buf
+    }
+
+    /// Generated Optislim sounds (ship-empty slots): sachet tear, shaker
+    /// rattle, teleporter charge/arrival sweeps, happy gulps and Michael
+    /// grimaces. Charlie's own optislim_*.wav replaces any of them.
+    static func generatedOptislimBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate = format.sampleRate
+        let k = key.lowercased()
+        let seconds = k.contains("teleporter") ? 2.2 : k.contains("shake") ? 1.8 : 1.4
+        let frames = AVAudioFrameCount(sampleRate * seconds)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        var seed: UInt64 = 0x6f707469736c696d
+        var lowNoise = 0.0
+        var phase = 0.0
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(Double.pi * local / duration)
+        }
+        func pulse(_ t: Double, _ start: Double, _ duration: Double, _ frequency: Double, _ amp: Double) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(2 * Double.pi * frequency * local) * amp * min(1, local / 0.01) * exp(-local * 6)
+        }
+        for i in 0..<Int(frames) {
+            let t = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.12 * (noise - lowNoise)
+            var value = 0.0
+            if k.contains("sachet") {
+                value += noise * 0.5 * gate(t, 0.05, 0.45)
+                value += noise * 0.3 * gate(t, 0.65, 0.35)
+                value += pulse(t, 0.5, 0.3, 1800, 0.12)
+            } else if k.contains("shake") {
+                let burst = max(0, sin(2 * Double.pi * 3.2 * t))
+                value += noise * 0.42 * burst * burst * gate(t, 0, 1.7)
+                value += lowNoise * 0.25 * gate(t, 0, 1.7)
+            } else if k.contains("charge") {
+                let f = 320 + 1500 * min(1, t / 1.7)
+                phase += 2 * Double.pi * f / sampleRate
+                value += sin(phase) * 0.22 * gate(t, 0, 2.0)
+                value += pulse(t, 1.55, 0.5, 1568, 0.18)
+                value += pulse(t, 1.75, 0.5, 2093, 0.14)
+            } else if k.contains("arrive") {
+                let f = 1900 - 1200 * min(1, t / 0.8) + (t > 0.8 ? 500 * min(1, (t - 0.8) / 0.7) : 0)
+                phase += 2 * Double.pi * f / sampleRate
+                value += sin(phase) * 0.24 * gate(t, 0, 1.8)
+                value += pulse(t, 0.82, 0.35, 220, 0.35) // pop
+                value += pulse(t, 1.0, 0.8, 1046, 0.18)
+                value += pulse(t, 1.25, 0.8, 1318, 0.16)
+                value += pulse(t, 1.5, 0.8, 1568, 0.14)
+            } else if k.contains("grimace") {
+                let f = 420 - 180 * min(1, t / 1.1) + 35 * sin(2 * Double.pi * 9 * t)
+                phase += 2 * Double.pi * f / sampleRate
+                value += (sin(phase) * 0.3 + sin(phase * 2) * 0.12) * gate(t, 0, 1.3)
+                value += lowNoise * 0.18 * gate(t, 0.25, 0.8)
+            } else if k.contains("empty") {
+                value += pulse(t, 0.05, 0.35, 196, 0.32)
+                value += pulse(t, 0.5, 0.45, 164, 0.32)
+            } else { // gulp_nice / happy
+                for (index, start) in [0.05, 0.42, 0.79].enumerated() {
+                    value += pulse(t, start, 0.32, 520 - Double(index) * 70, 0.26)
+                    value += pulse(t, start + 0.08, 0.25, 880 + Double(index) * 180, 0.10)
+                }
+                if k.contains("happy") {
+                    value += pulse(t, 1.0, 0.6, 1046, 0.16)
+                    value += pulse(t, 1.18, 0.6, 1318, 0.14)
+                }
+            }
+            data[i] = Float(max(-0.82, min(0.82, value)))
         }
         return buf
     }

@@ -97,17 +97,34 @@ public enum BuildingSounds {
     public static func checkIn(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_checkin" }
     public static func detail(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_detail" }
 
-    /// Real seconds a service occupies. "Realistic" is about one real
-    /// second per game minute (a 60-minute massage really takes about a
-    /// minute), capped so an overnight stay is a scene, not a sentence.
-    /// Charlie can always skip ahead, or choose quick/instant in Settings.
+    /// Real seconds a service occupies. Charlie chose full real time for
+    /// services: realistic is 1 real minute per game minute (60 real
+    /// seconds per game minute), with no cap, so a 15-minute haircut takes
+    /// 15 real minutes, a 60-minute massage 1 real hour, and a 4-hour
+    /// service may run 4 real hours. This scale is services only: travel,
+    /// eating, drinking, showering, sleep and walking keep their own
+    /// gentler realistic scale. Quick and Instant remain escape hatches,
+    /// and Enter always skips ahead.
     public static func serviceSeconds(gameMinutes: Int, timing: String) -> Double {
         let m = max(1, gameMinutes)
         switch timing {
         case "instant": return 0
         case "quick": return min(30, max(4, Double(m) / 4.0))
-        default: return min(120, max(8, Double(m)))
+        case "shorter": return Double(m) // old pace: 1 real second per game minute
+        default: return Double(m) * 60.0
         }
+    }
+
+    /// Spoken real duration: "45 real seconds", "15 real minutes",
+    /// "1 real hour", "1 real hour 50 real minutes".
+    public static func realDurationText(seconds: Double) -> String {
+        let total = max(0, Int(seconds.rounded()))
+        if total < 90 { return "\(total) real second\(total == 1 ? "" : "s")" }
+        let minutes = Int((Double(total) / 60.0).rounded())
+        if minutes < 60 { return "\(minutes) real minute\(minutes == 1 ? "" : "s")" }
+        let hours = minutes / 60, rest = minutes % 60
+        if rest == 0 { return "\(hours) real hour\(hours == 1 ? "" : "s")" }
+        return "\(hours) real hour\(hours == 1 ? "" : "s") \(rest) real minute\(rest == 1 ? "" : "s")"
     }
 
     public struct ServiceStage: Equatable {
@@ -121,14 +138,206 @@ public enum BuildingSounds {
     public struct ServicePlan: Equatable {
         public let seconds: Double
         public let stages: [ServiceStage]
+        /// Gentle gap between repeat sounds/haptics, scaled to the scene:
+        /// a two-hour service must not loop every five seconds.
+        public var repeatInterval: Double {
+            if seconds >= 3600 { return 60 }
+            if seconds >= 900 { return 30 }
+            if seconds >= 300 { return 15 }
+            return 5
+        }
     }
 
     /// A believable little scene: arrive and check in, settle, the service
     /// itself in two movements, then finishing up. Sounds repeat gently
     /// between stages over the building ambience.
-    public static func servicePlan(_ svc: GameService, kind: BuildingKind, timing: String) -> ServicePlan {
-        let main = mainStageText(kind)
-        let detailText = detailStageText(kind)
+    /// Every distinct action in a service, in order, for every-action
+    /// narration. Detail level follows description intensity.
+    public static func actionSequence(_ svc: GameService, kind: BuildingKind, intensity: String = "graphic") -> [ServiceStage] {
+        let middles: [(String, String)]
+        switch kind {
+        case .massage:
+            middles = [("Warm oil", "Warm oil is poured and rubbed between hands."),
+                       ("Shoulders", "Hands work slowly over your shoulders, finding the tight knots."),
+                       ("Neck", "Your neck is eased gently, head supported and turned with care."),
+                       ("Upper back", "Long strokes travel down your upper back, pressure checked aloud."),
+                       ("Lower back", "Your lower back gets slow, deep work; you breathe out and melt."),
+                       ("Arms", "Each arm is massaged from shoulder to fingertips."),
+                       ("Hands", "Your hands are opened, pressed and stretched finger by finger."),
+                       ("Legs", "Your legs are worked from calf to thigh, one side then the other."),
+                       ("Feet", "Your feet are pressed and circled, toes gently stretched."),
+                       ("Scalp", "Fingertips circle your scalp; your whole head tingles."),
+                       ("Resting", "You rest under the blanket while the room stays quiet around you.")]
+        case .hair:
+            middles = [("Cape on", "The cape is fastened snugly around your neck."),
+                       ("Hair washed", "Warm water runs over your hair; shampoo is massaged into your scalp."),
+                       ("Rinsing", "The shampoo is rinsed away in a warm waterfall."),
+                       ("Combing", "Your hair is combed through, section by section."),
+                       ("First snips", "Scissors snip carefully at the back, shaping the outline."),
+                       ("Sides", "The sides are trimmed and checked by touch and mirror."),
+                       ("Top", "The top is cut and textured, little snips all over."),
+                       ("Fringe and edges", "Edges are tidied around your ears and neckline."),
+                       ("Drying", "The dryer blows warm while a brush lifts and shapes your hair."),
+                       ("Final check", "You feel the shape with your own hand while the stylist describes it."),
+                       ("Brushing off", "Loose hairs are brushed from your neck and shoulders.")]
+        case .dental:
+            middles = [("Chair reclines", "The dental chair tips gently back and the light swings over you."),
+                       ("Bib on", "A bib is clipped on and protective glasses settled."),
+                       ("First look", "The dentist looks tooth by tooth, calling out what they see."),
+                       ("Mirror check", "A small mirror taps gently around your back teeth."),
+                       ("Cleaning", "Cleaning instruments scrape and polish in short careful bursts."),
+                       ("Rinse", "You rinse and spit into the little swirling bowl."),
+                       ("Suction", "The suction tube whooshes away water and bubbles."),
+                       ("Polishing", "Polish is spun over each tooth, gritty then smooth."),
+                       ("Bite check", "You bite down on coloured paper to check the contact points."),
+                       ("Advice", "The dentist explains what was done and what to watch for."),
+                       ("Chair rises", "The chair rises and you sit up slowly, mouth tingling clean.")]
+        case .doctor, .health, .hospital:
+            middles = [("Sitting down", "You sit and settle, bag and cane placed where you can reach them."),
+                       ("Talking it through", "You describe what is wrong in your own words; notes are typed."),
+                       ("Blood pressure", "A cuff wraps your arm, squeezes, then slowly releases."),
+                       ("Listening", "A stethoscope, cold at first, listens to your chest and back."),
+                       ("Checking", "Temperature, pulse and oxygen are checked one by one."),
+                       ("Examination", "The sore or worrying part is examined gently and explained."),
+                       ("Results", "Results are read aloud in plain words, with time for questions."),
+                       ("Plan agreed", "You agree the plan together: what happens next and who to ring."),
+                       ("Summary", "A summary is prepared in your chosen format."),
+                       ("Standing up", "You stand slowly, gather your things, and are guided out.")]
+        case .pharmacy:
+            middles = [("At the counter", "You reach the counter and give your name."),
+                       ("Checking the script", "The pharmacist checks each item on the list with you."),
+                       ("Counting", "Tablets are counted on a tray, clicking softly."),
+                       ("Labelling", "Labels print and are read aloud, dosage by dosage."),
+                       ("Tactile marker", "A tactile marker is added so you can tell the bag apart at home."),
+                       ("Questions", "You ask your questions; answers come slowly and clearly."),
+                       ("Bagging up", "Everything is bagged with the receipt on top.")]
+        case .cafe, .pub, .food, .dairy, .big, .clothes, .books, .shop:
+            middles = [("Menu read aloud", "The menu and specials are read aloud, with prices."),
+                       ("Ordering", "You order; the order is repeated back to check it."),
+                       ("Preparing", "Machines hiss, cups clink, and your order is made."),
+                       ("Arriving", "Your order arrives at the table, placed where your hand expects it."),
+                       ("First taste", "The first taste: temperature, flavour and texture all land."),
+                       ("Eating and drinking", "You take your time, bite by bite and sip by sip."),
+                       ("Checking in", "Staff check whether you need anything else."),
+                       ("Last of it", "You finish the last of it, unhurried."),
+                       ("Paying", "You pay at the counter; the till chimes and change is counted aloud.")]
+        case .sports:
+            middles = [("Changing", "You change and stow your things in a locker you can find again."),
+                       ("Warm-up", "A gentle warm-up: marching, circling arms, loosening joints."),
+                       ("First exercise", "The first exercise is described, counted, and checked."),
+                       ("Second exercise", "The second exercise works a different muscle group."),
+                       ("Water break", "Water, breathing, and a check on how your body feels."),
+                       ("Main set", "The main set: repetitions counted aloud, form corrected kindly."),
+                       ("Cool-down", "A cool-down stretch, slow and thorough."),
+                       ("Shower and change", "You shower, change, and feel that good tired glow.")]
+        case .library, .museum, .theatre, .school, .kindy, .worship, .marae, .hall, .park, .landmark, .house:
+            middles = [("Being welcomed", "You are welcomed and oriented: doors, seats, toilets, exits."),
+                       ("Finding your place", "You are guided to your place and settle in."),
+                       ("Beginning", "It begins: voices, sounds and the shape of the room around you."),
+                       ("The main part", "The main part unfolds, described and shared as it happens."),
+                       ("A quiet moment", "A quiet moment to simply listen and be there."),
+                       ("The best part", "The best part, saved for near the end."),
+                       ("Wrapping up", "It wraps up with thanks, chat, and people saying goodbye."),
+                       ("Leaving", "You are guided back to the door, everything accounted for.")]
+        case .lodging:
+            middles = [("Room tour by touch", "The room is shown by touch: bed, bathroom, kettle, phone."),
+                       ("Unpacking", "You unpack and arrange everything where your hands expect it."),
+                       ("Shower", "A hot shower washes the travel away."),
+                       ("Resting", "You rest on the bed, listening to the building settle."),
+                       ("Sleeping", "You sleep, waking now and then to unfamiliar kind sounds."),
+                       ("Morning shower", "A morning shower, hot and waking."),
+                       ("Breakfast", "Breakfast smells and tastes; staff describe the options."),
+                       ("Checking out", "You check out, pay, and are guided to your transport.")]
+        case .vet, .pet:
+            middles = [("On the table", "Your Joyomon is settled on the table with a treat for bravery."),
+                       ("Listening", "The vet listens to heart and lungs, narrating each finding."),
+                       ("Checking teeth", "Teeth and mouth are checked gently."),
+                       ("Feeling joints", "Legs and joints are felt and flexed one by one."),
+                       ("Weighing", "Your Joyomon is weighed; the number is read aloud."),
+                       ("Advice", "Care advice is talked through in plain words."),
+                       ("Treat and goodbye", "A final treat, collar tags jingling, and goodbye.")]
+        default:
+            middles = [("Sitting down", "You sit and settle while staff get everything ready."),
+                       ("Explaining", "What will happen is explained step by step."),
+                       ("Tools ready", "Tools and materials are laid out, each named as it is picked up."),
+                       ("The work begins", "The work begins, sounds and textures changing as it goes."),
+                       ("Halfway check", "A halfway check: how it is going, what remains."),
+                       ("The detailed part", "The detailed part, done slowly and carefully."),
+                       ("Final touches", "Final touches are finished and checked."),
+                       ("Standing up", "You stand, gather your things, and are guided back.")]
+        }
+        var actions: [(String, String)] = [
+            ("Arriving", "You arrive at \(svc.place); the door opens and the sounds of the place wash over you."),
+            ("Checking in", "You check in. Staff greet you by name, confirm \(svc.name), and guide you to where you need to be."),
+            ("Settling in", settleText(kind)),
+        ]
+        actions += middles
+        actions += [
+            ("Finishing up", "Nearly done. The last touches are finished and everything is explained aloud."),
+            ("Payment", svc.cents == 0 ? "No payment today; this one is free." : "You pay \(svc.priceText); the till chimes and your balance is read aloud."),
+            ("Thanking and leaving", "You thank everyone, gather your things, and head for the door, guided as far as you want."),
+        ]
+        let suffixes: [String]
+        switch intensity {
+        case "gentle": suffixes = [""]
+        case "vivid": suffixes = [" Sounds, smells and textures are clear around you.",
+                                  " You can hear and feel each small part of it."]
+        case "ultra": suffixes = [" Ultra graphic, real life: skin, breath, heartbeat, stomach sounds, smells, temperatures and every ache or pleasure land in full.",
+                                  " Ultra graphic: every texture, temperature, gurgle, shiver and sweat bead reports in honestly.",
+                                  " Ultra graphic, as real life: your whole body is listening, feeling and responding."]
+        default: suffixes = [" Rich sensory detail: sounds, smells, textures and temperatures all around you.",
+                             " Your body notices everything: warmth, pressure, breath and heartbeat.",
+                             " Funny, honest body detail in every small movement."]
+        }
+        let sounds = [checkIn(kind), detail(kind), action(kind)]
+        return actions.enumerated().map { i, action in
+            ServiceStage(fraction: actions.count <= 1 ? 0 : Double(i) / Double(actions.count),
+                         title: action.0,
+                         narration: action.1 + suffixes[i % suffixes.count],
+                         sound: sounds[i % sounds.count],
+                         pan: [-0.25, 0.0, 0.25, 0.0][i % 4])
+        }
+    }
+
+    public static func servicePlan(_ svc: GameService, kind: BuildingKind, timing: String, intensity: String = "graphic", verbosity: String = "every_action") -> ServicePlan {
+        let mainBase = mainStageText(kind)
+        let detailBase = detailStageText(kind)
+        let seconds = serviceSeconds(gameMinutes: svc.minutes, timing: timing)
+        if verbosity == "every_action" {
+            return ServicePlan(seconds: seconds, stages: actionSequence(svc, kind: kind, intensity: intensity))
+        }
+        let ultra = intensity == "ultra"
+            ? " Ultra graphic, real life: smells, textures, temperatures, chair creaks, skin, breath, stomach sounds and every small ache or pleasure land in full."
+            : ""
+        let main = mainBase + ultra
+        let detailText = detailBase + ultra
+        if seconds >= 900 {
+            // Long full-real-time service: narration spread every tenth of
+            // the span, alternating the main and detail textures, so a
+            // 15-minute haircut, an hour's massage or a 4-hour service
+            // stays alive and kind the whole way through.
+            let middles = [
+                ("Settling in", settleText(kind), detail(kind)),
+                ("Under way", main, action(kind)),
+                ("The unhurried middle", detailText, detail(kind)),
+                ("Still being looked after", main, action(kind)),
+                ("Halfway", detailText, detail(kind)),
+                ("Deep into it now", main, action(kind)),
+                ("No rush at all", detailText, detail(kind)),
+                ("The home stretch begins", main, action(kind)),
+            ]
+            var longStages = [ServiceStage(fraction: 0.0, title: "Checking in",
+                narration: "You check in at \(svc.place). Staff greet you by name, confirm what you need, and guide you to where you need to be. This one runs in full real time; Enter skips ahead whenever you like.",
+                sound: checkIn(kind), pan: -0.25)]
+            for (i, middle) in middles.enumerated() {
+                longStages.append(ServiceStage(fraction: Double(i + 1) / 10.0, title: middle.0,
+                    narration: middle.1, sound: middle.2, pan: [-0.2, 0.2, 0.0, -0.15, 0.15][i % 5]))
+            }
+            longStages.append(ServiceStage(fraction: 0.9, title: "Finishing up",
+                narration: "Nearly done. The last touches are finished, everything is explained aloud, and you are guided back towards the counter.",
+                sound: action(kind), pan: 0.2))
+            return ServicePlan(seconds: seconds, stages: longStages)
+        }
         let stages = [
             ServiceStage(fraction: 0.0, title: "Checking in",
                          narration: "You check in at \(svc.place). Staff greet you by name, confirm what you need, and guide you to where you need to be.",
@@ -146,7 +355,7 @@ public enum BuildingSounds {
                          narration: "Nearly done. The last touches are finished, everything is explained aloud, and you are guided back towards the counter.",
                          sound: action(kind), pan: 0.2),
         ]
-        return ServicePlan(seconds: serviceSeconds(gameMinutes: svc.minutes, timing: timing), stages: stages)
+        return ServicePlan(seconds: seconds, stages: stages)
     }
 
     static func settleText(_ kind: BuildingKind) -> String {

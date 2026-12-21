@@ -80,6 +80,7 @@ public enum VoiceGroups {
         if s == playerName.lowercased() || s == "you" { return "player" }
         if s.contains("professor") || s.contains("kingi") { return "professor" }
         if s == "mum" || s.contains("mere") && !s.contains("nurse") { return "mum" }
+        if s.contains("michael") || s.contains("treena") { return "family" }
         if s.contains("nikau") { return "nikau" }
         if s.contains("tama") { return "tama" }
         if s.contains("nurse") || s.contains("clinic") || s.contains("doctor") || s.contains("dr ") || s.contains("urolog") || s.contains("radiograph") || s.contains("therapist") || s.contains("hospital") { return "nurse" }
@@ -89,7 +90,7 @@ public enum VoiceGroups {
         if s.contains("shopkeeper") || s.contains("barista") || s.contains("checkout") || s.contains("cashier") || s.contains("travel desk") || s.contains("tech desk") || s.contains("receptionist") || s.contains("wrapper") { return "shopkeeper" }
         if s.contains("kid") || s.contains("child") || s.contains("pupil") || s.contains("school") || s.contains("boy") || s.contains("girl") { return "child" }
         if s.contains("aunty") || s.contains("uncle") || s.contains("elder") || s.contains("kaumātua") || s.contains("nana") || s.contains("grand") { return "elder" }
-        if s.contains("charlie") || s.contains("cousin") || s.contains("friend") || s.contains("whānau") { return "family" }
+        if s.contains("michael") || s.contains("treena") || s.contains("charlie") || s.contains("cousin") || s.contains("friend") || s.contains("whānau") { return "family" }
         return "npc"
     }
 }

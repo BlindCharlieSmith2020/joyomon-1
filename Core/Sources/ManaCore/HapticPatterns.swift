@@ -165,6 +165,16 @@ public enum HapticPatterns {
         case "bp_cuff": return ramp(0, 1500, 0.1, 0.7, 0.0, 0.0, 40) + [HS(1550, 400, 0.2, 0.0)]
         case "sensor_stick": return [HS(0, 30, 0.2, 0.4), HS(300, 30, 0.2, 0.4), HS(600, 30, 0.2, 0.4)]
         case "bladder_scan": return [HS(0, 600, 0.05, 0.25)]
+        case "optislim_shake": return (0..<10).map { HS(Double($0 * 70), 38, $0 % 2 == 0 ? 0.55 : 0.2, $0 % 2 == 0 ? 0.2 : 0.55, 0.8) }
+        case "optislim_teleporter": return ramp(0, 700, 0.05, 0.75, 0.75, 0.05, 35) + [HS(760, 90, 0.9, 0.9), HS(900, 180, 0.45, 0.45)]
+        case "optislim_grimace": return [HS(0, 90, 0.75, 0.25), HS(130, 90, 0.25, 0.75), HS(260, 120, 0.8, 0.3), HS(430, 160, 0.35, 0.65)]
+        case "optislim_happy": return [HS(0, 60, 0.25, 0.55), HS(140, 60, 0.4, 0.7), HS(280, 180, 0.55, 0.85)]
+        case "scales_step_on": return [HS(0, 150, 0.5, 0.5), HS(200, 100, 0.4, 0.4)]
+        case "scales_done": return [HS(0, 120, 0.7, 0.8), HS(180, 120, 0.7, 0.8)]
+        case "albatross_wingbeat": return ramp(0, 900, 0.1, 0.85, 0.85, 0.1, 60)
+        case "albatross_wind": return ramp(0, 1200, 0.25, 0.45, 0.45, 0.25, 80)
+        case "albatross_bank": return ramp(0, 1000, 0.8, 0.15, 0.15, 0.8, 70)
+        case "albatross_land": return [HS(0, 120, 0.6, 0.6), HS(200, 220, 0.85, 0.85), HS(480, 160, 0.4, 0.4)]
         default: return extra[name] ?? [HS(0, 40, 0.3, 0.3)]
         }
     }
@@ -175,7 +185,9 @@ public enum HapticPatterns {
                                       "encourage", "gift_open", "touch_id", "ipad_wrong", "asb_transfer", "detector_ping", "item_found", "bp_cuff", "sensor_stick", "bladder_scan", "advanced_rain", "advanced_wave", "advanced_heart",
                                       "keypad_prompt", "keypad_key", "keypad_clear", "keypad_cancel", "keypad_wrong", "maunu_gate_open", "maunu_door_unlock", "maunu_alarm_disarm",
                                       "travel_road", "travel_bump", "travel_speedbump", "travel_bus", "travel_car", "travel_train", "travel_rails",
-                                      "travel_ferry", "travel_waves", "travel_flight", "travel_takeoff", "travel_turbulence", "travel_landing", "travel_stop"]
+                                      "travel_ferry", "travel_waves", "travel_flight", "travel_takeoff", "travel_turbulence", "travel_landing", "travel_stop",
+                                      "optislim_shake", "optislim_teleporter", "optislim_grimace", "optislim_happy",
+                                      "scales_step_on", "scales_done", "albatross_wingbeat", "albatross_wind", "albatross_bank", "albatross_land"]
 }
 
 /// DualSense patterns for using a service, by building kind and stage.

@@ -434,7 +434,13 @@ final class PlaythroughTests: XCTestCase {
         // The nine new towns are reached by coach from their hub towns, and their places from there.
         let viaCoach = Set(World.maps.keys.filter { id in (NewRoads.tourTowns + ["bulls", "manurewa"]).contains { id == $0 || id.hasPrefix($0 + "_") } })
         // building_visit is entered dynamically by walking into a house/landmark (Buildings.swift).
-        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(["building_visit"])), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
+        // Hospital campus/floors are reached from Services, Kerikeri/Waipapa by albatross or
+        // Kingdom Halls menu, and kingdom_hall_interior dynamically like building_visit.
+        let viaMenu: Set<String> = ["building_visit", "kingdom_hall_interior", "kerikeri_waipapa", "waipapa_kingdom_hall",
+                                    "whangarei_hospital_campus", "whangarei_hospital_lg", "whangarei_hospital_ground",
+                                    "whangarei_hospital_l1", "whangarei_hospital_l2", "whangarei_hospital_l3",
+                                    "whangarei_hospital_l4", "whangarei_hospital_l5"]
+        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(viaMenu)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach).subtracting(viaMenu))")
     }
 
     func testEverySoundUsedExists() {

@@ -307,6 +307,7 @@ extension GameApp {
             ("ASB, banking app", { self.say("ASB. Everyday $\(self.d.money). Savings Plus $\(self.d.savings).", true); self.after(0.8) { self.iphoneHome() } }),
             ("Joyomon Storage", { self.ipadStorage() }),
             ("One NZ app", { self.openOneNZ() }),
+            ("DoorDash, Noel Leeming, Trade Me, Messenger, Facebook", { self.deviceAppMenu(device: "iPhone", back: { self.iphoneHome() }) }),
             ("Settings", { self.iphoneSettings() }),
             ("Lock the iPhone", { self.sfx("ipad_lock"); self.say("Click. The screen goes dark.", true); self.resumeQuiet() })]
         if ipadHas("manamon_detector") { apps.insert(("Joyomon Detector", { self.manamonDetector() }), at: 4) }
@@ -331,6 +332,7 @@ extension GameApp {
             ("Accessibility, VoiceOver and TTS voices", { self.voiceOverSettings { self.iphoneSettings() } }),
             ("Customise character and devices", { self.customiseCharacter { self.iphoneSettings() } }),
             ("Mobile, One NZ", { self.openOneNZ() }),
+            ("Software Update and iOS betas, with file sizes", { self.betaUpdates(device: "iPhone", back: { self.iphoneSettings() }) }),
             ("About", { self.say("Name: \(self.d.iphoneName). Model: iPhone 18 Pro. Storage: \(self.d.iphoneStorage). Colour: \(self.d.iphoneColour). Wallpaper: \(self.d.wallpaper). Ringtone: \(self.d.ringtone).", true); self.after(0.8) { self.iphoneSettings() } }),
             ("Back to the Home Screen", { self.iphoneHome() })], onBack: { self.iphoneHome() })
     }

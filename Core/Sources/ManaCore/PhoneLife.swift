@@ -127,8 +127,31 @@ public enum Sicknesses {
                  care: "Rest, small sips, plain kai when ready, and a hot water bottle."),
     ]
     public static func get(_ id: String) -> Sickness? { all.first { $0.id == id } }
+    /// Ultra graphic: real life, as real life. Richer sensory/body detail,
+    /// dignified, no gore and no medical advice.
+    public static func ultraDescription(_ s: Sickness) -> String {
+        switch s.id {
+        case "cold": return "Ultra graphic, real life: your nose runs hot and thin, then blocks solid; you breathe through a dry mouth, taste goes dull, sneezes build like a tickle behind your eyes and explode through your whole chest, your throat is raw, your head feels stuffed with wet wool, and tissues pile up damp beside you."
+        case "flu": return "Ultra graphic, real life: fever makes your skin hot and prickly, then chills rake shivers down your back; sweat soaks your shirt, muscles ache deep in the bone, your head throbs, your stomach turns at food smells, and standing makes the room tilt and your knees feel watery."
+        case "gastro": return "Ultra graphic, real life: your stomach churns and cramps in hard waves, sour nausea rises into your throat, cold sweat beads on your forehead, your belly gurgles loud enough to hear across the room, and urgent toilet trips leave you shaky, thirsty and wrung out."
+        case "covid": return "Ultra graphic, real life: congestion packs your head tight, coughs bark from deep in your chest and leave your ribs sore, your throat burns, fever and chills trade places, sweat comes and goes, smell and taste vanish so kai is texture without flavour, and exhaustion sits on you like a wet blanket."
+        case "sore_throat": return "Ultra graphic, real life: every swallow drags over raw, swollen tissue; your voice croaks and cracks, saliva feels thick, warm drinks soothe for a minute then the scrape returns, and even yawning makes your ears ache."
+        case "hay_fever": return "Ultra graphic, real life: pollen tickles deep in your nose until sneezes volley out, eyes itch, burn and stream, your face feels puffy and buzzy, your nose runs then blocks, and your head hums with pressure."
+        case "migraine": return "Ultra graphic, real life: pain hammers behind your eyes in time with your pulse, light feels like needles, ordinary sounds clang through your skull, nausea rolls your stomach, your neck and shoulders lock tight, and quiet darkness is the only mercy."
+        default: return "Ultra graphic, real life: your belly cramps, gurgles and sloshes, wind builds and trumpets out warm and shameless, nausea comes in waves, cold sweat prickles your skin, and the toilet stays at the front of your mind."
+        }
+    }
     public static func description(_ s: Sickness, intensity: String) -> String {
-        intensity == "gentle" ? s.gentle : intensity == "vivid" ? s.vivid : s.graphic
+        intensity == "gentle" ? s.gentle : intensity == "vivid" ? s.vivid
+            : intensity == "ultra" ? ultraDescription(s) : s.graphic
+    }
+    /// Recovery length by sickness intensity.
+    public static func days(_ s: Sickness, intensity: String) -> Int {
+        switch intensity {
+        case "punishing": return s.days * 2
+        case "realistic": return Int((Double(s.days) * 1.5).rounded(.up))
+        default: return s.days
+        }
     }
 }
 
@@ -145,14 +168,71 @@ public enum PhoneLifeSounds {
 }
 
 extension GameApp {
-    /// Parallel Blindness-style description intensity.
-    public func describe(gentle: String, vivid: String, graphic: String) -> String {
-        set.description_intensity == "gentle" ? gentle : set.description_intensity == "vivid" ? vivid : graphic
+    /// Parallel Blindness-style description intensity, plus Ultra graphic.
+    public func describe(gentle: String, vivid: String, graphic: String, ultra: String? = nil) -> String {
+        switch set.description_intensity {
+        case "gentle": return gentle
+        case "vivid": return vivid
+        case "ultra": return ultra ?? graphic + " Real life, as real life: every sound, smell, texture and temperature lands in full, your body reporting in honestly from skin to stomach."
+        default: return graphic
+        }
     }
     public var currentSickness: Sickness? { Sicknesses.get(d.sicknessID) }
+    public var sicknessSeverity: Double {
+        switch set.sickness_intensity {
+        case "punishing": return 2.5
+        case "realistic": return 1.6
+        default: return 1.0
+        }
+    }
+    public var sicknessCareNeeded: Int {
+        self.set.sickness_intensity == "punishing" ? 5 : self.set.sickness_intensity == "realistic" ? 4 : 3
+    }
     public func sicknessText() -> String {
         guard let s = currentSickness else { return "No sickness. You feel well." }
-        return "\(Sicknesses.description(s, intensity: set.description_intensity)) \(s.care) About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "days") of recovery left. Nothing is punished; rest is the quest."
+        let consequence = set.sickness_intensity == "punishing"
+            ? "Punishing sickness: walking is slower and shakier, hunger, thirst, energy and mood drain faster, Joyomon care is harder, and pushing through long activities or services can cause a relapse and add a recovery day. Rest, fluids, gentle kai, a nice Optislim, and kindness from people genuinely help. No game over, ever."
+            : set.sickness_intensity == "realistic"
+            ? "Realistic sickness: it lasts longer and drains energy and mood more. Rest, fluids and gentle kai help."
+            : "Nothing is punished; rest is the quest."
+        return "\(Sicknesses.description(s, intensity: set.description_intensity)) \(s.care) About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "days") of recovery left. \(consequence)"
+    }
+    /// Per-step sickness drain while walking. Punishing sickness is real
+    /// life: needs fall faster, Joyomon care gets harder, and every so
+    /// often a shaky haptic and cough/sneeze remind you.
+    public func applySicknessStep() {
+        guard let s = currentSickness, set.sickness_intensity != "gentle" else { return }
+        let k = set.sickness_intensity == "punishing" ? 1.0 : 0.5
+        d.needs.add("energy", -0.10 * k)
+        d.needs.add("thirst", -0.06 * k)
+        d.needs.add("hunger", -0.04 * k)
+        d.needs.add("mood", -0.05 * k)
+        if set.sickness_intensity == "punishing" {
+            for c in d.team {
+                c.happy = clampD(c.happy - 0.03)
+                c.energy = clampD(c.energy - 0.04)
+            }
+            if d.steps % 25 == 0 {
+                haptic("optislim_grimace")
+                sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "svc_sick_cough", vol: 0.7)
+            }
+        }
+    }
+    /// Pushing through while punishingly sick risks relapse.
+    @discardableResult
+    public func sicknessStrain(_ amount: Int, reason: String) -> String {
+        guard currentSickness != nil, set.sickness_intensity == "punishing" else { return "" }
+        d.sicknessStrain += amount
+        if d.sicknessStrain >= 3 {
+            d.sicknessStrain = 0
+            d.sicknessDaysLeft += 1
+            d.needs.add("energy", -18); d.needs.add("mood", -10); d.needs.add("thirst", -10)
+            sfx("svc_sick_cough"); haptic("optislim_grimace")
+            save()
+            return " Relapse: \(reason) was pushing through, and your body has sent the invoice. One more recovery day. Rest, fluids, gentle kai or a nice Optislim, and let people be kind to you."
+        }
+        save()
+        return " Your body is keeping score: strain \(d.sicknessStrain) of 3 before a relapse. Rest soon."
     }
     public func feelingText() -> String {
         var text = d.needs.statusText()
@@ -160,7 +240,8 @@ extension GameApp {
         text += " " + describe(
             gentle: "Your body is doing its best.",
             vivid: "Your stomach, bladder, skin and energy all have opinions, and you are listening to them.",
-            graphic: "Your stomach gurgles its commentary, your bladder keeps a timetable, your skin wants washing, your muscles want rest, and your whole body is a noisy, honest, lovable machine.")
+            graphic: "Your stomach gurgles its commentary, your bladder keeps a timetable, your skin wants washing, your muscles want rest, and your whole body is a noisy, honest, lovable machine.",
+            ultra: "Ultra graphic, real life: your stomach gurgles and churns, your bladder presses its timetable, sweat and skin and breath and heartbeat all report in, muscles ache or buzz with energy, your mouth tastes of the day, and your whole body is a noisy, honest, lovable machine.")
         return text
     }
 
@@ -171,9 +252,11 @@ extension GameApp {
         guard full, set.sickness_frequency != "off" else { return "" }
         if let s = currentSickness {
             d.sicknessDaysLeft -= 1
-            d.needs.add("energy", -8); d.needs.add("mood", -4); d.needs.add("thirst", -6)
+            let sev = sicknessSeverity
+            d.needs.add("energy", -8 * sev); d.needs.add("mood", -4 * sev)
+            d.needs.add("thirst", -6 * sev); d.needs.add("hunger", -4 * sev)
             if d.sicknessDaysLeft <= 0 {
-                d.sicknessID = ""; d.sicknessDaysLeft = 0; d.sicknessCare = 0
+                d.sicknessID = ""; d.sicknessDaysLeft = 0; d.sicknessCare = 0; d.sicknessStrain = 0
                 d.needs.add("mood", 12); d.needs.add("energy", 10)
                 save()
                 return " Good news: \(s.name) has passed. You feel like yourself again, hungry for breakfast and adventure."
@@ -184,8 +267,10 @@ extension GameApp {
         let chance = set.sickness_frequency == "low" ? 0.05 : 0.12
         if Double(rng.int(0, 999)) / 1000.0 < chance {
             let s = Sicknesses.all[rng.int(0, Sicknesses.all.count - 1)]
-            d.sicknessID = s.id; d.sicknessDaysLeft = s.days; d.sicknessCare = 0
-            d.needs.add("energy", -15); d.needs.add("mood", -8)
+            d.sicknessID = s.id; d.sicknessDaysLeft = Sicknesses.days(s, intensity: set.sickness_intensity)
+            d.sicknessCare = 0; d.sicknessStrain = 0
+            d.needs.add("energy", -15 * sicknessSeverity); d.needs.add("mood", -8 * sicknessSeverity)
+            d.needs.add("thirst", -6 * sicknessSeverity)
             sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "svc_sick_cough")
             save()
             return " Oh no. " + sicknessText() + " Open How you're feeling for recovery choices, or text Mum."
@@ -221,22 +306,25 @@ extension GameApp {
     }
     func recoveryAction(_ text: String, energy: Double, mood: Double, minutes: Int, thirst: Double = 0, hunger: Double = 0) {
         passTime(minutes)
-        d.needs.add("energy", energy); d.needs.add("mood", mood)
+        let scale = set.sickness_intensity == "punishing" ? 0.65 : set.sickness_intensity == "realistic" ? 0.85 : 1.0
+        d.sicknessStrain = max(0, d.sicknessStrain - 1)
+        d.needs.add("energy", energy * scale); d.needs.add("mood", mood * scale)
         if thirst > 0 { d.needs.add("thirst", thirst) }
         if hunger > 0 { d.needs.add("hunger", hunger) }
         say(text + " " + describe(gentle: "You feel a little better.",
                                   vivid: "Warmth spreads through you and the worst edges soften.",
-                                  graphic: "Your breathing slows, your shoulders drop, your stomach settles its grumbling, and your whole aching body sighs with relief."), true)
+                                  graphic: "Your breathing slows, your shoulders drop, your stomach settles its grumbling, and your whole aching body sighs with relief.",
+                                  ultra: "Ultra graphic: your breathing slows, sweat cools on your skin, your stomach unclenches its churn, aches ebb from your muscles, and your whole wrung-out body sighs with relief."), true)
         recoveryProgress()
     }
     func recoveryProgress() {
         d.sicknessCare += 1
-        if d.sicknessCare >= 3, currentSickness != nil {
+        if d.sicknessCare >= sicknessCareNeeded, currentSickness != nil {
             d.sicknessCare = 0
             d.sicknessDaysLeft -= 1
             if d.sicknessDaysLeft <= 0 {
                 let name = currentSickness?.name ?? "sickness"
-                d.sicknessID = ""; d.sicknessDaysLeft = 0
+                d.sicknessID = ""; d.sicknessDaysLeft = 0; d.sicknessStrain = 0
                 d.needs.add("mood", 14)
                 say("That did it. \(name) has passed. You feel like yourself again!", true)
             } else {
@@ -251,15 +339,20 @@ extension GameApp {
     public func openPhoneApp() {
         let unread = d.phoneMessages.filter { $0.incoming }.count
         phoneScreen("Phone", "My number: \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile), One NZ. Fictional in-game numbers. \(unread) texts received so far.", [
+            ("Keypad, dial a number", { self.openDialPad() }),
             ("Contacts, call or text", { self.openContacts() }),
+            ("Recent and missed calls", { self.say(self.recentCallsText(), true); self.openPhoneApp() }),
+            ("Voicemail", { self.say(self.voicemailText(), true); self.openPhoneApp() }),
+            ("Someone rings me, call from anyone", { self.incomingCall() }),
+            ("Cyber attack drill, start when I choose", { self.cyberAttackDrill() }),
             ("Messages", { self.openMessages() }),
             ("Call Mum Mere", { self.callContact(PhoneContacts.get("mum")) }),
             ("Text Mum Mere", { self.openThread(PhoneContacts.get("mum")) }),
             ("Back to the Home Screen", { self.iphoneHome() })], onBack: { self.iphoneHome() })
     }
     public func openContacts() {
-        let items = PhoneContacts.all.map { c in
-            MenuItem("\(c.name), \(c.number)", { [unowned self] in
+        let items = PhoneDial.allContacts.map { c in
+            MenuItem("\(c.name)\(c.number.isEmpty ? "" : ", \(c.number)")", { [unowned self] in
                 self.phoneScreen(c.name, "\(c.name), \(c.number). Fictional in-game number.", [
                     ("Call \(c.name)", { self.callContact(c) }),
                     ("Text \(c.name)", { self.openThread(c) }),
@@ -291,7 +384,7 @@ extension GameApp {
         phoneScreen("Call with \(c.name)", "You're talking with \(c.name). Choose what to say, or hang up.", buttons, onBack: { self.openPhoneApp() })
     }
     public func openMessages() {
-        let items = PhoneContacts.all.map { c in
+        let items = PhoneDial.allContacts.map { c in
             let thread = d.phoneMessages.filter { $0.contactID == c.id }
             let last = thread.last.map { ($0.incoming ? "\(c.name): " : "You: ") + $0.text } ?? "No texts yet"
             return MenuItem("\(c.name). \(last)", { [unowned self] in self.openThread(c) })

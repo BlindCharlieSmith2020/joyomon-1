@@ -304,6 +304,21 @@ public struct StreetTown {
         if let (a, b) = corner(at: p) { return "Corner of \(a) and \(b)" }
         return street(at: p)
     }
+    public var intersectionPoints: [(at: P, streets: [String])] {
+        corners.compactMap { p, pair in
+            guard pair.0 < streets.count, pair.1 < streets.count else { return nil }
+            return (p, [streets[pair.0], streets[pair.1]])
+        }
+    }
+    public func streetTiles(_ street: String) -> [P] {
+        guard let i = streets.firstIndex(of: street) else { return [] }
+        let ch = StreetTown.chars[i]
+        var out: [P] = []
+        for (y, row) in streetRows.enumerated() {
+            for (x, c) in row.enumerated() where c == ch { out.append(P(x, y)) }
+        }
+        return out
+    }
     /// The square of a street nearest to p.
     public func nearest(_ street: String, to p: P) -> P? {
         guard let i = streets.firstIndex(of: street) else { return nil }
