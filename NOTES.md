@@ -61,6 +61,20 @@
 - Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
 - MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).
 
+## Version 1.4.14 (build 34), 22 Dec 2026
+- Fixed the in-game iPhone (and iPad) not locking: Lock now clears every game-menu, shop,
+  Settings and app screen above exploration, speaks that the device is locked, and resumes
+  map music, wall sonar and looped beacons. Unlocking again with Face ID/Touch ID or passcode
+  still works. App and Software Update screens now replace each other instead of stacking.
+- Fixed in-game Software Update: installing a beta now genuinely persists the installed
+  version and build in the save, the update list and detail say "installed", reinstalling
+  says "already installed", Home/Settings/About show the running version, the beta channel
+  (developer/public/off) is selectable and saved, and rollback returns to the previous
+  version with VoiceOver back first and nothing lost. Storage is checked against the
+  device's real in-game free space, so a normal phone is never falsely storage-full.
+- Added iOS 28 beta 1, build 25A5734W, 24.40 GB to iPhone Software Update. No iPadOS
+  equivalent was invented.
+
 ## Version 1.4.13 (build 33), 22 Dec 2026
 - Optislim: Chemist Warehouse Optislim department (flavoured sachets and boxes, representative NZ
   cents pricing) adds flavoured servings to the bag; one starter box of 7 chocolate servings is

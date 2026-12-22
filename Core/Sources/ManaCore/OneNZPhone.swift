@@ -31,7 +31,7 @@ extension GameApp {
     func phoneScreen(_ title: String, _ text: String, _ buttons: [(String, () -> Void)], onBack: (() -> Void)? = nil) {
         let items = buttons.map { b in MenuItem(b.0, { [unowned self] in self.popQuiet(); b.1() }) }
         let m = menu(title, items, intro: text)
-        m.onBack = { [unowned self] in self.popQuiet(); if let ob = onBack { ob() } else { self.say("You press the side button. The screen goes dark.", true); self.sfx("ipad_lock"); self.resumeQuiet() } }
+        m.onBack = { [unowned self] in if let ob = onBack { self.popQuiet(); ob() } else { self.lockDevice("iPhone") } }
         push(m)
     }
 
@@ -309,10 +309,10 @@ extension GameApp {
             ("One NZ app", { self.openOneNZ() }),
             ("DoorDash, Noel Leeming, Trade Me, Messenger, Facebook", { self.deviceAppMenu(device: "iPhone", back: { self.iphoneHome() }) }),
             ("Settings", { self.iphoneSettings() }),
-            ("Lock the iPhone", { self.sfx("ipad_lock"); self.say("Click. The screen goes dark.", true); self.resumeQuiet() })]
+            ("Lock the iPhone", { self.lockDevice("iPhone") })]
         if ipadHas("manamon_detector") { apps.insert(("Joyomon Detector", { self.manamonDetector() }), at: 4) }
         phoneScreen("\(d.iphoneName.isEmpty ? "iPhone" : d.iphoneName), Home Screen",
-                    "It's \(d.timeText). One NZ 5G. Battery 100 percent.", apps)
+                    "It's \(d.timeText). \(installedOSText(device: "iPhone")). One NZ 5G. Battery 100 percent.", apps)
     }
 
     func iphonePhoneApp() {
@@ -326,14 +326,14 @@ extension GameApp {
     }
 
     func iphoneSettings() {
-        phoneScreen("Settings", "\(d.iphoneName), iPhone 18 Pro, \(d.iphoneColour), \(d.iphoneStorage). One NZ 5G.", [
+        phoneScreen("Settings", "\(d.iphoneName), iPhone 18 Pro, \(d.iphoneColour), \(d.iphoneStorage). \(installedOSText(device: "iPhone")). One NZ 5G.", [
             ("Apple ID, " + (d.appleIDEmail.isEmpty ? "not signed in" : d.appleIDEmail), { self.appleIDSettings(device: "iPhone") { self.iphoneSettings() } }),
             ("Face ID and Passcode", { self.faceIDSettings { self.iphoneSettings() } }),
             ("Accessibility, VoiceOver and TTS voices", { self.voiceOverSettings { self.iphoneSettings() } }),
             ("Customise character and devices", { self.customiseCharacter { self.iphoneSettings() } }),
             ("Mobile, One NZ", { self.openOneNZ() }),
             ("Software Update and iOS betas, with file sizes", { self.betaUpdates(device: "iPhone", back: { self.iphoneSettings() }) }),
-            ("About", { self.say("Name: \(self.d.iphoneName). Model: iPhone 18 Pro. Storage: \(self.d.iphoneStorage). Colour: \(self.d.iphoneColour). Wallpaper: \(self.d.wallpaper). Ringtone: \(self.d.ringtone).", true); self.after(0.8) { self.iphoneSettings() } }),
+            ("About", { self.say("Name: \(self.d.iphoneName). Model: iPhone 18 Pro. Storage: \(self.d.iphoneStorage). Software version: \(self.installedOSText(device: "iPhone")). Colour: \(self.d.iphoneColour). Wallpaper: \(self.d.wallpaper). Ringtone: \(self.d.ringtone).", true); self.after(0.8) { self.iphoneSettings() } }),
             ("Back to the Home Screen", { self.iphoneHome() })], onBack: { self.iphoneHome() })
     }
 }

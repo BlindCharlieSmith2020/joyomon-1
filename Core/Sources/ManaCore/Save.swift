@@ -198,8 +198,21 @@ public struct SaveData: Codable {
     public var missedCalls: [String] = []
     public var voicemails: [String] = []
     public var laptopReader = ""
+    // 1.4.14 in-game device software state. Empty version/build means the
+    // stable release that shipped with the device; older saves therefore
+    // open on stable with the developer beta channel available.
+    public var iphoneOSVersion = ""
+    public var iphoneOSBuild = ""
+    public var iphonePreviousOSVersion = ""
+    public var iphonePreviousOSBuild = ""
+    public var iphoneBetaChannel = "developer"
+    public var ipadBetaVersion = ""
+    public var ipadBetaBuild = ""
+    public var ipadPreviousBetaVersion = ""
+    public var ipadPreviousBetaBuild = ""
+    public var ipadBetaChannel = "developer"
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -274,6 +287,16 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: recentCalls), forKey: .recentCalls) { recentCalls = v }
         if let v = try c.decodeIfPresent(type(of: missedCalls), forKey: .missedCalls) { missedCalls = v }
         if let v = try c.decodeIfPresent(type(of: voicemails), forKey: .voicemails) { voicemails = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneOSVersion), forKey: .iphoneOSVersion) { iphoneOSVersion = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneOSBuild), forKey: .iphoneOSBuild) { iphoneOSBuild = v }
+        if let v = try c.decodeIfPresent(type(of: iphonePreviousOSVersion), forKey: .iphonePreviousOSVersion) { iphonePreviousOSVersion = v }
+        if let v = try c.decodeIfPresent(type(of: iphonePreviousOSBuild), forKey: .iphonePreviousOSBuild) { iphonePreviousOSBuild = v }
+        if let v = try c.decodeIfPresent(type(of: iphoneBetaChannel), forKey: .iphoneBetaChannel) { iphoneBetaChannel = v }
+        if let v = try c.decodeIfPresent(type(of: ipadBetaVersion), forKey: .ipadBetaVersion) { ipadBetaVersion = v }
+        if let v = try c.decodeIfPresent(type(of: ipadBetaBuild), forKey: .ipadBetaBuild) { ipadBetaBuild = v }
+        if let v = try c.decodeIfPresent(type(of: ipadPreviousBetaVersion), forKey: .ipadPreviousBetaVersion) { ipadPreviousBetaVersion = v }
+        if let v = try c.decodeIfPresent(type(of: ipadPreviousBetaBuild), forKey: .ipadPreviousBetaBuild) { ipadPreviousBetaBuild = v }
+        if let v = try c.decodeIfPresent(type(of: ipadBetaChannel), forKey: .ipadBetaChannel) { ipadBetaChannel = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

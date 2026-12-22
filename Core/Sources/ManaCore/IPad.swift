@@ -32,7 +32,7 @@ extension GameApp {
     func ipadScreen(_ title: String, _ text: String, _ buttons: [(String, () -> Void)], onBack: (() -> Void)? = nil) {
         let items = buttons.map { b in MenuItem(b.0, { [unowned self] in self.popQuiet(); b.1() }) }
         let m = menu(title, items, intro: text)
-        m.onBack = { [unowned self] in self.popQuiet(); if let ob = onBack { ob() } else { self.say("You press the top button. The screen goes dark.", true); self.sfx("ipad_lock"); self.resumeQuiet() } }
+        m.onBack = { [unowned self] in if let ob = onBack { self.popQuiet(); ob() } else { self.lockDevice("iPad") } }
         push(m)
     }
 
@@ -201,7 +201,7 @@ extension GameApp {
         if ipadHas("needs_widget") { apps.append(("How You're Feeling widget", { self.say(self.d.needs.statusText(), true); self.after(0.5) { self.ipadHome() } })) }
         if ipadHas("dex_app") { apps.append(("JoyoDex", { self.openDex() })) }
         if ipadHas("clinic_finder") { apps.append(("Maps, Clinic Finder", { self.clinicFinder() })) }
-        apps.append(("Lock the iPad", { self.sfx("ipad_lock"); self.say("Click. The screen goes dark.", true); self.resumeQuiet() }))
+        apps.append(("Lock the iPad", { self.lockDevice("iPad") }))
         let os = ExtrasData.ipadOS[d.ipadOS].version
         ipadScreen("\(d.ipadName.isEmpty ? "iPad" : d.ipadName), Home Screen", "iPadOS \(os). It's \(d.timeText)." + (available ? " A software update is available." : ""), apps)
     }

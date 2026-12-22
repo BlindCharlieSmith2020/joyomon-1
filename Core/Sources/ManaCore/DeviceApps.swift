@@ -26,23 +26,42 @@ public enum DeviceApps {
     public struct BetaUpdate: Equatable {
         public let platform: String
         public let version: String
+        public let beta: Int
         public let build: String
         public let sizeGB: Double
         public let notes: String
         public var sizeText: String { String(format: "%.2f GB", sizeGB) }
-        public var label: String { "\(platform) \(version) beta, build \(build), \(sizeText)" }
+        public var label: String { "\(platform) \(version) beta \(beta), build \(build), \(sizeText)" }
+        public var installedLabel: String { "\(platform) \(version) beta \(beta), build \(build)" }
     }
 
     public static let betaUpdates: [BetaUpdate] = [
-        BetaUpdate(platform: "iOS", version: "27.1", build: "24B5001a", sizeGB: 7.84,
-                   notes: "New VoiceOver voices, faster rotor, haptics for notifications, and a beta bug where the torch sometimes needs two tries. Rollback available."),
-        BetaUpdate(platform: "iPadOS", version: "27.1", build: "24B5001a", sizeGB: 8.12,
-                   notes: "Stage Manager improvements, new accessibility shortcuts, and a beta bug with split-screen rotation. Rollback available."),
-        BetaUpdate(platform: "iOS", version: "27.2", build: "24C5002b", sizeGB: 6.47,
+        BetaUpdate(platform: "iOS", version: "28", beta: 1, build: "25A5734W", sizeGB: 24.40,
+                   notes: "A whole new iOS beta to explore: fresh VoiceOver sounds, a faster rotor, kinder update prompts, and beta bugs to discover. VoiceOver comes back first after restarting, and rollback is available with nothing lost."),
+        BetaUpdate(platform: "iOS", version: "27.2", beta: 1, build: "24C5002b", sizeGB: 6.47,
                    notes: "Battery improvements, new sounds, and smoother scrolling with VoiceOver."),
-        BetaUpdate(platform: "iPadOS", version: "27.2", build: "24C5002b", sizeGB: 6.93,
+        BetaUpdate(platform: "iOS", version: "27.1", beta: 1, build: "24B5001a", sizeGB: 7.84,
+                   notes: "New VoiceOver voices, faster rotor, haptics for notifications, and a beta bug where the torch sometimes needs two tries. Rollback available."),
+        BetaUpdate(platform: "iPadOS", version: "27.2", beta: 1, build: "24C5002b", sizeGB: 6.93,
                    notes: "Keyboard shortcuts, window tiling, and kinder update prompts."),
+        BetaUpdate(platform: "iPadOS", version: "27.1", beta: 1, build: "24B5001a", sizeGB: 8.12,
+                   notes: "Stage Manager improvements, new accessibility shortcuts, and a beta bug with split-screen rotation. Rollback available."),
     ]
+
+    /// Free space on the fictional in-game devices. The iPhone's chosen
+    /// capacity comes from its saved storage label (256 GB for older saves
+    /// that predate the choice); the iPad is the 64 GB model. Ordinary
+    /// use leaves far more than even the 24.40 GB iOS 28 beta 1 needs, so
+    /// a normal device is never falsely told it is storage-full.
+    public static func freeGB(device: String, iphoneStorage: String) -> Double {
+        if device.lowercased().contains("ipad") { return 38.20 }
+        let capacity: Double
+        if iphoneStorage.contains("2 terabyte") { capacity = 2048 }
+        else if iphoneStorage.contains("1 terabyte") { capacity = 1024 }
+        else if iphoneStorage.contains("512") { capacity = 512 }
+        else { capacity = 256 }
+        return capacity - 86.40
+    }
 
     public static func storageCheck(freeGB: Double, neededGB: Double) -> String {
         freeGB >= neededGB
@@ -63,13 +82,13 @@ extension GameApp {
     func deviceAppMenu(device: String, back: @escaping () -> Void) {
         silenceSonar()
         var items = DeviceApps.apps.map { app in
-            MenuItem("\(app.name), \(app.sizeText)", { [unowned self] in self.openDeviceApp(app.id, device: device, back: back) })
+            MenuItem("\(app.name), \(app.sizeText)", { [unowned self] in self.popQuiet(); self.openDeviceApp(app.id, device: device, back: back) })
         }
-        items.append(MenuItem("App Store updates, with file sizes", { [unowned self] in self.appStoreUpdates(device: device, back: back) }))
-        items.append(MenuItem("Software Update and betas, with file sizes", { [unowned self] in self.betaUpdates(device: device, back: back) }))
-        items.append(MenuItem("Back to Home Screen", { back() }))
+        items.append(MenuItem("App Store updates, with file sizes", { [unowned self] in self.popQuiet(); self.appStoreUpdates(device: device, back: back) }))
+        items.append(MenuItem("Software Update and betas, with file sizes", { [unowned self] in self.popQuiet(); self.betaUpdates(device: device, back: back) }))
+        items.append(MenuItem("Back to Home Screen", { [unowned self] in self.popQuiet(); back() }))
         let m = menu("\(device) apps", items, intro: "DoorDash, Noel Leeming, Trade Me, Messenger and Facebook, fully VoiceOver friendly in-game. Every action described, sonar paused while you use apps.")
-        m.onBack = { back() }
+        m.onBack = { [unowned self] in self.popQuiet(); back() }
         push(m)
     }
 
@@ -87,11 +106,33 @@ extension GameApp {
     }
 
     func appScreen(_ title: String, _ intro: String, _ buttons: [(String, () -> Void)], back: @escaping () -> Void) {
-        var items = buttons.map { MenuItem($0.0, $0.1) }
-        items.append(MenuItem("Back", { back() }))
+        // Replace this screen when a button is chosen, like phoneScreen.
+        // Pushing every app/update screen on top of the last left a tall
+        // stack underneath Home, so Lock only removed the top screen and
+        // the phone appeared not to lock at all.
+        var items = buttons.map { b in MenuItem(b.0, { [unowned self] in self.popQuiet(); b.1() }) }
+        items.append(MenuItem("Back", { [unowned self] in self.popQuiet(); back() }))
         let m = menu(title, items, intro: intro)
-        m.onBack = { back() }
+        m.onBack = { [unowned self] in self.popQuiet(); back() }
         push(m)
+    }
+
+    /// Genuinely lock an in-game device: remove every menu/app screen
+    /// above exploration (game menu, shop, Settings, update screens),
+    /// speak the lock, and resume map music, sonar and beacons.
+    func lockDevice(_ device: String) {
+        if let i = stack.lastIndex(where: { $0 is ExploreScreen }) {
+            stack = Array(stack[...i])
+        } else {
+            stack = []
+            push(titleMenu())
+        }
+        navigationAudioResumePending = false
+        sfx("ipad_lock"); haptic("door")
+        say("Click. Your \(device) is locked. The screen goes dark.", true)
+        resumeQuiet()
+        updateSonar()
+        updateLoops()
     }
 
     func doorDash(device: String, back: @escaping () -> Void) {
@@ -165,42 +206,173 @@ extension GameApp {
                   })], back: back)
     }
 
+    // MARK: Software Update state
+
+    func installedOS(device: String) -> (version: String, build: String) {
+        if device.lowercased().contains("ipad") { return (d.ipadBetaVersion, d.ipadBetaBuild) }
+        return (d.iphoneOSVersion, d.iphoneOSBuild)
+    }
+
+    func betaChannel(device: String) -> String {
+        let raw = device.lowercased().contains("ipad") ? d.ipadBetaChannel : d.iphoneBetaChannel
+        return ["developer", "public", "off"].contains(raw) ? raw : "developer"
+    }
+
+    func installedOSText(device: String) -> String {
+        let platform = device.lowercased().contains("ipad") ? "iPadOS" : "iOS"
+        let installed = installedOS(device: device)
+        if installed.version.isEmpty {
+            return device.lowercased().contains("ipad")
+                ? "iPadOS \(ExtrasData.ipadOS[d.ipadOS].version), stable"
+                : "iOS 27, stable"
+        }
+        if let update = DeviceApps.betaUpdates.first(where: {
+            $0.platform == platform && $0.version == installed.version && $0.build == installed.build
+        }) {
+            return update.installedLabel
+        }
+        return "\(platform) \(installed.version), build \(installed.build)"
+    }
+
+    func isInstalled(_ update: DeviceApps.BetaUpdate, device: String) -> Bool {
+        let installed = installedOS(device: device)
+        return installed.version == update.version && installed.build == update.build
+    }
+
     func betaUpdates(device: String, back: @escaping () -> Void) {
         let platform = device.lowercased().contains("ipad") ? "iPadOS" : "iOS"
-        let updates = DeviceApps.betaUpdates.filter { $0.platform == platform }
-        var buttons: [(String, () -> Void)] = updates.map { update in
-            (update.label, { [unowned self] in self.betaDetail(update, device: device, back: back) })
+        let channel = betaChannel(device: device)
+        let free = DeviceApps.freeGB(device: device, iphoneStorage: d.iphoneStorage)
+        var buttons: [(String, () -> Void)] = []
+        if channel != "off" {
+            buttons += DeviceApps.betaUpdates.filter { $0.platform == platform }.map { update in
+                (update.label + (isInstalled(update, device: device) ? ", installed" : ""),
+                 { [unowned self] in self.betaDetail(update, device: device, back: back) })
+            }
         }
-        buttons.append(("Beta channel: developer and public beta", { [unowned self] in
-            self.say("Beta updates are on. Developer beta arrives first, public beta a little later. You can turn betas off any time and roll back, kindly, with no data lost.", true)
-            self.betaUpdates(device: device, back: back)
+        if !installedOS(device: device).version.isEmpty {
+            buttons.append(("Roll back from \(installedOSText(device: device))", { [unowned self] in
+                self.rollbackBeta(device: device, back: back)
+            }))
+        }
+        buttons.append(("Beta channel: \(channel == "off" ? "off" : channel + " beta")", { [unowned self] in
+            self.betaChannelMenu(device: device, back: back)
         }))
-        appScreen("Software Update, \(platform) betas", "Settings, Software Update on \(device). Beta channel on. Every update shows version, build, release notes and file size.",
+        let channelText = channel == "off"
+            ? "Beta updates are off. Turn the developer or public beta channel on to see beta updates again."
+            : "\(channel == "developer" ? "Developer" : "Public") beta channel on. Every update shows version, beta number, build, release notes and file size."
+        appScreen("Software Update, \(platform) betas",
+                  "Settings, Software Update on \(device). Installed: \(installedOSText(device: device)). \(String(format: "%.2f GB free.", free)) \(channelText)",
                   buttons, back: back)
     }
 
+    func betaChannelMenu(device: String, back: @escaping () -> Void) {
+        let choices: [(String, String)] = [
+            ("Developer beta", "developer"),
+            ("Public beta", "public"),
+            ("Betas off", "off"),
+        ]
+        appScreen("Beta channel", "Choose which beta updates \(device) receives. Your installed version does not change until you download and install an update, and rollback stays available.",
+                  choices.map { choice in
+                      (choice.0 + (betaChannel(device: device) == choice.1 ? ", selected" : ""), { [unowned self] in
+                          if device.lowercased().contains("ipad") { self.d.ipadBetaChannel = choice.1 }
+                          else { self.d.iphoneBetaChannel = choice.1 }
+                          self.save()
+                          self.sfx("menu_toggle")
+                          self.say("Beta channel: \(choice.0).", true)
+                          self.betaUpdates(device: device, back: back)
+                      })
+                  }, back: { [unowned self] in self.betaUpdates(device: device, back: back) })
+    }
+
     func betaDetail(_ update: DeviceApps.BetaUpdate, device: String, back: @escaping () -> Void) {
-        appScreen(update.label, "\(update.label). Release notes: \(update.notes) \(DeviceApps.storageCheck(freeGB: 24.5, neededGB: update.sizeGB))",
-                  [("Download and install, \(update.sizeText)", { [unowned self] in self.installBeta(update, device: device, back: back) }),
-                   ("Check storage with a nearly full device", { [unowned self] in
-                       self.say(DeviceApps.storageCheck(freeGB: 2.1, neededGB: update.sizeGB), true)
-                       self.betaDetail(update, device: device, back: back)
-                   }),
-                   ("Roll back to stable", { [unowned self] in
-                       self.sfx("app_update_done")
-                       self.say("Rolling back to stable \(update.platform). Restarting. VoiceOver is back first, all your voices, files and saves exactly where you left them.", true)
-                       self.betaUpdates(device: device, back: back)
-                   })], back: back)
+        let installed = isInstalled(update, device: device)
+        let free = DeviceApps.freeGB(device: device, iphoneStorage: d.iphoneStorage)
+        var buttons: [(String, () -> Void)] = []
+        if installed {
+            buttons.append(("Already installed: \(update.installedLabel)", { [unowned self] in
+                self.say("Already installed. Your \(device) is running \(update.installedLabel). VoiceOver is working, and rollback is here if a beta bug bites.", true)
+                self.betaDetail(update, device: device, back: back)
+            }))
+            buttons.append(("Roll back to the previous version", { [unowned self] in
+                self.rollbackBeta(device: device, back: back)
+            }))
+        } else {
+            buttons.append(("Download and install, \(update.sizeText)", { [unowned self] in
+                self.installBeta(update, device: device, back: back)
+            }))
+        }
+        buttons.append(("Check storage with a nearly full device", { [unowned self] in
+            self.say(DeviceApps.storageCheck(freeGB: 2.1, neededGB: update.sizeGB), true)
+            self.betaDetail(update, device: device, back: back)
+        }))
+        appScreen(update.label + (installed ? ", installed" : ""),
+                  "\(update.label). \(installed ? "Already installed on this \(device). " : "")Release notes: \(update.notes) \(DeviceApps.storageCheck(freeGB: free, neededGB: update.sizeGB))",
+                  buttons, back: { [unowned self] in self.betaUpdates(device: device, back: back) })
     }
 
     func installBeta(_ update: DeviceApps.BetaUpdate, device: String, back: @escaping () -> Void) {
+        guard !isInstalled(update, device: device) else {
+            say("Already installed. Your \(device) is already running \(update.installedLabel), so there is nothing to download again.", true)
+            betaDetail(update, device: device, back: back)
+            return
+        }
+        let free = DeviceApps.freeGB(device: device, iphoneStorage: d.iphoneStorage)
+        guard free >= update.sizeGB else {
+            sfx("menu_edge")
+            say(DeviceApps.storageCheck(freeGB: free, neededGB: update.sizeGB), true)
+            betaDetail(update, device: device, back: back)
+            return
+        }
         sfx("app_update_download"); haptic("pat")
         let totalMB = update.sizeGB * 1024
-        say("Downloading \(update.label). 25 percent, \(Int(totalMB * 0.75)) MB remaining. 50 percent, \(Int(totalMB * 0.5)) MB remaining. 75 percent, \(Int(totalMB * 0.25)) MB remaining. 100 percent, download complete. Preparing update. Verifying update. Installing, progress bar spoken. Restarting \(device). Apple logo, progress bar, then VoiceOver is back first, before anything else.", true)
+        say("Downloading \(update.label). \(DeviceApps.storageCheck(freeGB: free, neededGB: update.sizeGB)) 25 percent, \(Int(totalMB * 0.75)) MB remaining. 50 percent, \(Int(totalMB * 0.5)) MB remaining. 75 percent, \(Int(totalMB * 0.25)) MB remaining. 100 percent, download complete. Preparing update. Verifying update. Installing, progress bar spoken. Restarting \(device). Apple logo, progress bar, then VoiceOver is back first, before anything else.", true)
         passTime(45)
+        let current = installedOS(device: device)
+        if device.lowercased().contains("ipad") {
+            d.ipadPreviousBetaVersion = current.version
+            d.ipadPreviousBetaBuild = current.build
+            d.ipadBetaVersion = update.version
+            d.ipadBetaBuild = update.build
+        } else {
+            d.iphonePreviousOSVersion = current.version
+            d.iphonePreviousOSBuild = current.build
+            d.iphoneOSVersion = update.version
+            d.iphoneOSBuild = update.build
+        }
         sfx("app_update_done"); haptic("encourage")
         d.needs.add("mood", 8); save()
-        say("Update complete: \(update.label). New features to explore: \(update.notes) If a beta bug bites, rollback is in Software Update, kindly, with nothing lost.", true)
+        say("Update complete. VoiceOver is back first. Your \(device) is now running \(update.installedLabel). New features to explore: \(update.notes) If a beta bug bites, rollback is in Software Update, kindly, with nothing lost.", true)
+        betaUpdates(device: device, back: back)
+    }
+
+    func rollbackBeta(device: String, back: @escaping () -> Void) {
+        let current = installedOS(device: device)
+        guard !current.version.isEmpty else {
+            say("Your \(device) is already on the stable release, \(installedOSText(device: device)). There is no beta to roll back from.", true)
+            betaUpdates(device: device, back: back)
+            return
+        }
+        let previous: (version: String, build: String) = device.lowercased().contains("ipad")
+            ? (d.ipadPreviousBetaVersion, d.ipadPreviousBetaBuild)
+            : (d.iphonePreviousOSVersion, d.iphonePreviousOSBuild)
+        sfx("app_update_download"); haptic("pat")
+        say("Rolling back from \(installedOSText(device: device)). Preparing the previous version. Restarting \(device). Apple logo, progress bar, then VoiceOver is back first, before anything else.", true)
+        passTime(30)
+        if device.lowercased().contains("ipad") {
+            d.ipadBetaVersion = previous.version
+            d.ipadBetaBuild = previous.build
+            d.ipadPreviousBetaVersion = ""
+            d.ipadPreviousBetaBuild = ""
+        } else {
+            d.iphoneOSVersion = previous.version
+            d.iphoneOSBuild = previous.build
+            d.iphonePreviousOSVersion = ""
+            d.iphonePreviousOSBuild = ""
+        }
+        sfx("app_update_done"); haptic("encourage")
+        save()
+        say("Rollback complete. VoiceOver is back first. Your \(device) is now running \(installedOSText(device: device)). All your voices, files and saves are exactly where you left them.", true)
         betaUpdates(device: device, back: back)
     }
 }
