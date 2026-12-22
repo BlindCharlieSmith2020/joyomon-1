@@ -22,7 +22,7 @@ public enum SoundCatalog {
     /// The category folder a built-in sound lives in (filenames themselves never change).
     public static func folder(for key: String) -> String {
         let k = key.lowercased()
-        if k.hasPrefix("mus_battle") || ["mus_gym", "mus_cup", "mus_gorse"].contains(k) { return "music/battle" }
+        if k.hasPrefix("mus_battle") || k.hasPrefix("mus_villain") || ["mus_gym", "mus_cup", "mus_gorse", "mus_silence", "mus_kindness"].contains(k) { return "music/battle" }
         if k.hasPrefix("mus_") { return "music/overworld" }
         if k.hasPrefix("jin_") || k == "advert_jingle" { return "music/jingles" }
         if k.hasPrefix("loop_") { return "ambience/loops" }
@@ -59,7 +59,7 @@ public enum SoundCatalog {
         let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
         var known = Set(base.map(\.key))
         var extra: [SoundRow] = []
-        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows + Optislim.catalogueRows + RealisticLayout.catalogueRows + KingdomHalls.catalogueRows + PhoneDial.catalogueRows + CyberAttack.catalogueRows + DeviceApps.catalogueRows + KindnessDetector.catalogueRows
+        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows + Optislim.catalogueRows + RealisticLayout.catalogueRows + KingdomHalls.catalogueRows + PhoneDial.catalogueRows + CyberAttack.catalogueRows + DeviceApps.catalogueRows + KindnessDetector.catalogueRows + Pets.catalogueRows + Villains.catalogueRows + MassiveUpdateSounds.catalogueRows
         where !known.contains(row.key) {
             known.insert(row.key)
             extra.append(row)
@@ -67,7 +67,7 @@ public enum SoundCatalog {
         return base + extra
     }()
     public static var keys: [String] { rows.map { $0.key } }
-    /// Every looping music track that a supplied MIDI file can replace (29 tracks).
+    /// Every looping music track that a supplied MIDI file can replace (33 tracks, including villain and kindness themes).
     public static var musicRows: [SoundRow] { rows.filter { $0.key.hasPrefix("mus_") } }
     public static var musicKeys: [String] { musicRows.map { $0.key } }
 

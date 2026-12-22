@@ -117,6 +117,10 @@ extension GameApp {
         var items = [
             MenuItem(label: { [unowned self] in "Team, \(plural(self.d.team.count, "Joyomon"))" }, { [unowned self] in self.openTeam() }),
             MenuItem("Bag", { [unowned self] in self.openBag() }),
+            MenuItem(label: { [unowned self] in "NZ Joyomon catalogue, 54,000 types, \(self.d.seen.filter { $0.hasPrefix("nz") }.count) seen" }, { [unowned self] in self.openNZCatalogue() }),
+            MenuItem(label: { [unowned self] in self.d.pets.isEmpty ? "Pets, adopt at the Pet Shelter" : "Pets, \(self.d.pets.map(\.name).joined(separator: ", ")) following you" }, { [unowned self] in self.openPets() }),
+            MenuItem(label: { [unowned self] in "Voice chat with \(self.d.name)" }, { [unowned self] in self.openVoiceChat() }),
+            MenuItem(label: { [unowned self] in "Villains, \(Villains.badgesEarned(self.d.villainStates).count) of 4 factions defeated" }, { [unowned self] in self.openVillains() }),
             MenuItem(label: { [unowned self] in "JoyoDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
             MenuItem(label: { [unowned self] in self.currentSickness.map { "How you're feeling, recovering from \($0.name)" } ?? "How you're feeling" }, { [unowned self] in if self.currentSickness != nil { self.openRecovery() } else { self.say(self.feelingText(), true) } }),
             MenuItem("Goal", { [unowned self] in self.say(self.objectiveText(), true) }),
@@ -810,6 +814,12 @@ extension GameApp {
             let source = self.host?.previewSound("land") ?? ""
             self.say("Land sonar. A soft high hiss for land nearby. \(source)", true)
         }))
+        for row in Pets.catalogueRows + Villains.catalogueRows + MassiveUpdateSounds.catalogueRows {
+            items.append(MenuItem("\(row.key): \(row.desc)", { [unowned self] in
+                let source = self.host?.previewSound(row.key) ?? ""
+                self.say("\(row.desc) \(source)", true)
+            }, info: { row.desc }))
+        }
         for row in Optislim.catalogueRows {
             items.append(MenuItem("\(row.key): \(row.desc)", { [unowned self] in
                 let source = self.host?.previewSound(row.key) ?? ""

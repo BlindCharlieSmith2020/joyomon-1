@@ -862,6 +862,19 @@ extension GameApp {
         guard !pool.isEmpty, !d.team.isEmpty, d.team.contains(where: { !$0.fainted }) else { return false }
         let rate = set.encounter_rate == "low" ? 0.05 : set.encounter_rate == "high" ? 0.15 : 0.09
         guard rng.chance(rate) else { return false }
+        // 1.4.16: a quarter of wild encounters are from the 54,000 NZ
+        // catalogue, so the full catalogue is catchable in the wild.
+        if rng.chance(0.25), let nz = NZCatalogue.random(seed: rng.next()) {
+            let c = Creature(species: nz.key, level: rng.int(2, 60), rng: &rng)
+            c.metAt = m.name
+            d.seen.insert(nz.key)
+            wildBattle(c, music: "mus_battle_wild") { [unowned self] _ in
+                if self.d.team.contains(where: { $0.species == nz.key }) || self.d.box.contains(where: { $0.species == nz.key }) {
+                    self.d.caught.insert(nz.key); self.save()
+                }
+            }
+            return true
+        }
         let e = pool[rng.weighted(pool.map { $0.weight })]
         let form = e.form == 0 ? (Regional.formIndex(e.species, region: Regional.region(of: m)) ?? 0) : e.form
         let c = Creature(species: e.species, level: rng.int(e.minL, e.maxL), rng: &rng, form: form, warmth: m.warmth)

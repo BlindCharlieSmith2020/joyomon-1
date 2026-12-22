@@ -4,6 +4,7 @@
 import UIKit
 import GameController
 import AVFoundation
+import Speech
 import ManaCore
 
 final class GameViewController: UIViewController, GameHost, UITextFieldDelegate {
@@ -21,6 +22,10 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     private var heldKeys: [UIKeyboardHIDUsage: KeyEvent] = [:]
     private var lastCaption = ""
     private var textOpen = false
+    private var voiceEngine: AVAudioEngine?
+    private var voiceRequest: SFSpeechAudioBufferRecognitionRequest?
+    private var voiceTask: SFSpeechRecognitionTask?
+    private var voiceDone: ((String?) -> Void)?
 
     // MARK: setup
 
@@ -364,6 +369,104 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
             if numeric { alert.textFields?.first?.selectAll(nil) }
         }
         return true
+    }
+
+
+    /// Push-to-talk voice chat (1.4.16): one spoken line, recognised
+    /// on-device where the recogniser supports it. Permissions and
+    /// failures are loud; typed chat always remains available.
+    func requestVoiceChat(done: @escaping (String?) -> Void) -> Bool {
+        releaseAllKeys()
+        voiceDone = done
+        SFSpeechRecognizer.requestAuthorization { [weak self] status in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                guard status == .authorized else {
+                    self.app.say(VoiceChat.speechRecognitionDeniedMessage, true)
+                    self.finishVoiceChat(nil); return
+                }
+                AVAudioSession.sharedInstance().requestRecordPermission { granted in
+                    DispatchQueue.main.async {
+                        guard granted else {
+                            self.app.say(VoiceChat.microphoneDeniedMessage, true)
+                            self.finishVoiceChat(nil); return
+                        }
+                        self.beginVoiceRecognition()
+                    }
+                }
+            }
+        }
+        return true
+    }
+
+    private func finishVoiceChat(_ text: String?) {
+        voiceTask?.cancel(); voiceTask = nil
+        voiceRequest?.endAudio(); voiceRequest = nil
+        voiceEngine?.inputNode.removeTap(onBus: 0)
+        voiceEngine?.stop(); voiceEngine = nil
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        audio.start()
+        let done = voiceDone; voiceDone = nil
+        becomeFirstResponder()
+        done?(text)
+        refreshUI()
+    }
+
+    private func beginVoiceRecognition() {
+        let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-NZ"))
+            ?? SFSpeechRecognizer(locale: Locale(identifier: "en-AU"))
+            ?? SFSpeechRecognizer()
+        guard let recognizer, recognizer.isAvailable else {
+            app.say(VoiceChat.speechRecognitionUnavailableMessage, true)
+            finishVoiceChat(nil); return
+        }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.record, mode: .measurement, options: [.duckOthers])
+            try session.setActive(true, options: .notifyOthersOnDeactivation)
+            let engine = AVAudioEngine()
+            let request = SFSpeechAudioBufferRecognitionRequest()
+            request.shouldReportPartialResults = true
+            if recognizer.supportsOnDeviceRecognition {
+                request.requiresOnDeviceRecognition = true
+            }
+            voiceEngine = engine; voiceRequest = request
+            let input = engine.inputNode
+            input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { [weak self] buffer, _ in
+                self?.voiceRequest?.append(buffer)
+            }
+            engine.prepare()
+            try engine.start()
+            app.say(recognizer.supportsOnDeviceRecognition
+                    ? "Listening on this device. Speak now."
+                    : "Listening. Speak now.", true)
+            var finished = false
+            voiceTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                guard let self, !finished else { return }
+                if let result, result.isFinal {
+                    finished = true
+                    self.finishVoiceChat(result.bestTranscription.formattedString)
+                } else if error != nil {
+                    finished = true
+                    self.app.say(VoiceChat.speechRecognitionUnavailableMessage, true)
+                    self.finishVoiceChat(nil)
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) { [weak self] in
+                guard let self, !finished, self.voiceDone != nil else { return }
+                finished = true
+                self.voiceRequest?.endAudio()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                    guard let self, self.voiceDone != nil else { return }
+                    self.app.say("I did not catch that. Try push to talk again, or type.", true)
+                    self.finishVoiceChat(nil)
+                }
+            }
+        } catch {
+            app.say(VoiceChat.microphoneUnavailableMessage + " \(error.localizedDescription)", true)
+            finishVoiceChat(nil)
+        }
     }
 
     func speechBackendName() -> String { speaker.backendName }

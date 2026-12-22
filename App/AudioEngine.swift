@@ -19,6 +19,8 @@ final class AudioEngine {
     private var musicPlayer: AVAudioPlayer?
     private var ambPlayer: AVAudioPlayer?
     private var ambNode: AVAudioPlayerNode?
+    private var musicNode: AVAudioPlayerNode?
+    private var musicGeneratedKey: String?
     private var ambGeneratedKey: String?
     private var loopNodes: [String: AVAudioPlayerNode] = [:]
     private var loopPlaying: Set<String> = []
@@ -74,6 +76,9 @@ final class AudioEngine {
         let generatedAmbience = AVAudioPlayerNode()
         ambNode = generatedAmbience
         attach(generatedAmbience)
+        let generatedMusic = AVAudioPlayerNode()
+        musicNode = generatedMusic
+        attach(generatedMusic)
         midi = MidiMusic(engine: engine)
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             self?.restart()
@@ -277,7 +282,7 @@ final class AudioEngine {
         else if key.hasPrefix("loop_"), let b = Self.generatedBeaconBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("optislim_"), let b = Self.generatedOptislimBuffer(key, format: format) { buf = b }
-        else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("svc_") || key.hasPrefix("amb_") || key.hasPrefix("pet_") || ["cyber_attack","mind_motif","gorse_alarm","silence_stolen"].contains(key), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
         var node: AVAudioPlayerNode?
         for k in 0..<pool.count {
@@ -307,7 +312,16 @@ final class AudioEngine {
         }
         midi.stop()
         musicPlayer?.stop(); musicPlayer = nil
-        if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
+        musicNode?.stop(); musicGeneratedKey = nil
+        if let k = key, urls[k] == nil, let node = musicNode,
+           let b = Self.generatedBuildingBuffer(k, format: format, loop: true) {
+            // 1.4.16 villain/kindness themes ship empty: generated loop
+            // until Charlie supplies mus_villain_cyber.wav etc. or MIDI.
+            musicGeneratedKey = k
+            node.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+            refreshVolumes()
+            node.play()
+        } else if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
             pl.numberOfLoops = -1
             musicPlayer = pl
             refreshVolumes()
@@ -350,6 +364,7 @@ final class AudioEngine {
         midi.setBaseVolume(Float(volumes.master * volumes.music))
         ambPlayer?.volume = Float(volumes.master * volumes.ambience * 0.8)
         ambNode?.volume = Float(min(1.0, volumes.master * volumes.ambience * 0.55))
+        musicNode?.volume = Float(min(1.0, volumes.master * volumes.music * 0.55))
     }
 
     /// Continuous spatial loops, one player node per source id, so every

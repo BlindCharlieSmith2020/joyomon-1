@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.15"
-public let APP_BUILD = 35
+public let APP_VERSION = "1.4.16"
+public let APP_BUILD = 36
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -47,6 +47,8 @@ public protocol GameHost: AnyObject {
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
     /// Ask for a whole number with an accessible number-pad field. Return false if there is no way to show one.
     func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool
+    /// Push-to-talk voice chat: recognise one spoken line, on-device where available. False = typed fallback.
+    func requestVoiceChat(done: @escaping (String?) -> Void) -> Bool
     func speechBackendName() -> String
     func hapticsStateText() -> String
     func soundPacks() -> [String]
@@ -62,6 +64,7 @@ public extension GameHost {
     func wallSonar(_ voices: [WallSonarVoice]) {}
     /// Hosts without a native number field fall back to the built-in spoken text entry.
     func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
+    func requestVoiceChat(done: @escaping (String?) -> Void) -> Bool { false }
     func speakAs(_ text: String, interrupt: Bool, group: String) { speak(text, interrupt: interrupt) }
     func installedVoices() -> [InstalledVoice] { [] }
     func testCharacterVoice(group: String, sample: String) { speakAs(sample, interrupt: true, group: group) }

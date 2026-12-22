@@ -1,3 +1,9 @@
+## Version 1.4.16 (build 36), 22 Dec 2026 — massive update, same as Windows 1.0.1
+- 54,000 NZ Joyomon types: deterministic catalogue (18,000 families x 3 stages, 20 NZ types, 14 habitats, rarity), DOC 54,000 known-species figure, macron-insensitive encyclopedia search, habitat browse, wild encounters (25 percent of grass/water encounters) and capture/party/storage via nz<id> keys converting on demand. Original species and saves unchanged.
+- Pets: adopt dog/cat/rabbit/budgie/guinea pig/axolotl at the Pet Shelter, name, feed/water/groom/bathe/play/pat/rest at full realistic timing, follow companion, happiness/health/bond, saved.
+- Voice chat with your character: push-to-talk Speech recognition (on-device where supported), typed fallback, suggested prompts, cast player voice replies, aware of location/party/pets/protected people/villains, transcript saved. No cloud, no cloning; permission failures spoken loudly.
+- Four villain factions: Nullwave Syndicate (cyber attackers), Quiet Choir (mind controllers), Gorse Gang (poachers), Silencers (sound thieves); leaders, grunts, hideouts, three-quest chains, badges, status effects and resist actions (encourage/kindness/protected people/pet help), saved progression.
+- Sounds/music: generated villain/pet/kindness/voice-chat slots and villain/kindness music themes, ship-empty imports override, Learn sounds entries, no ducking by default. Sonar only while walking, realistic timing, Optislim, Kindness Detector and lock/update fixes preserved.
 
 ## Evolution lines (steering 4, Dec 4 2026, about 5 pm NZDT)
 - All 71 species are in a line (25 young stages added, numbers 47-71; the JoyoDex order comes from Dex.ordered, young before adult; use Dex.number(key)).

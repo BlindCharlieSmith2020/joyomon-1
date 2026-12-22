@@ -8,8 +8,8 @@ packages:
     path: Core
 settings:
   base:
-    MARKETING_VERSION: "1.4.15"
-    CURRENT_PROJECT_VERSION: "35"
+    MARKETING_VERSION: "1.4.16"
+    CURRENT_PROJECT_VERSION: "36"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
 targets:
@@ -27,10 +27,13 @@ targets:
       - sdk: GameController.framework
       - sdk: CoreHaptics.framework
       - sdk: AVFoundation.framework
+      - sdk: Speech.framework
     info:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: Joyomon
+        NSMicrophoneUsageDescription: Joyomon voice chat listens only while you hold push-to-talk, so your character can answer. Nothing is uploaded.
+        NSSpeechRecognitionUsageDescription: Joyomon turns your push-to-talk speech into text on this device where available, so your character can answer. Typed chat always works instead.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}

@@ -71,13 +71,13 @@ final class SoundMigrationTests: XCTestCase {
         XCTAssertEqual(checked, 310)
     }
 
-    func testMidiCoverageReportsAll29Tracks() {
-        XCTAssertEqual(SoundCatalog.musicKeys.count, 29)
+    func testMidiCoverageReportsAll33Tracks() {
+        XCTAssertEqual(SoundCatalog.musicKeys.count, 33)
         let partial = SoundCatalog.midiCoverage(suppliedKeys: ["mus_title", "MUS_BATTLE_WILD", "mus_not_a_track"])
         XCTAssertEqual(partial.supplied, ["mus_title", "mus_battle_wild"])
-        XCTAssertEqual(partial.missing.count, 27)
+        XCTAssertEqual(partial.missing.count, 31)
         XCTAssertEqual(partial.unknown, ["mus_not_a_track"])
-        XCTAssertTrue(partial.report.contains("2 of 29"))
+        XCTAssertTrue(partial.report.contains("2 of 33"))
         XCTAssertTrue(partial.report.contains("mus_auckland.mid"))
         let complete = SoundCatalog.midiCoverage(suppliedKeys: SoundCatalog.musicKeys)
         XCTAssertTrue(complete.isComplete)

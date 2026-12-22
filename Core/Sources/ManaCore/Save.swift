@@ -216,8 +216,12 @@ public struct SaveData: Codable {
     // 1.4.15 Kindness Detector: people Charlie chose to protect.
     // Older saves decode with an empty list.
     public var protectedPeople: [ProtectedPerson] = []
+    // 1.4.16 massive update. Older saves decode with empty defaults.
+    public var pets: [Pet] = []
+    public var villainStates: [VillainState] = Villains.defaultStates()
+    public var voiceChatTranscript: [VoiceChatTranscriptEntry] = []
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel, protectedPeople }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel, protectedPeople, pets, villainStates, voiceChatTranscript }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -303,6 +307,9 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: ipadPreviousBetaBuild), forKey: .ipadPreviousBetaBuild) { ipadPreviousBetaBuild = v }
         if let v = try c.decodeIfPresent(type(of: ipadBetaChannel), forKey: .ipadBetaChannel) { ipadBetaChannel = v }
         if let v = try c.decodeIfPresent(type(of: protectedPeople), forKey: .protectedPeople) { protectedPeople = v }
+        if let v = try c.decodeIfPresent(type(of: pets), forKey: .pets) { pets = v }
+        if let v = try c.decodeIfPresent(type(of: villainStates), forKey: .villainStates), !v.isEmpty { villainStates = v }
+        if let v = try c.decodeIfPresent(type(of: voiceChatTranscript), forKey: .voiceChatTranscript) { voiceChatTranscript = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

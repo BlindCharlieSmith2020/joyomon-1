@@ -317,7 +317,15 @@ public enum Dex {
     }
 
     public static let byKey: [String: Species] = Dictionary(uniqueKeysWithValues: all.map { ($0.key, $0) })
-    public static func get(_ key: String) -> Species { byKey[key]! }
+    public static func get(_ key: String) -> Species {
+        if let s = byKey[key] { return s }
+        // 1.4.16: NZ catalogue species (nz<id>) convert on demand, so
+        // encounters, capture, party, storage and old saves all work
+        // without storing 54,000 species.
+        if key.hasPrefix("nz"), let id = Int(key.dropFirst(2)),
+           let nz = NZCatalogue.species(at: id) { return nz.toSpecies() }
+        return byKey["kiwipi"]!
+    }
 
     public static func genderText(_ s: Species) -> String {
         switch s.gender {
