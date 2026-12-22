@@ -308,6 +308,7 @@ extension GameApp {
             ("Joyomon Storage", { self.ipadStorage() }),
             ("One NZ app", { self.openOneNZ() }),
             ("DoorDash, Noel Leeming, Trade Me, Messenger, Facebook", { self.deviceAppMenu(device: "iPhone", back: { self.iphoneHome() }) }),
+            ("Kindness Detector", { self.openKindnessDetector() }),
             ("Settings", { self.iphoneSettings() }),
             ("Lock the iPhone", { self.lockDevice("iPhone") })]
         if ipadHas("manamon_detector") { apps.insert(("Joyomon Detector", { self.manamonDetector() }), at: 4) }

@@ -18,7 +18,7 @@ final class RealifiedTests: XCTestCase {
         for mode in ["bus", "car", "train", "ferry", "flight"] {
             let plan = Realified.travelPlan(mode: mode, destination: "Taupō", minutes: 180)
             XCTAssertEqual(plan.minutes, 180, mode)
-            XCTAssertEqual(plan.seconds(timing: "realistic"), 180, mode)
+            XCTAssertEqual(plan.seconds(timing: "realistic"), 180 * 60, mode)
             XCTAssertEqual(plan.seconds(timing: "quick"), 30, mode)
             XCTAssertEqual(plan.seconds(timing: "instant"), 0, mode)
             XCTAssertGreaterThanOrEqual(plan.stages.count, 7, mode)
@@ -50,13 +50,13 @@ final class RealifiedTests: XCTestCase {
         XCTAssertTrue(train.repeatHaptics.contains("travel_rails"))
         XCTAssertTrue(train.stages.contains { $0.title == "Station stop" })
         let ferry = Realified.travelPlan(mode: "ferry", destination: "Kaikōura", minutes: 240)
-        XCTAssertEqual(ferry.seconds(timing: "realistic"), 240)
+        XCTAssertEqual(ferry.seconds(timing: "realistic"), 240 * 60)
         XCTAssertTrue(ferry.repeatHaptics.contains("travel_waves"))
         let flight = Realified.travelPlan(mode: "flight", destination: "Christchurch", minutes: 90)
         XCTAssertTrue(flight.stages.contains { $0.haptic == "travel_turbulence" })
-        // Even the longest crossing caps at five real minutes.
+        // Even the longest crossing runs its true duration (1.4.15).
         XCTAssertEqual(Realified.travelPlan(mode: "ferry", destination: "X", minutes: 900)
-            .seconds(timing: "realistic"), 300)
+            .seconds(timing: "realistic"), 900 * 60)
     }
 
     func testTravelOptionsOfferEveryMode() {
@@ -95,10 +95,10 @@ final class RealifiedTests: XCTestCase {
         app.travel(GameApp.TravelOption(town: "taupo", mode: "bus", minutes: 180))
         let screen = app.stack.last as? DailyLifeScreen
         XCTAssertNotNil(screen)
-        XCTAssertEqual(screen?.seconds, 180)
+        XCTAssertEqual(screen?.seconds, 180 * 60)
         XCTAssertTrue(host.ambienceKeys.contains("amb_bus"))
         XCTAssertTrue(host.sounds.contains("travel_bus_start"))
-        screen?.update(90)
+        screen?.update(90 * 60)
         XCTAssertEqual(screen?.percent, 50)
         XCTAssertTrue(host.sounds.contains { $0.hasPrefix("travel_") })
         screen?.key(KeyEvent(.char("p")))
@@ -139,7 +139,7 @@ final class RealifiedTests: XCTestCase {
         for plan in plans {
             XCTAssertGreaterThan(plan.minutes, 0, plan.kind)
             XCTAssertEqual(plan.seconds(timing: "instant"), 0, plan.kind)
-            XCTAssertLessThanOrEqual(plan.seconds(timing: "realistic"), 120, plan.kind)
+            XCTAssertEqual(plan.seconds(timing: "realistic"), Double(plan.minutes) * 60, plan.kind)
             XCTAssertTrue(plan.stages.allSatisfy { !$0.narration.isEmpty }, plan.kind)
             for stage in plan.stages {
                 XCTAssertTrue(keys.contains(stage.sound), "\(plan.kind) \(stage.sound)")

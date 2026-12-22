@@ -150,10 +150,12 @@ public enum Activities {
     ]
 }
 
-/// Eating, drinking and showering as staged, realistic-time scenes, like
-/// services: about a real second per game minute on realistic timing,
-/// stage sounds and haptics throughout, Enter skips ahead. Quick and
-/// instant follow the same Settings timing choice as services.
+/// Eating, drinking, showering, Joyomon care, personal care, travel,
+/// sleep and every other staged scene, in the same full realistic time
+/// as services (1.4.15): realistic is 1 real minute per game minute,
+/// shorter is 1 real second per game minute, quick about a quarter of
+/// shorter, instant finishes straight away. One Settings timing choice
+/// governs the lot; walking pace is separate and never takes hours.
 public enum DailyLife {
     public struct Stage: Equatable {
         public let fraction: Double
@@ -178,9 +180,9 @@ public enum DailyLife {
         /// Empty means just repeatSound/repeatHaptic.
         public let repeatSounds: [String]
         public let repeatHaptics: [String]
-        /// Longest realistic scene, in real seconds. Daily life caps at
-        /// two minutes; a ferry crossing Charlie wants to savour caps at
-        /// five. Quick is always a quarter, capped at 30 seconds.
+        /// Kept for source compatibility with older plan definitions.
+        /// Since 1.4.15 realistic scenes are uncapped full real time,
+        /// exactly like services, so this no longer shortens anything.
         public let realisticCap: Double
         public init(kind: String, title: String, minutes: Int, stages: [Stage],
                     repeatSound: String, repeatHaptic: String,
@@ -194,12 +196,24 @@ public enum DailyLife {
             self.repeatSounds = repeatSounds; self.repeatHaptics = repeatHaptics
             self.realisticCap = realisticCap
         }
+        /// Real seconds this scene occupies: the one shared scale.
+        /// Realistic (the default, including existing saves that never
+        /// chose otherwise) is 1 real minute per game minute, so a
+        /// 15-minute shower takes 15 real minutes and bathing a Joyomon
+        /// takes 20. Shorter/quick/instant only when Charlie chose them.
         public func seconds(timing: String) -> Double {
-            switch timing {
-            case "instant": return 0
-            case "quick": return min(30, max(3, Double(minutes) / 4.0))
-            default: return min(realisticCap, Double(max(1, minutes)))
-            }
+            BuildingSounds.serviceSeconds(gameMinutes: minutes, timing: timing)
+        }
+        /// Gentle gap between repeat sounds/haptics, scaled to the span
+        /// so long full-real-time scenes stay alive without frantic
+        /// looping: every 30 seconds in a shower, every minute on a
+        /// long journey or through the night.
+        public func effectiveRepeatInterval(timing: String) -> Double {
+            let span = seconds(timing: timing)
+            if span >= 3600 { return max(repeatInterval, 60) }
+            if span >= 900 { return max(repeatInterval, 30) }
+            if span >= 300 { return max(repeatInterval, 15) }
+            return repeatInterval
         }
     }
 
@@ -211,7 +225,13 @@ public enum DailyLife {
                                     verbosity: String = "every_action") -> [Stage] {
         if verbosity != "every_action" { return plan.stages }
         let sub: [(String, String, String, String)]
-        switch plan.kind {
+        // Plan kinds carry suffixes (travel_bus, care_bathe, nap...);
+        // match the family so every action is described specifically.
+        let family = plan.kind.hasPrefix("travel_") || plan.kind == "albatross_flight" ? "travel"
+            : plan.kind.hasPrefix("care_") ? "care"
+            : plan.kind == "nap" ? "sleep"
+            : plan.kind
+        switch family {
         case "eat":
             sub = [("Unwrapping", "You unwrap it; the smell reaches you first.", "wrapper", "eat"),
                    ("First bite", "First bite: texture, temperature and flavour all at once.", "chew", "eat"),
@@ -265,6 +285,11 @@ public enum DailyLife {
                    ("The care itself", "The care itself, done gently and thoroughly.", "groom_brush", "pat"),
                    ("Reaction", "Your Joyomon reacts: sounds, wiggles and happy movements.", "pat", "pat"),
                    ("Finishing", "Finishing touches and a final pat.", "pat", "pat")]
+        case "wardrobe", "toilet", "teeth", "face", "hands", "clinic_heal", "kingdom_hall_meeting":
+            sub = [("Getting ready", "You get everything ready, step by step, nothing rushed.", plan.repeatSound, plan.repeatHaptic),
+                   ("The main part", "The main part, done properly, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
+                   ("Checking", "A quick check of how it is going, then carrying on.", plan.repeatSound, plan.repeatHaptic),
+                   ("Finishing touches", "Finishing touches, then a moment to enjoy it being done.", plan.repeatSound, plan.repeatHaptic)]
         case "sleep":
             sub = [("Lying down", "You lie down and arrange the blanket and pillow.", "sleep_breath", "sleep"),
                    ("Breathing slows", "Breathing slows; the house ticks and settles.", "sleep_breath", "sleep"),

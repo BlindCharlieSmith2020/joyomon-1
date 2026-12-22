@@ -61,6 +61,29 @@
 - Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
 - MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).
 
+## Version 1.4.15 (build 35), 22 Dec 2026
+- Kindness Detector on the in-game iPhone Home Screen (iPhone only): scans the people
+  actually present on the current map, nearest first with steps and bearing, spoken
+  progress, gentle chime and haptics (ship-empty svc_kindness_*.wav slots, generated
+  fallbacks). Every detected person gets a kindness reading and a kind reason derived
+  from their name, role and dialogue; nobody is ever labelled unkind. Add one person,
+  add all detected, scan yourself ("Warning, altruism detected, please look after
+  yourself for once, you beautiful person you"), and keep them in the saved
+  "To be protected people" list (also in the Phone app) with where and when they were
+  first detected, dedupe, remove, and clear-with-confirmation. Empty areas say so
+  kindly and suggest somewhere busier. Sonar/beacons pause in the phone as before and
+  locking still returns to exploring. Supersedes the 1.4.14 workflow if not yet run.
+- Full realistic timing everywhere, not just services: showering (15 real minutes),
+  Joyomon care (feed 10, water 5, groom 15, bathe 20, play 15, pat 3, rest 30),
+  personal care (toilet 5, teeth 3, face 2, hands 1, wardrobe 5), eating and drinking,
+  clinic healing, meetings, albatross and all travel, nap and sleep now run
+  1 real minute per game minute by default, uncapped, every action described spread
+  across the duration with scaled repeat sounds/haptics, spoken progress/percent/real
+  time left, Enter to skip, and wall-clock catch-up after backgrounding/screen lock.
+  Settings "Realistic timing" Shorter (1 real second per game minute), Quick and
+  Instant shorten the lot; existing saves stay realistic unless a shorten was chosen.
+  Walking stays at stride pace. Needs/effects apply on completion or skip, once.
+
 ## Version 1.4.14 (build 34), 22 Dec 2026
 - Fixed the in-game iPhone (and iPad) not locking: Lock now clears every game-menu, shop,
   Settings and app screen above exploration, speaks that the device is locked, and resumes

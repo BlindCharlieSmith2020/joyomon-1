@@ -144,7 +144,7 @@ public enum KingdomHalls {
                   "albatross_land", "albatross_land"),
         ], repeatSound: "albatross_wind", repeatHaptic: "albatross_wind", ambience: "amb_coast",
            repeatInterval: 8, repeatSounds: ["albatross_wind", "albatross_wingbeats", "albatross_wind"],
-           repeatHaptics: ["albatross_wind", "albatross_wingbeat", "albatross_bank"], realisticCap: 300)
+           repeatHaptics: ["albatross_wind", "albatross_wingbeat", "albatross_bank"] )
     }
 }
 

@@ -341,6 +341,7 @@ extension GameApp {
         phoneScreen("Phone", "My number: \(d.characterMobile.isEmpty ? OneNZ.characterMobile : d.characterMobile), One NZ. Fictional in-game numbers. \(unread) texts received so far.", [
             ("Keypad, dial a number", { self.openDialPad() }),
             ("Contacts, call or text", { self.openContacts() }),
+            ("To be protected people", { self.protectedPeopleList() }),
             ("Recent and missed calls", { self.say(self.recentCallsText(), true); self.openPhoneApp() }),
             ("Voicemail", { self.say(self.voicemailText(), true); self.openPhoneApp() }),
             ("Someone rings me, call from anyone", { self.incomingCall() }),

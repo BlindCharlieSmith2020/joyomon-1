@@ -556,10 +556,11 @@ extension GameApp {
         push(ActivityScreen(self, a, done: then))
     }
 
-    /// Eating, drinking and showering in realistic staged time, with
-    /// sounds and haptics throughout and Enter to skip ahead. The
+    /// Showering, care, eating, drinking, travel, sleep and the rest in
+    /// full realistic staged time (1 real minute per game minute by
+    /// default), sounds and haptics throughout, Enter to skip ahead. The
     /// completion (needs, time passing) happens at the end or on skip,
-    /// exactly like services. Instant timing finishes straight away.
+    /// exactly like services. Shorter/quick/instant only if chosen.
     public func startDailyLife(_ plan: DailyLife.Plan, done: @escaping () -> Void) {
         if instant || plan.seconds(timing: set.service_timing) <= 0 {
             if let first = plan.stages.first { sfx(first.sound); haptic(first.haptic) }
@@ -667,7 +668,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
-            MenuItem(label: { [unowned self] in "Service timing, shorten the time if necessary: \(self.set.service_timing == "realistic" ? "realistic, 1 real minute per game minute, a 15-minute haircut takes 15 real minutes and a 60-minute massage takes 1 real hour" : self.set.service_timing == "shorter" ? "shorter, 1 real second per game minute, a 15-minute haircut takes 15 real seconds and a 60-minute massage takes 1 real minute" : self.set.service_timing == "quick" ? "quick, about a quarter of the shorter pace" : "instant, scenes finish straight away"). Travel, eating, drinking, showering, care, sleep and walking stay gentler. Enter skips a scene either way." }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "shorter", "quick", "instant"])),
+            MenuItem(label: { [unowned self] in "Realistic timing, shorten the time if necessary: \(self.set.service_timing == "realistic" ? "realistic, 1 real minute per game minute for services, showering, Joyomon care, personal care, eating, drinking, travel and sleep; a 15-minute shower takes 15 real minutes, bathing a Joyomon 20, a 60-minute massage or nap 1 real hour" : self.set.service_timing == "shorter" ? "shorter, 1 real second per game minute; a 15-minute shower takes 15 real seconds and a 60-minute massage takes 1 real minute" : self.set.service_timing == "quick" ? "quick, about a quarter of the shorter pace" : "instant, scenes finish straight away"). Walking stays at stride pace either way. Enter skips a scene either way." }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "shorter", "quick", "instant"])),
             MenuItem(label: { [unowned self] in "Description intensity: \(self.set.description_intensity == "ultra" ? "ultra graphic, real life, as real life" : self.set.description_intensity). Ultra graphic is the richest sensory and body detail in services, sickness, eating, Optislim, showering, travel, weather, buildings and bodily needs. Graphic is rich, vivid is colourful, gentle is soft" }, adjust: cyc({ [unowned self] in self.set.description_intensity }, { [unowned self] in self.set.description_intensity = $0; apply(); self.say("Description intensity: \($0 == "ultra" ? "ultra graphic, real life, as real life" : $0). " + self.describe(gentle: "Soft and simple.", vivid: "Colourful and sensory.", graphic: "Rich, funny, full body detail: stomachs gurgling like drains, noses running like faulty taps, wind trumpeting warm and shameless.", ultra: "Ultra graphic: every smell, texture, temperature, ache, gurgle, shiver, sweat bead and stomach churn, real life, as real life, with dignity and no gore."), true) }, ["graphic", "ultra", "vivid", "gentle"])),
             MenuItem(label: { [unowned self] in "DualSense service and travel haptics intensity: \(Int((self.set.service_haptic_intensity * 100).rounded())) percent. Building, stage and vehicle patterns during services and travel" }, adjust: { [unowned self] dd in self.set.service_haptic_intensity = min(1.5, max(0.0, ((self.set.service_haptic_intensity + Double(dd) * 0.1) * 10).rounded() / 10)); apply(); self.serviceHaptic(kind: .massage, stage: 2) }),
             MenuItem("Test service and travel haptics, massage, haircut, bus bumps, speedbump, train, ferry", { [unowned self] in self.say("Testing haptics: massage waves, haircut snips, coach road rumble, a bump, a speedbump, train clickety-clack, ferry waves.", true); self.serviceHaptic(kind: .massage, stage: 2); self.after(1.6) { self.serviceHaptic(kind: .hair, stage: 2) }; self.after(3.2) { self.haptic("travel_road") }; self.after(5.0) { self.haptic("travel_bump") }; self.after(6.2) { self.haptic("travel_speedbump") }; self.after(7.8) { self.haptic("travel_rails") }; self.after(9.8) { self.haptic("travel_waves") } }),
@@ -950,6 +951,11 @@ public final class DailyLifeScreen: Screen {
     let stages: [DailyLife.Stage]
     let done: () -> Void
     var elapsed = 0.0
+    /// Wall-clock start (app.now), like services, so backgrounding or
+    /// screen lock does not corrupt completion: on return, elapsed
+    /// catches up to real time and the scene finishes if its span has
+    /// passed, with needs/effects applied exactly once.
+    var startedAt: Double?
     var stageIndex = -1
     var lastRepeat = 0.0
     var repeatCount = 0
@@ -969,8 +975,9 @@ public final class DailyLifeScreen: Screen {
     public var remainingSeconds: Int { max(0, Int((seconds - elapsed).rounded(.up))) }
 
     public override func onShow() {
+        if startedAt == nil { startedAt = app.now }
         if let amb = plan.ambience { app.ambience(amb) }
-        app.say("\(plan.title). About \(plan.minutes) minutes here, about \(Int(seconds.rounded())) real seconds for you. Listen and feel it happen. Press Enter to skip ahead, or ask for progress any time.", true)
+        app.say("\(plan.title). About \(plan.minutes) minutes here, about \(BuildingSounds.realDurationText(seconds: seconds)) for you. Every action described, sounds and haptics throughout. Press Enter to skip ahead, or ask for progress any time.", true)
         advanceStageIfNeeded()
     }
 
@@ -997,9 +1004,12 @@ public final class DailyLifeScreen: Screen {
     public override func update(_ dt: Double) {
         guard !finished else { return }
         elapsed += dt
+        if let startedAt, app.now > startedAt {
+            elapsed = max(elapsed, app.now - startedAt)
+        }
         if elapsed >= seconds { finish(skipped: false); return }
         advanceStageIfNeeded()
-        if elapsed - lastRepeat >= plan.repeatInterval {
+        if elapsed - lastRepeat >= plan.effectiveRepeatInterval(timing: app.set.service_timing) {
             lastRepeat = elapsed
             repeatCount += 1
             let pan = [-0.3, 0.0, 0.3, 0.0][repeatCount % 4]
@@ -1030,7 +1040,7 @@ public final class DailyLifeScreen: Screen {
         case .ctrl:
             app.host?.stopSpeech()
         case .f1:
-            app.say("You are \(plan.title.lowercased()). It runs in realistic time with sounds and haptics. Enter skips ahead. Down or P says how far through you are. Settings, Realistic timing, can make travel, services and daily life quick or instant.", true)
+            app.say("You are \(plan.title.lowercased()). Realistic timing runs in full real time, 1 real minute per game minute, every action described with sounds and haptics. Enter skips ahead. Down or P says how far through you are, with percent and real time left. Settings, Realistic timing, can shorten services, showering, care, eating, drinking, travel and sleep to shorter, quick or instant.", true)
         default:
             break
         }

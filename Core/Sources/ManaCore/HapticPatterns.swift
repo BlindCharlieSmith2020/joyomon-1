@@ -104,6 +104,10 @@ public enum HapticPatterns {
         case "stun_me": return (0..<5).map { HS(Double($0 * 40), 20, 0.2, 0.8) }
         case "type_change": return [HS(0, 80, 0.4, 0.0), HS(80, 80, 0.0, 0.4), HS(160, 80, 0.4, 0.0), HS(240, 80, 0.0, 0.4)]
         case "item": return [HS(0, 50, 0.3, 0.5), HS(120, 80, 0.4, 0.7)]
+        // Kindness Detector: a gentle sweep, a warm found-heartbeat, a soft added tick.
+        case "kindness_scan": return ramp(0, 700, 0.05, 0.30, 0.10, 0.55, 50)
+        case "kindness_found": return [HS(0, 90, 0.45, 0.25, 0.35), HS(220, 90, 0.45, 0.25, 0.35), HS(440, 220, 0.35, 0.55, 0.45)]
+        case "kindness_added": return [HS(0, 55, 0.25, 0.65, 0.7), HS(150, 130, 0.35, 0.45, 0.5)]
         case "badge": return [HS(0, 100, 0.6, 0.6), HS(200, 100, 0.7, 0.7), HS(400, 400, 0.9, 1.0)]
         case "water": return (0..<8).map { HS(Double($0 * 45), 30, 0.08, 0.25 + 0.1 * Double($0 % 2)) }
         case "scrub": return (0..<6).map { HS(Double($0 * 70), 50, 0.25, 0.15) }

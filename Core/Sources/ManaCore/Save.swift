@@ -52,7 +52,9 @@ public struct Settings: Codable, Equatable {
     /// 1.4.1: character voice casting, group id -> installed voice profile.
     public var character_voices: [String: VoiceProfile] = [:]
     /// Service timing: realistic (1 real minute per game minute),
-    /// shorter (1 real second per game minute), quick, instant.
+    /// shorter (1 real second per game minute), quick, instant. Governs
+    /// services, showering, care, eating, drinking, travel and sleep;
+    /// existing saves keep realistic unless Charlie chose a shorten.
     public var service_timing = "realistic"
     /// Descriptions: gentle, vivid, graphic (default), ultra.
     /// Existing saves keep their chosen intensity; Ultra is opt-in.
@@ -211,8 +213,11 @@ public struct SaveData: Codable {
     public var ipadPreviousBetaVersion = ""
     public var ipadPreviousBetaBuild = ""
     public var ipadBetaChannel = "developer"
+    // 1.4.15 Kindness Detector: people Charlie chose to protect.
+    // Older saves decode with an empty list.
+    public var protectedPeople: [ProtectedPerson] = []
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel, protectedPeople }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -297,6 +302,7 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: ipadPreviousBetaVersion), forKey: .ipadPreviousBetaVersion) { ipadPreviousBetaVersion = v }
         if let v = try c.decodeIfPresent(type(of: ipadPreviousBetaBuild), forKey: .ipadPreviousBetaBuild) { ipadPreviousBetaBuild = v }
         if let v = try c.decodeIfPresent(type(of: ipadBetaChannel), forKey: .ipadBetaChannel) { ipadBetaChannel = v }
+        if let v = try c.decodeIfPresent(type(of: protectedPeople), forKey: .protectedPeople) { protectedPeople = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

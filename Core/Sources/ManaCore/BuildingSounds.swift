@@ -97,14 +97,16 @@ public enum BuildingSounds {
     public static func checkIn(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_checkin" }
     public static func detail(_ kind: BuildingKind) -> String { "svc_\(kind.rawValue)_detail" }
 
-    /// Real seconds a service occupies. Charlie chose full real time for
-    /// services: realistic is 1 real minute per game minute (60 real
-    /// seconds per game minute), with no cap, so a 15-minute haircut takes
-    /// 15 real minutes, a 60-minute massage 1 real hour, and a 4-hour
-    /// service may run 4 real hours. This scale is services only: travel,
-    /// eating, drinking, showering, sleep and walking keep their own
-    /// gentler realistic scale. Quick and Instant remain escape hatches,
-    /// and Enter always skips ahead.
+    /// Real seconds a staged scene occupies: the one shared scale for
+    /// services, showering, Joyomon care, personal care, eating,
+    /// drinking, travel and sleep. Charlie chose full real time:
+    /// realistic is 1 real minute per game minute (60 real seconds per
+    /// game minute), with no cap, so a 15-minute haircut or shower takes
+    /// 15 real minutes, bathing a Joyomon 20, a 60-minute massage or nap
+    /// 1 real hour, and a long journey or night's sleep its true span.
+    /// Shorter (1 real second per game minute), Quick and Instant remain
+    /// escape hatches, and Enter always skips ahead. Walking pace is
+    /// separate and never takes hours.
     public static func serviceSeconds(gameMinutes: Int, timing: String) -> Double {
         let m = max(1, gameMinutes)
         switch timing {

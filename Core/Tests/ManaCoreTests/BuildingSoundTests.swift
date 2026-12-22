@@ -99,8 +99,8 @@ extension BuildingSoundTests {
         XCTAssertEqual(DailyLife.drinkMinutes(id: "flat_white"), 15)
         XCTAssertEqual(DailyLife.drinkMinutes(id: "lp"), 10)
         XCTAssertEqual(DailyLife.showerPlan.minutes, 15)
-        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "realistic"), 15)
-        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "quick"), 3.75)
+        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "realistic"), 900)
+        XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "quick"), 4)
         XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "instant"), 0)
         XCTAssertEqual(DailyLife.showerPlan.stages.map(\.sound),
                        ["shower_on", "water_temp", "shampoo", "scrub", "rinse", "towel"])
@@ -120,7 +120,7 @@ extension BuildingSoundTests {
         let screen = app.stack.last as? DailyLifeScreen
         XCTAssertNotNil(screen)
         XCTAssertTrue(host.sounds.contains("shower_on"))
-        screen?.update(7.5)
+        screen?.update(7.5 * 60)  // halfway through the 15-real-minute shower
         XCTAssertEqual(screen?.percent, 50)
         XCTAssertTrue(host.sounds.contains("scrub"))
         screen?.key(KeyEvent(.enter))

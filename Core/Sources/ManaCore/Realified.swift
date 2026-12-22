@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Everything realified (1.4.8): travel, walking pace and the daily
 // activities that used to happen instantly now run as staged scenes in
-// realistic time — about a real second per game minute, with stage
+// realistic time — 1 real minute per game minute by default, with stage
 // narration, sounds and haptics throughout. Charlie has plenty of time
 // to enjoy them; Enter always skips ahead, and Settings, Realistic
 // timing, can make the lot quick or instant. Realistic is the default.
@@ -73,8 +73,7 @@ public enum Realified {
             ], repeatSound: "travel_car_road", repeatHaptic: "travel_road",
                ambience: "amb_car", repeatInterval: 4.0,
                repeatSounds: ["travel_car_road", "travel_bump", "travel_car_road", "travel_speedbump"],
-               repeatHaptics: ["travel_road", "travel_bump", "travel_road", "travel_speedbump"],
-               realisticCap: 300)
+               repeatHaptics: ["travel_road", "travel_bump", "travel_road", "travel_speedbump"] )
         case "train":
             return DailyLife.Plan(kind: "travel_train", title: "Train ride to \(destination)", minutes: minutes, stages: [
                 Stage(fraction: 0, title: "All aboard", narration: "You find your seat as the doors sigh shut. A whistle, a jolt, and the train leans into motion, clickety-clack building under the floor.", sound: "travel_train_start", haptic: "travel_train", pan: -0.2),
@@ -87,8 +86,7 @@ public enum Realified {
             ], repeatSound: "travel_train_rails", repeatHaptic: "travel_rails",
                ambience: "amb_train", repeatInterval: 3.5,
                repeatSounds: ["travel_train_rails", "travel_train_rails", "travel_bump"],
-               repeatHaptics: ["travel_rails", "travel_rails", "travel_bump"],
-               realisticCap: 300)
+               repeatHaptics: ["travel_rails", "travel_rails", "travel_bump"] )
         case "ferry":
             return DailyLife.Plan(kind: "travel_ferry", title: "Ferry to \(destination)", minutes: minutes, stages: [
                 Stage(fraction: 0, title: "Up the gangway", narration: "The ferry horn sounds as you walk up the gangway. The deck hums under your feet and gulls wheel overhead.", sound: "ferry_horn", haptic: "travel_ferry", pan: -0.2),
@@ -101,8 +99,7 @@ public enum Realified {
             ], repeatSound: "travel_ferry_waves", repeatHaptic: "travel_waves",
                ambience: "amb_ferry", repeatInterval: 5.0,
                repeatSounds: ["travel_ferry_waves", "travel_ferry_lounge", "travel_ferry_waves"],
-               repeatHaptics: ["travel_waves", "travel_ferry", "travel_waves"],
-               realisticCap: 300)
+               repeatHaptics: ["travel_waves", "travel_ferry", "travel_waves"] )
         case "flight":
             return DailyLife.Plan(kind: "travel_flight", title: "Flight to \(destination)", minutes: minutes, stages: [
                 Stage(fraction: 0, title: "Boarding", narration: "You board the small plane, find your seat, seatbelt click. The cabin smells of coffee and adventure.", sound: "travel_flight_board", haptic: "travel_flight", pan: -0.2),
@@ -115,8 +112,7 @@ public enum Realified {
             ], repeatSound: "travel_flight_cabin", repeatHaptic: "travel_flight",
                ambience: "amb_flight", repeatInterval: 5.0,
                repeatSounds: ["travel_flight_cabin", "travel_flight_cabin", "travel_bump"],
-               repeatHaptics: ["travel_flight", "travel_turbulence", "travel_flight"],
-               realisticCap: 300)
+               repeatHaptics: ["travel_flight", "travel_turbulence", "travel_flight"] )
         default: // bus / intercity coach
             return DailyLife.Plan(kind: "travel_bus", title: "Coach ride to \(destination)", minutes: minutes, stages: [
                 Stage(fraction: 0, title: "Climbing aboard", narration: "You climb the coach steps, find a window seat, and settle in. The door sighs shut and the big engine rumbles up through the floor.", sound: "travel_bus_start", haptic: "travel_bus", pan: -0.2),
@@ -129,8 +125,7 @@ public enum Realified {
             ], repeatSound: "bus_ride", repeatHaptic: "travel_road",
                ambience: "amb_bus", repeatInterval: 4.0,
                repeatSounds: ["bus_ride", "travel_bump", "bus_ride", "travel_speedbump"],
-               repeatHaptics: ["travel_road", "travel_bump", "travel_road", "travel_speedbump"],
-               realisticCap: 300)
+               repeatHaptics: ["travel_road", "travel_bump", "travel_road", "travel_speedbump"] )
         }
     }
 
@@ -153,7 +148,7 @@ public enum Realified {
             Stage(fraction: 0.5, title: "Deep sleep", narration: "Deep, dreamy sleep. Your Joyomon are curled up nearby, dreaming their own small dreams.", sound: "sleep_breath", haptic: "sleep", pan: 0.1),
             Stage(fraction: 0.85, title: "Nearly morning", narration: full ? "Birds start up outside. Light creeps round the curtains. Nearly time." : "You surface slowly, warm and a bit fuzzy.", sound: full ? "morning_birds" : "sleep_breath", haptic: "sleep", pan: 0),
         ], repeatSound: "sleep_breath", repeatHaptic: "sleep",
-           ambience: "amb_sleep", repeatInterval: 6.0, realisticCap: 120)
+           ambience: "amb_sleep", repeatInterval: 6.0)
     }
 
     public static func carePlan(action: String, name: String) -> DailyLife.Plan {
