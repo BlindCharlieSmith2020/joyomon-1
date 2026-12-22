@@ -36,12 +36,36 @@ public enum SoundCatalog {
         if battle.contains(where: { k.hasPrefix($0) }) ||
            ["crit", "miss", "faint", "encounter_sting", "encourage", "evolve_shimmer", "learn", "level_up",
             "run_away", "type_change", "xp_tick"].contains(k) { return "battle" }
+        if k.hasPrefix("wall_") || k == "land" || k == "water" { return "ui-and-world" }
         let ui = ["menu_", "item_", "gift_"]
         if ui.contains(where: { k.hasPrefix($0) }) ||
            ["buy", "dialog_next", "shop_bell", "poi_ping"].contains(k) { return "ui-and-world" }
         return "life-and-home"
     }
-    public static let rows: [SoundRow] = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) }
+    /// Ship-empty Manamon-style sonar slots (1.4.0): no file is bundled.
+    /// Put wall_north.wav etc. in the Sounds folder to use your own; with no
+    /// file there the app generates the tone (north 220 Hz centre, south
+    /// 146.83 Hz centre, west 440 Hz left, east 880 Hz right, land a soft
+    /// high hiss, water bubbly). Preview sounds plays them either way.
+    public static let sonarRows: [SoundRow] = [
+        SoundRow(key: "wall_north", desc: "Wall sonar north, 220 hertz centre, louder nearer a wall north. Generated unless you supply wall_north.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_south", desc: "Wall sonar south, about 147 hertz centre, louder nearer a wall south. Generated unless you supply wall_south.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_west", desc: "Wall sonar west, 440 hertz in the left ear, louder nearer a wall west. Generated unless you supply wall_west.wav", loops: true, ext: "wav"),
+        SoundRow(key: "wall_east", desc: "Wall sonar east, 880 hertz in the right ear, louder nearer a wall east. Generated unless you supply wall_east.wav", loops: true, ext: "wav"),
+        SoundRow(key: "land", desc: "Land sonar hiss. Generated unless you supply land.wav", loops: true, ext: "wav"),
+        SoundRow(key: "water", desc: "Water sonar, bubbly. Generated unless you supply water.wav", loops: true, ext: "wav"),
+    ]
+    public static let rows: [SoundRow] = {
+        let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
+        var known = Set(base.map(\.key))
+        var extra: [SoundRow] = []
+        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows + Optislim.catalogueRows + RealisticLayout.catalogueRows + KingdomHalls.catalogueRows + PhoneDial.catalogueRows + CyberAttack.catalogueRows + DeviceApps.catalogueRows + KindnessDetector.catalogueRows
+        where !known.contains(row.key) {
+            known.insert(row.key)
+            extra.append(row)
+        }
+        return base + extra
+    }()
     public static var keys: [String] { rows.map { $0.key } }
     /// Every looping music track that a supplied MIDI file can replace (29 tracks).
     public static var musicRows: [SoundRow] { rows.filter { $0.key.hasPrefix("mus_") } }
@@ -147,7 +171,10 @@ public enum SoundCatalog {
         for (fi, url) in allFiles(folders: folders, fm: fm, scopedToCategories: scopedToCategories) {
             let ext = url.pathExtension.isEmpty ? "" : "." + url.pathExtension.lowercased()
             guard let rank = exts.firstIndex(of: ext) else { continue }
-            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            let rawStem = url.deletingPathExtension().lastPathComponent.lowercased()
+            // Enhancement Kit original names (DoorOpen, fs_grass_hard1,
+            // Whangarei) are recognised as their Joyomon slots.
+            let stem = byKey[rawStem] != nil ? rawStem : (EnhancementKitAliases.byStem[rawStem] ?? rawStem)
             let depth = url.pathComponents.count
             if let cur = ranked[stem], (cur.0, cur.1, cur.2) <= (fi, depth, rank) { continue }
             ranked[stem] = (fi, depth, rank, url)
@@ -282,6 +309,10 @@ public enum SoundCatalog {
             "- In Settings, Export default sounds copies every built-in sound into Sounds, Default, so you can hear what to replace. Files already there are left alone. The Default folder itself never replaces a sound, so exported copies of older built-in sounds cannot hide newer ones; move a file into Sounds or a category folder to use it.",
             "- After you add, change or remove files, choose Reload sounds in Settings, or restart the game.",
             "- Preview sounds in Settings plays each sound by name, and says whether it is yours or built-in.",
+            "- Manamon-style beacon loops loop_npc, loop_door, loop_chest, loop_healing, loop_shop and loop_object sing continuously from people, doors, chests and hidden treasures, healing places, shops and useful objects, panning towards them and swelling as you approach. Settings, Learn sounds teaches each one. Supply your own loop_npc.wav etc. to replace a generated loop, then Reload sounds.",
+            "- Wall sonar slots wall_north, wall_south, wall_west, wall_east, land and water ship empty: no file comes with the game and the tones are generated. Put your own wall_north.wav (or .m4a etc.) in the Sounds folder to replace that direction's tone, then Reload sounds.",
+            "- A great source for your own replacements is Adobe's free Audition sound-effect packs (Foley Footsteps, Transportation, Ambience and more) from adobe.com/products/audition/offers/adobeauditiondlcsfx.html. Adobe's licence lets you embed them in your own work but not hand the raw files out on their own, so they are not bundled here: download them yourself, copy only the files you choose into Sounds under slot names or map them in sound-map.txt, then Reload sounds.",
+            "- Footsteps are recorded CC0 heel-toe strides (rustle, heel, sole roll, surface grains, toe-off), five variants for every surface, with no added sine beep. Every one is an import slot: replace step_wood_0.wav, step_gravel_3.wav and so on in Sounds or Sounds/footsteps, or map your own recordings in sound-map.txt. Preview sounds says whether a step is built-in or yours.",
             "",
             "Using your own sound library (sound-map.txt)",
             "- You do not need to rename your files, and you must not copy a whole huge library into Sounds. Copy only the files you choose, then tell the game which file plays for which sound.",

@@ -117,3 +117,10 @@ MIDI music: put your own SF2 soundfont as `soundfont.sf2` and MIDI files named l
 plays through your soundfont, crossfading between overworld and battle (ducking under speech is off by default; turn it on in Settings if you want it); tracks
 without a MIDI file keep their built-in music, and with no soundfont the built-in music is used. Nothing
 is bundled: the soundfont and MIDI files are yours, imported through Files.
+
+Maunu Kingdom Hall at 1 Armstrong Avenue has a locked gate: walk into it and enter 1998 on the spoken
+keypad, then the same code at the hall door and again to disarm the foyer alarm. Digits can be chosen
+with Up and Down or typed; Backspace deletes, C clears, Escape steps back. Your own recordings named
+`svc_keypad_0.wav` to `svc_keypad_9.wav`, `svc_keypad_prompt.wav`, `svc_keypad_wrong.wav`,
+`svc_maunu_gate_open.wav`, `svc_maunu_door_unlock.wav` and `svc_maunu_alarm_disarm.wav` replace the
+generated keypad and lock sounds.

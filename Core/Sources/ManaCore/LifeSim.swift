@@ -143,13 +143,239 @@ public enum Activities {
 
     public static let outfits = ["shorts and a T-shirt", "a hoodie and jeans", "a warm jumper and beanie", "a raincoat and gumboots", "your good clothes", "pyjamas"]
 
-    public static let kitchen: [(String, Double, Double, String)] = [
-        ("Weet-Bix with cold milk", 40, 10, "crunch"),
-        ("Toast with butter and Marmite", 35, 0, "crunch"),
-        ("A banana", 20, 5, "chew"),
-        ("A glass of water", 0, 50, "gulp"),
-        ("A cup of tea", 0, 30, "sip"),
+    /// Kitchen food is Optislim now (see Optislim.swift); only drinks remain here.
+    public static let kitchen: [(String, Double, Double, String, Int)] = [
+        ("A glass of water", 0, 50, "gulp", 3),
+        ("A cup of tea", 0, 30, "sip", 10),
     ]
+}
+
+/// Eating, drinking, showering, Joyomon care, personal care, travel,
+/// sleep and every other staged scene, in the same full realistic time
+/// as services (1.4.15): realistic is 1 real minute per game minute,
+/// shorter is 1 real second per game minute, quick about a quarter of
+/// shorter, instant finishes straight away. One Settings timing choice
+/// governs the lot; walking pace is separate and never takes hours.
+public enum DailyLife {
+    public struct Stage: Equatable {
+        public let fraction: Double
+        public let title: String
+        public let narration: String
+        public let sound: String
+        public let haptic: String
+        public let pan: Double
+    }
+    public struct Plan: Equatable {
+        public let kind: String          // eat, drink, shower, travel, care...
+        public let title: String
+        public let minutes: Int          // game minutes it takes
+        public let stages: [Stage]
+        public let repeatSound: String
+        public let repeatHaptic: String
+        /// Looping place/vehicle ambience under the scene, if any.
+        public let ambience: String?
+        /// Seconds between gentle repeat sounds/haptics between stages.
+        public let repeatInterval: Double
+        /// Rotating repeat sounds/haptics (bumps, stops, waves, snips...).
+        /// Empty means just repeatSound/repeatHaptic.
+        public let repeatSounds: [String]
+        public let repeatHaptics: [String]
+        /// Kept for source compatibility with older plan definitions.
+        /// Since 1.4.15 realistic scenes are uncapped full real time,
+        /// exactly like services, so this no longer shortens anything.
+        public let realisticCap: Double
+        public init(kind: String, title: String, minutes: Int, stages: [Stage],
+                    repeatSound: String, repeatHaptic: String,
+                    ambience: String? = nil, repeatInterval: Double = 3.0,
+                    repeatSounds: [String] = [], repeatHaptics: [String] = [],
+                    realisticCap: Double = 120) {
+            self.kind = kind; self.title = title; self.minutes = minutes
+            self.stages = stages; self.repeatSound = repeatSound
+            self.repeatHaptic = repeatHaptic; self.ambience = ambience
+            self.repeatInterval = repeatInterval
+            self.repeatSounds = repeatSounds; self.repeatHaptics = repeatHaptics
+            self.realisticCap = realisticCap
+        }
+        /// Real seconds this scene occupies: the one shared scale.
+        /// Realistic (the default, including existing saves that never
+        /// chose otherwise) is 1 real minute per game minute, so a
+        /// 15-minute shower takes 15 real minutes and bathing a Joyomon
+        /// takes 20. Shorter/quick/instant only when Charlie chose them.
+        public func seconds(timing: String) -> Double {
+            BuildingSounds.serviceSeconds(gameMinutes: minutes, timing: timing)
+        }
+        /// Gentle gap between repeat sounds/haptics, scaled to the span
+        /// so long full-real-time scenes stay alive without frantic
+        /// looping: every 30 seconds in a shower, every minute on a
+        /// long journey or through the night.
+        public func effectiveRepeatInterval(timing: String) -> Double {
+            let span = seconds(timing: timing)
+            if span >= 3600 { return max(repeatInterval, 60) }
+            if span >= 900 { return max(repeatInterval, 30) }
+            if span >= 300 { return max(repeatInterval, 15) }
+            return repeatInterval
+        }
+    }
+
+    /// Every-action narration: expand a plan's broad stages into each
+    /// distinct action, in order, with no duplicate consecutive lines.
+    /// At shorter paces the same sequence compresses proportionally;
+    /// stage_summaries keeps the broad stages only.
+    public static func actionStages(plan: Plan, intensity: String = "graphic",
+                                    verbosity: String = "every_action") -> [Stage] {
+        if verbosity != "every_action" { return plan.stages }
+        let sub: [(String, String, String, String)]
+        // Plan kinds carry suffixes (travel_bus, care_bathe, nap...);
+        // match the family so every action is described specifically.
+        let family = plan.kind.hasPrefix("travel_") || plan.kind == "albatross_flight" ? "travel"
+            : plan.kind.hasPrefix("care_") ? "care"
+            : plan.kind == "nap" ? "sleep"
+            : plan.kind
+        switch family {
+        case "eat":
+            sub = [("Unwrapping", "You unwrap it; the smell reaches you first.", "wrapper", "eat"),
+                   ("First bite", "First bite: texture, temperature and flavour all at once.", "chew", "eat"),
+                   ("Chewing", "You chew properly, jaw working, flavour spreading.", "chew", "eat"),
+                   ("Swallowing", "You swallow; warmth travels down to your stomach.", "gulp", "eat"),
+                   ("Next bite", "Next bite, a little different from the last.", "chew", "eat"),
+                   ("A sip alongside", "A sip of drink alongside clears your mouth.", "sip", "water"),
+                   ("Stomach settling", "Your stomach settles, grumbling happily instead of hungrily.", "chew", "eat"),
+                   ("Last bites", "The last bites, savoured properly.", "chew", "eat")]
+        case "drink":
+            sub = [("Lifting the cup", "You lift the cup carefully, feeling its weight and warmth or coolness.", "sip", "water"),
+                   ("Smelling", "You smell it before the first sip.", "sip", "water"),
+                   ("First sip", "First sip coats your mouth and throat.", "gulp", "water"),
+                   ("Swallowing", "You swallow; coolness or warmth spreads through you.", "gulp", "water"),
+                   ("Next sip", "Another sip, slower this time.", "sip", "water"),
+                   ("Setting it down", "You set the cup down exactly where your hand expects it.", "sip", "water"),
+                   ("Last drop", "The last drop. Ahh.", "gulp", "water")]
+        case "shower":
+            sub = [("Water on", "Water rushes out, cold at first, then warming.", "shower_on", "water"),
+                   ("Temperature", "You adjust the temperature until it is just right.", "water_temp", "water"),
+                   ("Wet hair", "Water soaks your hair flat against your head.", "rinse", "water"),
+                   ("Shampoo", "Shampoo massaged into your scalp, bubbles everywhere.", "shampoo", "scrub"),
+                   ("Scrubbing", "Soap lathered up; you scrub arms, chest, back and legs.", "scrub", "scrub"),
+                   ("Rinsing hair", "Rinsing your hair until the water runs clear.", "rinse", "water"),
+                   ("Rinsing everywhere", "You turn under the water and rinse away every bubble.", "rinse", "water"),
+                   ("Water off", "Tap off. Drip, drip, steam rising.", "shower_off", "water"),
+                   ("Towelling", "A big fluffy towel rubs you dry, head to toes.", "towel", "towel")]
+        case "optislim", "optislim_teleporter":
+            sub = [("Packet opening", "The Optislim packet tears open with a crisp rip.", "optislim_sachet", "optislim_shake"),
+                   ("Powder pouring", "Powder pours into the shaker in a soft dusty stream.", "optislim_sachet", "optislim_shake"),
+                   ("Water pouring", "Cold water pours in over the powder.", "gulp", "water"),
+                   ("Lid clicking", "The lid clicks shut, sealed tight.", "optislim_shake", "optislim_shake"),
+                   ("Shaking", "Shake shake shake, the shaker rattling in both hands.", "optislim_shake", "optislim_shake"),
+                   ("Texture check", "You check the texture with a cautious first taste.", "optislim_gulp_nice", "optislim_happy"),
+                   ("First sip", "First proper sip: flavour and texture announce themselves.", "optislim_gulp_nice", "optislim_happy"),
+                   ("Swallowing", "You swallow; the shake coats your mouth and throat.", "gulp", "water"),
+                   ("Drinking on", "Sip by sip, your stomach filling and settling.", "optislim_gulp_nice", "optislim_happy"),
+                   ("Last mouthful", "The last mouthful, then the shaker is rinsed.", "gulp", "water")]
+        case "travel":
+            sub = [("Boarding", "You board and are shown to your seat.", "travel_stop", "travel"),
+                   ("Sitting down", "You sit, bag stowed, cane where your hand expects it.", "travel_stop", "travel"),
+                   ("Setting off", "The engine rises and you pull away, body swaying gently.", "travel_road", "travel_road"),
+                   ("On the way", "Road, rail or water sounds roll underneath you.", "travel_road", "travel_road"),
+                   ("A bump or stop", "A bump, a stop, doors and voices, then moving again.", "travel_bump", "travel_bump"),
+                   ("Traffic lights", "Traffic lights: cars brake to a stop on red, indicators click for turning traffic, then engines rise as the light goes green. Pedestrian beeps tick fast for the crossing.", "svc_traffic_brake", "travel_bump"),
+                   ("Nearly there", "Slowing and turning; the destination is close.", "travel_stop", "travel"),
+                   ("Arriving", "You arrive, stand, gather your things and step out.", "travel_stop", "travel")]
+        case "care":
+            sub = [("Approaching", "You approach slowly, talking softly so there are no surprises.", "pat", "pat"),
+                   ("First touch", "First touch: warmth, fur, feathers or scales under your hand.", "pat", "pat"),
+                   ("The care itself", "The care itself, done gently and thoroughly.", "groom_brush", "pat"),
+                   ("Reaction", "Your Joyomon reacts: sounds, wiggles and happy movements.", "pat", "pat"),
+                   ("Finishing", "Finishing touches and a final pat.", "pat", "pat")]
+        case "wardrobe", "toilet", "teeth", "face", "hands", "clinic_heal", "kingdom_hall_meeting":
+            sub = [("Getting ready", "You get everything ready, step by step, nothing rushed.", plan.repeatSound, plan.repeatHaptic),
+                   ("The main part", "The main part, done properly, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
+                   ("Checking", "A quick check of how it is going, then carrying on.", plan.repeatSound, plan.repeatHaptic),
+                   ("Finishing touches", "Finishing touches, then a moment to enjoy it being done.", plan.repeatSound, plan.repeatHaptic)]
+        case "sleep":
+            sub = [("Lying down", "You lie down and arrange the blanket and pillow.", "sleep_breath", "sleep"),
+                   ("Breathing slows", "Breathing slows; the house ticks and settles.", "sleep_breath", "sleep"),
+                   ("Drifting", "Drifting in and out, dreams arriving in sounds and feelings.", "sleep_breath", "sleep"),
+                   ("Deep sleep", "Deep sleep; your body does its quiet repair work.", "sleep_breath", "sleep"),
+                   ("Waking", "You surface slowly, warm and a bit fuzzy, and stretch.", "morning_birds", "pat")]
+        default:
+            sub = [("Beginning", "You begin, step by step.", plan.repeatSound, plan.repeatHaptic),
+                   ("Continuing", "Continuing, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
+                   ("Checking", "A quick check of how it is going.", plan.repeatSound, plan.repeatHaptic),
+                   ("Finishing", "Finishing touches, done properly.", plan.repeatSound, plan.repeatHaptic)]
+        }
+        let suffix = intensity == "ultra"
+            ? " Ultra graphic, real life: every smell, texture, temperature, ache, gurgle, shiver and sweat bead in full."
+            : intensity == "graphic"
+            ? " Rich sensory detail in every small movement."
+            : intensity == "vivid" ? " Sounds and textures are clear." : ""
+        var out: [Stage] = []
+        for (i, stage) in plan.stages.enumerated() {
+            out.append(Stage(fraction: stage.fraction, title: stage.title,
+                             narration: stage.narration + suffix, sound: stage.sound,
+                             haptic: stage.haptic, pan: stage.pan))
+            let nextFraction = i + 1 < plan.stages.count ? plan.stages[i + 1].fraction : 1.0
+            let count = 2
+            for j in 0..<count {
+                let action = sub[(i * count + j) % sub.count]
+                let fraction = stage.fraction + (nextFraction - stage.fraction) * Double(j + 1) / Double(count + 1)
+                let narration = action.1 + suffix
+                if out.last?.narration == narration { continue }
+                out.append(Stage(fraction: fraction, title: action.0, narration: narration,
+                                 sound: action.2, haptic: action.3,
+                                 pan: [-0.2, 0.2, 0.0][(i + j) % 3]))
+            }
+        }
+        return out.sorted { $0.fraction < $1.fraction }
+    }
+
+    /// How long food really takes: a biscuit is minutes, fish and chips
+    /// is a proper sit-down feed.
+    public static func foodMinutes(id: String, hunger: Double) -> Int {
+        switch id {
+        case "fish_chips": return 25
+        case "pie", "sandwich": return 15
+        case "pavlova", "muffin", "scone", "kumara_chips", "sausage_sizzle": return 10
+        case "hokey_pokey", "feijoas", "lolly_cake", "afghan", "chocolate_bar", "chips_packet": return 5
+        default: return hunger >= 40 ? 20 : hunger >= 25 ? 12 : hunger >= 15 ? 8 : 5
+        }
+    }
+    /// Drinks: water goes down fast, a flat white is savoured.
+    public static func drinkMinutes(id: String) -> Int {
+        switch id {
+        case "water_bottle": return 5
+        case "flat_white", "flat_white_large", "hot_chocolate", "coffee_jar", "tea_box": return 15
+        default: return 10
+        }
+    }
+
+    public static func eating(name: String, minutes: Int, crunchy: Bool = false) -> Plan {
+        let bite = crunchy ? "crunch" : "chew"
+        return Plan(kind: "eat", title: "Eating \(name)", minutes: minutes, stages: [
+            Stage(fraction: 0, title: "First bite", narration: "You unwrap the \(name) and take the first bite. Flavour everywhere.", sound: "wrapper", haptic: "eat", pan: -0.2),
+            Stage(fraction: 0.3, title: "Settling in", narration: "Bite by bite, chewing properly, enjoying it. No rush.", sound: bite, haptic: "eat", pan: 0.15),
+            Stage(fraction: 0.6, title: "Halfway", narration: "Halfway through. Your stomach stops grumbling and starts purring.", sound: bite, haptic: "eat", pan: -0.15),
+            Stage(fraction: 0.85, title: "Last bites", narration: "The last bites are the best. You savour them.", sound: bite, haptic: "eat", pan: 0.1),
+        ], repeatSound: bite, repeatHaptic: "eat")
+    }
+
+    public static func drinking(name: String, minutes: Int, fizzy: Bool = false, hot: Bool = false) -> Plan {
+        let sipSound = hot ? "sip" : "gulp"
+        return Plan(kind: "drink", title: "Drinking \(name)", minutes: minutes, stages: [
+            Stage(fraction: 0, title: "First sip", narration: fizzy ? "The lid hisses, bubbles rush up, and the first cold sip fizzes all the way down." : hot ? "Warmth spreads from the first careful sip. Eeffoc heaven." : "Cool and clean, the first long drink goes straight where it is needed.", sound: fizzy ? "fizz_open" : sipSound, haptic: "water", pan: -0.2),
+            Stage(fraction: 0.35, title: "Drinking", narration: "Sip by sip, feeling more human with every mouthful.", sound: sipSound, haptic: "water", pan: 0.15),
+            Stage(fraction: 0.7, title: "Nearly finished", narration: "Nearly gone. Thirst is a memory now.", sound: sipSound, haptic: "water", pan: -0.1),
+            Stage(fraction: 0.9, title: "Last drop", narration: "The last drop. Ahh.", sound: "gulp", haptic: "water", pan: 0),
+        ], repeatSound: sipSound, repeatHaptic: "water")
+    }
+
+    /// A proper 15-minute shower, every stage sounded and felt.
+    public static let showerPlan = Plan(kind: "shower", title: "Shower", minutes: 15, stages: [
+        Stage(fraction: 0, title: "Water on", narration: "You step in, pull the curtain across, and turn on the water. Cold at first, then lovely and warm.", sound: "shower_on", haptic: "water", pan: -0.25),
+        Stage(fraction: 0.15, title: "Temperature just right", narration: "You adjust the temperature until it is perfect, and stand under the warm rain a moment.", sound: "water_temp", haptic: "water", pan: 0.2),
+        Stage(fraction: 0.3, title: "Washing your hair", narration: "Shampoo massaged in, smelling of mānuka and lemon, bubbles everywhere.", sound: "shampoo", haptic: "scrub", pan: -0.15),
+        Stage(fraction: 0.5, title: "Washing everywhere", narration: "Soap lathered up, scrubbing everywhere, even behind your ears.", sound: "scrub", haptic: "scrub", pan: 0.15),
+        Stage(fraction: 0.75, title: "Rinsing off", narration: "You turn under the water and rinse away every bubble, squeaky clean.", sound: "rinse", haptic: "water", pan: -0.1),
+        Stage(fraction: 0.9, title: "Water off, towel time", narration: "Tap off. Drip, drip. You wrap up in a big fluffy towel and rub yourself dry.", sound: "towel", haptic: "towel", pan: 0.1),
+    ], repeatSound: "rinse", repeatHaptic: "water")
 }
 
 /// What happens when you care for a Joyomon. Returns the reaction text and the effect.

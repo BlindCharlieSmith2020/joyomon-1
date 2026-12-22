@@ -60,3 +60,133 @@
 ## MIDI soundtrack + sound folders (branch midi-soundfont, unmerged)
 - Sounds organised into category folders (359 files, filenames unchanged); recursive indexing, category folders are not packs, Export default sounds recreates the tree. credits.csv and tools/cc0_sounds.sha256 paths updated; generators use tools/sound_folders.py.
 - MIDI music through the player's own SF2 (ship-empty): soundfont.sf2 + mus_<key>.mid in Sounds/music/midi, AVAudioSequencer + 16 AVAudioUnitSampler per deck, A/B crossfade, ducking under speech, per-track fallback to built-in m4a. CI workflow checks still assume flat Sounds paths and must be updated by hand (workflow files cannot be pushed by the connector).
+
+## Version 1.4.15 (build 35), 22 Dec 2026
+- Kindness Detector on the in-game iPhone Home Screen (iPhone only): scans the people
+  actually present on the current map, nearest first with steps and bearing, spoken
+  progress, gentle chime and haptics (ship-empty svc_kindness_*.wav slots, generated
+  fallbacks). Every detected person gets a kindness reading and a kind reason derived
+  from their name, role and dialogue; nobody is ever labelled unkind. Add one person,
+  add all detected, scan yourself ("Warning, altruism detected, please look after
+  yourself for once, you beautiful person you"), and keep them in the saved
+  "To be protected people" list (also in the Phone app) with where and when they were
+  first detected, dedupe, remove, and clear-with-confirmation. Empty areas say so
+  kindly and suggest somewhere busier. Sonar/beacons pause in the phone as before and
+  locking still returns to exploring. Supersedes the 1.4.14 workflow if not yet run.
+- Full realistic timing everywhere, not just services: showering (15 real minutes),
+  Joyomon care (feed 10, water 5, groom 15, bathe 20, play 15, pat 3, rest 30),
+  personal care (toilet 5, teeth 3, face 2, hands 1, wardrobe 5), eating and drinking,
+  clinic healing, meetings, albatross and all travel, nap and sleep now run
+  1 real minute per game minute by default, uncapped, every action described spread
+  across the duration with scaled repeat sounds/haptics, spoken progress/percent/real
+  time left, Enter to skip, and wall-clock catch-up after backgrounding/screen lock.
+  Settings "Realistic timing" Shorter (1 real second per game minute), Quick and
+  Instant shorten the lot; existing saves stay realistic unless a shorten was chosen.
+  Walking stays at stride pace. Needs/effects apply on completion or skip, once.
+
+## Version 1.4.14 (build 34), 22 Dec 2026
+- Fixed the in-game iPhone (and iPad) not locking: Lock now clears every game-menu, shop,
+  Settings and app screen above exploration, speaks that the device is locked, and resumes
+  map music, wall sonar and looped beacons. Unlocking again with Face ID/Touch ID or passcode
+  still works. App and Software Update screens now replace each other instead of stacking.
+- Fixed in-game Software Update: installing a beta now genuinely persists the installed
+  version and build in the save, the update list and detail say "installed", reinstalling
+  says "already installed", Home/Settings/About show the running version, the beta channel
+  (developer/public/off) is selectable and saved, and rollback returns to the previous
+  version with VoiceOver back first and nothing lost. Storage is checked against the
+  device's real in-game free space, so a normal phone is never falsely storage-full.
+- Added iOS 28 beta 1, build 25A5734W, 24.40 GB to iPhone Software Update. No iPadOS
+  equivalent was invented.
+
+## Version 1.4.13 (build 33), 22 Dec 2026
+- Optislim: Chemist Warehouse Optislim department (flavoured sachets and boxes, representative NZ
+  cents pricing) adds flavoured servings to the bag; one starter box of 7 chocolate servings is
+  seeded once so the kitchen/teleporter work immediately, then Chemist Warehouse is the refill.
+  Kitchen food is Optislim instead of generic food (water and tea stay). Optislim teleporter in
+  the kitchen and Chemist Warehouse: choose Michael, Mum Mere, Aunty Treena, Nikau, Professor
+  Kingi, Tama or Uncle Rewi; uses 1 serving for Charlie, 2 with his lead Joyomon. Michael's shakes
+  roll a random texture and a random actual flavour that never matches the pack, disgusting but
+  kind, lower mood/happiness, still filling. Everyone else's are smooth, match the pack, and
+  nicer than McDonald's shakes. Ship-empty optislim_*.wav slots with generated fallbacks.
+- Services in full real time: realistic is 1 real minute per game minute (15-minute haircut 15
+  real minutes, 60-minute massage 1 real hour, 4-hour service 4 real hours), services only.
+  Shorten-time options in Settings and at service start: Realistic, Shorter (1 real second per
+  game minute), Quick, Instant. Skip and progress (current action, percent, real time left)
+  always work. Long services spread every-action narration, sounds and haptics kindly; wall-clock
+  elapsed means backgrounding/screen lock catches up on return instead of corrupting completion.
+- Every action described: services and daily-life actions narrate each distinct step in order
+  (arriving, checking in, tools, body areas, sips, shampoo, payment, leaving), compressed
+  proportionally at shorter paces. Narration verbosity setting: every action (default) or stage
+  summaries. Description intensity gains Ultra graphic, real life as real life (opt-in; existing
+  saves keep their intensity). Sickness intensity gains Gentle (existing default), Realistic and
+  Punishing (opt-in): longer/stronger sickness, slower shakier walking, faster needs drain,
+  harder Joyomon care, relapse if pushing through, recovery by rest/fluids/kai/nice Optislim.
+  No game over, no medical advice.
+- OSM-inspired realistic layout layer over existing street towns (street/building data derived
+  from OpenStreetMap, (c) OpenStreetMap contributors, ODbL 1.0; no Google Maps data/tiles):
+  road hierarchy, named intersections, tactile/signalised crossings, bus stops, monotonic street
+  numbering, map-real Where-am-I/scan readouts, connectivity audit, ship-empty GeoJSON import
+  summary. Existing named places and approved content preserved; full per-town geometry rebuild
+  remains future work.
+- Traffic lights only where they belong (major intersections and busy school/hospital/shopping
+  crossings; quiet streets get give-way/stop/zebra/roundabout), 90-second phases with pedestrian
+  walk beeps, locator tick, spoken crossing status, red-crossing warning. Street furniture:
+  street lights, power poles, letterboxes, speed bumps near schools/daycare, bins, bus stops.
+- Whangārei Hospital modelled from public sources (Health NZ, Healthpoint, Te Kōtuku Extension;
+  no Google Maps data): entry gate, driveway loop, ambulance bay, ED and main entrances,
+  drop-off, main car park with 33 accessible parks, Maunu Road bus stop, and every public floor
+  explorable by lift/stairs (LG Chapel of St Luke, Ground ED/outpatients/radiology/pharmacy/
+  orthotics/neurology, L1 Ward 12 and maternity, L2 Ward 14/paediatrics/SCBU, L3 laboratory/
+  theatres/ICU, L4 surgical/coronary/dialysis modelled, L5 Ward 16). Sourced floor relationships
+  kept; exact internal geometry is modelled, not claimed exact.
+- Home scales (bathroom and kitchen): weigh Charlie and/or lead Joyomon, last weights and
+  history saved with dates, kind change-since-last wording, no judgement or medical advice.
+  In-game starting weight is a neutral game value.
+- Kingdom Halls realistic (foyer, auditorium, platform, literature counter, library, mothers'
+  room, toilets, cleaning cupboard, kitchenette, noticeboard, sound/AV desk, exits, gardens)
+  with every-action meeting narration. Waipapa Kingdom Hall is in Kerikeri up north; a friendly
+  albatross flies Charlie and his Joyomon Whangārei to Waipapa/Kerikeri and back with wingbeats,
+  wind, coastline, thermals, banking and landing, sonar off in flight. Maunu Kingdom Hall
+  Armstrong Avenue keypads preserved exactly.
+- Phone keypad with DTMF tones, backspace, clear, extension entry, recent calls and contacts;
+  Raumanga Medical Centre and district nurses (with extension) are proper contacts, dialling
+  your own number reaches your own voicemail, unknown numbers ring, go to voicemail, are busy,
+  wrong or disconnected. Calls from anyone: family, friends, shops, Chemist Warehouse,
+  hospital, district nurses, Kingdom Hall, NorthAble Lynkz, One NZ and townspeople, with
+  caller ID, answer/decline/voicemail/text-back, missed-call log and voicemail playback.
+  Incoming-call frequency setting: off/low/normal/chatty.
+- Cyber-attack scene for phone, laptop, tablet and watch, handled kindly: Charlie disconnects,
+  restarts, restores from backups, calls One NZ and family, uses his offline sanity list,
+  checks neighbours and prays; recovery always possible, nothing permanently lost. Setting
+  Off/Rare (default)/Normal, plus a manual drill in Phone so Charlie controls when he faces it.
+- Phone and iPad apps: DoorDash (browse, cart, checkout, delivery tracking, Optislim tie-in),
+  Noel Leeming (departments, prices, stock, click-and-collect, Tash), Trade Me (listings,
+  watchlist, bidding, seller messages, courier), Messenger (chats with anyone, Michael always
+  on), Facebook (fictional feed, groups, Marketplace, posts). iOS and iPadOS betas in Settings,
+  Software Update with developer/public beta channel, version, build, release notes and file
+  size for every update, spoken download progress, storage check, install, restart, VoiceOver
+  back first, beta bugs and rollback. App Store updates list file sizes too.
+- Includes 1.4.12 sonar/beacons only while walking; one workflow run covers both.
+
+## Version 1.4.12 (build 32), 21 Dec 2026
+- Pause-like navigation audio: cardinal wall sonar, land/water sonar and every looped beacon/world
+  loop now play only while exploring. Talking to people, dialogue choices, menus, bag/team/settings,
+  shops and services, phone/messages, Windows setup, keypad entry, battles and staged
+  service/travel/eating/showering scenes silence that navigation layer; nested screens cannot resume
+  it early. Returning to exploration resumes sonar/beacons at the current position without a step.
+  Music/MIDI, ambience, character voices, menu earcons, service/travel sounds and explicit
+  Learn sounds / Test wall sonar previews are not silenced. Held movement and footstep echoes are
+  cleared when dialogue or a menu opens.
+
+## Version 1.4.11 (build 31), 20 Dec 2026
+- CI run 35 built the app but failed "Check the bundled sounds are the CC0 pack": the 1.4.8 heel-toe
+  footstep rebuild changed the CI-generated footstep derivatives, while tools/cc0_sounds.sha256 still
+  held hashes of the older generated footsteps. The 75 generated footstep files are now excluded from
+  that manifest: they are derivatives built in CI from the CC0 recordings, and tools/enhance_sounds.py
+  sentinel hashes still verify the pristine CC0 source recordings before generating them. Every other
+  bundled CC0 sound remains hash-checked. No workflow change.
+- Maunu Kingdom Hall, 1 Armstrong Avenue: gate, hall door and foyer alarm each ask for code 1998 on a
+  fully spoken keypad (Up/Down digit menu or typed digits, Backspace, Clear, Escape, spoken progress).
+  Per-digit keypad sounds/haptics, wrong-code buzz, gate swing, door unlock and alarm disarm are
+  ship-empty slots (svc_keypad_*, svc_maunu_*) with generated fallbacks. Other Kingdom Halls unchanged.
+  Leaving is free; the gate locks again for the next visit.

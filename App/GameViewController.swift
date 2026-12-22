@@ -275,8 +275,9 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
 
     private var duckGeneration = 0
     private var duckSpeechEnabled = false
-    func speak(_ text: String, interrupt: Bool) {
-        speaker.speak(text, interrupt: interrupt)
+    func speak(_ text: String, interrupt: Bool) { speakAs(text, interrupt: interrupt, group: "narrator") }
+    func speakAs(_ text: String, interrupt: Bool, group: String) {
+        speaker.speakAs(text, interrupt: interrupt, group: group)
         guard duckSpeechEnabled else { return }
         audio.duckMusic(true)
         duckGeneration += 1
@@ -292,16 +293,20 @@ final class GameViewController: UIViewController, GameHost, UITextFieldDelegate 
     func music(_ key: String?) { audio.music(key) }
     func ambience(_ key: String?) { audio.ambience(key) }
     func loops(_ voices: [LoopVoice]) { audio.loops(voices) }
+    func wallSonar(_ voices: [WallSonarVoice]) { audio.wallSonar(voices) }
     func haptic(_ name: String, _ steps: [HStep]) { haptics.play(name, steps) }
     func triggerProfile(_ kind: String?) { haptics.trigger(kind) }
 
     func voiceDescription() -> String { speaker.voiceDescription }
+    func installedVoices() -> [InstalledVoice] { speaker.installedVoices() }
+    func testCharacterVoice(group: String, sample: String) { speaker.testVoice(group: group, sample: sample) }
     func applySettings(_ s: Settings) {
         audio.volumes = s.volumes
         audio.refreshVolumes()
         speaker.mode = s.speech
         speaker.voiceChoice = s.voice
         speaker.rate = s.speech_rate
+        speaker.characterVoices = s.character_voices
         duckSpeechEnabled = s.duck_speech
         if !s.duck_speech { duckGeneration += 1; audio.duckMusic(false) }
         haptics.enabled = s.haptics

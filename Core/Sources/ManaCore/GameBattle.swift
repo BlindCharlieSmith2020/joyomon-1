@@ -24,7 +24,7 @@ public final class BattleScreen: Screen {
     public override func onShow() {
         if !started {
             started = true
-            app.host?.loops([])
+            app.host?.loops([]); app.silenceSonar()
             app.ambience(nil)
             app.music(musicKey)
             if app.set.haptic_triggers { app.host?.triggerProfile("battle") }
@@ -289,7 +289,7 @@ public final class EvolutionScreen: Screen {
         guard !started else { return }
         started = true
         app.music(nil)
-        app.host?.loops([])
+        app.host?.loops([]); app.silenceSonar()
         beats = scene.opening
         nextBeat()
     }

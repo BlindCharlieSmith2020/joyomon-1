@@ -191,7 +191,7 @@ public enum ServiceCatalogue {
           "A confidential appointment with the community mental health team. Crisis help is available any hour.",
           "A calm, private room and time to talk. Together you make a plan, including who to contact after hours and what helps most.",
           access: hospitalAccess, mood: 12),
-        s("hosp_dental", "Hospital dental clinic", "Whangārei Hospital", "Hospital", 0, 45,
+        s("hosp_dental", "Hospital dental clinic", "Whangārei Hospital", "Hospital", 0, 55,
           "Dental assessment and treatment for people referred because of medical or access needs.",
           "The dentist explains every instrument before it is used, checks you are numb, and works at your pace with agreed stop signals.",
           access: hospitalAccess, mood: 8),
@@ -242,11 +242,11 @@ public enum ServiceCatalogue {
           "A confidential 50-minute session to talk things through.",
           "A safe, quiet room and someone who really listens. You leave lighter than you arrived.",
           mood: 16),
-        s("haircut", "Haircut at the hairdresser", "the hair salon", "Hair and beauty", 4500, 45,
-          "Wash, cut and style. Describe the style or bring a photo; they will talk it through.",
+        s("haircut", "Haircut at the hairdresser", "the hair salon", "Hair and beauty", 4500, 15,
+          "A 15-minute wash, cut and finish. Describe the style or bring a photo; they will talk it through.",
           "Warm water, a head massage with the shampoo, snip snip, and a style you can feel with your hands. Looking sharp!",
           mood: 16, hygiene: 10),
-        s("barber", "Barber, cut and hot towel shave", "the barber shop", "Hair and beauty", 4000, 40,
+        s("barber", "Barber, cut and hot towel shave", "the barber shop", "Hair and beauty", 4000, 30,
           "A tidy cut and a traditional hot towel shave.",
           "Clippers buzz, scissors snip, hot towel steams. Smooth as.",
           mood: 14, hygiene: 8),
@@ -254,12 +254,12 @@ public enum ServiceCatalogue {
           "Cleanse, exfoliate, mask and moisturise, with a shoulder massage.",
           "Your skin feels soft and glowing, and the shoulder massage melts the week away.",
           mood: 18, hygiene: 10),
-        s("nails", "Manicure and pedicure", "the nail salon", "Hair and beauty", 7000, 60,
+        s("nails", "Manicure and pedicure", "the nail salon", "Hair and beauty", 7000, 75,
           "Soak, trim, shape, polish in a colour you choose by description.",
           "Neat nails, smooth heels, and polish in exactly the colour you pictured.",
           mood: 14, hygiene: 8),
-        s("dentist_check", "Dentist, check-up and clean", "the dental clinic", "Dental and eyes", 9500, 45,
-          "Examination, X-rays if needed, scale and polish.",
+        s("dentist_check", "Dentist, check-up and clean", "the dental clinic", "Dental and eyes", 9500, 55,
+          "Nearly an hour for examination, X-rays if needed, scale and polish.",
           "The dentist narrates everything, checks you are comfortable, and your teeth feel smooth and clean.",
           mood: 10, hygiene: 10),
         s("optometrist", "Optometrist, eye test and glasses fitting", "the optometrist", "Dental and eyes", 6000, 40,
@@ -401,6 +401,8 @@ extension GameApp {
                 intro: "The medical centre. \(ServiceCatalogue.doctorAccess) You have \(self.d.moneyText).") }),
             MenuItem("Hospital, outpatients, A and E, orthotics, neurology and more", { [unowned self] in self.openServiceList(title: "Whangārei Hospital", services: ServiceCatalogue.hospital,
                 intro: "Public hospital care is free. \(ServiceCatalogue.hospitalAccess)") }),
+            MenuItem("Explore Whangārei Hospital campus, entry gate, driveway and every floor", { [unowned self] in self.openWhangareiHospital() }),
+            MenuItem("Kingdom Halls, Waipapa in Kerikeri and the albatross", { [unowned self] in self.openKingdomHalls() }),
             MenuItem("Shop and community services, Tai Massage and more", { [unowned self] in self.openShopServiceCategories() }),
         ]
         if !upcoming.isEmpty {
@@ -449,10 +451,10 @@ extension GameApp {
         let walkIn = svc.id == "hosp_ae"
         var items: [MenuItem] = []
         if walkIn {
-            items.append(MenuItem("Go to A and E now, free", { [unowned self] in self.attendService(svc, appointment: nil) }))
+            items.append(MenuItem("Go to A and E now, free", { [unowned self] in self.chooseServiceTiming(svc, appointment: nil) }))
         } else {
             items.append(MenuItem("Book an appointment", { [unowned self] in self.bookService(svc) }))
-            items.append(MenuItem("Go now, next available", { [unowned self] in self.attendService(svc, appointment: nil) }))
+            items.append(MenuItem("Go now, next available", { [unowned self] in self.chooseServiceTiming(svc, appointment: nil) }))
         }
         items.append(MenuItem("Access at \(svc.place)", { [unowned self] in self.say(svc.access, true) }))
         items.append(MenuItem("Back", { [unowned self] in self.popQuiet(); self.resumeQuiet() }))
@@ -478,7 +480,7 @@ extension GameApp {
                                        day: day, minutes: minutes, duration: svc.minutes, priceCents: svc.cents, accessNotes: svc.access)
             self.d.appointments.removeAll { $0.id == appt.id }
             self.d.appointments.append(appt)
-            self.save(); self.sfx("save"); self.haptic("encourage")
+            self.save(); self.sfx("svc_booking_chime"); self.sfx("save", vol: 0.6); self.haptic("encourage")
             self.say("Booked. \(appt.label). A reminder will be in My appointments in Services. Arrive ten minutes early; staff can guide you from the door.", true)
             self.after(1.0) { self.openMyAppointments() }
         }
@@ -505,7 +507,7 @@ extension GameApp {
                     cents: appt.priceCents, minutes: appt.duration,
                     desc: appt.title, outcome: "You are looked after properly at \(appt.place), with everything explained aloud and your access needs met.",
                     access: appt.accessNotes, mood: 10, energy: 0, hygiene: 0)
-                self.attendService(svc, appointment: appt)
+                self.chooseServiceTiming(svc, appointment: appt)
             }),
             MenuItem("Access and getting there", { [unowned self] in
                 self.say("\(appt.place). \(appt.accessNotes) Arrive ten minutes early and check in at reception; staff can guide you and read forms aloud.", true)
@@ -514,7 +516,7 @@ extension GameApp {
                 self.ask("Cancel \(appt.label)?", yes: "Cancel it", no: "Keep it") { yes in
                     guard yes else { self.resumeQuiet(); return }
                     self.d.appointments.removeAll { $0.id == appt.id }
-                    self.save(); self.sfx("menu_edge")
+                    self.save(); self.sfx("svc_booking_cancel")
                     self.say("Cancelled. You can rebook any time in Services.", true)
                     self.popQuiet(); self.openMyAppointments()
                 }
@@ -524,25 +526,170 @@ extension GameApp {
         push(menu(appt.title, items, intro: appt.label + "."))
     }
 
-    /// Attend a service now: pay, pass the time, apply gentle needs effects, speak the outcome.
-    func attendService(_ svc: GameService, appointment: GameAppointment?) {
+    /// Attend a service now. With realistic timing (the default) services
+    /// run in full real time: 1 real minute per game minute, with the
+    /// building ambience underneath, stage sounds, spoken progress, and
+    /// Enter to skip ahead. Quick and instant are in Settings.
+    /// Explicit shorten-time choice at service start, with true scale.
+    func chooseServiceTiming(_ svc: GameService, appointment: GameAppointment?) {
+        func label(_ timing: String, _ words: String) -> String {
+            "\(words): about \(BuildingSounds.realDurationText(seconds: BuildingSounds.serviceSeconds(gameMinutes: svc.minutes, timing: timing))) for this \(svc.minutes)-minute service\(set.service_timing == timing ? ", your Settings choice" : "")"
+        }
+        let items = [
+            MenuItem(label("realistic", "Realistic, 1 real minute per game minute"), { [unowned self] in self.attendService(svc, appointment: appointment, timing: "realistic") }),
+            MenuItem(label("shorter", "Shorter, 1 real second per game minute"), { [unowned self] in self.attendService(svc, appointment: appointment, timing: "shorter") }),
+            MenuItem(label("quick", "Quick, about a quarter of shorter"), { [unowned self] in self.attendService(svc, appointment: appointment, timing: "quick") }),
+            MenuItem("Instant, finish straight away", { [unowned self] in self.attendService(svc, appointment: appointment, timing: "instant") }),
+            MenuItem("Cancel, back", { [unowned self] in self.pop() }),
+        ]
+        push(menu("How long should \(svc.name) take?", items,
+                  intro: "Shorten the time if necessary. A 15-minute haircut is 15 real minutes realistic, 15 real seconds shorter. A 60-minute massage is 1 real hour realistic, 1 real minute shorter. Enter skips ahead either way."))
+    }
+
+    func attendService(_ svc: GameService, appointment: GameAppointment?, timing: String? = nil) {
         guard d.totalMoneyCents >= svc.cents else {
             sfx("menu_edge")
             say("You can't afford that yet. \(svc.name) is \(svc.priceText) and you have \(d.moneyText). Trainer battles earn prize money, and public hospital care and many community services are free.", true)
             return
         }
-        if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
         while let top = stack.last, !(top is ExploreScreen) { popQuiet() }
+        let kind = BuildingSounds.kind(forService: svc)
+        let plan = BuildingSounds.servicePlan(svc, kind: kind, timing: timing ?? set.service_timing, intensity: set.description_intensity, verbosity: set.narration_verbosity)
+        let finish: () -> Void = { [unowned self] in
+            self.completeService(svc, appointment: appointment, kind: kind)
+        }
+        if instant || plan.seconds <= 0 {
+            ambience(BuildingSounds.ambience(kind))
+            sfx("shop_bell", vol: 0.6); sfx(BuildingSounds.action(kind)); serviceHaptic(kind: kind, stage: 2)
+            finish()
+            return
+        }
+        push(ServiceScreen(self, svc: svc, kind: kind, plan: plan, done: finish))
+    }
+
+    func completeService(_ svc: GameService, appointment: GameAppointment?, kind: BuildingKind) {
+        if let appt = appointment { d.appointments.removeAll { $0.id == appt.id } }
         _ = d.spendCents(svc.cents)
-        sfx("shop_bell"); ambience("amb_indoor")
         passTime(svc.minutes)
         d.needs.add("mood", svc.mood)
         d.needs.add("energy", svc.energy)
         d.needs.add("hygiene", svc.hygiene)
         if svc.id == "clinic_groom_care" { for c in d.team { c.healFully() } }
-        save(); sfx("heal_hp"); haptic("encourage")
+        save(); sfx(BuildingSounds.done(kind)); if svc.cents > 0 { sfx("shop_till", vol: 0.55) }; sfx("heal_hp", vol: 0.6); serviceHaptic(kind: kind, stage: 4, done: true)
         let paid = svc.cents == 0 ? "Free." : "Paid \(svc.priceText). You have \(d.moneyText) left."
-        say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).", true)
+        let strain = svc.minutes >= 30 ? sicknessStrain(1, reason: svc.name) : ""
+        say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).\(strain)", true)
         after(1.2) { [unowned self] in self.enterMapAudio(); self.resumeQuiet() }
+    }
+}
+
+/// A service being used, in real time: building ambience underneath,
+/// stage narration and sounds as it progresses, spoken progress on
+/// request, and Enter/Space/Escape to skip ahead to the outcome.
+public final class ServiceScreen: Screen {
+    let svc: GameService
+    let kind: BuildingKind
+    let plan: BuildingSounds.ServicePlan
+    let done: () -> Void
+    var elapsed = 0.0
+    /// Wall-clock start (app.now), so backgrounding or screen lock does
+    /// not corrupt completion: on return, elapsed catches up to real
+    /// time and the service finishes if its span has passed.
+    var startedAt: Double?
+    var stageIndex = -1
+    var lastRepeat = 0.0
+    var repeatCount = 0
+    var finished = false
+
+    public init(_ app: GameApp, svc: GameService, kind: BuildingKind,
+                plan: BuildingSounds.ServicePlan, done: @escaping () -> Void) {
+        self.svc = svc; self.kind = kind; self.plan = plan; self.done = done
+        super.init(app)
+    }
+    public override var context: InputContext { .narrate }
+    public override func title() -> String { svc.name }
+    public var fraction: Double { plan.seconds <= 0 ? 1 : min(1, elapsed / plan.seconds) }
+    public var percent: Int { Int((fraction * 100).rounded()) }
+    public var remainingSeconds: Int { max(0, Int((plan.seconds - elapsed).rounded(.up))) }
+
+    public override func onShow() {
+        if startedAt == nil { startedAt = app.now }
+        app.ambience(BuildingSounds.ambience(kind))
+        app.sfx("shop_bell", vol: 0.6)
+        app.say("Starting \(svc.name) at \(svc.place). It takes about \(svc.minutes) minutes here, about \(BuildingSounds.realDurationText(seconds: plan.seconds)) for you. Listen to the place around you. Press Enter to skip ahead, or ask for progress any time.", true)
+        advanceStageIfNeeded()
+    }
+
+    func advanceStageIfNeeded() {
+        var next = stageIndex
+        for (i, stage) in plan.stages.enumerated() where fraction >= stage.fraction { next = i }
+        guard next > stageIndex else { return }
+        // Sound stages crossed; after a large jump (backgrounding), only
+        // the newest stage sounds so there is no burst of stale earcons.
+        // Only the newest stage is narrated so speech never queues up.
+        let crossed = Array((stageIndex + 1)...next)
+        for i in (crossed.count > 2 ? [next] : crossed) {
+            app.sfx(plan.stages[i].sound, pan: plan.stages[i].pan)
+            app.serviceHaptic(kind: kind, stage: i)
+        }
+        stageIndex = next
+        let stage = plan.stages[next]
+        lastRepeat = elapsed
+        if next > 0 {
+            app.say("\(stage.title), \(percent) percent. \(stage.narration)", true)
+        }
+    }
+
+    func progressText() -> String {
+        let stage = plan.stages[max(0, stageIndex)]
+        return "\(svc.name): current action, \(stage.title). \(percent) percent done, about \(BuildingSounds.realDurationText(seconds: Double(remainingSeconds))) left. Enter skips ahead."
+    }
+
+    public override func update(_ dt: Double) {
+        guard !finished else { return }
+        elapsed += dt
+        if let startedAt, app.now > startedAt {
+            elapsed = max(elapsed, app.now - startedAt)
+        }
+        if elapsed >= plan.seconds { finish(skipped: false); return }
+        advanceStageIfNeeded()
+        // Gentle repeating service sounds and haptics between stages,
+        // moving around the room a little, scaled to the span: every
+        // 30 seconds in a haircut, every minute in an hour-long massage,
+        // so long full-real-time services stay alive without frantic
+        // looping or battery blowups.
+        if elapsed - lastRepeat >= plan.repeatInterval {
+            lastRepeat = elapsed
+            repeatCount += 1
+            let stage = plan.stages[max(0, stageIndex)]
+            let keys = [stage.sound, BuildingSounds.detail(kind), BuildingSounds.action(kind), BuildingSounds.checkIn(kind)]
+            let key = keys[repeatCount % keys.count]
+            let pan = [-0.35, 0.0, 0.35, 0.0][repeatCount % 4]
+            app.sfx(key, pan: pan, vol: 0.55)
+            app.serviceHaptic(kind: kind, stage: max(0, stageIndex), repeatPulse: true)
+        }
+    }
+
+    func finish(skipped: Bool) {
+        guard !finished else { return }
+        finished = true
+        if app.stack.last === self { app.popQuiet() }
+        if skipped { app.say("Skipping ahead to the end of \(svc.name).", true) }
+        done()
+    }
+
+    public override func key(_ ev: KeyEvent) {
+        switch ev.k {
+        case .enter, .space, .escape:
+            app.host?.stopSpeech(); finish(skipped: true)
+        case .speakCurrent, .down, .right, .char("p"):
+            app.say(progressText(), true)
+        case .ctrl:
+            app.host?.stopSpeech()
+        case .f1:
+            app.say("You are using a service. Realistic services run in full real time, 1 real minute per game minute, with the sounds of the building. Enter skips ahead. Down or P says how far through you are, with percent and real time left. Settings, Service timing, can make services quick or instant.", true)
+        default:
+            break
+        }
     }
 }

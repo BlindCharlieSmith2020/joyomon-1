@@ -65,7 +65,7 @@ enum PureSHA256 {
 
 public enum SoundMigration {
     /// Changes whenever the built-in sounds change. Bump it if the built-in sounds are replaced again.
-    public static let builtinSoundsVersion = "realistic-1.3.6"
+    public static let builtinSoundsVersion = "realistic-1.4.8-heel-toe"
     public static let markerName = ".builtin-sounds-version"
     public static let backupFolderName = "Old built-in sounds (before CC0)"
 

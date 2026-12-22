@@ -18,8 +18,23 @@ final class AudioEngine {
     /// inside LiveContainer's shared memory limit.
     private var musicPlayer: AVAudioPlayer?
     private var ambPlayer: AVAudioPlayer?
+    private var ambNode: AVAudioPlayerNode?
+    private var ambGeneratedKey: String?
     private var loopNodes: [String: AVAudioPlayerNode] = [:]
     private var loopPlaying: Set<String> = []
+    private var loopVoiceKeys: [String: String] = [:]
+    // Cardinal wall sonar: one generated-tone source node and one player node
+    // (for the player's own wall_north.wav etc.) per direction. Ship-empty:
+    // no sonar file is bundled; with no custom file the tone is generated.
+    private var sonarPlayers: [String: AVAudioPlayerNode] = [:]
+    private var sonarPlaying: Set<String> = []
+    private var sonarCustomPlaying: Set<String> = []
+    private var sonarGenerated: [String: AVAudioPCMBuffer] = [:]
+    /// Imported wall_*.wav buffers with a head/tail crossfade baked in, so
+    /// scheduling them with `.loops` has no end-to-start click or gap even
+    /// when the player's file was not itself cut as a perfect loop.
+    private var sonarLoopBuffers: [String: AVAudioPCMBuffer] = [:]
+    private var lastSonar: [WallSonarVoice] = []
     /// Short sounds decode on first use into a small LRU cache. Preloading all
     /// ~340 of them held ~23 MB before a note of MIDI played; inside
     /// LiveContainer the guest shares the host's jetsam limit, so that
@@ -46,11 +61,19 @@ final class AudioEngine {
     init() {
         for _ in 0..<12 { pool.append(AVAudioPlayerNode()) }
         for n in pool { attach(n) }
-        for k in ["loop_water", "loop_geyser", "loop_waterfall", "loop_door"] {
-            let n = AVAudioPlayerNode()
-            loopNodes[k] = n
-            attach(n)
+        // World/beacon loop nodes are created per source id in loops():
+        // several people, doors and objects can sing at once, each with
+        // its own pan and volume, Manamon-style.
+        for dir in Dir.allCases {
+            let key = WallSonar.key(dir)
+            let player = AVAudioPlayerNode()
+            player.pan = Float(WallSonar.pan(dir))
+            sonarPlayers[key] = player
+            attach(player)
         }
+        let generatedAmbience = AVAudioPlayerNode()
+        ambNode = generatedAmbience
+        attach(generatedAmbience)
         midi = MidiMusic(engine: engine)
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             self?.restart()
@@ -68,7 +91,10 @@ final class AudioEngine {
         let m = musicKey, a = ambKey
         musicKey = nil; ambKey = nil
         loopPlaying = []
+        loopVoiceKeys = [:]
+        sonarCustomPlaying = []
         music(m); ambience(a)
+        wallSonar(lastSonar)
     }
 
     private func attach(_ n: AVAudioPlayerNode) {
@@ -91,20 +117,26 @@ final class AudioEngine {
     /// Register sound URLs without decoding them. Returns keys whose files
     /// cannot even be opened; decoding happens on first play, into the LRU.
     func load(_ newUrls: [String: URL]) -> [String] {
+        let keepSonar = lastSonar
         stopAll()
         urls = newUrls
         buffers = [:]; bufferOrder = []
+        sonarCustomPlaying = []
+        sonarLoopBuffers = [:]
+        lastSonar = keepSonar
         lazyCache = [:]; lazyOrder = []
         var failed = [String]()
         for (key, url) in newUrls {
             if (try? AVAudioFile(forReading: url)) == nil { failed.append(key) }
         }
+        wallSonar(lastSonar)
         return failed.sorted()
     }
 
     func replace(_ key: String, _ url: URL) -> Bool {
         urls[key] = url
         lazyCache[key] = nil
+        sonarLoopBuffers[key] = nil
         if Self.isLazy(key) { return (try? AVAudioFile(forReading: url)) != nil }
         buffers[key] = nil
         bufferOrder.removeAll { $0 == key }
@@ -142,7 +174,7 @@ final class AudioEngine {
     private func evictBuffers(keeping keep: String) {
         var bytes = buffers.values.reduce(0) { $0 + Self.bytes($1) }
         while bytes > Self.bufferByteBudget {
-            guard let victim = bufferOrder.first(where: { $0 != keep && !loopPlaying.contains($0) }) else { break }
+            guard let victim = bufferOrder.first(where: { $0 != keep && !loopVoiceKeys.values.contains($0) }) else { break }
             bufferOrder.removeAll { $0 == victim }
             if let b = buffers[victim] { bytes -= Self.bytes(b) }
             buffers[victim] = nil
@@ -162,7 +194,10 @@ final class AudioEngine {
     /// actually playing. They re-decode on next use.
     func purgeCaches() {
         lazyCache = [:]; lazyOrder = []
-        for k in Array(buffers.keys) where !loopPlaying.contains(k) { buffers[k] = nil }
+        // A scheduled sonar buffer is retained by its player node; dropping
+        // our cache reference is safe and frees the crossfaded copy.
+        sonarLoopBuffers = [:]
+        for k in Array(buffers.keys) where !loopVoiceKeys.values.contains(k) { buffers[k] = nil }
         bufferOrder = bufferOrder.filter { buffers[$0] != nil }
     }
 
@@ -235,7 +270,15 @@ final class AudioEngine {
         guard ok, engine.isRunning else { return }
         if key.hasPrefix("amb_") { ambience(key); return }
         if key.hasPrefix("mus_") { music(key); return }
-        guard let buf = buffer(key) else { return }
+        let buf: AVAudioPCMBuffer
+        if let b = buffer(key) { buf = b }
+        else if WallSonar.slotKeys.contains(key), let b = Self.generatedSonarBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("bump_"), let b = Self.generatedBumpBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("loop_"), let b = Self.generatedBeaconBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("optislim_"), let b = Self.generatedOptislimBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("svc_") || key.hasPrefix("amb_"), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
+        else { return }
         var node: AVAudioPlayerNode?
         for k in 0..<pool.count {
             let n = pool[(poolNext + k) % pool.count]
@@ -245,7 +288,9 @@ final class AudioEngine {
         let n = node!
         n.stop()
         n.volume = Float(min(1, gain(key) * vol))
-        n.pan = Float(max(-1, min(1, pan)))
+        var usePan = pan
+        if key == "wall_west" { usePan = -1 } else if key == "wall_east" { usePan = 1 }
+        n.pan = Float(max(-1.0, min(1.0, usePan)))
         n.scheduleBuffer(buf, at: nil, options: [], completionHandler: nil)
         n.play()
     }
@@ -281,11 +326,22 @@ final class AudioEngine {
         if key == ambKey { refreshVolumes(); return }
         ambKey = key
         ambPlayer?.stop(); ambPlayer = nil
+        ambNode?.stop(); ambGeneratedKey = nil
         if let k = key, let u = urls[k], let pl = try? AVAudioPlayer(contentsOf: u) {
             pl.numberOfLoops = -1
             ambPlayer = pl
             refreshVolumes()
             pl.play()
+        } else if let k = key, k.hasPrefix("amb_"), let node = ambNode,
+                  let b = Self.isTravelAmbience(k)
+                    ? Self.generatedTravelBuffer(k, format: format, loop: true)
+                    : Self.generatedBuildingBuffer(k, format: format, loop: true) {
+            // Ship-empty building ambience: generated loop until Charlie
+            // supplies e.g. amb_library.wav in the Sounds folder.
+            ambGeneratedKey = k
+            node.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+            refreshVolumes()
+            node.play()
         }
     }
 
@@ -293,34 +349,846 @@ final class AudioEngine {
         musicPlayer?.volume = Float(volumes.master * volumes.music)
         midi.setBaseVolume(Float(volumes.master * volumes.music))
         ambPlayer?.volume = Float(volumes.master * volumes.ambience * 0.8)
+        ambNode?.volume = Float(min(1.0, volumes.master * volumes.ambience * 0.55))
     }
 
+    /// Continuous spatial loops, one player node per source id, so every
+    /// nearby person, door, chest, healing place, shop and object sings
+    /// from its own direction at its own distance volume. Imported loop
+    /// files get the same head/tail crossfade as wall sonar, so repeats
+    /// have no gap or click; ship-empty beacon slots use generated loops.
     func loops(_ voices: [LoopVoice]) {
         guard ok, engine.isRunning else { return }
-        let want = Dictionary(uniqueKeysWithValues: voices.map { ($0.key, $0) })
-        for (k, n) in loopNodes {
-            if let v = want[k] {
-                n.volume = Float(min(1, gain(k) * v.vol))
-                n.pan = Float(v.pan)
-                if !loopPlaying.contains(k), let b = buffer(k) {
-                    n.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
-                    n.play()
-                    loopPlaying.insert(k)
+        var want: [String: LoopVoice] = [:]
+        for v in voices { want[v.id] = v }
+        for (id, n) in loopNodes {
+            if let v = want[id] {
+                n.volume = Float(min(1, gain(v.key) * v.vol))
+                n.pan = Float(max(-1.0, min(1.0, v.pan)))
+                if !loopPlaying.contains(id) || loopVoiceKeys[id] != v.key {
+                    var b: AVAudioPCMBuffer? = nil
+                    if urls[v.key] != nil, let raw = buffer(v.key) { b = seamlessImportedSonarLoop(v.key, raw) }
+                    if b == nil { b = Self.generatedBeaconBuffer(v.key, format: format) }
+                    if let b = b {
+                        n.stop()
+                        n.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+                        n.play()
+                        loopPlaying.insert(id)
+                        loopVoiceKeys[id] = v.key
+                    }
                 }
-            } else if loopPlaying.contains(k) {
+            } else if loopPlaying.contains(id) {
                 n.stop()
-                loopPlaying.remove(k)
+                loopPlaying.remove(id)
+                loopVoiceKeys[id] = nil
             }
         }
+        for v in voices where loopNodes[v.id] == nil {
+            let n = AVAudioPlayerNode()
+            loopNodes[v.id] = n
+            attach(n)
+        }
+        if voices.contains(where: { !loopPlaying.contains($0.id) }) {
+            // Newly attached nodes join on this same call.
+            loops(voices)
+            return
+        }
+        // Keep the node cache bounded as the player crosses maps.
+        if loopNodes.count > 32 {
+            for (id, n) in loopNodes where want[id] == nil && loopNodes.count > 24 {
+                n.stop()
+                engine.detach(n)
+                loopNodes[id] = nil
+                loopPlaying.remove(id)
+                loopVoiceKeys[id] = nil
+            }
+        }
+    }
+
+    /// Continuous cardinal wall sonar. Gain arrives with the player's sonar
+    /// volume already applied; master and sfx volumes apply here, with
+    /// headroom so four tones together stay gentle. A custom wall_*.wav in
+    /// the Sounds folder loops instead of the generated tone for that
+    /// direction; removing it and reloading brings the generated tone back.
+    /// Both routes are seamless: generated buffers contain an exact whole
+    /// number of sine cycles with no edge fade, and imported files get a
+    /// head/tail crossfade baked in before `.loops` scheduling, so there is
+    /// no nanosecond gap, dip or click between repeats.
+    func wallSonar(_ voices: [WallSonarVoice]) {
+        lastSonar = voices
+        guard ok, engine.isRunning else { return }
+        let want = Dictionary(uniqueKeysWithValues: voices.map { ($0.key, $0) })
+        for dir in Dir.allCases {
+            let key = WallSonar.key(dir)
+            let v = want[key]
+            let rawGain: Double = (v?.gain ?? 0.0) * volumes.master * volumes.sfx
+            let g: Double = min(1.0, rawGain) * 0.35
+            if let player = sonarPlayers[key] {
+                player.volume = Float(g)
+                player.pan = Float(v?.pan ?? WallSonar.pan(dir))
+                if g > 0.001 {
+                    if !sonarCustomPlaying.contains(key) {
+                        var b: AVAudioPCMBuffer? = nil
+                        if urls[key] != nil, let raw = buffer(key) { b = seamlessImportedSonarLoop(key, raw) }
+                        if b == nil { b = generatedSonarLoop(key) }
+                        if let b = b {
+                            player.stop()
+                            player.scheduleBuffer(b, at: nil, options: [.loops], completionHandler: nil)
+                            player.play()
+                            sonarCustomPlaying.insert(key)
+                        }
+                    }
+                } else if sonarCustomPlaying.contains(key) {
+                    player.stop()
+                    sonarCustomPlaying.remove(key)
+                }
+            }
+            if g > 0.001 { sonarPlaying.insert(key) } else { sonarPlaying.remove(key) }
+        }
+    }
+
+    func stopSonar() {
+        lastSonar = []
+        for (_, player) in sonarPlayers { player.stop() }
+        sonarPlaying = []
+        sonarCustomPlaying = []
+    }
+
+    /// Looping generated tone buffer for a direction, cached per key.
+    func generatedSonarLoop(_ key: String) -> AVAudioPCMBuffer? {
+        if let b = sonarGenerated[key] { return b }
+        let b = Self.generatedSonarBuffer(key, format: format, seamlessLoop: true)
+        if let b = b { sonarGenerated[key] = b }
+        return b
+    }
+
+    /// Bake a linear head/tail crossfade into an imported wall tone.
+    ///
+    /// For a source of N frames and a fade of X frames the result is N-X
+    /// frames: its first X frames crossfade from the source tail
+    /// [N-X, N) into the source head [0, X), and the rest is the source
+    /// body [X, N-X). The wrap is then sample-continuous by construction —
+    /// the last output sample is source[N-X-1] and the first is source[N-X],
+    /// its exact successor — while the crossfade hides whatever jump the
+    /// file's own end-to-start join would have made. Linear weights keep a
+    /// phase-aligned tone at constant amplitude through the fade. The
+    /// result is cached and scheduled with `.loops`, so repeats are
+    /// back-to-back with no scheduling gap.
+    func seamlessImportedSonarLoop(_ key: String, _ raw: AVAudioPCMBuffer) -> AVAudioPCMBuffer {
+        if let b = sonarLoopBuffers[key] { return b }
+        let total: Int = Int(raw.frameLength)
+        let fade: Int = WallSonar.importedCrossfadeFrameCount(frameCount: total, sampleRate: format.sampleRate)
+        guard fade > 0, total > fade * 2,
+              let srcData = raw.floatChannelData,
+              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(total - fade)),
+              let outData = out.floatChannelData else { return raw }
+        let src = srcData[0]
+        let dst = outData[0]
+        let outCount: Int = total - fade
+        out.frameLength = AVAudioFrameCount(outCount)
+        for i in 0..<outCount {
+            if i < fade {
+                let progress: Double = Double(i) / Double(fade)
+                let tail: Double = Double(src[total - fade + i]) * (1.0 - progress)
+                let head: Double = Double(src[i]) * progress
+                dst[i] = Float(tail + head)
+            } else {
+                dst[i] = src[i]
+            }
+        }
+        sonarLoopBuffers[key] = out
+        return out
+    }
+
+    /// Generated buffer for a ship-empty sonar slot. With `seamlessLoop` a
+    /// wall tone is an exact whole number of sine cycles with no edge fade,
+    /// so `.loops` repeats it phase-continuously — no gap, dip or click.
+    /// Without it (the Preview sounds one-shot) the tone keeps soft edges,
+    /// land is a high hiss and water is bubbly chirps. Written with explicit
+    /// Double types and one simple loop for Xcode's Swift 5 language mode.
+    static func generatedSonarBuffer(_ key: String, format: AVAudioFormat, seamlessLoop: Bool = false) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        var frequency: Double = 0.0
+        switch key {
+        case "wall_north": frequency = 220.0
+        case "wall_south": frequency = 146.83
+        case "wall_west": frequency = 440.0
+        case "wall_east": frequency = 880.0
+        default: frequency = 0.0
+        }
+        var loopSpec: SeamlessSonarLoop? = nil
+        if seamlessLoop && frequency > 0.0 {
+            loopSpec = WallSonar.seamlessLoop(frequency: frequency, sampleRate: sampleRate)
+        }
+        let frameCount: Int = loopSpec?.frameCount ?? Int(sampleRate * 1.2)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        guard let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        var seed: UInt64 = 0x9E3779B97F4A7C15
+        var lastNoise: Double = 0.0
+        var phase: Double = 0.0
+        for i in 0..<frameCount {
+            let t: Double = Double(i) / sampleRate
+            var edge: Double = min(t, 1.2 - t) / 0.08
+            if edge > 1.0 { edge = 1.0 }
+            if edge < 0.0 { edge = 0.0 }
+            var value: Double = 0.0
+            if let spec = loopSpec {
+                // Exact whole cycles, phase computed from the sample index
+                // (no accumulation drift) and no edge fade: sample
+                // frameCount would be sin(2*pi*cycles) = sample 0, so the
+                // loop wrap is the sine's own next sample.
+                edge = 1.0
+                value = sin(2.0 * Double.pi * Double(spec.cycles) * Double(i) / Double(frameCount)) * 0.5
+            } else if frequency > 0.0 {
+                phase += 2.0 * Double.pi * frequency / sampleRate
+                value = sin(phase) * 0.5
+            } else if key == "land" {
+                seed ^= seed << 13
+                seed ^= seed >> 7
+                seed ^= seed << 17
+                let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+                value = (noise - lastNoise) * 0.18
+                lastNoise = noise
+            } else {
+                let bubble: Double = (t * 3.0).truncatingRemainder(dividingBy: 1.0)
+                let chirpFrequency: Double = 300.0 + 700.0 * bubble
+                phase += 2.0 * Double.pi * chirpFrequency / sampleRate
+                value = sin(phase) * 0.35 * sin(Double.pi * bubble)
+            }
+            data[i] = Float(value * edge)
+        }
+        return buf
+    }
+
+
+    /// Generated Manamon-style beacon loops (ship-empty slots). Each kind
+    /// has its own unmistakable signature over a four-second seamless loop:
+    /// person murmur, door latch and knock, chest sparkle, healing bell,
+    /// shop bell and till, object tick. Charlie's loop_npc.wav etc.
+    /// replace any of them.
+    static func generatedBeaconBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let seconds: Double = 4.0
+        let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = Int(sampleRate * 0.4)
+        let totalFrames: Int = frameCount + fadeFrames
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        let k: String = key.lowercased()
+        var seed: UInt64 = 0xA0761D6478BD642F
+        var lowNoise: Double = 0.0
+        var lastNoise: Double = 0.0
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+        func pulse(_ t: Double, _ start: Double, _ duration: Double,
+                   _ frequency: Double, _ amplitude: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            let attack: Double = min(1.0, local / 0.01)
+            return sin(2.0 * Double.pi * frequency * local) * amplitude * attack * exp(-local * 7.0)
+        }
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+        for i in 0..<totalFrames {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.06 * (noise - lowNoise)
+            let highNoise: Double = noise - lastNoise
+            lastNoise = noise
+            var value: Double = 0.0
+            switch k {
+            case "loop_npc":
+                // Friendly murmur: two soft voice-like tones breathing.
+                let breath: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.5 * t)
+                value += sin(2.0 * Double.pi * 196.0 * t) * 0.10 * breath
+                value += sin(2.0 * Double.pi * 294.0 * t + 0.7) * 0.07 * breath
+                value += lowNoise * 0.16 * breath
+                value += pulse(t, 0.4, 0.5, 392.0, 0.08)
+                value += pulse(t, 2.4, 0.5, 330.0, 0.08)
+            case "loop_door":
+                // Latch tick, wooden knock, soft chime, twice per loop.
+                for start in [0.2, 2.2] {
+                    value += highNoise * 0.30 * gate(t, start, 0.05)
+                    value += pulse(t, start + 0.08, 0.35, 180.0, 0.30)
+                    value += pulse(t, start + 0.30, 0.8, 659.0, 0.12)
+                    value += pulse(t, start + 0.55, 0.8, 880.0, 0.09)
+                }
+                value += lowNoise * 0.04
+            case "loop_chest":
+                // Treasure sparkle arpeggio with coin ticks.
+                for (index, start) in [0.2, 0.55, 0.9, 1.25, 2.2, 2.55, 2.9, 3.25].enumerated() {
+                    let freq: Double = [1318.0, 1568.0, 2093.0, 2637.0][index % 4]
+                    value += pulse(t, start, 0.55, freq, 0.14)
+                    value += highNoise * 0.10 * gate(t, start, 0.04)
+                }
+            case "loop_healing":
+                // Warm bell over a slow breathing swell.
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.25 * t)
+                value += sin(2.0 * Double.pi * 262.0 * t) * 0.08 * swell
+                value += sin(2.0 * Double.pi * 392.0 * t) * 0.05 * swell
+                value += pulse(t, 0.3, 1.8, 523.0, 0.16)
+                value += pulse(t, 2.3, 1.8, 659.0, 0.13)
+                value += lowNoise * 0.05 * swell
+            case "loop_shop":
+                // Shop bell, scanner beep and coin ticks.
+                for start in [0.2, 2.2] {
+                    value += pulse(t, start, 0.7, 1175.0, 0.16)
+                    value += pulse(t, start + 0.45, 0.25, 1568.0, 0.12)
+                    value += pulse(t, start + 0.85, 0.18, 2093.0, 0.10)
+                    value += highNoise * 0.12 * gate(t, start + 1.05, 0.05)
+                    value += highNoise * 0.10 * gate(t, start + 1.18, 0.05)
+                }
+                value += lowNoise * 0.05
+            case "loop_object":
+                // Quiet wooden/metal tick, twice per loop.
+                for start in [0.5, 2.5] {
+                    value += pulse(t, start, 0.30, 240.0, 0.22)
+                    value += pulse(t, start + 0.12, 0.35, 980.0, 0.10)
+                    value += highNoise * 0.08 * gate(t, start, 0.04)
+                }
+            default:
+                return nil
+            }
+            values[i] = max(-0.82, min(0.82, value))
+        }
+        for i in 0..<fadeFrames {
+            let a: Double = Double(i) / Double(fadeFrames)
+            values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
+        return buf
+    }
+
+    /// Generated material bump earcons (ship-empty slots): stone thuds low,
+    /// wood knocks, metal clangs, glass tinkles, a person is a soft thump.
+    static func generatedBumpBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let frameCount: Int = Int(sampleRate * 0.35)
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        guard let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        var frequency: Double = 110.0
+        switch key {
+        case "bump_stone": frequency = 90.0
+        case "bump_wood": frequency = 180.0
+        case "bump_metal": frequency = 620.0
+        case "bump_glass": frequency = 1560.0
+        case "bump_person": frequency = 120.0
+        case "bump_tree": frequency = 140.0
+        case "bump_water": frequency = 320.0
+        default: frequency = 110.0
+        }
+        var decayRate: Double = 22.0
+        if key == "bump_metal" || key == "bump_glass" { decayRate = 14.0 }
+        var phase: Double = 0.0
+        for i in 0..<frameCount {
+            let t: Double = Double(i) / sampleRate
+            phase += 2.0 * Double.pi * frequency / sampleRate
+            let decay: Double = exp(-t * decayRate)
+            data[i] = Float(sin(phase) * 0.55 * decay)
+        }
+        return buf
+    }
+
+    /// Generated Optislim sounds (ship-empty slots): sachet tear, shaker
+    /// rattle, teleporter charge/arrival sweeps, happy gulps and Michael
+    /// grimaces. Charlie's own optislim_*.wav replaces any of them.
+    static func generatedOptislimBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate = format.sampleRate
+        let k = key.lowercased()
+        let seconds = k.contains("teleporter") ? 2.2 : k.contains("shake") ? 1.8 : 1.4
+        let frames = AVAudioFrameCount(sampleRate * seconds)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        var seed: UInt64 = 0x6f707469736c696d
+        var lowNoise = 0.0
+        var phase = 0.0
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(Double.pi * local / duration)
+        }
+        func pulse(_ t: Double, _ start: Double, _ duration: Double, _ frequency: Double, _ amp: Double) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(2 * Double.pi * frequency * local) * amp * min(1, local / 0.01) * exp(-local * 6)
+        }
+        for i in 0..<Int(frames) {
+            let t = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.12 * (noise - lowNoise)
+            var value = 0.0
+            if k.contains("sachet") {
+                value += noise * 0.5 * gate(t, 0.05, 0.45)
+                value += noise * 0.3 * gate(t, 0.65, 0.35)
+                value += pulse(t, 0.5, 0.3, 1800, 0.12)
+            } else if k.contains("shake") {
+                let burst = max(0, sin(2 * Double.pi * 3.2 * t))
+                value += noise * 0.42 * burst * burst * gate(t, 0, 1.7)
+                value += lowNoise * 0.25 * gate(t, 0, 1.7)
+            } else if k.contains("charge") {
+                let f = 320 + 1500 * min(1, t / 1.7)
+                phase += 2 * Double.pi * f / sampleRate
+                value += sin(phase) * 0.22 * gate(t, 0, 2.0)
+                value += pulse(t, 1.55, 0.5, 1568, 0.18)
+                value += pulse(t, 1.75, 0.5, 2093, 0.14)
+            } else if k.contains("arrive") {
+                let f = 1900 - 1200 * min(1, t / 0.8) + (t > 0.8 ? 500 * min(1, (t - 0.8) / 0.7) : 0)
+                phase += 2 * Double.pi * f / sampleRate
+                value += sin(phase) * 0.24 * gate(t, 0, 1.8)
+                value += pulse(t, 0.82, 0.35, 220, 0.35) // pop
+                value += pulse(t, 1.0, 0.8, 1046, 0.18)
+                value += pulse(t, 1.25, 0.8, 1318, 0.16)
+                value += pulse(t, 1.5, 0.8, 1568, 0.14)
+            } else if k.contains("grimace") {
+                let f = 420 - 180 * min(1, t / 1.1) + 35 * sin(2 * Double.pi * 9 * t)
+                phase += 2 * Double.pi * f / sampleRate
+                value += (sin(phase) * 0.3 + sin(phase * 2) * 0.12) * gate(t, 0, 1.3)
+                value += lowNoise * 0.18 * gate(t, 0.25, 0.8)
+            } else if k.contains("empty") {
+                value += pulse(t, 0.05, 0.35, 196, 0.32)
+                value += pulse(t, 0.5, 0.45, 164, 0.32)
+            } else { // gulp_nice / happy
+                for (index, start) in [0.05, 0.42, 0.79].enumerated() {
+                    value += pulse(t, start, 0.32, 520 - Double(index) * 70, 0.26)
+                    value += pulse(t, start + 0.08, 0.25, 880 + Double(index) * 180, 0.10)
+                }
+                if k.contains("happy") {
+                    value += pulse(t, 1.0, 0.6, 1046, 0.16)
+                    value += pulse(t, 1.18, 0.6, 1318, 0.14)
+                }
+            }
+            data[i] = Float(max(-0.82, min(0.82, value)))
+        }
+        return buf
+    }
+
+    /// Generated building/service sounds and ambience (ship-empty slots).
+    /// These are small physical models rather than plain earcons: filtered
+    /// noise for steam, water, fabric and room tone; short resonant pulses
+    /// for cups, bottles, tools, keys and bells; beeps for monitors and
+    /// scanners; chirps for birds; and slow swells for massage and quiet
+    /// rooms. Charlie's own wav for any key replaces the generated version.
+    static func generatedBuildingBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        // Keypad keys are short beeps, not 2.6-second scenes; the gate
+        // swing is the one long Maunu sound.
+        let keypadSeconds: Double? = key.hasPrefix("svc_keypad_") && key.last?.isNumber == true ? 0.35
+            : key == "svc_keypad_wrong" ? 0.8
+            : key == "svc_keypad_prompt" || key == "svc_keypad_clear" || key == "svc_keypad_cancel" ? 0.7
+            : key == "svc_maunu_gate_open" ? 2.2
+            : key == "svc_maunu_door_unlock" || key == "svc_maunu_alarm_disarm" ? 1.5
+            : nil
+        let seconds: Double = loop ? 8.0 : (keypadSeconds ?? 2.6)
+        let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = loop ? Int(sampleRate * 0.6) : 0
+        let totalFrames: Int = frameCount + fadeFrames
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        let k: String = key.lowercased()
+        func has(_ words: [String]) -> Bool { words.contains { k.contains($0) } }
+        let isCafe = has(["cafe", "steam", "coffee"])
+        let isHair = has(["hair", "scissors"])
+        let isDental = has(["dental"])
+        let isMedical = has(["hospital", "monitor", "doctor", "health", "clinic"])
+        let isPharmacy = has(["pharmacy", "bottle", "chemist"])
+        let isMassage = has(["massage"])
+        let isGym = has(["gym", "sports", "whistle"])
+        let isLibrary = has(["library", "museum", "books", "page", "guide"])
+        let isCounter = has(["bank", "civic", "office", "keyboard", "counter", "checkin", "laptop", "phone", "message", "sick"])
+        let isTech = has(["tech", "scanner"])
+        let isWorkshop = has(["workshop", "tools"])
+        let isVet = has(["vet", "pet"])
+        let isTheatre = has(["theatre", "curtain"])
+        let isBell = has(["bell", "worship", "school", "kindy"])
+        let isPark = has(["park", "landmark", "birds"])
+        let isHouse = has(["house", "home", "kettle", "lodging"])
+        let isShop = has(["shop", "food", "dairy", "pub", "glasses", "till", "big", "clothes"])
+        let isDone = has(["done", "booking_chime"])
+        let isKeypad = has(["keypad", "maunu"])
+        let isDetail = has(["detail"])
+        var hash: UInt64 = 1469598103934665603
+        for byte in k.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
+        let base: Double = 196.0 * pow(2.0, Double(hash % 12) / 12.0)
+        var seed: UInt64 = hash | 1
+        var lowNoise: Double = 0.0
+        var lastNoise: Double = 0.0
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+
+        func pulse(_ t: Double, _ start: Double, _ duration: Double,
+                   _ frequency: Double, _ amplitude: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            let attack: Double = min(1.0, local / 0.008)
+            return sin(2.0 * Double.pi * frequency * local) * amplitude * attack * exp(-local * 9.0)
+        }
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+
+        for i in 0..<totalFrames {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.08 * (noise - lowNoise)
+            let highNoise: Double = noise - lastNoise
+            lastNoise = noise
+            var value: Double = 0.0
+
+            // Room tone and distant voices: the floor every place stands on.
+            let roomAmp: Double = loop ? 0.16 : 0.05
+            value += lowNoise * roomAmp
+            if loop && !isPark && !isMassage {
+                let murmurAM: Double = 0.5 + 0.5 * sin(2.0 * Double.pi * 0.37 * t + Double(hash % 7))
+                value += (sin(2.0 * Double.pi * base * t) * 0.035
+                          + sin(2.0 * Double.pi * base * 1.47 * t + 1.3) * 0.025
+                          + sin(2.0 * Double.pi * base * 2.13 * t + 2.1) * 0.016) * murmurAM
+            }
+
+            // Occasional place events, baked into ambience and action alike.
+            let eventTimes: [Double] = loop ? [0.7, 2.3, 4.1, 5.8, 7.2] : [0.15, 0.75, 1.35, 1.95]
+            for (index, start) in eventTimes.enumerated() {
+                let shift: Double = Double((hash >> UInt64(index * 5)) % 40) / 100.0
+                let at: Double = start + shift
+                if isCafe || isShop {
+                    value += pulse(t, at, 0.35, 2350.0 + Double(index) * 170.0, 0.16) // cup / glass clink
+                    value += pulse(t, at + 0.05, 0.25, 3550.0, 0.07)
+                }
+                if isPharmacy || isVet {
+                    value += pulse(t, at, 0.18, 2900.0 + Double(index) * 220.0, 0.13) // bottle / collar tags
+                    value += pulse(t, at + 0.09, 0.14, 3400.0, 0.09)
+                }
+                if isLibrary {
+                    value += highNoise * 0.20 * gate(t, at, 0.55) // page turn
+                }
+                if isCounter || isTech {
+                    value += pulse(t, at, 0.10, 1750.0, 0.10) // key / scanner
+                    value += pulse(t, at + 0.13, 0.10, 2050.0, 0.08)
+                }
+                if isWorkshop {
+                    value += pulse(t, at, 0.45, 720.0 + Double(index) * 90.0, 0.20) // metal tap
+                    value += pulse(t, at, 0.30, 1880.0, 0.10)
+                }
+                if isGym {
+                    value += pulse(t, at, 0.35, 92.0, 0.34) // ball bounce
+                }
+                if isHouse {
+                    value += pulse(t, at, 0.30, 2100.0, 0.10) // cup on saucer
+                    value += pulse(t, at + 0.4, 0.20, 240.0, 0.12) // wooden knock
+                }
+                if isPark {
+                    // Bird chirp: a quick downward sweep.
+                    let local: Double = t - at
+                    if local >= 0.0 && local < 0.28 {
+                        let f: Double = 3400.0 - 1500.0 * local
+                        value += sin(2.0 * Double.pi * f * local) * 0.13 * gate(t, at, 0.28)
+                    }
+                }
+            }
+
+            // Continuous service machinery and textures.
+            if isCafe {
+                let steamGate: Double = max(0.0, sin(2.0 * Double.pi * 0.45 * t)) 
+                value += highNoise * 0.16 * steamGate * steamGate // espresso steam
+                value += lowNoise * 0.10
+            }
+            if isHair {
+                // Scissor snips in pairs, over a soft dryer wash.
+                let snipPhase: Double = t.truncatingRemainder(dividingBy: 0.42)
+                if snipPhase < 0.035 || (snipPhase > 0.11 && snipPhase < 0.145) {
+                    value += highNoise * 0.34
+                }
+                value += lowNoise * 0.20 * (0.65 + 0.35 * sin(2.0 * Double.pi * 0.3 * t))
+            }
+            if isDental {
+                let burst: Double = max(0.0, sin(2.0 * Double.pi * 0.55 * t))
+                let drillFreq: Double = 1450.0 + 260.0 * sin(2.0 * Double.pi * 7.0 * t)
+                value += sin(2.0 * Double.pi * drillFreq * t) * 0.075 * burst * burst
+                value += highNoise * 0.035 * burst
+            }
+            if isMedical {
+                let beepPhase: Double = t.truncatingRemainder(dividingBy: 0.86)
+                if beepPhase < 0.11 {
+                    value += sin(2.0 * Double.pi * 880.0 * t) * 0.11 * gate(t, t - beepPhase, 0.11)
+                }
+                value += lowNoise * 0.05
+            }
+            if isPharmacy {
+                let rattle: Double = max(0.0, sin(2.0 * Double.pi * 1.7 * t))
+                value += highNoise * 0.07 * rattle * rattle
+            }
+            if isMassage {
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.16 * t)
+                value += sin(2.0 * Double.pi * 98.0 * t) * 0.10 * swell
+                value += sin(2.0 * Double.pi * 147.0 * t) * 0.06 * swell
+                value += lowNoise * 0.07 * swell // fabric and hands
+            }
+            if isGym && !loop {
+                let whistleGate: Double = gate(t, 0.12, 0.5) + gate(t, 2.0, 0.45)
+                value += sin(2.0 * Double.pi * (2250.0 + 180.0 * sin(2.0 * Double.pi * 28.0 * t)) * t) * 0.10 * whistleGate
+            }
+            if isCounter || isTech {
+                let keyPhase: Double = t.truncatingRemainder(dividingBy: 0.23)
+                if keyPhase < 0.025 { value += highNoise * 0.16 }
+                value += sin(2.0 * Double.pi * 120.0 * t) * 0.025 // printer / computer hum
+            }
+            if isWorkshop {
+                let burst: Double = max(0.0, sin(2.0 * Double.pi * 0.4 * t + 1.0))
+                value += sin(2.0 * Double.pi * 520.0 * t) * 0.05 * burst * burst
+                value += highNoise * 0.06 * burst
+            }
+            if isTheatre {
+                let applause: Double = max(0.0, sin(2.0 * Double.pi * 0.28 * t))
+                value += highNoise * 0.10 * applause * applause
+                value += lowNoise * 0.12 * gate(t, 0.1, 1.4) // curtain
+            }
+            if isBell && !loop {
+                for (index, ratio) in [1.0, 2.02, 2.74, 3.76].enumerated() {
+                    value += pulse(t, 0.08, 2.2, base * 2.0 * ratio, 0.20 / Double(index + 1))
+                }
+            }
+            if isHouse && !loop {
+                let kettle: Double = gate(t, 0.5, 1.5)
+                value += sin(2.0 * Double.pi * (1500.0 + 500.0 * min(1.0, max(0.0, t - 0.5))) * t) * 0.045 * kettle
+            }
+            if isDone {
+                // A gentle resolving chime over the place sounds.
+                value += pulse(t, 0.08, 1.1, base * 2.0, 0.20)
+                value += pulse(t, 0.38, 1.1, base * 2.5, 0.18)
+                value += pulse(t, 0.68, 1.4, base * 3.0, 0.18)
+            }
+            if isDetail {
+                value *= 0.82 // the detailed middle sits a little closer and softer
+            }
+            if isKeypad {
+                // Maunu Kingdom Hall keypad and locks. Each digit has its
+                // own pitch, rising with the number, over a plastic key
+                // click; wrong is two low buzzes, unlocks resolve upward,
+                // the gate adds a metal swing and latch, and the foyer
+                // alarm disarms with three bright beeps.
+                if let last = k.last, last.isNumber, let digit = Int(String(last)) {
+                    let f = 620.0 + Double(digit) * 65.0
+                    value += pulse(t, 0.02, 0.30, f, 0.34)
+                    value += pulse(t, 0.02, 0.18, f * 2.0, 0.10)
+                    value += highNoise * 0.22 * gate(t, 0.0, 0.035)
+                } else if k.contains("wrong") {
+                    value += pulse(t, 0.03, 0.32, 196.0, 0.36)
+                    value += pulse(t, 0.34, 0.38, 174.0, 0.36)
+                    value += highNoise * 0.08 * gate(t, 0.03, 0.65)
+                } else if k.contains("prompt") {
+                    value += pulse(t, 0.03, 0.30, 880.0, 0.28)
+                    value += pulse(t, 0.30, 0.34, 1174.0, 0.28)
+                } else if k.contains("clear") || k.contains("cancel") {
+                    value += pulse(t, 0.03, 0.28, 740.0, 0.26)
+                    value += pulse(t, 0.26, 0.34, 523.0, 0.26)
+                    value += highNoise * 0.16 * gate(t, 0.0, 0.04)
+                } else if k.contains("gate_open") {
+                    value += pulse(t, 0.03, 0.30, 784.0, 0.30)
+                    value += pulse(t, 0.26, 0.34, 1046.0, 0.30)
+                    value += highNoise * 0.30 * gate(t, 0.55, 0.08) // latch
+                    value += lowNoise * 0.55 * gate(t, 0.65, 1.25)  // gate swinging
+                    value += pulse(t, 1.05, 0.9, 392.0, 0.16)       // frame ring
+                    value += highNoise * 0.24 * gate(t, 1.95, 0.09) // gate settles
+                } else if k.contains("door_unlock") {
+                    value += pulse(t, 0.03, 0.30, 784.0, 0.30)
+                    value += pulse(t, 0.26, 0.34, 1046.0, 0.30)
+                    value += highNoise * 0.34 * gate(t, 0.55, 0.07) // bolt
+                    value += lowNoise * 0.42 * gate(t, 0.70, 0.65)  // door opening
+                } else if k.contains("alarm_disarm") {
+                    value += pulse(t, 0.03, 0.28, 1046.0, 0.30)
+                    value += pulse(t, 0.30, 0.28, 1318.0, 0.30)
+                    value += pulse(t, 0.57, 0.45, 1568.0, 0.32)
+                }
+            }
+            values[i] = max(-0.82, min(0.82, value))
+        }
+        if loop && fadeFrames > 0 {
+            // Bake the tail into the head so the loop wraps seamlessly.
+            for i in 0..<fadeFrames {
+                let a: Double = Double(i) / Double(fadeFrames)
+                values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+            }
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
+        return buf
+    }
+
+    static func isTravelAmbience(_ key: String) -> Bool {
+        ["amb_bus", "amb_car", "amb_train", "amb_ferry", "amb_flight",
+         "amb_sleep", "amb_clinic"].contains(key.lowercased())
+    }
+
+    /// Generated travel and sleep sounds (ship-empty slots): physical
+    /// filtered-noise models, never sine beeps. Engines are low rumble
+    /// with uneven firing, roads are tyre noise with bump thumps, rails
+    /// click in pairs, waves swell and slap, cabin air hisses softly,
+    /// and sleep is slow breathing. Charlie's own travel_*.wav or
+    /// amb_bus.wav in the Sounds folder replaces any of them.
+    static func generatedTravelBuffer(_ key: String, format: AVAudioFormat, loop: Bool = false) -> AVAudioPCMBuffer? {
+        let sampleRate: Double = format.sampleRate
+        let seconds: Double = loop ? 8.0 : 2.8
+        let frameCount: Int = Int(sampleRate * seconds)
+        let fadeFrames: Int = loop ? Int(sampleRate * 0.6) : 0
+        let totalFrames: Int = frameCount + fadeFrames
+        let frames: AVAudioFrameCount = AVAudioFrameCount(frameCount)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        let k: String = key.lowercased()
+        func has(_ words: [String]) -> Bool { words.contains { k.contains($0) } }
+        let isBus = has(["bus"])
+        let isCar = has(["car"])
+        let isTrain = has(["train"])
+        let isFerry = has(["ferry"])
+        let isFlight = has(["flight"])
+        let isSleep = has(["sleep"])
+        let isClinic = has(["clinic"])
+        let isBump = k == "travel_bump"
+        let isSpeedbump = k == "travel_speedbump"
+        let isStop = k == "travel_stop" || has(["_stop"])
+        let isStart = has(["_start", "board", "leave"])
+
+        var hash: UInt64 = 1469598103934665603
+        for byte in k.utf8 { hash ^= UInt64(byte); hash &*= 1099511628211 }
+        var seed: UInt64 = hash | 1
+        var lowNoise: Double = 0.0
+        var midNoise: Double = 0.0
+        var lastNoise: Double = 0.0
+        var values: [Double] = [Double](repeating: 0.0, count: totalFrames)
+
+        func burst(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local: Double = t - start
+            if local < 0.0 || local > duration { return 0.0 }
+            return sin(Double.pi * local / duration)
+        }
+
+        for i in 0..<totalFrames {
+            let t: Double = Double(i) / sampleRate
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            let noise: Double = Double(Int64(bitPattern: seed)) / Double(Int64.max)
+            lowNoise += 0.035 * (noise - lowNoise)      // engine / hull / body
+            midNoise += 0.22 * (noise - midNoise)       // road / air / water
+            let highNoise: Double = noise - lastNoise   // grit / clicks / spray
+            lastNoise = noise
+            var value: Double = 0.0
+            // Journey envelope: starts gather speed, stops ease down.
+            var travelGate: Double = 1.0
+            if !loop && isStart { travelGate = min(1.0, 0.25 + t / 1.6) }
+            if !loop && isStop { travelGate = max(0.12, 1.0 - t / 2.4) }
+
+            if isBus || isCar {
+                // Uneven engine firing under tyre noise; a coach is deeper
+                // and rattlier than a car.
+                let firing: Double = 0.72 + 0.28 * sin(2.0 * Double.pi * (isBus ? 23.0 : 31.0) * t)
+                value += lowNoise * (isBus ? 0.85 : 0.55) * firing
+                value += midNoise * (isBus ? 0.34 : 0.42)
+                value += highNoise * 0.05
+                if isBus { value += highNoise * 0.10 * burst(t, 0.9, 0.08) }  // luggage rack rattle
+                if isStart {
+                    value += highNoise * 0.35 * burst(t, 0.05, 0.10)          // door / seatbelt
+                    value += lowNoise * 0.8 * burst(t, 0.25, 0.5)             // engine waking
+                }
+                if isStop { value += highNoise * 0.22 * burst(t, 1.9, 0.25) } // brake sigh (noise)
+            }
+            if isTrain {
+                value += lowNoise * 0.55
+                value += midNoise * 0.22
+                // Clickety-clack: pairs of rail-joint clicks.
+                let railPhase: Double = t.truncatingRemainder(dividingBy: 0.84)
+                if railPhase < 0.035 || (railPhase > 0.16 && railPhase < 0.195) {
+                    value += highNoise * 0.55
+                    value += lowNoise * 0.45
+                }
+                if k.contains("tunnel") { value += midNoise * 0.55 + lowNoise * 0.5 }
+                if isStop { value += highNoise * 0.16 * burst(t, 0.4, 1.6) }  // brake squeal wash
+                if isStart { value += highNoise * 0.30 * burst(t, 0.1, 0.3) } // doors and jolt
+            }
+            if isFerry {
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.14 * t)
+                value += lowNoise * 0.75                              // engines through the deck
+                value += midNoise * 0.38 * swell                      // waves along the hull
+                value += highNoise * 0.10 * swell * swell             // spray
+                if k.contains("lounge") { value += midNoise * 0.16 }  // cups and murmur wash
+                if k.contains("leave") { value += highNoise * 0.25 * burst(t, 0.3, 0.8) }
+            }
+            if isFlight {
+                value += lowNoise * 0.42                              // engines far below
+                value += midNoise * 0.30                              // cabin air
+                value += highNoise * 0.045
+                if k.contains("land") {
+                    value += lowNoise * 1.4 * burst(t, 0.35, 0.35)    // touchdown thump
+                    value += highNoise * 0.40 * burst(t, 0.35, 0.10) // tyre chirp (noise)
+                }
+                if isStart { value += highNoise * 0.28 * burst(t, 0.08, 0.08) } // seatbelt click
+            }
+            if isSleep {
+                // Slow breaths: filtered noise swelling in and out.
+                let breath: Double = 0.5 + 0.5 * sin(2.0 * Double.pi * 0.16 * t - Double.pi / 2.0)
+                value += midNoise * 0.34 * breath * breath
+                value += lowNoise * 0.20
+            }
+            if isClinic {
+                value += lowNoise * 0.22
+                value += midNoise * 0.10
+                value += highNoise * 0.06 * burst(t, 1.2, 0.4)
+            }
+            if isBump || isSpeedbump {
+                // Up, over, down: two axle thumps, speedbump slower/bigger.
+                let gap: Double = isSpeedbump ? 0.62 : 0.34
+                let size: Double = isSpeedbump ? 1.25 : 0.9
+                value += lowNoise * size * burst(t, 0.25, isSpeedbump ? 0.55 : 0.34)
+                value += midNoise * 0.45 * size * burst(t, 0.25, 0.30)
+                value += lowNoise * size * burst(t, 0.25 + gap, isSpeedbump ? 0.55 : 0.34)
+                value += midNoise * 0.40 * size * burst(t, 0.25 + gap, 0.30)
+                value += highNoise * 0.14 * burst(t, 0.25 + gap, 0.12)  // suspension creak
+            }
+            if k == "travel_stop" {
+                value += lowNoise * 0.55 * travelGate
+                value += midNoise * 0.28 * travelGate
+                value += highNoise * 0.25 * burst(t, 1.7, 0.35)
+            }
+            values[i] = max(-0.82, min(0.82, value * travelGate))
+        }
+        if loop && fadeFrames > 0 {
+            for i in 0..<fadeFrames {
+                let a: Double = Double(i) / Double(fadeFrames)
+                values[i] = values[i] * a + values[frameCount + i] * (1.0 - a)
+            }
+        }
+        for i in 0..<frameCount { data[i] = Float(values[i]) }
+        return buf
     }
 
     func stopAll() {
         musicPlayer?.stop(); musicPlayer = nil
         ambPlayer?.stop(); ambPlayer = nil
+        ambNode?.stop(); ambGeneratedKey = nil
         midi.stop()
         musicKey = nil; ambKey = nil
         for (_, n) in loopNodes { n.stop() }
         loopPlaying = []
+        loopVoiceKeys = [:]
+        stopSonar()
         for n in pool { n.stop() }
     }
 }

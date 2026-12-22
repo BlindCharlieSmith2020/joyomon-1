@@ -6,23 +6,32 @@ import XCTest
 
 final class MockHost: GameHost {
     var spoken: [String] = []
+    var spokenAs: [(group: String, text: String)] = []
     var sounds: [String] = []
     var haptics: [String] = []
     var musicKeys: [String] = []
+    var ambienceKeys: [String] = []
     var textAnswers: [String] = []
     var useFallbackText = true
+    var loopHistory: [[LoopVoice]] = []
+    var sonarHistory: [[WallSonarVoice]] = []
+    var previewedSounds: [String] = []
+    var onRequestText: (() -> Void)?
     func speak(_ text: String, interrupt: Bool) { spoken.append(text) }
+    func speakAs(_ text: String, interrupt: Bool, group: String) { spoken.append(text); spokenAs.append((group, text)) }
     func stopSpeech() {}
     func play(_ key: String, pan: Double, vol: Double) { sounds.append(key) }
     func music(_ key: String?) { if let k = key { musicKeys.append(k) } }
-    func ambience(_ key: String?) {}
-    func loops(_ voices: [LoopVoice]) {}
+    func ambience(_ key: String?) { if let k = key { ambienceKeys.append(k) } }
+    func loops(_ voices: [LoopVoice]) { loopHistory.append(voices) }
+    func wallSonar(_ voices: [WallSonarVoice]) { sonarHistory.append(voices) }
     func haptic(_ name: String, _ steps: [HStep]) { haptics.append(name) }
     func triggerProfile(_ kind: String?) {}
     func applySettings(_ s: Settings) {}
     func voiceDescription() -> String { "test voice" }
     func requestText(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool {
         if useFallbackText { return false }
+        onRequestText?()
         done(textAnswers.isEmpty ? "" : textAnswers.removeFirst())
         return true
     }
@@ -40,7 +49,7 @@ final class MockHost: GameHost {
     func exportDefaultSounds() -> String { "" }
     func reloadSounds() -> String { "" }
     func soundsFolderText() -> String { "" }
-    func previewSound(_ key: String) -> String { "" }
+    func previewSound(_ key: String) -> String { previewedSounds.append(key); return "preview" }
     func randomSeed() -> UInt64 { 42 }
 }
 
@@ -294,7 +303,7 @@ final class PlaythroughTests: XCTestCase {
         tm.i = tm.items.firstIndex { $0.label().hasPrefix("Flight to Auckland") }!
         dr.press(.enter); dr.settle()
         XCTAssertEqual(app.d.map, "auckland_clinic")
-        XCTAssertTrue(dr.host.sounds.contains("plane_ride"))
+        XCTAssertTrue(dr.host.sounds.contains("travel_flight_board"))   // staged flight: boarding first, plane_ride at take-off
     }
 
     func testCatchNicknameRenameCareAndEvolution() {
@@ -425,7 +434,13 @@ final class PlaythroughTests: XCTestCase {
         // The nine new towns are reached by coach from their hub towns, and their places from there.
         let viaCoach = Set(World.maps.keys.filter { id in (NewRoads.tourTowns + ["bulls", "manurewa"]).contains { id == $0 || id.hasPrefix($0 + "_") } })
         // building_visit is entered dynamically by walking into a house/landmark (Buildings.swift).
-        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(["building_visit"])), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach))")
+        // Hospital campus/floors are reached from Services, Kerikeri/Waipapa by albatross or
+        // Kingdom Halls menu, and kingdom_hall_interior dynamically like building_visit.
+        let viaMenu: Set<String> = ["building_visit", "kingdom_hall_interior", "kerikeri_waipapa", "waipapa_kingdom_hall",
+                                    "whangarei_hospital_campus", "whangarei_hospital_lg", "whangarei_hospital_ground",
+                                    "whangarei_hospital_l1", "whangarei_hospital_l2", "whangarei_hospital_l3",
+                                    "whangarei_hospital_l4", "whangarei_hospital_l5"]
+        XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(viaMenu)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach).subtracting(viaMenu))")
     }
 
     func testEverySoundUsedExists() {

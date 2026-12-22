@@ -60,6 +60,8 @@ public final class ExploreScreen: Screen {
         case .char("n"): app.say(app.d.needs.statusText(), true)
         case .char("k"): app.say(app.teamQuickText(), true)
         case .char("v"): app.say(app.scanText(), true)
+        case .char(","): app.turnInPlace(left: true)
+        case .char("."): app.turnInPlace(left: false)
         case .char("["), .char("]"): cyclePoi(ev.k == .char("]") ? 1 : -1)
         case .char("g"): walkToPoi()
         case .char("r"):
@@ -142,7 +144,11 @@ extension GameApp {
         get { P(d.x, d.y) }
         set { d.x = newValue.x; d.y = newValue.y }
     }
-    public var stepInterval: Double { self.set.needs != "off" && d.needs.slow ? 0.42 : 0.27 }
+    public var stepInterval: Double {
+        let base = Realified.stepInterval(timing: set.service_timing, slow: set.needs != "off" && d.needs.slow)
+        guard currentSickness != nil else { return base }
+        return base * (set.sickness_intensity == "punishing" ? 1.8 : set.sickness_intensity == "realistic" ? 1.35 : 1.0)
+    }
 
     var lastExploreText: String { caption }
 
@@ -172,7 +178,12 @@ extension GameApp {
             let what = currentMap.placeAt[p]?.what ?? e.name
             return what + ". Walk in to go inside"
         }
-        if t == "Y", let p = p, let pl = currentMap.placeAt[p] { return pl.what }
+        if t == "Y", let p = p, let pl = currentMap.placeAt[p] {
+            if MaunuGate.isArmstrongAvenue(name: pl.name, what: pl.what) {
+                return pl.what + ". The gate is locked with a keypad. Walk in to enter the code"
+            }
+            return pl.what
+        }
         if t == "h" { return currentMap.indoor ? "a wall" : "a house or building. Walk in to explore inside" }
         if t == "Y", let p = p, let pl = currentMap.placeAt[p], Buildings.enterable(name: pl.name, what: pl.what) {
             return pl.what + ". Walk in to go inside"
@@ -196,7 +207,11 @@ extension GameApp {
     func enterMapAudio() {
         let m = currentMap
         music(m.music)
-        ambience(m.ambience)
+        if m.indoor && m.ambience == "amb_indoor" {
+            ambience(BuildingSounds.ambience(Buildings.kind(name: m.name, what: m.npcs["1"]?.what ?? "", intro: m.intro ?? "")))
+        } else {
+            ambience(m.ambience)
+        }
     }
 
     public func whereText(short: Bool) -> String {
@@ -205,6 +220,7 @@ extension GameApp {
         if !short {
             s += " Column \(d.x + 1) of \(m.width), row \(d.y + 1) of \(m.height), facing \(d.facing.rawValue)."
             if let st = m.streetTown?.label(at: pos) { s += " On \(st)." }
+            s += " " + mapRealText()
             if let town = m.town, !m.indoor || true { s += " " + regionText(town) }
         }
         s += " " + aheadText()
@@ -277,10 +293,23 @@ extension GameApp {
         return out.sorted { dist($0.at) != dist($1.at) ? dist($0.at) < dist($1.at) : $0.name < $1.name }
     }
 
+    /// Beacon scan (V): people, doors and exits, and objects, nearest first,
+    /// each with its distance in steps and its compass bearing from you.
     public func scanText() -> String {
-        let list = pointsOfInterest().filter { !$0.street }.prefix(8)
-        if list.isEmpty { return "Nothing nearby." }
-        return "Nearby: " + list.map { "\($0.name), \(describeOffset($0.at - pos))" }.joined(separator: ". ") + "."
+        let hits = Beacon.sorted(pointsOfInterest().filter { !$0.street }
+            .map { Beacon.hit(name: $0.name, at: $0.at, from: pos) })
+        if hits.isEmpty { return mapRealText() + " Nothing else nearby." }
+        return mapRealText() + " Nearby, nearest first: " + hits.prefix(8).map { $0.text }.joined(separator: ". ") + "."
+    }
+
+    /// Turn on the spot without stepping (comma turns left, full stop turns
+    /// right; Shift and an arrow still faces that way directly). The wall
+    /// sonar is cardinal, so it does not change as you turn: north stays
+    /// north, which is how you keep your bearings.
+    public func turnInPlace(left: Bool) {
+        d.facing = left ? d.facing.left : d.facing.right
+        sfx("menu_move", pan: left ? -0.6 : 0.6, vol: 0.5)
+        say("Facing \(d.facing.rawValue). \(aheadText())", true)
     }
 
     func nearest(_ chars: Set<Character>, radius: Int) -> P? {
@@ -348,7 +377,7 @@ extension GameApp {
         let np = pos + dir.delta
         let t = m.tile(np)
         if let (_, n) = npcAt(np) {
-            bump("\(n.what) is in the way. Press Enter to talk.", "bump")
+            bump("\(n.what) is in the way. Press Enter to talk.", "bump_person")
             return false
         }
         if t == "Y", let e = m.entrances[np] {
@@ -362,7 +391,8 @@ extension GameApp {
             if t == "Y" { bump(fixtureName(t, at: np).capitalizedFirst + ".", "bump"); return false }
         }
         if GameMap.solid.contains(t) && !t.isNumber {
-            bump(fixtureName(t, at: np).capitalizedFirst + ".", t == "T" ? "bump_tree" : t == "~" ? "bump_water" : "bump")
+            let name = fixtureName(t, at: np)
+            bump(name.capitalizedFirst + ".", Self.bumpSound(tile: t, name: name))
             return false
         }
         if t == "D" || t == "E", let wi = m.warpIndex(np), wi < m.warps.count {
@@ -401,8 +431,18 @@ extension GameApp {
             var text = label
             if t == "p" { text = "Footpath, " + label }
             if t == "k" { text = "Kerb crossing, " + label }
-            if street != lastStreetName, let kind = st.kind(at: pos) { text += ", " + kind }
+            if street != lastStreetName, let kind = st.kind(at: pos), st.corner(at: pos) == nil { text += ", " + kind }
             say(text + ".", true)
+            if let light = RealisticLayout.trafficLights(map: m).first(where: { $0.at == pos }) {
+                let phase = light.phase(atSeconds: Double(d.minutes * 60) + now)
+                sfx(phase.pedestrianWalk ? "svc_traffic_walk_beeps" : "svc_traffic_locator_tick", vol: 0.8)
+                haptic("kerb")
+                var traffic = light.status(atSeconds: Double(d.minutes * 60) + now)
+                if !phase.pedestrianWalk {
+                    traffic += " Crossing against the red is possible in-game, but it feels risky: cars brake and horns blare."
+                }
+                say(traffic, true)
+            }
         } else if t == "k" && lastTile != "k" {
             haptic("kerb")
             say("Kerb crossing.", true)
@@ -410,6 +450,18 @@ extension GameApp {
         lastTile = t
         lastStreet = label
         lastStreetName = street
+    }
+
+    /// Manamon-style material bump: the earcon says what you walked into.
+    static func bumpSound(tile t: Character, name: String) -> String {
+        if t == "T" { return "bump_tree" }
+        if t == "~" { return "bump_water" }
+        let n = name.lowercased()
+        if n.contains("stone") || n.contains("rock") || n.contains("concrete") || n.contains("brick") || n.contains("statue") { return "bump_stone" }
+        if n.contains("metal") || n.contains("gate") || n.contains("fence") || n.contains("fridge") || n.contains("car") { return "bump_metal" }
+        if n.contains("glass") || n.contains("window") { return "bump_glass" }
+        if n.contains("wood") || n.contains("table") || n.contains("counter") || n.contains("door") || n.contains("shelf") || n.contains("bed") { return "bump_wood" }
+        return "bump"
     }
 
     func bump(_ text: String, _ sound: String) {
@@ -424,8 +476,13 @@ extension GameApp {
         let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
         let soundSurface = (s == "footpath" || s == "kerb") ? "concrete" : s
-        sfx("step_\(soundSurface)_\(n % 5)", vol: 0.8)
-        if currentMap.echo { echoes.append((now + 0.14, "step_\(soundSurface)_\(n % 5)", 0.35)); echoes.append((now + 0.30, "step_\(soundSurface)_\((n + 1) % 5)", 0.15)) }
+        // One stride, placed under the matching foot: five recorded heel-toe
+        // variants rotate, with a whisper of left/right placement and weight
+        // variation so walking never becomes a metronome of identical taps.
+        let stridePan = n % 2 == 0 ? -0.07 : 0.07
+        let strideVol = [0.78, 0.82, 0.76, 0.80, 0.74][n % 5]
+        sfx("step_\(soundSurface)_\(n % 5)", pan: stridePan, vol: strideVol)
+        if currentMap.echo { echoes.append((now + 0.16, "step_\(soundSurface)_\(n % 5)", 0.22)); echoes.append((now + 0.34, "step_\(soundSurface)_\((n + 1) % 5)", 0.09)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -437,19 +494,15 @@ extension GameApp {
         d.steps += 1
         if d.steps % 2 == 0 { passTime(1, quiet: false) }
         d.needs.step(rate: set.needsRate, cold: currentMap.warmth < 0.35)
+        applySicknessStep()
         for c in d.team { Care.step(c, rate: set.careRate) }
         updateLoops()
         if set.wall_sounds {
             let ahead = pos + d.facing.delta
             if GameMap.solid.contains(currentMap.tile(ahead)) && !currentMap.tile(ahead).isNumber { sfx("wall_near", pan: 0, vol: 0.35) }
         }
-        // People next to you.
-        for dir in Dir.allCases {
-            if let (_, n) = npcAt(pos + dir.delta) {
-                sfx(n.sound ?? "npc_near", pan: Double(dir.delta.x) * 0.7, vol: 0.6)
-                break
-            }
-        }
+        // People sing continuously through the Manamon-style NPC beacon
+        // loop (updateLoops above), panned and swelling as you approach.
         if t == "\"" { sfx("step_tallgrass_\(d.steps % 5)", vol: 0.4) }
         checkHiddenItem()
         if runTriggers() { return }
@@ -497,20 +550,138 @@ extension GameApp {
 
     // MARK: world sounds
 
-    public func updateLoops() {
-        let m = currentMap
-        var voices = [LoopVoice]()
-        let kinds: [(Set<Character>, String, Int)] = [(["~"], "loop_water", 7), (["g"], "loop_geyser", 8), (["f"], "loop_waterfall", 9), (["D", "E"], "loop_door", 3)]
-        for (chars, key, radius) in kinds {
-            if m.indoor && key != "loop_door" { continue }
-            if let p = nearest(chars, radius: radius) {
-                let dist = Double(abs(p.x - pos.x) + abs(p.y - pos.y))
-                let vol = (1 / (1 + 0.45 * dist)) * (key == "loop_door" ? 0.45 : 0.9)
-                voices.append(LoopVoice(id: key, key: key, pan: panFor(p), vol: vol))
+    /// Silence the whole navigation loop layer without touching music,
+    /// ambience, speech, earcons or an explicit sonar preview.
+    public func silenceNavigationAudio() {
+        host?.loops([])
+        if navigationAudioPreviewDepth == 0 { silenceSonar() }
+    }
+
+    /// Explicit preview exception for Settings, Test wall sonar: play the
+    /// requested tone, then return to pause-like silence if still in a
+    /// menu/dialogue. Learn sounds uses one-shot previews instead.
+    public func previewSonar(_ voices: [WallSonarVoice], seconds: Double = 1.6) {
+        navigationAudioPreviewDepth += 1
+        host?.wallSonar(voices)
+        after(seconds) { [weak self] in
+            guard let self else { return }
+            self.navigationAudioPreviewDepth = max(0, self.navigationAudioPreviewDepth - 1)
+            if self.navigationAudioActive {
+                self.updateLoops()
+            } else {
+                self.silenceNavigationAudio()
             }
         }
-        host?.loops(voices)
     }
+
+    public func updateLoops() {
+        guard navigationAudioActive else {
+            silenceNavigationAudio()
+            return
+        }
+        let m = currentMap
+        var voices = [LoopVoice]()
+        let kinds: [(Set<Character>, String, Int)] = [(["~"], "loop_water", 7), (["g"], "loop_geyser", 8), (["f"], "loop_waterfall", 9)]
+        for (chars, key, radius) in kinds {
+            if m.indoor { continue }
+            if let p = nearest(chars, radius: radius) {
+                let dist = Double(abs(p.x - pos.x) + abs(p.y - pos.y))
+                voices.append(LoopVoice(id: key, key: key, pan: panFor(p), vol: (1 / (1 + 0.45 * dist)) * 0.9))
+            }
+        }
+        // Manamon-style beacon loops: people, doors, chests, healing
+        // places, shops and useful objects sing continuously from where
+        // they stand, panned towards them, swelling as you approach and
+        // fading as you leave. The old door-beacon toggle still silences
+        // doors alone; beacon_sounds is the master switch.
+        if set.beacon_sounds {
+            var sources = beaconSources()
+            if !set.door_beacon { sources.removeAll { $0.kind == .door } }
+            voices += BeaconSounds.voices(sources, from: pos,
+                                          range: clampInt(set.beacon_range, BeaconSounds.minRange, BeaconSounds.maxRange),
+                                          volume: set.beacon_volume)
+        }
+        host?.loops(voices)
+        updateSonar()
+    }
+
+
+    /// Every continuously singing thing on this map, classified Manamon-
+    /// style. Entrances to clinics and shops sing as healing/shop; other
+    /// entrances and warps sing as doors. The Item Detector's hidden spot
+    /// sings as a chest once the detector is installed and unfound today.
+    public func beaconSources() -> [BeaconSource] {
+        let m = currentMap
+        var out: [BeaconSource] = []
+        var seen = Set<String>()
+        func add(_ kind: BeaconKind, _ name: String, _ at: P) {
+            let slot = "\(kind.rawValue):\(at.x):\(at.y)"
+            guard seen.insert(slot).inserted else { return }
+            out.append(BeaconSource(kind: kind, name: name, at: at))
+        }
+        for (c, p) in m.npcPositions {
+            if let n = m.npcs[c], npcVisible(n) { add(.npc, n.what, p) }
+        }
+        for (i, p) in m.warpPositions.enumerated() where i < m.warps.count {
+            let name = m.warps[i].name
+            let kind = BeaconSounds.kind(forName: name)
+            add(kind == .object ? .door : kind, name, p)
+        }
+        for (p, e) in m.entrances {
+            let name = m.placeAt[p]?.what ?? e.name
+            let kind = BeaconSounds.kind(forName: name)
+            add(kind == .object ? .door : kind, name, p)
+        }
+        for pl in m.streetTown?.places ?? [] where m.entrances[pl.p] == nil {
+            add(BeaconSounds.kind(forName: pl.what), pl.what, pl.p)
+        }
+        let fixtureKinds: [Character: BeaconKind] = [
+            "C": .healing, "$": .shop, "Q": .shop,
+            "L": .object, "H": .object, "K": .object, "B": .object,
+            "F": .object, "P": .object, "W": .object, "S": .object,
+            "R": .object, "J": .object,
+        ]
+        for (y, row) in m.rows.enumerated() {
+            for (x, t) in row.enumerated() {
+                let at = P(x, y)
+                if t == "Z" {
+                    let name = fixtureName(t, at: at)
+                    let kind = BeaconSounds.kind(forName: name + " " + m.name)
+                    add(kind == .door ? .object : kind, name, at)
+                } else if let kind = fixtureKinds[t] {
+                    add(kind, fixtureName(t, at: at), at)
+                }
+            }
+        }
+        if hasIPad, d.flags.contains("ipad_setup"), ipadHas("item_detector"),
+           !d.flags.contains(hiddenFlag), let p = hiddenSpot(m) {
+            add(.chest, "hidden treasure", p)
+        }
+        return out
+    }
+
+    /// Cardinal wall sonar for where you stand now. Doors you can walk
+    /// through and people do not sing; walls, building fronts, trees and
+    /// deep water do. Called after every step, warp and settings change.
+    public func updateSonar() {
+        guard navigationAudioActive else {
+            if navigationAudioPreviewDepth == 0 { host?.wallSonar([]) }
+            return
+        }
+        guard set.wall_sonar, explore != nil else { host?.wallSonar([]); return }
+        let range = clampInt(set.wall_sonar_range, WallSonar.minRange, WallSonar.maxRange)
+        let vol: Double = min(1.0, max(0.0, set.wall_sonar_volume))
+        let voices = WallSonar.voices(pos: pos, range: range) { [weak self] p in
+            guard let self else { return true }
+            return self.blocked(p)
+        }.map { v in
+            WallSonarVoice(dir: v.dir, distance: v.distance, gain: v.gain * vol,
+                           pan: v.pan, frequency: v.frequency, key: v.key)
+        }
+        host?.wallSonar(voices)
+    }
+
+    public func silenceSonar() { host?.wallSonar([]) }
 
     // MARK: warps
 
@@ -619,7 +790,7 @@ extension GameApp {
     public func talk(_ n: NPC) {
         if let tid = n.trainer, let t = Trainers.byId[tid] {
             if d.beaten.contains(tid) {
-                say("\(t.title): \(fill(t.lose))", true)
+                sayDialogue(caption: "\(t.title): \(fill(t.lose))", spoken: fill(t.lose), speaker: t.title)
             } else {
                 challenge(t)
             }
@@ -858,12 +1029,15 @@ extension GameApp {
 
     func clinicCounter() {
         sfx("clinic_counter")
-        dialog([("Nurse Ana", "Kia ora! Welcome to the Joyomon Clinic. I'll look after your team.")]) { [unowned self] in
-            self.healTeam()
-            self.d.lastClinic = self.d.map
-            self.after(2.2) {
+        dialog([("Nurse Ana", "Kia ora! Welcome to the Joyomon Clinic. I'll look after your team. It takes about ten minutes; Enter skips ahead.")]) { [unowned self] in
+            self.music(nil)
+            self.startDailyLife(Realified.clinicHealPlan(teamCount: self.d.team.count)) { [unowned self] in
+                self.healTeam()
+                self.d.lastClinic = self.d.map
+                self.passTime(10)
                 self.enterMapAudio()
                 self.dialog([("Nurse Ana", "All better! Your team is fighting fit. Haere rā, come back any time.")])
+                self.save()
             }
         }
     }
@@ -973,17 +1147,22 @@ extension GameApp {
         var out = [TravelOption]()
         for t in Story.towns where t.id != here {
             let reachable = d.visited.contains(t.id) || NewRoads.hubs[t.id].map { d.visited.contains($0) } ?? false
+            // Every unlocked way of getting there is offered: Charlie can
+            // savour the coach, car, train, ferry or flight as he pleases.
             if d.unlocked.contains("flight") && d.visited.contains(t.id) && !NewRoads.noAirport.contains(t.id) && !NewRoads.noAirport.contains(here) {
-                out.append(TravelOption(town: t.id, mode: "flight", minutes: 90)); continue
+                out.append(TravelOption(town: t.id, mode: "flight", minutes: 90))
             }
             if d.unlocked.contains("ferry") {
-                if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
-                if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)); continue }
-                if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
-                if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)); continue }
+                if t.id == "kaikoura" && hereIsland == "north" { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)) }
+                else if t.id == "wellington" && hereIsland != "north" && d.visited.contains("wellington") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 240)) }
+                else if t.id == "rakiura" && d.flags.contains("badge7") { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)) }
+                else if hereIsland == "rakiura" && t.island == "south" && d.visited.contains(t.id) { out.append(TravelOption(town: t.id, mode: "ferry", minutes: 180)) }
             }
             if d.unlocked.contains("bus") && reachable && t.island == hereIsland && hereIsland != "rakiura" {
-                out.append(TravelOption(town: t.id, mode: "bus", minutes: 60 * (NewRoads.coachHours[t.id] ?? 3)))
+                let coach = 60 * (NewRoads.coachHours[t.id] ?? 3)
+                out.append(TravelOption(town: t.id, mode: "bus", minutes: coach))
+                out.append(TravelOption(town: t.id, mode: "car", minutes: Realified.carMinutes(coachMinutes: coach)))
+                out.append(TravelOption(town: t.id, mode: "train", minutes: Realified.trainMinutes(coachMinutes: coach)))
             }
         }
         return out
@@ -992,49 +1171,39 @@ extension GameApp {
     public func openTravel(then: @escaping () -> Void = {}) {
         let opts = travelOptions()
         if opts.isEmpty {
-            dialog([("Travel desk", "Kia ora! Once you earn your third badge, you can catch the intercity coach between towns you've visited. Ferries and flights come later. For now, it's walking boots!")], then: then)
+            dialog([("Travel desk", "Kia ora! Once you earn your third badge, you can catch the intercity coach, go by car or train between towns you've visited. Ferries and flights come later. For now, it's walking boots!")], then: then)
             return
         }
-        let words = ["bus": "Intercity coach", "ferry": "Ferry", "flight": "Flight"]
         let m = menu("Travel desk", opts.map { o in
-            MenuItem("\(words[o.mode]!) to \(Story.townName(o.town)), about \(o.minutes / 60) hours", { [unowned self] in
+            MenuItem("\(Realified.modeWords(o.mode)) to \(Story.townName(o.town)), \(Realified.durationText(minutes: o.minutes))", { [unowned self] in
                 self.popQuiet()
                 self.travel(o, then: then)
             })
-        }, intro: "Where would you like to go?", onBack: { [unowned self] in self.popQuiet(); then() })
+        }, intro: "Where would you like to go, and how? Every journey runs in realistic time with bumps, stops and scenery. Enter skips ahead; Settings, Realistic timing, can make travel quick or instant.", onBack: { [unowned self] in self.popQuiet(); then() })
         push(m)
     }
 
     public func travel(_ o: TravelOption, then: @escaping () -> Void = {}) {
         let name = Story.townName(o.town)
-        var lines: [(String, String?, Double)] = []   // text, sound, seconds
-        switch o.mode {
-        case "bus":
-            lines = [("You climb aboard the intercity coach to \(name) and find a window seat.", "bus_ride", 3.5),
-                     ("The coach winds through farmland and bush. You doze a little, and your Joyomon peer out of the window.", nil, 2.5)]
-        case "ferry":
-            let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
-            lines = [("The ferry horn sounds as you walk up the gangway.", "ferry_horn", 2.5),
-                     ("You sail across \(strait). The sea is lumpy today, and a pod of dolphins races beside the bow.", "ferry_ride", 4.0)]
-        default:
-            lines = [("You board a small plane bound for \(name). Seatbelts on!", "plane_ride", 4.0),
-                     ("Below you, mountains, rivers and coastline slide past. Aotearoa looks beautiful from up here.", nil, 2.5)]
-        }
+        let strait = o.town == "rakiura" || currentMap.town == "rakiura" ? "Foveaux Strait" : "Cook Strait"
+        let plan = Realified.travelPlan(mode: o.mode, destination: name, minutes: o.minutes, strait: strait)
         music(nil)
         ambience(nil)
-        host?.loops([])
-        haptic("travel")
-        let ts = TravelScreen(self, lines: lines) { [unowned self] in
+        host?.loops([]); silenceSonar()
+        // The whole journey, staged: boarding, bumps and speedbumps,
+        // stops, halfway, arriving. Arrival happens at the end or on
+        // skip; instant timing arrives straight away.
+        startDailyLife(plan) { [unowned self] in
             self.passTime(o.minutes)
             for _ in 0..<(o.minutes / 2) { self.d.needs.step(rate: self.set.needsRate * 0.6, cold: false) }
             self.sfx("jin_travel")
             self.warp(to: "\(o.town)_clinic", index: 0, silent: true)
             self.d.lastClinic = "\(o.town)_clinic"
-            self.say("You've arrived in \(name). It's \(self.d.timeText). You're in the Joyomon Clinic. \(self.aheadText())", true)
+            self.enterMapAudio()
+            self.say("You've arrived in \(name) by \(Realified.modeWords(o.mode).lowercased()). It's \(self.d.timeText). You're in the Joyomon Clinic. \(self.aheadText())", true)
             then()
             self.checkChapter()
         }
-        push(ts)
     }
 
     // MARK: losing a battle

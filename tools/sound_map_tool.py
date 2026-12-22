@@ -27,10 +27,10 @@ PLAYABLE = {".wav", ".m4a", ".mp3", ".aac", ".caf", ".aif", ".aiff", ".flac"}
 AUDIO = PLAYABLE | {".ogg", ".opus", ".wma", ".mid", ".midi"}
 
 CATEGORY_WORDS = [
-    ("footsteps", "footstep footsteps step steps walking walk gravel grass carpet wood tile snow mud sand water splash"),
+    ("footsteps", "footstep footsteps step steps walking walk gravel grass carpet wood tile snow mud sand water splash concrete driveway ramp metal rock tallgrass foley"),
     ("calls", "call cry creature animal bird roar chirp"),
     ("battle", "hit impact punch whoosh sword battle attack explosion thud slap"),
-    ("ambience", "ambience ambient background rain wind river ocean forest night room tone loop"),
+    ("ambience", "ambience ambient background rain wind river ocean forest night room tone loop bus car train ferry flight cabin road rails waves transportation vehicle"),
     ("music", "music theme song loop melody soundtrack"),
     ("ui-and-world", "menu click beep bell door shop till coin ui interface button"),
     ("life-and-home", "kitchen eating drink shower toilet home house cat dog"),
@@ -67,6 +67,20 @@ def slot_rows(repo=None):
                 with open(path, encoding="utf-8") as fh:
                     for m in re.finditer(r'\["([^"]+)",\s*"([^"]*)",\s*"(loops|once)"', fh.read()):
                         rows.append((m.group(1), m.group(2), m.group(3)))
+        # Ship-empty slots defined as SoundRow values (travel, services,
+        # phone life, wall sonar): Charlie's own files, for example from
+        # the Adobe Audition packs he downloads himself, map onto these.
+        for name in ("Realified.swift", "BuildingSounds.swift", "PhoneLife.swift", "Sonar.swift", "BeaconSounds.swift"):
+            path = os.path.join(root, "Core", "Sources", "ManaCore", name)
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    for m in re.finditer(
+                            r'SoundRow\(key:\s*"([^"]+)",\s*desc:\s*"([^"]*)",\s*loops:\s*(true|false)',
+                            fh.read()):
+                        rows.append((m.group(1), m.group(2),
+                                     "loops" if m.group(3) == "true" else "once"))
+        seen = set()
+        rows = [r for r in rows if not (r[0] in seen or seen.add(r[0]))]
         if rows:
             break
     return rows

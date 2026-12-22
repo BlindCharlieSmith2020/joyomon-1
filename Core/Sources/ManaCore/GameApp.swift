@@ -5,8 +5,8 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.3.13"
-public let APP_BUILD = 19
+public let APP_VERSION = "1.4.15"
+public let APP_BUILD = 35
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
 public struct LoopVoice: Equatable {
@@ -14,16 +14,29 @@ public struct LoopVoice: Equatable {
     public let key: String
     public let pan: Double
     public let vol: Double
+    public init(id: String, key: String, pan: Double, vol: Double) {
+        self.id = id; self.key = key; self.pan = pan; self.vol = vol
+    }
 }
 
 public protocol GameHost: AnyObject {
     func speak(_ text: String, interrupt: Bool)
+    /// Speak as a character voice group (see VoiceGroups). Explicitly cast
+    /// groups use their installed voice even while VoiceOver is on.
+    func speakAs(_ text: String, interrupt: Bool, group: String)
+    func installedVoices() -> [InstalledVoice]
+    func testCharacterVoice(group: String, sample: String)
     func stopSpeech()
     /// A one-shot sound. pan -1 (left) ... 1 (right).
     func play(_ key: String, pan: Double, vol: Double)
     func music(_ key: String?)
     func ambience(_ key: String?)
     func loops(_ voices: [LoopVoice])
+    /// Continuous cardinal wall sonar: the four voices for where the player
+    /// stands (gain already includes the player's sonar volume; all-zero or
+    /// an empty list means silence). Hosts generate the tones themselves, or
+    /// loop the player's own wall_north.wav etc. from the Sounds folder.
+    func wallSonar(_ voices: [WallSonarVoice])
     /// A haptic event by name with its pattern (DualSense handles; iPhone uses its own engine, iPad skips).
     func haptic(_ name: String, _ steps: [HStep])
     func triggerProfile(_ kind: String?)
@@ -45,8 +58,13 @@ public protocol GameHost: AnyObject {
 }
 
 public extension GameHost {
+    /// Hosts without generated tones (tests, other platforms) stay silent.
+    func wallSonar(_ voices: [WallSonarVoice]) {}
     /// Hosts without a native number field fall back to the built-in spoken text entry.
     func requestNumber(title: String, message: String, initial: String, done: @escaping (String?) -> Void) -> Bool { false }
+    func speakAs(_ text: String, interrupt: Bool, group: String) { speak(text, interrupt: interrupt) }
+    func installedVoices() -> [InstalledVoice] { [] }
+    func testCharacterVoice(group: String, sample: String) { speakAs(sample, interrupt: true, group: group) }
 }
 
 // MARK: - screens
@@ -190,7 +208,8 @@ public final class DialogScreen: Screen {
         let (who, t) = lines[k]
         return who.map { "\($0): \(t)" } ?? t
     }
-    public override func onShow() { if i < lines.count { app.say(text(i), true) } }
+    public override func onShow() { if i < lines.count { speakLine() } }
+    func speakLine() { app.sayDialogue(caption: text(i), spoken: lines[i].1, speaker: lines[i].0) }
     public override func key(_ ev: KeyEvent) {
         switch ev.k {
         case .enter, .space, .escape, .down, .right:
@@ -198,8 +217,8 @@ public final class DialogScreen: Screen {
             if i >= lines.count {
                 app.popQuiet()
                 done()
-            } else { app.sfx("dialog_next"); app.say(text(i), true) }
-        case .speakCurrent, .char("r"), .up, .left: app.say(text(i), true)
+            } else { app.sfx("dialog_next"); speakLine() }
+        case .speakCurrent, .char("r"), .up, .left: speakLine()
         case .ctrl: app.host?.stopSpeech()
         case .f1: app.showHelp()
         default: break
@@ -251,6 +270,17 @@ public final class GameApp {
     var lastBumpText = ""
     var lastBumpTime = 0.0
     var pendingFace: P?
+    /// Native text/number alerts do not push a Screen, so count them as
+    /// pause-like interaction too. Nested prompts must all finish before
+    /// navigation audio can resume.
+    var hostPromptDepth = 0
+    /// Explicit Settings/Learn sonar previews may sound while paused;
+    /// when the last preview ends the gate silences sonar again.
+    var navigationAudioPreviewDepth = 0
+    /// Set when a quiet pop lands back on exploration. Resuming on the
+    /// next update tick avoids a blip if the callback immediately opens
+    /// another dialogue or menu in the same call stack.
+    var navigationAudioResumePending = false
     var lastTriggerProfile: String?
     var lastStreet: String?
     var lastStreetName: String?
@@ -272,6 +302,7 @@ public final class GameApp {
     }
 
     public func launch() {
+        ensureOptislimStarterStock()
         host?.applySettings(set)
         push(titleMenu())
     }
@@ -284,6 +315,20 @@ public final class GameApp {
         history.append(text)
         if history.count > 120 { history.removeFirst(history.count - 120) }
         host?.speak(text, interrupt: interrupt)
+    }
+
+    /// Dialogue speech routed to the speaker's cast voice group.
+    public func sayAs(_ text: String, speaker: String?, _ interrupt: Bool = true) {
+        sayDialogue(caption: text, spoken: text, speaker: speaker, interrupt)
+    }
+    /// Caption keeps "Name: line" for the screen/history, while a character
+    /// voice speaks only its own line. Narration (speaker nil) stays narrator.
+    public func sayDialogue(caption captionText: String, spoken: String, speaker: String?, _ interrupt: Bool = true) {
+        guard !spoken.isEmpty else { return }
+        caption = captionText
+        history.append(captionText)
+        if history.count > 120 { history.removeFirst(history.count - 120) }
+        host?.speakAs(spoken, interrupt: interrupt, group: VoiceGroups.group(forSpeaker: speaker, playerName: d.name))
     }
 
     public func sfx(_ key: String, pan: Double = 0, vol: Double = 1) {
@@ -335,6 +380,17 @@ public final class GameApp {
         }
     }
 
+    /// DualSense service haptics: building/stage pattern scaled by the
+    /// Settings intensity, plus the matching adaptive-trigger feel.
+    public func serviceHaptic(kind: BuildingKind, stage: Int, done: Bool = false, repeatPulse: Bool = false) {
+        guard set.service_haptic_intensity > 0 else { return }
+        let intensity = set.service_haptic_intensity * (repeatPulse ? 0.55 : 1.0)
+        let steps = done ? ServiceHaptics.donePattern(kind: kind, intensity: intensity)
+                         : ServiceHaptics.pattern(kind: kind, stage: stage, intensity: intensity)
+        hapticSteps("service_\(kind.rawValue)_\(done ? "done" : "stage\(stage)")", steps)
+        if set.haptic_triggers { host?.triggerProfile(ServiceHaptics.triggerKind(kind)) }
+    }
+
     public func music(_ key: String?) {
         if key == currentMusic { return }
         currentMusic = key
@@ -346,23 +402,71 @@ public final class GameApp {
         host?.ambience(key)
     }
 
+    /// Pause-like state (1.4.12): navigation audio — cardinal wall,
+    /// land/water sonar and every looped beacon/world loop — plays only
+    /// while the explore screen itself is on top. Dialogue, menus,
+    /// shops, services, phone/Windows, keypads, battles and staged
+    /// scenes are all non-explore screens, so this one gate covers them
+    /// and nested screens cannot resume early. Music, ambience, voices,
+    /// earcons and explicit previews are deliberately not gated.
+    public var navigationAudioActive: Bool {
+        hostPromptDepth == 0 && stack.last is ExploreScreen
+    }
+
     public func push(_ s: Screen) {
+        if !(s is ExploreScreen) {
+            // No stale held direction, auto-walk path or footstep echo
+            // may carry on behind dialogue or a menu.
+            explore?.releaseHeld()
+            echoes = []
+        }
         stack.append(s)
+        if navigationAudioActive {
+            navigationAudioResumePending = false
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
         s.onShow()
     }
     public func pop() {
         if !stack.isEmpty { stack.removeLast() }
-        if let top = stack.last { top.onShow() } else { push(titleMenu()) }
+        if let top = stack.last {
+            if navigationAudioActive {
+                navigationAudioResumePending = false
+            } else {
+                navigationAudioResumePending = false
+                silenceNavigationAudio()
+            }
+            top.onShow()
+        } else { push(titleMenu()) }
     }
     /// Remove the top screen without re-announcing the one below (used when a callback takes over).
     public func popQuiet() {
         if !stack.isEmpty { stack.removeLast() }
+        if navigationAudioActive {
+            // Defer to the next update tick: callbacks often pop one
+            // screen only to push dialogue/a menu immediately, and that
+            // must not produce even a blip of sonar/beacons.
+            navigationAudioResumePending = true
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
     }
     public func replaceTop(_ s: Screen) {
         popQuiet()
         push(s)
     }
-    public func resumeTop() { stack.last?.onShow() }
+    public func resumeTop() {
+        if navigationAudioActive {
+            navigationAudioResumePending = false
+        } else {
+            navigationAudioResumePending = false
+            silenceNavigationAudio()
+        }
+        stack.last?.onShow()
+    }
 
     public var topTitle: String { stack.last?.title() ?? APP_TITLE }
     public var explore: ExploreScreen? { stack.first { $0 is ExploreScreen } as? ExploreScreen }
@@ -392,13 +496,23 @@ public final class GameApp {
     /// Typed text through the host's accessible text field, or the built-in fallback.
     public func requestText(title: String, message: String, initial: String, _ done: @escaping (String?) -> Void) {
         sfx("text_prompt")
+        hostPromptDepth += 1
+        silenceNavigationAudio()
         if let h = host, h.requestText(title: title, message: message, initial: initial, done: { [weak self] t in
+            guard let self else { done(t); return }
+            self.hostPromptDepth = max(0, self.hostPromptDepth - 1)
             done(t)
-            _ = self
+            if self.navigationAudioActive {
+                self.navigationAudioResumePending = true
+            } else {
+                self.navigationAudioResumePending = false
+                self.silenceNavigationAudio()
+            }
         }) {
             say("\(title). \(message)", true)
             return
         }
+        hostPromptDepth = max(0, hostPromptDepth - 1)
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: initial, done: done))
     }
 
@@ -423,10 +537,23 @@ public final class GameApp {
                 }
             }
         }
-        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: answer) {
+        hostPromptDepth += 1
+        silenceNavigationAudio()
+        if let h = host, h.requestNumber(title: title, message: message, initial: "\(initial)", done: { [weak self] t in
+            guard let self else { answer(t); return }
+            self.hostPromptDepth = max(0, self.hostPromptDepth - 1)
+            answer(t)
+            if self.navigationAudioActive {
+                self.navigationAudioResumePending = true
+            } else {
+                self.navigationAudioResumePending = false
+                self.silenceNavigationAudio()
+            }
+        }) {
             say("\(title). \(message)", true)
             return
         }
+        hostPromptDepth = max(0, hostPromptDepth - 1)
         push(TextEntryScreen(self, prompt: "\(title). \(message)", initial: "\(initial)", done: answer))
     }
 
@@ -480,6 +607,10 @@ public final class GameApp {
             for e in due { sfx(e.1, vol: e.2) }
         }
         if d.started && explore != nil { d.playSeconds += dt }
+        if navigationAudioActive && navigationAudioResumePending {
+            navigationAudioResumePending = false
+            updateLoops()
+        }
         stack.last?.update(dt)
     }
 

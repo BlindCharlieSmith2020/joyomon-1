@@ -28,6 +28,7 @@ public final class PadMapper {
     public static let padKeys: [InputContext: [String: KeyEvent]] = [
         .explore: ["a": KeyEvent(.enter), "b": .ch("l"), "x": .ch("v"), "y": .ch("o"), "l1": .ch("["), "r1": .ch("]"),
                    "l2": .ch("c"), "r2": .ch("t"), "l3": .ch("g"), "r3": .ch("r"), "touchpad": .ch("n"),
+                   "turnleft": .ch(","), "turnright": .ch("."),
                    "start": KeyEvent(.escape), "back": KeyEvent(.f1)],
         .menu: ["a": KeyEvent(.enter), "b": KeyEvent(.escape), "x": .ch("i"), "y": KeyEvent(.speakCurrent), "l1": KeyEvent(.pageUp), "r1": KeyEvent(.pageDown),
                 "r3": .ch("r"), "touchpad": .ch("n"), "start": KeyEvent(.escape), "back": KeyEvent(.f1)],
@@ -48,6 +49,9 @@ public final class PadMapper {
         if max(abs(lx), abs(ly)) > Self.dead {
             if abs(lx) >= abs(ly) { v.insert(lx > 0 ? "right" : "left") } else { v.insert(ly > 0 ? "down" : "up") }
         }
+        // Right stick left/right: turn in place, distinct from walking.
+        let rx = axes["rx"] ?? 0
+        if rx < -Self.dead { v.insert("turnleft") } else if rx > Self.dead { v.insert("turnright") }
         if (axes["l2"] ?? 0) > Self.dead { v.insert("l2") }
         if (axes["r2"] ?? 0) > Self.dead { v.insert("r2") }
         return v

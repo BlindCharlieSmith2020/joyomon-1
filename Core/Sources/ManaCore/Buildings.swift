@@ -136,14 +136,14 @@ public enum Buildings {
                     s("massage90", "Massage, 90 minutes", 12000, 90, "Ninety minutes, head to toe.", "Ninety minutes later you are a new person. Water and a quiet sit before you head out.", mood: 22, energy: 14),
                     s("reflex", "Foot reflexology, 45 minutes", 6500, 45, "Pressure points through the feet.", "Your feet tingle pleasantly and your whole body feels lighter.", mood: 14, energy: 8)]
         case .hair:
-            return [s("cut", "Haircut", 4500, 30, "Wash, cut and finish, styled how you like it.", "Snip, snip. The stylist describes the result and checks the back with your hand. Sharp!", mood: 12, hygiene: 10),
-                    s("trim", "Trim and tidy-up", 3000, 20, "A quick tidy around the edges.", "Neat and tidy in twenty minutes.", mood: 9, hygiene: 8),
-                    s("wash", "Wash and blow-dry", 4000, 30, "A relaxing wash with a head massage, then a blow-dry.", "Warm water, lovely smells, and hair that behaves itself.", mood: 12, hygiene: 14),
+            return [s("cut", "Haircut", 4500, 15, "A 15-minute wash, cut and finish, styled how you like it.", "Snip, snip. The stylist describes the result and checks the back with your hand. Sharp!", mood: 12, hygiene: 10),
+                    s("trim", "Trim and tidy-up", 3000, 10, "A quick tidy around the edges.", "Neat and tidy in ten minutes.", mood: 9, hygiene: 8),
+                    s("wash", "Wash and blow-dry", 4000, 20, "A relaxing wash with a head massage, then a blow-dry.", "Warm water, lovely smells, and hair that behaves itself.", mood: 12, hygiene: 14),
                     s("colour", "Colour or treatment", 9500, 90, "Colour, foils or a deep treatment, patch test first.", "New colour, described shade by shade. You will turn heads.", mood: 14, hygiene: 10)]
         case .dental:
-            return [s("check", "Dental check-up and clean", 9500, 30, "Examination, scale and polish, X-rays if needed.", "The dentist explains each tooth in plain words. Clean, smooth, and a plan you understand.", mood: 8, hygiene: 12),
-                    s("filling", "Filling", 22000, 45, "Numbing first, then the filling, checked by bite.", "Numb, drilled, filled, polished. The numbness wears off by afternoon tea.", mood: 6),
-                    s("emergency", "Emergency toothache appointment", 12000, 30, "Same-day help for pain, swelling or a broken tooth.", "They find the culprit tooth, settle the pain, and book the proper fix.", mood: 10)]
+            return [s("check", "Dental check-up and clean", 9500, 55, "Nearly an hour for examination, scale and polish, X-rays if needed.", "The dentist explains each tooth in plain words. Clean, smooth, and a plan you understand.", mood: 8, hygiene: 12),
+                    s("filling", "Filling", 22000, 55, "Numbing first, then the filling, checked by bite.", "Numb, drilled, filled, polished. The numbness wears off by afternoon tea.", mood: 6),
+                    s("emergency", "Emergency toothache appointment", 12000, 45, "Same-day help for pain, swelling or a broken tooth.", "They find the culprit tooth, settle the pain, and book the proper fix.", mood: 10)]
         case .pharmacy:
             return ServiceCatalogue.shops.filter { $0.id.hasPrefix("chemist_") } +
                 [s("script", "Collect a prescription", 500, 10, "Your prescription, labelled in large print if you ask, with the pharmacist talking through each medicine.", "The pharmacist reads the label aloud, checks you know what each tablet is for, and pops them in a bag with a tactile marker.", mood: 8),
@@ -151,7 +151,7 @@ public enum Buildings {
         case .vet:
             return [s("check", "Pet health check", 7500, 20, "A full check for your pet: weight, teeth, heart, and vaccinations due.", "The vet talks you through every finding by feel and sound. Your pet is pronounced a very good animal.", mood: 10),
                     s("vaccine", "Pet vaccination", 6500, 15, "Annual booster and health check together.", "One quick jab, a treat for bravery, and the record updated.", mood: 8),
-                    s("groom", "Grooming and nail clip", 5500, 45, "Wash, brush, nails, and ears checked.", "Your pet comes back smelling wonderful and looking very pleased with itself.", mood: 12, hygiene: 8)]
+                    s("groom", "Grooming and nail clip", 5500, 60, "Wash, brush, nails, and ears checked.", "Your pet comes back smelling wonderful and looking very pleased with itself.", mood: 12, hygiene: 8)]
         case .health:
             return [s("appt", "Appointment here", 6500, 30, "An appointment with the clinician, with your access needs noted in advance.", "You are listened to properly, everything is explained in plain words, and the next steps are agreed together. Summary in large print, braille, audio or email.", mood: 10),
                     s("assess", "Assessment and advice", 0, 30, "A first assessment: what help is available, equipment, funding, and referrals.", "A clear picture of what support exists and how to get it, with forms filled in together.", mood: 10),
@@ -247,6 +247,8 @@ public enum Buildings {
 extension GameApp {
     /// Services inside the building you are standing in, offered by its staff.
     public func openBuildingServices(done: @escaping () -> Void = {}) {
+        let kind = Buildings.kind(name: currentMap.name, what: currentMap.npcs["1"]?.what ?? "", intro: currentMap.intro ?? "")
+        sfx(BuildingSounds.action(kind)); ambience(BuildingSounds.ambience(kind))
         let services = Buildings.services(for: currentMap)
         let items = services.map { svc in
             MenuItem(label: { svc.label }, { [unowned self] in self.openService(svc) },
@@ -260,6 +262,7 @@ extension GameApp {
 
     /// Outdoor landmarks: sit, reflect, hear the story — explored from outside.
     public func openLandmarkServices(at p: P) {
+        sfx(BuildingSounds.action(.landmark))
         let place = currentMap.placeAt[p]
         let name = place?.name ?? currentMap.name
         let services = Buildings.services(kind: .landmark, place: name)
@@ -274,13 +277,17 @@ extension GameApp {
     /// own: dress the one reusable visit map as that place and go in. The way out
     /// returns you to the exact square you were standing on.
     @discardableResult
-    public func enterBuilding(at p: P) -> Bool {
+    public func enterBuilding(at p: P, maunuUnlocked: Bool = false) -> Bool {
         let m = currentMap
         guard !m.indoor, let visit = World.maps["building_visit"] else { return false }
         let place = m.placeAt[p]
         let name = place?.name ?? (m.tile(p) == "Y" ? "the building" : "a house on \(m.name)")
         let what = place?.what ?? ""
         let kind = Buildings.kind(name: name, what: what)
+        if !maunuUnlocked && MaunuGate.isArmstrongAvenue(name: name, what: what) {
+            openMaunuGate(at: p)
+            return true
+        }
         guard kind != .landmark else {
             say("\(what.isEmpty ? name : what). This one is explored from outside. Press Enter to hear more and sit a while.", true)
             return false
@@ -291,7 +298,7 @@ extension GameApp {
         visit.name = kind == .house ? "A house on \(street)" : name
         visit.ground = kind == .park ? "grass" : kind == .marae || kind == .worship ? "carpet" : "wood"
         visit.music = m.music
-        visit.ambience = kind == .park ? "amb_town" : "amb_indoor"
+        visit.ambience = BuildingSounds.ambience(kind)
         visit.intro = introText(kind: kind, name: name, what: what, street: street)
         visit.warps = [Warp(m.id, 0, "the way out to \(street)", at: pos)]
         visit.fixtures = fixtures(kind: kind)

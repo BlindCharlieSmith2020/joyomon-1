@@ -7,6 +7,11 @@ import Foundation
 
 public struct RetailProduct {
     public let id: String; public let name: String; public let cents: Int
+    /// Optislim products add this many flavoured servings to the bag.
+    public let servings: Int; public let flavour: String?
+    public init(id: String, name: String, cents: Int, servings: Int = 0, flavour: String? = nil) {
+        self.id = id; self.name = name; self.cents = cents; self.servings = servings; self.flavour = flavour
+    }
     public var priceText: String { MoneyText.format(cents: cents) }
 }
 public struct RetailCategory { public let name: String; public let products: [RetailProduct] }
@@ -43,6 +48,18 @@ public enum RetailCatalogue {
             RetailProduct(id: "cw_melatonin_alt", name: "Sleep support tablets, 30", cents: 1999),
             RetailProduct(id: "cw_electrolytes", name: "Electrolyte drink sachets, 10", cents: 1299),
             RetailProduct(id: "cw_protein", name: "Protein powder 1kg", cents: 4999),
+        ]),
+        RetailCategory(name: "Optislim", products: [
+            RetailProduct(id: "cw_optislim_chocolate_1", name: "Optislim chocolate shake sachet, 1 serving", cents: 449, servings: 1, flavour: "chocolate"),
+            RetailProduct(id: "cw_optislim_vanilla_1", name: "Optislim vanilla shake sachet, 1 serving", cents: 449, servings: 1, flavour: "vanilla"),
+            RetailProduct(id: "cw_optislim_strawberry_1", name: "Optislim strawberry shake sachet, 1 serving", cents: 449, servings: 1, flavour: "strawberry"),
+            RetailProduct(id: "cw_optislim_banana_1", name: "Optislim banana shake sachet, 1 serving", cents: 449, servings: 1, flavour: "banana"),
+            RetailProduct(id: "cw_optislim_coffee_1", name: "Optislim coffee shake sachet, 1 serving", cents: 479, servings: 1, flavour: "coffee"),
+            RetailProduct(id: "cw_optislim_caramel_1", name: "Optislim caramel shake sachet, 1 serving", cents: 479, servings: 1, flavour: "caramel"),
+            RetailProduct(id: "cw_optislim_chocolate_7", name: "Optislim chocolate shake sachets, box of 7 servings", cents: 2499, servings: 7, flavour: "chocolate"),
+            RetailProduct(id: "cw_optislim_vanilla_7", name: "Optislim vanilla shake sachets, box of 7 servings", cents: 2499, servings: 7, flavour: "vanilla"),
+            RetailProduct(id: "cw_optislim_strawberry_7", name: "Optislim strawberry shake sachets, box of 7 servings", cents: 2499, servings: 7, flavour: "strawberry"),
+            RetailProduct(id: "cw_optislim_banana_14", name: "Optislim banana shake sachets, box of 14 servings", cents: 4499, servings: 14, flavour: "banana"),
         ]),
         RetailCategory(name: "Skincare and sun care", products: [
             RetailProduct(id: "cw_sunscreen_neutrogena", name: "Neutrogena Ultra Sheer sunscreen", cents: 849),
@@ -147,7 +164,9 @@ public enum RetailCatalogue {
     public static var items: [Item] {
         (chemist + noelLeeming).flatMap { $0.products }.map {
             Item(id: $0.id, name: $0.name, price: $0.cents / 100, kind: .key,
-                 desc: "Bought in Joyomon. Representative New Zealand price, December 2026: \($0.priceText). Real shelf prices change.", cents: $0.cents)
+                 desc: $0.servings > 0
+                    ? "Adds \($0.servings) \($0.flavour ?? "") Optislim \($0.servings == 1 ? "serving" : "servings") to your bag for the kitchen or Optislim teleporter. Representative New Zealand price, December 2026: \($0.priceText). Real shelf prices change."
+                    : "Bought in Joyomon. Representative New Zealand price, December 2026: \($0.priceText). Real shelf prices change.", cents: $0.cents)
         }
     }
     public static func product(_ id: String) -> RetailProduct? {
@@ -157,14 +176,19 @@ public enum RetailCatalogue {
 
 extension GameApp {
     public func openChemistWarehouse() { openRetail(title: "Chemist Warehouse", categories: RetailCatalogue.chemist,
-        intro: "Kia ora, welcome to Chemist Warehouse. Every department is here: medicines and first aid, vitamins, skincare and sun care, hair, oral care, personal care, baby and family, beauty, and household and health devices. Prices are representative New Zealand shelf prices from December 2026 and real prices change. Prescription and pharmacist-only medicines need the pharmacist, so they are not sold off the shelf here. You have \(d.moneyText).") }
+        intro: "Kia ora, welcome to Chemist Warehouse. Every department is here: medicines and first aid, vitamins, Optislim, skincare and sun care, hair, oral care, personal care, baby and family, beauty, and household and health devices. The Optislim teleporter is here too: choose who makes your shake. You have \(optislimStockText). Prices are representative New Zealand shelf prices from December 2026 and real prices change. Prescription and pharmacist-only medicines need the pharmacist, so they are not sold off the shelf here. You have \(d.moneyText).") }
     public func openNoelLeeming() { openRetail(title: "Noel Leeming", categories: RetailCatalogue.noelLeeming,
         intro: "Kia ora, welcome to Noel Leeming. Windows laptops from Lenovo, Dell, Acer, HP, ASUS and Microsoft Surface, plus accessories. Prices are representative New Zealand prices from December 2026. You have \(d.moneyText) plus \(MoneyText.format(cents: d.savings * 100)) in savings. A laptop is set up with Narrator, and NVDA can be installed.") }
 
     func openRetail(title: String, categories: [RetailCategory], intro: String) {
         sfx("shop_bell"); ambience("amb_shop")
         let kind = title == "Chemist Warehouse" ? "chemist" : "noel_leeming"
-        let items = [MenuItem("Services at \(title), book or go now", { [unowned self] in self.openServicesForShop(kind) })] + categories.map { cat in
+        var leading = [MenuItem("Services at \(title), book or go now", { [unowned self] in self.openServicesForShop(kind) })]
+        if title == "Chemist Warehouse" {
+            leading.append(MenuItem(label: { [unowned self] in "Optislim teleporter, choose who makes it. You have \(self.optislimStockText)." },
+                                    { [unowned self] in self.openOptislimTeleporter(source: "chemist") }))
+        }
+        let items = leading + categories.map { cat in
             MenuItem(label: { "\(cat.name), \(cat.products.count) products" }, { [unowned self] in self.openRetailCategory(title: title, cat: cat) })
         } + [MenuItem("Leave \(title)", { [unowned self] in self.popQuiet(); self.sfx("door_close"); self.enterMapAudio(); self.say("Thanks for shopping at \(title). Ka kite!", true); self.resumeQuiet() })]
         let m = menu(title, items, intro: intro)
@@ -175,7 +199,9 @@ extension GameApp {
     func openRetailCategory(title: String, cat: RetailCategory) {
         let m = MenuScreen(self, "\(title), \(cat.name)", [], intro: "Enter buys one. You have \(d.moneyText).")
         m.builder = { [unowned self] in cat.products.map { p in
-            MenuItem(label: { [unowned self] in "\(p.name), \(p.priceText). You have \(self.d.count(p.id))." }, { [unowned self] in
+            MenuItem(label: { [unowned self] in p.servings > 0
+                ? "\(p.name), \(p.priceText). Adds \(p.servings) \(p.flavour ?? "") servings. You have \(self.optislimStockText)."
+                : "\(p.name), \(p.priceText). You have \(self.d.count(p.id))." }, { [unowned self] in
                 // Laptops can use savings too; everyday goods use everyday money.
                 let isLaptop = p.id.hasPrefix("nl_") && cat.name == "Windows laptops"
                 let available = self.d.totalMoneyCents + (isLaptop ? self.d.savings * 100 : 0)
@@ -184,14 +210,20 @@ extension GameApp {
                 guard self.d.spendCents(everydayPart) else { return }
                 let remainderCents = p.cents - everydayPart
                 if remainderCents > 0 { self.d.savings -= remainderCents / 100 }
-                self.d.add(p.id, 1)
+                if p.servings > 0, let flavour = p.flavour {
+                    self.d.add(Optislim.servingID(flavour: flavour), p.servings)
+                } else {
+                    self.d.add(p.id, 1)
+                }
                 if isLaptop {
                     self.d.add("windows_laptop", 1); self.d.laptopModel = p.name
                     self.sfx("shop_till"); self.sfx("shop_bag", vol: 0.7)
                     self.say("Sold! Your \(p.name) is in a Noel Leeming bag with its charger. At home it starts Windows 11 setup: language, region, Wi-Fi, Microsoft account, then Narrator on with Control Windows Enter, and NVDA installed for everyday use. Open it from the game menu. You have \(self.d.moneyText) left in everyday money.", true)
                 } else {
                     self.sfx("shop_till"); self.sfx("shop_bag", vol: 0.7)
-                    self.say("Bought \(p.name) for \(p.priceText). You have \(self.d.moneyText) left.", true)
+                    self.say(p.servings > 0
+                        ? "Bought \(p.name) for \(p.priceText). Added \(p.servings) \(p.flavour ?? "") Optislim \(p.servings == 1 ? "serving" : "servings") to your bag. You now have \(self.optislimStockText). Money left: \(self.d.moneyText)."
+                        : "Bought \(p.name) for \(p.priceText). You have \(self.d.moneyText) left.", true)
                 }
                 self.save()
             }, info: { Items.get(p.id).desc })
@@ -199,15 +231,5 @@ extension GameApp {
         push(m)
     }
 
-    public func openWindowsLaptop() {
-        guard d.count("windows_laptop") > 0 else { openNoelLeeming(); return }
-        let model = d.laptopModel.isEmpty ? "Windows laptop" : d.laptopModel
-        let items = [
-            MenuItem("NVDA, Joyomon and my files", { [unowned self] in self.say("NVDA starts with its rising tones. Joyomon, your documents and your soundfonts are here. Battery 100 percent.", true) }),
-            MenuItem("Narrator settings", { [unowned self] in self.say("Narrator. Voice, speed, pitch and verbosity can be changed. Control Windows Enter turns Narrator on and off.", true) }),
-            MenuItem("Windows Update", { [unowned self] in self.say("Windows Update. You are up to date.", true) }),
-            MenuItem("Shut down the laptop", { [unowned self] in self.popQuiet(); self.say("Shutting down. The fan winds down and the laptop clicks off.", true); self.resumeQuiet() }),
-        ]
-        push(menu(model, items, intro: "Windows 11. NVDA is running."))
-    }
+    public func openWindowsLaptop() { windowsLaptop() }
 }

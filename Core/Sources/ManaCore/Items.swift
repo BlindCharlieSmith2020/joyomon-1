@@ -63,6 +63,13 @@ public enum Items {
         Item(id: "lolly_cake", name: "Lolly cake", price: 4, kind: .meal(hunger: 20, thirst: 0, mood: 12, drink: false), desc: "Malt biscuit, coconut and chewy lollies.", cents: 450),
         Item(id: "afghan", name: "Afghan biscuit", price: 3, kind: .meal(hunger: 15, thirst: -3, mood: 10, drink: false), desc: "Chocolate, cornflakes and a walnut on top.", cents: 350),
         Item(id: "milk", name: "Milk, 2 litres", price: 3, kind: .meal(hunger: 10, thirst: 40, mood: 5, drink: true), desc: "Cold milk.", cents: 471),
+        // Optislim servings: stock for the kitchen and teleporter, by pack flavour.
+        Item(id: "optislim_chocolate_serving", name: "Optislim chocolate serving", price: 4, kind: .key, desc: "One chocolate Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like chocolate at all.", cents: 449),
+        Item(id: "optislim_vanilla_serving", name: "Optislim vanilla serving", price: 4, kind: .key, desc: "One vanilla Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like vanilla at all.", cents: 449),
+        Item(id: "optislim_strawberry_serving", name: "Optislim strawberry serving", price: 4, kind: .key, desc: "One strawberry Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like strawberry at all.", cents: 449),
+        Item(id: "optislim_banana_serving", name: "Optislim banana serving", price: 4, kind: .key, desc: "One banana Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like banana at all.", cents: 449),
+        Item(id: "optislim_coffee_serving", name: "Optislim coffee serving", price: 5, kind: .key, desc: "One coffee Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like coffee at all.", cents: 479),
+        Item(id: "optislim_caramel_serving", name: "Optislim caramel serving", price: 5, kind: .key, desc: "One caramel Optislim serving. Make it in the kitchen, or use the Optislim teleporter and choose who makes it. Michael's may not taste like caramel at all.", cents: 479),
         // Food for Joyomon
         Item(id: "nectar_pot", name: "Nectar pot", price: 40, kind: .feed(.nectar), desc: "Sugary nectar for honeyeaters like tūī and korimako."),
         Item(id: "insect_mix", name: "Insect mix", price: 40, kind: .feed(.insects), desc: "Moths, beetles and flies for insect eaters."),
