@@ -221,16 +221,103 @@ public enum DailyLife {
     /// distinct action, in order, with no duplicate consecutive lines.
     /// At shorter paces the same sequence compresses proportionally;
     /// stage_summaries keeps the broad stages only.
+    /// Action-specific care sub-stages (Charlie, 2026-12-26): feeding,
+    /// washing, grooming, playing, defecation and the rest each get
+    /// their own concrete actions, never one generic care sequence.
+    static func careSubActions(kind: String) -> [(String, String, String, String)] {
+        let action = kind.hasPrefix("care_pet_") ? String(kind.dropFirst(9))
+            : kind.hasPrefix("care_") ? String(kind.dropFirst(5)) : kind
+        switch action {
+        case "feed":
+            return [("Sniffing dinner", "Your Joyomon sniffs the food carefully, nose working over every part of the meal.", "feed_munch", "eat"),
+                    ("First mouthfuls", "The first mouthfuls go down eagerly, with happy eating sounds.", "feed_munch", "eat"),
+                    ("Chewing rhythm", "A steady chewing rhythm settles in, bite after bite.", "feed_munch", "eat"),
+                    ("Bowl nudging", "The bowl gets nudged across the floor as your Joyomon chases the last pieces.", "bowl_lap", "eat"),
+                    ("Licking the corners", "A tongue works round every corner of the bowl, hunting missed scraps.", "bowl_lap", "pat"),
+                    ("Full-belly sigh", "Your Joyomon sighs with a full belly and settles close beside you.", "happy_chirp", "pat")]
+        case "water":
+            return [("Bowl set down", "You set the filled bowl down where your Joyomon can reach it easily.", "tap_short", "water"),
+                    ("First laps", "The first laps are quick and thirsty.", "bowl_lap", "water"),
+                    ("Drinking deeply", "Drinking settles into longer, deeper draughts.", "bowl_lap", "water"),
+                    ("Droplets flying", "A head shake sends droplets flying in every direction.", "bowl_lap", "water"),
+                    ("Bowl checked", "You check the water level by touch and top it up.", "tap_short", "water"),
+                    ("Watered and bright", "Your Joyomon lifts a wet chin, thirst thoroughly quenched.", "happy_chirp", "pat")]
+        case "groom":
+            return [("Coat checked by hand", "Your hand travels slowly over the coat first, finding tangles, dust and tender spots.", "groom_brush", "brush"),
+                    ("Behind the ears", "The brush works gently behind the ears and around the head.", "groom_brush", "brush"),
+                    ("Along the back", "Long strokes follow the back from shoulders to tail or wing-tips.", "groom_brush", "brush"),
+                    ("Tangles easing", "You ease each tangle out slowly, holding the base so it never pulls.", "groom_brush", "brush"),
+                    ("Loose fluff gathered", "You gather the loose fluff and shed feathers into a small pile.", "groom_brush", "pat"),
+                    ("Coat lying smooth", "A final hand-check finds the coat smooth, clean and lying properly.", "pat", "pat")]
+        case "bathe":
+            return [("Testing the water", "You test the water on your wrist before your Joyomon goes anywhere near it.", "tap_short", "water"),
+                    ("Wetting the coat", "Warm water soaks through the coat, darkening and flattening it.", "bathe_splash", "water"),
+                    ("Soap through the coat", "Gentle soap foams through the coat under your scrubbing hands.", "scrub", "scrub"),
+                    ("Belly and paws washed", "You wash the belly, legs and paws with particular care.", "scrub", "scrub"),
+                    ("Drying the ears", "The towel dries ears, face and the folds where water hides.", "towel", "towel"),
+                    ("Shake and settle", "One enormous shake, then your clean Joyomon settles against you.", "towel", "pat")]
+        case "play":
+            return [("Crouch and wiggle", "Your Joyomon crouches, wiggling with anticipation.", "toy_toss", "pat"),
+                    ("Eyes on the toy", "Attention locks onto the toy, tracking your smallest movement.", "toy_toss", "pat"),
+                    ("Corner skid", "The chase skids round a corner, claws or feet scrabbling for grip.", "toy_toss", "eat"),
+                    ("Toy caught", "The toy is caught and carried back in triumph.", "happy_chirp", "pat"),
+                    ("Friendly wrestling", "A friendly wrestle rolls you both into a laughing heap.", "toy_toss", "pat"),
+                    ("Panting flop", "Play ends in a panting, pleased flop beside you.", "happy_chirp", "pat")]
+        case "pat":
+            return [("Palm warmth", "Your palm rests warm and steady where your Joyomon likes it best.", "pat", "pat"),
+                    ("Leaning in", "Your Joyomon leans its weight into your hand.", "pat", "pat"),
+                    ("Happy sigh", "A long happy sigh answers the patting.", "happy_chirp", "pat"),
+                    ("Close together", "You sit close together a while, in no hurry at all.", "pat", "pat")]
+        case "rest":
+            return [("Blanket nest", "You arrange the blanket into a nest and your Joyomon burrows in.", "bed_lie", "sleep"),
+                    ("Settling breath", "Breathing settles, longer and slower with every minute.", "sleep_breath", "sleep"),
+                    ("Dream twitches", "Dream twitches run through paws, wings or tail.", "sleep_breath", "sleep"),
+                    ("Soft snores", "Soft snores keep time from the warm nest.", "sleep_breath", "sleep"),
+                    ("Long stretch", "Waking begins with a long, luxurious stretch.", "happy_chirp", "pat"),
+                    ("Bright-eyed shake", "A whole-body shake finishes the rest, bright-eyed and ready.", "happy_chirp", "pat")]
+        case "toilet":
+            return [("Sniffing the ground", "Your Joyomon sniffs the ground, reading the spot carefully.", "pat", "grass_rustle"),
+                    ("Circling once", "One slow circle, then the position is chosen.", "pat", "grass_rustle"),
+                    ("Privacy given", "You turn away and give privacy, lead loose, voice quiet.", "pat", "pat"),
+                    ("Belly working", "The belly muscles work, breath held, then released in effort.", "pat", "pat"),
+                    ("Droppings landing", "Droppings pass and land with soft thuds, earthy smell rising.", "pat", "grass_rustle"),
+                    ("Relief sigh", "A sigh of relief, and a scratch of the ground to finish.", "happy_chirp", "pat"),
+                    ("Bag and scoop", "You bag or scoop the droppings, knot the bag, and bin it properly.", "hand_wash", "towel"),
+                    ("Hands washed", "You wash your hands with soap, counting to twenty.", "hand_wash", "water")]
+        default:
+            return [("Approaching", "You approach slowly, talking softly so there are no surprises.", "pat", "pat"),
+                    ("First touch", "First touch: warmth, fur, feathers or scales under your hand.", "pat", "pat"),
+                    ("The care itself", "The care itself, done gently and thoroughly.", "groom_brush", "pat"),
+                    ("Reaction", "Your Joyomon reacts: sounds, wiggles and happy movements.", "pat", "pat"),
+                    ("Finishing", "Finishing touches and a final pat.", "pat", "pat")]
+        }
+    }
     public static func actionStages(plan: Plan, intensity: String = "graphic",
                                     verbosity: String = "every_action") -> [Stage] {
-        if verbosity != "every_action" { return plan.stages }
-        let sub: [(String, String, String, String)]
-        // Plan kinds carry suffixes (travel_bus, care_bathe, nap...);
-        // match the family so every action is described specifically.
-        let family = plan.kind.hasPrefix("travel_") || plan.kind == "albatross_flight" ? "travel"
+        let family0 = plan.kind.hasPrefix("travel_") || plan.kind == "albatross_flight" ? "travel"
             : plan.kind.hasPrefix("care_") ? "care"
             : plan.kind == "nap" ? "sleep"
             : plan.kind
+        if verbosity != "every_action" {
+            // Stage summaries still get real, action-specific detail
+            // at graphic/ultra — not a generic sensory tail.
+            var seenTitles: [String: Int] = [:]
+            return plan.stages.enumerated().map { i, stage in
+                let occ = seenTitles[stage.title, default: 0]
+                seenTitles[stage.title] = occ + 1
+                return Stage(fraction: stage.fraction, title: stage.title,
+                             narration: UltraNarration.decorate(
+                                stage.narration,
+                                detail: UltraNarration.dailyDetail(family: family0, title: stage.title, occurrence: occ),
+                                intensity: intensity, index: i,
+                                extremeDetail: ExtremeNarration.dailyDetail(family: family0, title: stage.title, occurrence: occ)),
+                             sound: stage.sound, haptic: stage.haptic, pan: stage.pan)
+            }
+        }
+        let sub: [(String, String, String, String)]
+        // Plan kinds carry suffixes (travel_bus, care_bathe, nap...);
+        // match the family so every action is described specifically.
+        let family = family0
         switch family {
         case "eat":
             sub = [("Unwrapping", "You unwrap it; the smell reaches you first.", "wrapper", "eat"),
@@ -280,11 +367,7 @@ public enum DailyLife {
                    ("Nearly there", "Slowing and turning; the destination is close.", "travel_stop", "travel"),
                    ("Arriving", "You arrive, stand, gather your things and step out.", "travel_stop", "travel")]
         case "care":
-            sub = [("Approaching", "You approach slowly, talking softly so there are no surprises.", "pat", "pat"),
-                   ("First touch", "First touch: warmth, fur, feathers or scales under your hand.", "pat", "pat"),
-                   ("The care itself", "The care itself, done gently and thoroughly.", "groom_brush", "pat"),
-                   ("Reaction", "Your Joyomon reacts: sounds, wiggles and happy movements.", "pat", "pat"),
-                   ("Finishing", "Finishing touches and a final pat.", "pat", "pat")]
+            sub = careSubActions(kind: plan.kind)
         case "wardrobe", "toilet", "teeth", "face", "hands", "clinic_heal", "kingdom_hall_meeting":
             sub = [("Getting ready", "You get everything ready, step by step, nothing rushed.", plan.repeatSound, plan.repeatHaptic),
                    ("The main part", "The main part, done properly, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
@@ -302,26 +385,44 @@ public enum DailyLife {
                    ("Checking", "A quick check of how it is going.", plan.repeatSound, plan.repeatHaptic),
                    ("Finishing", "Finishing touches, done properly.", plan.repeatSound, plan.repeatHaptic)]
         }
-        let suffix = intensity == "ultra"
-            ? " Ultra graphic, real life: every smell, texture, temperature, ache, gurgle, shiver and sweat bead in full."
-            : intensity == "graphic"
-            ? " Rich sensory detail in every small movement."
-            : intensity == "vivid" ? " Sounds and textures are clear." : ""
+        // Concrete, action-specific detail (UltraNarration), never a
+        // generic sensory tail and never the intensity label: Charlie
+        // heard "no real descriptions, just repetitives" (2026-12-25).
+        // Extreme/Ultra describe every stage; graphic alternates; vivid is
+        // one sentence; gentle adds nothing. Repeated actions get a
+        // progression line instead of the same words again.
         var out: [Stage] = []
+        var seen = Set<String>()
+        var titleCount: [String: Int] = [:]
+        var tick = 0
+        func add(_ stage: Stage) {
+            // No narration line repeats within one scene.
+            guard seen.insert(stage.narration).inserted else { return }
+            out.append(stage)
+        }
+        func decorated(_ narration: String, title: String) -> String {
+            let occ = titleCount[title, default: 0]
+            titleCount[title] = occ + 1
+            defer { tick += 1 }
+            return UltraNarration.decorate(
+                narration,
+                detail: UltraNarration.dailyDetail(family: family, title: title, occurrence: occ),
+                intensity: intensity, index: tick,
+                extremeDetail: ExtremeNarration.dailyDetail(family: family, title: title, occurrence: occ))
+        }
         for (i, stage) in plan.stages.enumerated() {
-            out.append(Stage(fraction: stage.fraction, title: stage.title,
-                             narration: stage.narration + suffix, sound: stage.sound,
-                             haptic: stage.haptic, pan: stage.pan))
+            add(Stage(fraction: stage.fraction, title: stage.title,
+                      narration: decorated(stage.narration, title: stage.title),
+                      sound: stage.sound, haptic: stage.haptic, pan: stage.pan))
             let nextFraction = i + 1 < plan.stages.count ? plan.stages[i + 1].fraction : 1.0
             let count = 2
             for j in 0..<count {
                 let action = sub[(i * count + j) % sub.count]
                 let fraction = stage.fraction + (nextFraction - stage.fraction) * Double(j + 1) / Double(count + 1)
-                let narration = action.1 + suffix
-                if out.last?.narration == narration { continue }
-                out.append(Stage(fraction: fraction, title: action.0, narration: narration,
-                                 sound: action.2, haptic: action.3,
-                                 pan: [-0.2, 0.2, 0.0][(i + j) % 3]))
+                add(Stage(fraction: fraction, title: action.0,
+                          narration: decorated(action.1, title: action.0),
+                          sound: action.2, haptic: action.3,
+                          pan: [-0.2, 0.2, 0.0][(i + j) % 3]))
             }
         }
         return out.sorted { $0.fraction < $1.fraction }
@@ -423,6 +524,14 @@ public enum Care {
         if c.types.contains(.water) { return "\(c.name) splashes about in the tub, having the time of \(c.their) life." }
         if c.types.contains(.volcanic) { return "\(c.name) isn't keen on water, so you give \(c.them) a quick, warm sponge bath. Squeaky clean." }
         return "You bathe \(c.name) in warm water and dry \(c.them) with a towel. Fresh as a daisy."
+    }
+    /// Toilet break: defecation (and a wee) with privacy and dignity,
+    /// clean-up done properly, hands washed. Honest, never humiliating.
+    public static func toilet(_ c: Creature) -> String {
+        c.clean = min(100, c.clean + 10)
+        c.happy = min(100, c.happy + 6)
+        c.bond = min(100, c.bond + 0.5)
+        return "\(c.name) does \(c.their) business with dignity, you clean up properly and wash your hands. Much more comfortable now."
     }
     public static func play(_ c: Creature) -> String {
         c.happy = min(100, c.happy + 15)

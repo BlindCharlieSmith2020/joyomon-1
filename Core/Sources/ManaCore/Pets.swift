@@ -212,10 +212,10 @@ public struct PetCareResult: Equatable {
     public let summary: String
 }
 
-/// The seven care actions. Minutes match the realistic care plans already
+/// The eight care actions. Minutes match the realistic care plans already
 /// in Realified.carePlan (and Windows): a pat is 3 minutes, a bath 20.
 public enum PetCareAction: String, Codable, CaseIterable, Equatable {
-    case feed, water, groom, bathe, play, pat, rest
+    case feed, water, groom, bathe, toilet, play, pat, rest
 
     public var displayName: String { rawValue.capitalized }
     /// "feed", "give water to", ... for "would love you to ..." sentences.
@@ -225,6 +225,7 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
         case .water: return "give fresh water to"
         case .groom: return "groom"
         case .bathe: return "bathe"
+        case .toilet: return "take to the toilet"
         case .play: return "play with"
         case .pat: return "pat"
         case .rest: return "let rest"
@@ -238,6 +239,7 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
         case .water: return 5
         case .groom: return 15
         case .bathe: return 20
+        case .toilet: return 8
         case .play: return 15
         case .pat: return 3
         case .rest: return 30
@@ -260,6 +262,8 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
             let joy = (species == .dog || species == .axolotl) ? 10
                 : species == .cat ? 3 : 6
             return PetCareEffect(happiness: joy, health: 2, cleanliness: 60, bond: 1)
+        case .toilet:
+            return PetCareEffect(happiness: 6, health: 2, cleanliness: 10, bond: 1)
         case .play:
             return PetCareEffect(happiness: 15, health: 2, hunger: 10,
                                  cleanliness: -8, energy: -10, bond: 3)
@@ -302,6 +306,17 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
                 return "You bathe \(name) for \(minutes) game minutes: warm water, gentle "
                     + "scrubbing, bubbles up to the chin, then a towel and one enormous shake. "
                     + "Fresh as a daisy."
+            }
+        case .toilet:
+            switch pet.species {
+            case .axolotl:
+                return "You check \(name)'s tank and siphon out the droppings, topping up clean water over \(minutes) game minutes. \(name) swims through the freshened water, gills waving, smiling wider than ever."
+            case .cat:
+                return "You give \(name) privacy at the litter tray for \(minutes) game minutes. Digging, squatting, droppings buried with great ceremony, then you scoop the tray clean and wash your hands. Dignity fully intact."
+            case .budgie:
+                return "You change the paper under \(name)'s perch over \(minutes) game minutes, droppings and seed husks folded away, fresh paper smoothed flat. \(name) supervises with bright commentary."
+            default:
+                return "You take \(name) to a suitable private spot for \(minutes) game minutes. Sniffing, circling, then droppings passed with dignity while you look away. You bag or scoop, clean up properly, wash your hands, and \(name) trots back relieved and proud."
             }
         case .play:
             return "You play with \(name) for \(minutes) game minutes, chase and tumble "
@@ -411,6 +426,7 @@ public enum Pets {
         SoundRow(key: "pet_water", desc: "A pet drinking fresh water, lap lap lap. Generated unless you supply pet_water.wav", loops: false, ext: "wav"),
         SoundRow(key: "pet_groom", desc: "Grooming a pet, gentle brush strokes. Generated unless you supply pet_groom.wav", loops: false, ext: "wav"),
         SoundRow(key: "pet_bathe", desc: "Bathing a pet, warm splashes and one big shake. Generated unless you supply pet_bathe.wav", loops: false, ext: "wav"),
+        SoundRow(key: "pet_toilet", desc: "A pet toilet break, clean-up and hand washing. Generated unless you supply pet_toilet.wav", loops: false, ext: "wav"),
         SoundRow(key: "pet_play", desc: "Playing with a pet, chase and tumble. Generated unless you supply pet_play.wav", loops: false, ext: "wav"),
         SoundRow(key: "pet_pat", desc: "Patting a pet, a happy sigh. Generated unless you supply pet_pat.wav", loops: false, ext: "wav"),
         SoundRow(key: "pet_rest", desc: "A pet resting, soft snoring. Generated unless you supply pet_rest.wav", loops: false, ext: "wav"),

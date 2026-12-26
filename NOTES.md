@@ -1,3 +1,8 @@
+## Version 1.4.17 (build 37), 26 Dec 2026 — Extreme graphic narration
+- Extreme graphic mode above Ultra: concrete per-action unique detail, no repeats or generic tails, across services, Joyomon/pet care (including toilet/defecation, washing, grooming, playing), battles and cutscenes. Worship/medical/family scenes stay dignified and tender.
+- Ultra narration concrete-detail fix and iOS/iPadOS 27.4 beta 1 v2 device entries (build 24D5036l).
+- Sounds ship empty/CC0 as before; Charlie's personal Enhancement Pack (594 replaced sounds/music, creature calls preserved) is imported by him and is not bundled in the app or repository.
+
 ## Version 1.4.16 (build 36), 22 Dec 2026 — massive update, same as Windows 1.0.1
 - 54,000 NZ Joyomon types: deterministic catalogue (18,000 families x 3 stages, 20 NZ types, 14 habitats, rarity), DOC 54,000 known-species figure, macron-insensitive encyclopedia search, habitat browse, wild encounters (25 percent of grass/water encounters) and capture/party/storage via nz<id> keys converting on demand. Original species and saves unchanged.
 - Pets: adopt dog/cat/rabbit/budgie/guinea pig/axolotl at the Pet Shelter, name, feed/water/groom/bathe/play/pat/rest at full realistic timing, follow companion, happiness/health/bond, saved.

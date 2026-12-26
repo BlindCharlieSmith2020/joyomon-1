@@ -578,7 +578,7 @@ extension GameApp {
         save(); sfx(BuildingSounds.done(kind)); if svc.cents > 0 { sfx("shop_till", vol: 0.55) }; sfx("heal_hp", vol: 0.6); serviceHaptic(kind: kind, stage: 4, done: true)
         let paid = svc.cents == 0 ? "Free." : "Paid \(svc.priceText). You have \(d.moneyText) left."
         let strain = svc.minutes >= 30 ? sicknessStrain(1, reason: svc.name) : ""
-        say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).\(strain)", true)
+        say("\(svc.name) at \(svc.place). \(svc.outcome) \(paid) It is now \(d.timeText).\(strain)" + (set.description_intensity == "extreme" ? " " + ExtremeNarration.serviceOutcomeDetail(kind: kind, name: svc.name, place: svc.place) : ""), true)
         after(1.2) { [unowned self] in self.enterMapAudio(); self.resumeQuiet() }
     }
 }

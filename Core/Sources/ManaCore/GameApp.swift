@@ -5,7 +5,7 @@
 import Foundation
 
 public let APP_TITLE = "Joyomon 1: New Zealand and the Pleasures of Life Itself"
-public let APP_VERSION = "1.4.16"
+public let APP_VERSION = "1.4.17"
 public let APP_BUILD = 36
 
 /// One looping sound placed in the world (water, a geyser, a waterfall, a door).
@@ -474,9 +474,40 @@ public final class GameApp {
     public var topTitle: String { stack.last?.title() ?? APP_TITLE }
     public var explore: ExploreScreen? { stack.first { $0 is ExploreScreen } as? ExploreScreen }
 
+    /// Occurrence counts for Extreme cutscene layers, so a line heard
+    /// again in a later scene is never worded identically.
+    var extremeCutsceneCounts: [String: Int] = [:]
+
+    /// Every cutscene goes through dialog(): story scripts, trainer
+    /// intros, new game, credits, clinic/travel/custom scenes and
+    /// phone scenes. In Extreme each line gains its own concrete
+    /// layer chosen by speaker and content, occurrence-counted.
     public func dialog(_ lines: [(String?, String)], then: @escaping () -> Void = {}) {
         if lines.isEmpty { then(); return }
-        push(DialogScreen(self, lines, done: then))
+        var shown = lines
+        if set.description_intensity == "extreme" {
+            shown = lines.enumerated().map { i, line in
+                let key = (line.0 ?? "") + "|" + line.1
+                let occ = extremeCutsceneCounts[key, default: 0]
+                extremeCutsceneCounts[key] = occ + 1
+                let layer = ExtremeNarration.cutsceneDetail(speaker: line.0, text: line.1,
+                                                            index: i, total: lines.count,
+                                                            occurrence: occ)
+                return (line.0, line.1 + " " + layer)
+            }
+        }
+        push(DialogScreen(self, shown, done: then))
+    }
+
+    /// Extreme layer for spoken script beats outside dialog()
+    /// (rewards, badges, unlocks, stamps, service outcomes).
+    public func extremeBeat(_ text: String, speaker: String? = nil) -> String {
+        guard set.description_intensity == "extreme" else { return text }
+        let key = "beat|" + (speaker ?? "") + "|" + text
+        let occ = extremeCutsceneCounts[key, default: 0]
+        extremeCutsceneCounts[key] = occ + 1
+        return text + " " + ExtremeNarration.cutsceneDetail(speaker: speaker, text: text,
+                                                            occurrence: occ)
     }
 
     public func menu(_ title: String, _ items: [MenuItem], intro: String = "", ctx: InputContext = .menu, canGoBack: Bool = true, onBack: (() -> Void)? = nil) -> MenuScreen {

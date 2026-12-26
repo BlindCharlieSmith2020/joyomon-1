@@ -27,6 +27,8 @@ public enum CyberAttack {
         var text = "Something strange is happening with your devices. Your phone screen locks itself, the laptop voice garbles mid-sentence, the tablet shows a fake warning message, your watch buzzes over and over, and the network drops. In town, bank and shop systems are down too. This is a cyber attack scene, and you are not helpless: you know what to do, step by step."
         if intensity == "ultra" {
             text += " Ultra detail: hot phone in your palm, buzzing against the table, garbled voices overlapping, your heart thumping, then your breathing slowing as you remember your plan."
+        } else if intensity == "extreme" {
+            text += " The phone is hot against your palm and buzzes hard enough to walk across the table, garbled voices overlap in your ears, your watch taps your wrist again and again, your heart thumps in your throat, sweat prickles your forehead, then you breathe out slowly, set each device down in a row, and remember your plan step by step."
         }
         return text
     }
@@ -65,7 +67,7 @@ extension GameApp {
         if step >= CyberAttack.choices.count {
             sfx("cyber_all_clear"); haptic("encourage")
             d.needs.add("mood", 12)
-            say(CyberAttack.recoveryText, true)
+            say(extremeBeat(CyberAttack.recoveryText), true)
             save()
             openPhoneApp()
             return
@@ -75,13 +77,13 @@ extension GameApp {
             MenuItem(choice.0, { [unowned self] in
                 self.sfx(offset == 2 ? "cyber_restore" : "cyber_garbled_tts")
                 self.haptic("pat")
-                self.say(choice.1, true)
+                self.say(self.extremeBeat(choice.1), true)
                 self.d.needs.add("mood", 2)
                 self.cyberAttackScene(step: step + 1)
             })
         }
         items.append(MenuItem("Pause the scene and come back later", { [unowned self] in
-            self.say("Scene paused. Your devices wait patiently, and you can restart the drill whenever you choose. You are in control.", true)
+            self.say(self.extremeBeat("Scene paused. Your devices wait patiently, and you can restart the drill whenever you choose. You are in control."), true)
             self.openPhoneApp()
         }))
         let m = menu("Cyber attack scene, step \(step + 1) of \(CyberAttack.choices.count)", items,

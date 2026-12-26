@@ -21,11 +21,22 @@ public final class EvolutionScene {
     public private(set) var learned: [String] = []
     public private(set) var pendingLearn: [String] = []
 
-    public init(creature: Creature, to: String, byItem: String? = nil) {
+    public let intensity: String
+    public init(creature: Creature, to: String, byItem: String? = nil,
+                intensity: String = "graphic") {
         self.creature = creature
         self.from = creature.species
         self.to = to
         self.byItem = byItem
+        self.intensity = intensity
+    }
+
+    func beat(_ kind: String, _ text: String, sound: String?, haptic: String?,
+              wait: Double) -> EvoBeat {
+        let shown = intensity == "extreme" && !text.isEmpty
+            ? text + " " + ExtremeNarration.evolutionDetail(kind: kind, name: creature.name)
+            : text
+        return EvoBeat(text: shown, sound: sound, haptic: haptic, wait: wait)
     }
 
     /// Who should start evolving after a battle or a level up outside battle (rare candy style items, care, travel).
@@ -40,8 +51,8 @@ public final class EvolutionScene {
 
     /// The opening beats, played before the player can cancel.
     public var opening: [EvoBeat] {
-        [EvoBeat(text: "What? \(creature.name) is evolving!", sound: "call_" + from, haptic: nil, wait: 1.2),
-         EvoBeat(text: "Press Cancel (Escape, Circle or two-finger tap) now to stop the evolution. Otherwise wait.", sound: "evolve_shimmer", haptic: "evolve", wait: 3.0)]
+        [beat("opening", "What? \(creature.name) is evolving!", sound: "call_" + from, haptic: nil, wait: 1.2),
+         beat("cancelPrompt", "Press Cancel (Escape, Circle or two-finger tap) now to stop the evolution. Otherwise wait.", sound: "evolve_shimmer", haptic: "evolve", wait: 3.0)]
     }
 
     /// Player chose to stop it.
@@ -50,7 +61,7 @@ public final class EvolutionScene {
         cancelled = true; finished = true
         creature.declinedEvoLevel = creature.level
         let how = byItem == nil ? " It will try again at its next level up." : " The \(Items.get(byItem!).name) was not used up."
-        return [EvoBeat(text: "Huh? \(creature.name) stopped evolving." + how, sound: "call_" + from, haptic: "bump", wait: 0.8)]
+        return [beat("cancelled", "Huh? \(creature.name) stopped evolving." + how, sound: "call_" + from, haptic: "bump", wait: 0.8)]
     }
 
     /// Let it happen: changes the creature and returns the closing beats.
@@ -66,16 +77,18 @@ public final class EvolutionScene {
         creature.happy = min(100, creature.happy + 10)
         var beats = [EvoBeat]()
         let newName = Dex.get(to).name
-        beats.append(EvoBeat(text: "Congratulations! \(oldName) evolved into \(newName)!" + (hadNick ? " \(creature.they.capitalized) is still called \(oldName)." : ""),
-                             sound: "jin_evolve", haptic: "level_up", wait: 2.5))
-        beats.append(EvoBeat(text: "", sound: "call_" + to, haptic: nil, wait: 1.2))
+        beats.append(beat("complete", "Congratulations! \(oldName) evolved into \(newName)!" + (hadNick ? " \(creature.they.capitalized) is still called \(oldName)." : ""),
+                          sound: "jin_evolve", haptic: "level_up", wait: 2.5))
+        beats.append(intensity == "extreme"
+            ? beat("newCall", "\(creature.name) calls out in its new voice.", sound: "call_" + to, haptic: nil, wait: 1.2)
+            : EvoBeat(text: "", sound: "call_" + to, haptic: nil, wait: 1.2))
         if creature.types != oldTypes {
-            beats.append(EvoBeat(text: "\(creature.name) is now \(creature.displayTypes()) type!", sound: "type_change", haptic: nil, wait: 1.0))
+            beats.append(beat("typeChange", "\(creature.name) is now \(creature.displayTypes()) type!", sound: "type_change", haptic: nil, wait: 1.0))
         }
         for m in creature.movesLearnedAt(creature.level) where !creature.moves.contains(where: { $0.id == m }) {
             if creature.moves.count < 4 {
                 creature.moves.append(MoveSlot(m)); learned.append(m)
-                beats.append(EvoBeat(text: "\(creature.name) learned \(Moves.get(m).name)!", sound: "learn", haptic: nil, wait: 1.0))
+                beats.append(beat("learned", "\(creature.name) learned \(Moves.get(m).name)!", sound: "learn", haptic: nil, wait: 1.0))
             } else { pendingLearn.append(m) }
         }
         return beats

@@ -27,24 +27,35 @@ public enum DeviceApps {
         public let platform: String
         public let version: String
         public let beta: Int
+        public let revision: String
         public let build: String
         public let sizeGB: Double
+        /// Exact size as Charlie's device showed it, when that was in
+        /// megabytes; spoken verbatim instead of a rounded GB figure.
+        public let sizeTextOverride: String?
         public let notes: String
-        public var sizeText: String { String(format: "%.2f GB", sizeGB) }
-        public var label: String { "\(platform) \(version) beta \(beta), build \(build), \(sizeText)" }
-        public var installedLabel: String { "\(platform) \(version) beta \(beta), build \(build)" }
+        public var sizeText: String { sizeTextOverride ?? String(format: "%.2f GB", sizeGB) }
+        public var betaText: String { "beta \(beta)" + (revision.isEmpty ? "" : " \(revision)") }
+        public var label: String { "\(platform) \(version) \(betaText), build \(build), \(sizeText)" }
+        public var installedLabel: String { "\(platform) \(version) \(betaText), build \(build)" }
     }
 
     public static let betaUpdates: [BetaUpdate] = [
-        BetaUpdate(platform: "iOS", version: "28", beta: 1, build: "25A5734W", sizeGB: 24.40,
+        BetaUpdate(platform: "iOS", version: "28", beta: 1, revision: "", build: "25A5734W", sizeGB: 24.40, sizeTextOverride: nil,
                    notes: "A whole new iOS beta to explore: fresh VoiceOver sounds, a faster rotor, kinder update prompts, and beta bugs to discover. VoiceOver comes back first after restarting, and rollback is available with nothing lost."),
-        BetaUpdate(platform: "iOS", version: "27.2", beta: 1, build: "24C5002b", sizeGB: 6.47,
+        // Reissued 2026-12-23, a week after the first 27.4 beta 1.
+        // Sizes are exactly what Charlie's iPhone and iPad showed.
+        BetaUpdate(platform: "iOS", version: "27.4", beta: 1, revision: "v2", build: "24D5036l", sizeGB: 941.5 / 1024, sizeTextOverride: "941.5 MB",
+                   notes: "The reissued 27.4 beta 1, v2. Customisable expressive Siri AI voices, including a New Zealand accent. VoiceOver comes back first after restarting, and rollback is available with nothing lost."),
+        BetaUpdate(platform: "iOS", version: "27.2", beta: 1, revision: "", build: "24C5002b", sizeGB: 6.47, sizeTextOverride: nil,
                    notes: "Battery improvements, new sounds, and smoother scrolling with VoiceOver."),
-        BetaUpdate(platform: "iOS", version: "27.1", beta: 1, build: "24B5001a", sizeGB: 7.84,
+        BetaUpdate(platform: "iOS", version: "27.1", beta: 1, revision: "", build: "24B5001a", sizeGB: 7.84, sizeTextOverride: nil,
                    notes: "New VoiceOver voices, faster rotor, haptics for notifications, and a beta bug where the torch sometimes needs two tries. Rollback available."),
-        BetaUpdate(platform: "iPadOS", version: "27.2", beta: 1, build: "24C5002b", sizeGB: 6.93,
+        BetaUpdate(platform: "iPadOS", version: "27.4", beta: 1, revision: "v2", build: "24D5036l", sizeGB: 445.16 / 1024, sizeTextOverride: "445.16 MB",
+                   notes: "The reissued 27.4 beta 1, v2. Customisable expressive Siri AI voices, including a New Zealand accent. VoiceOver comes back first after restarting, and rollback is available with nothing lost."),
+        BetaUpdate(platform: "iPadOS", version: "27.2", beta: 1, revision: "", build: "24C5002b", sizeGB: 6.93, sizeTextOverride: nil,
                    notes: "Keyboard shortcuts, window tiling, and kinder update prompts."),
-        BetaUpdate(platform: "iPadOS", version: "27.1", beta: 1, build: "24B5001a", sizeGB: 8.12,
+        BetaUpdate(platform: "iPadOS", version: "27.1", beta: 1, revision: "", build: "24B5001a", sizeGB: 8.12, sizeTextOverride: nil,
                    notes: "Stage Manager improvements, new accessibility shortcuts, and a beta bug with split-screen rotation. Rollback available."),
     ]
 

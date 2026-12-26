@@ -320,7 +320,7 @@ extension GameApp {
                        statusActive: Bool, fog: Int, action: VillainBattleAction) {
         let f = Villains.faction(id)
         if action == .flee {
-            say(Villains.resist(.flee, faction: id).text, true); pop(); return
+            say(extremeBeat(Villains.resist(.flee, faction: id).text), true); pop(); return
         }
         var hp = enemyHP, active = statusActive, fogLeft = fog
         if action == .attack {
@@ -328,11 +328,11 @@ extension GameApp {
             let power = 10 + (lead?.level ?? 5)
             hp -= power
             sfx("hit_neutral")
-            say("\(lead?.name ?? "Your Joyomon") attacks for \(power). \(opponent.name) has \(max(0, hp)) strength left.", true)
+            say(extremeBeat("\(lead?.name ?? "Your Joyomon") attacks for \(power). \(opponent.name) has \(max(0, hp)) strength left."), true)
         } else {
             let outcome = Villains.resist(action, faction: id, protectedCount: d.protectedPeople.count,
                                           altruistsNearby: kindnessDetections().count, pet: Pets.leadPet(d.pets))
-            say(outcome.text, true)
+            say(extremeBeat(outcome.text), true)
             if !outcome.available { return }
             hp -= outcome.power
             if outcome.clearsStatus { active = false }

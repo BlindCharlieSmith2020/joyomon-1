@@ -56,8 +56,8 @@ public struct Settings: Codable, Equatable {
     /// services, showering, care, eating, drinking, travel and sleep;
     /// existing saves keep realistic unless Charlie chose a shorten.
     public var service_timing = "realistic"
-    /// Descriptions: gentle, vivid, graphic (default), ultra.
-    /// Existing saves keep their chosen intensity; Ultra is opt-in.
+    /// Descriptions: gentle, vivid, graphic (default), ultra, extreme.
+    /// Existing saves keep their chosen intensity; Ultra/Extreme opt-in.
     public var description_intensity = "graphic"
     /// Sickness frequency: normal, low, off.
     public var sickness_frequency = "normal"
@@ -109,7 +109,7 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: voice), forKey: .voice) { voice = v }
         if let v = try c.decodeIfPresent(type(of: character_voices), forKey: .character_voices) { character_voices = v }
         if let v = try c.decodeIfPresent(type(of: service_timing), forKey: .service_timing), ["realistic", "shorter", "quick", "instant"].contains(v) { service_timing = v }
-        if let v = try c.decodeIfPresent(type(of: description_intensity), forKey: .description_intensity), ["gentle", "vivid", "graphic", "ultra"].contains(v) { description_intensity = v }
+        if let v = try c.decodeIfPresent(type(of: description_intensity), forKey: .description_intensity), ["gentle", "vivid", "graphic", "ultra", "extreme"].contains(v) { description_intensity = v }
         if let v = try c.decodeIfPresent(type(of: sickness_frequency), forKey: .sickness_frequency), ["normal", "low", "off"].contains(v) { sickness_frequency = v }
         if let v = try c.decodeIfPresent(type(of: sickness_intensity), forKey: .sickness_intensity), ["gentle", "realistic", "punishing"].contains(v) { sickness_intensity = v }
         if let v = try c.decodeIfPresent(type(of: narration_verbosity), forKey: .narration_verbosity), ["every_action", "stage_summaries"].contains(v) { narration_verbosity = v }

@@ -3,7 +3,7 @@ import XCTest
 
 final class MassiveUpdateTests: XCTestCase {
     func testVersion() {
-        XCTAssertEqual(APP_VERSION, "1.4.16")
+        XCTAssertEqual(APP_VERSION, "1.4.17")
         XCTAssertEqual(APP_BUILD, 36)
     }
 

@@ -31,6 +31,7 @@ public final class BattleScreen: Screen {
             battle.night = app.d.night
             battle.announceHealth = app.set.announce_health
             battle.playerName = app.d.name
+            battle.intensity = app.set.description_intensity
             for c in battle.foe.party { app.d.seen.insert(c.species) }
             battle.start()
             enqueue()
@@ -218,8 +219,8 @@ public final class BattleScreen: Screen {
                 a.sfx("jin_victory")
                 if let t = self.battle.trainer {
                     a.d.money += t.money
-                    a.say("You won! \(t.title) gives you $\(t.money). You have $\(a.d.money).", true)
-                } else { a.say("You won!", true) }
+                    a.say("You won! \(t.title) gives you $\(t.money). You have $\(a.d.money)." + (a.set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: "victory", actor: self.battle.me.cur.name, target: t.title) : ""), true)
+                } else { a.say("You won!" + (a.set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: "victory", actor: self.battle.me.cur.name) : ""), true) }
                 a.after(2.5, k)
             }
         case .caught:
@@ -230,7 +231,7 @@ public final class BattleScreen: Screen {
                     a.haptic("caught")
                     c.status = nil
                     c.metAt = a.currentMap.name
-                    a.say((self.battle.recruited ? "\(c.sp.name) joined you! " : "Gotcha! \(c.sp.name) was caught! ") + (a.d.caught.contains(c.species) ? "" : "New JoyoDex entry: \(c.sp.name), the \(c.sp.english)."), true)
+                    a.say((self.battle.recruited ? "\(c.sp.name) joined you! " : "Gotcha! \(c.sp.name) was caught! ") + (a.d.caught.contains(c.species) ? "" : "New JoyoDex entry: \(c.sp.name), the \(c.sp.english).") + (a.set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: self.battle.recruited ? "recruit" : "caught", actor: c.sp.name) : ""), true)
                     a.after(2.5) { a.receiveCreature(c, gift: false, k) }
                 }
             }
@@ -239,7 +240,7 @@ public final class BattleScreen: Screen {
             if battle.trainer?.canLose == true {
                 steps.append { k in
                     for c in a.d.team { c.healFully() }
-                    a.say("You lost this time, but it was only a practice battle. Your Joyomon have had a rest.", true)
+                    a.say("You lost this time, but it was only a practice battle. Your Joyomon have had a rest." + (a.set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: "defeat") : ""), true)
                     a.after(2.0, k)
                 }
             }
@@ -366,7 +367,7 @@ extension GameApp {
 
     public func runEvolutions(_ list: [(Creature, String)], _ k: @escaping () -> Void) {
         chain(list.map { (c, to) in { next in
-            self.push(EvolutionScreen(self, scene: EvolutionScene(creature: c, to: to)) { _ in next() })
+            self.push(EvolutionScreen(self, scene: EvolutionScene(creature: c, to: to, intensity: set.description_intensity)) { _ in next() })
         } }, k)
     }
 
@@ -375,7 +376,7 @@ extension GameApp {
         if c.moves.contains(where: { $0.id == mv }) { k(); return }
         let m = Moves.get(mv)
         if c.moves.count < 4 {
-            c.moves.append(MoveSlot(mv)); sfx("learn"); say("\(c.name) learned \(m.name)!", true); after(1.5, k); return
+            c.moves.append(MoveSlot(mv)); sfx("learn"); say("\(c.name) learned \(m.name)!" + (set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: "learnMove", actor: c.name, move: m) : ""), true); after(1.5, k); return
         }
         var items = c.moves.enumerated().map { (i, slot) in
             MenuItem("Forget \(slot.move.name)", { [unowned self] in
@@ -383,7 +384,7 @@ extension GameApp {
                 let old = slot.move.name
                 c.moves[i] = MoveSlot(mv)
                 self.sfx("learn")
-                self.say("1, 2 and... poof! \(c.name) forgot \(old) and learned \(m.name)!", true)
+                self.say("1, 2 and... poof! \(c.name) forgot \(old) and learned \(m.name)!" + (self.set.description_intensity == "extreme" ? " " + ExtremeNarration.battleDetail(kind: "learnMove", actor: c.name, move: m) : ""), true)
                 self.after(2.0, k)
             }, info: { Moves.describe(slot.move) })
         }

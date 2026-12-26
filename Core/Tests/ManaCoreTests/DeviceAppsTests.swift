@@ -9,7 +9,7 @@ final class DeviceAppsTests: XCTestCase {
             XCTAssertTrue(app.updateSizeText.contains("MB"))
         }
         for update in DeviceApps.betaUpdates {
-            XCTAssertTrue(update.label.contains("GB"), update.label)
+            XCTAssertTrue(update.label.contains("GB") || update.label.contains("MB"), update.label)
             XCTAssertTrue(update.label.contains(update.build))
             XCTAssertFalse(update.notes.isEmpty)
         }
@@ -82,6 +82,21 @@ extension DeviceAppsTests {
         XCTAssertTrue(DeviceApps.storageCheck(
             freeGB: DeviceApps.freeGB(device: "iPhone", iphoneStorage: "256 gigabytes"),
             neededGB: update.sizeGB).contains("passed"))
+    }
+
+    func test274Beta1V2ExactLabelsAndSizes() throws {
+        // Sizes exactly as Charlie's devices showed them, 2026-12-23.
+        let ios = try XCTUnwrap(DeviceApps.betaUpdates.first {
+            $0.platform == "iOS" && $0.version == "27.4"
+        })
+        XCTAssertEqual(ios.label, "iOS 27.4 beta 1 v2, build 24D5036l, 941.5 MB")
+        XCTAssertEqual(ios.installedLabel, "iOS 27.4 beta 1 v2, build 24D5036l")
+        XCTAssertTrue(ios.notes.contains("New Zealand accent"))
+        let ipad = try XCTUnwrap(DeviceApps.betaUpdates.first {
+            $0.platform == "iPadOS" && $0.version == "27.4"
+        })
+        XCTAssertEqual(ipad.label, "iPadOS 27.4 beta 1 v2, build 24D5036l, 445.16 MB")
+        XCTAssertTrue(ipad.notes.contains("New Zealand accent"))
     }
 
     func testLockFromNestedPhoneReturnsToExplorationAndUnlocksAgain() throws {

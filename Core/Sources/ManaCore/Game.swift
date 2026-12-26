@@ -906,13 +906,13 @@ extension GameApp {
                     d.add(item, n)
                     flush { [unowned self] in
                         self.sfx("item_get"); self.haptic("item")
-                        self.say("You received \(n == 1 ? "a" : String(n)) \(it.name)\(n == 1 ? "" : "s").", true)
+                        self.say(self.extremeBeat("You received \(n == 1 ? "a" : String(n)) \(it.name)\(n == 1 ? "" : "s")."), true)
                         self.after(1.2, next)
                     }
                     return
                 case .money(let n):
                     d.money += n
-                    flush { [unowned self] in self.sfx("money"); self.say("You received $\(n). You have $\(self.d.money).", true); self.after(1.0, next) }
+                    flush { [unowned self] in self.sfx("money"); self.say(self.extremeBeat("You received $\(n). You have $\(self.d.money)."), true); self.after(1.0, next) }
                     return
                 case .heal:
                     flush { [unowned self] in self.healTeam(); self.after(2.0, next) }
@@ -934,7 +934,7 @@ extension GameApp {
                     flush { [unowned self] in
                         self.music(nil)
                         self.sfx("jin_badge"); self.haptic("badge")
-                        self.say("\(self.d.name) received the \(BADGE_NAMES[max(0, min(7, n - 1))]) Badge! That's \(plural(self.d.badges, "badge")).", true)
+                        self.say(self.extremeBeat("\(self.d.name) received the \(BADGE_NAMES[max(0, min(7, n - 1))]) Badge! That's \(plural(self.d.badges, "badge"))."), true)
                         self.save()
                         self.after(3.5) { self.enterMapAudio(); next() }
                     }
@@ -944,7 +944,7 @@ extension GameApp {
                     let text = what == "bus" ? "You can now take the intercity coach between towns you've visited. Use the travel desk in any clinic." :
                         what == "ferry" ? "You can now take the ferries: across Cook Strait between Wellington and Kaikōura, and later to Rakiura. Use the travel desk in any clinic." :
                         "You can now fly between any towns you've visited. Use the travel desk in any clinic."
-                    flush { [unowned self] in self.sfx("jin_item"); self.haptic("item"); self.say(text, true); self.after(2.0, next) }
+                    flush { [unowned self] in self.sfx("jin_item"); self.haptic("item"); self.say(self.extremeBeat(text), true); self.after(2.0, next) }
                     return
                 case .sound(let k): sfx(k)
                 case .haptic(let k): haptic(k)
@@ -1037,7 +1037,7 @@ extension GameApp {
         music(nil)
         sfx("jin_heal")
         haptic("heal")
-        say("Your Joyomon are fully healed.", true)
+        say(extremeBeat("Your Joyomon are fully healed."), true)
     }
 
     func clinicCounter() {
@@ -1064,7 +1064,7 @@ extension GameApp {
         let ch = Story.chapters[n - 1]
         sfx("jin_chapter")
         haptic("badge")
-        say("Chapter \(n): \(ch.title). \(ch.blurb)", false)
+        say(extremeBeat("Chapter \(n): \(ch.title). \(ch.blurb)"), false)
     }
 
     public func objectiveText() -> String {
@@ -1114,11 +1114,11 @@ extension GameApp {
         d.caught.insert(c.species)
         if gift {
             sfx("jin_catch"); haptic("caught")
-            say("\(d.name) received \(c.sp.name)! \(c.genderWord.capitalizedFirst), level \(c.level).", true)
+            say(extremeBeat("\(d.name) received \(c.sp.name)! \(c.genderWord.capitalizedFirst), level \(c.level)."), true)
         }
         offerNickname(c) { [unowned self] in
-            if self.d.team.count < 6 { self.d.team.append(c); self.say("\(c.name) joined your team.", true) }
-            else { self.d.box.append(c); self.say("Your team is full, so \(c.name) was sent to Joyomon storage. Use the storage terminal in any clinic.", true) }
+            if self.d.team.count < 6 { self.d.team.append(c); self.say(self.extremeBeat("\(c.name) joined your team."), true) }
+            else { self.d.box.append(c); self.say(self.extremeBeat("Your team is full, so \(c.name) was sent to Joyomon storage. Use the storage terminal in any clinic."), true) }
             self.save()
             self.after(1.5, k)
         }
@@ -1230,7 +1230,7 @@ extension GameApp {
         let m = currentMap
         pos = m.warpPositions.first ?? P(2, 2)
         warp(to: dest, index: 0, silent: true)
-        say("All your Joyomon fainted. You hurry back to \(m.name), where everyone is looked after. No harm done. Your Joyomon are healed and ready to try again.", true)
+        say(extremeBeat("All your Joyomon fainted. You hurry back to \(m.name), where everyone is looked after. No harm done. Your Joyomon are healed and ready to try again."), true)
     }
 }
 

@@ -279,85 +279,46 @@ public enum BuildingSounds {
             ("Payment", svc.cents == 0 ? "No payment today; this one is free." : "You pay \(svc.priceText); the till chimes and your balance is read aloud."),
             ("Thanking and leaving", "You thank everyone, gather your things, and head for the door, guided as far as you want."),
         ]
-        let suffixes: [String]
-        switch intensity {
-        case "gentle": suffixes = [""]
-        case "vivid": suffixes = [" Sounds, smells and textures are clear around you.",
-                                  " You can hear and feel each small part of it."]
-        case "ultra": suffixes = [" Ultra graphic, real life: skin, breath, heartbeat, stomach sounds, smells, temperatures and every ache or pleasure land in full.",
-                                  " Ultra graphic: every texture, temperature, gurgle, shiver and sweat bead reports in honestly.",
-                                  " Ultra graphic, as real life: your whole body is listening, feeling and responding."]
-        default: suffixes = [" Rich sensory detail: sounds, smells, textures and temperatures all around you.",
-                             " Your body notices everything: warmth, pressure, breath and heartbeat.",
-                             " Funny, honest body detail in every small movement."]
-        }
+        // Concrete, action-specific detail (UltraNarration): what the
+        // hands, water, tools, food and room are actually doing in
+        // this stage. No generic sensory tails, no intensity label —
+        // Charlie: "no real descriptions, just repetitives".
         let sounds = [checkIn(kind), detail(kind), action(kind)]
+        var titleCount: [String: Int] = [:]
         return actions.enumerated().map { i, action in
-            ServiceStage(fraction: actions.count <= 1 ? 0 : Double(i) / Double(actions.count),
+            let occ = titleCount[action.0, default: 0]
+            titleCount[action.0] = occ + 1
+            return ServiceStage(fraction: actions.count <= 1 ? 0 : Double(i) / Double(actions.count),
                          title: action.0,
-                         narration: action.1 + suffixes[i % suffixes.count],
+                         narration: UltraNarration.decorate(
+                            action.1,
+                            detail: UltraNarration.serviceDetail(kind: kind, title: action.0, occurrence: occ),
+                            intensity: intensity, index: i,
+                            extremeDetail: ExtremeNarration.serviceDetail(kind: kind, title: action.0, occurrence: occ)),
                          sound: sounds[i % sounds.count],
                          pan: [-0.25, 0.0, 0.25, 0.0][i % 4])
         }
     }
 
     public static func servicePlan(_ svc: GameService, kind: BuildingKind, timing: String, intensity: String = "graphic", verbosity: String = "every_action") -> ServicePlan {
-        let mainBase = mainStageText(kind)
-        let detailBase = detailStageText(kind)
         let seconds = serviceSeconds(gameMinutes: svc.minutes, timing: timing)
         if verbosity == "every_action" {
             return ServicePlan(seconds: seconds, stages: actionSequence(svc, kind: kind, intensity: intensity))
         }
-        let ultra = intensity == "ultra"
-            ? " Ultra graphic, real life: smells, textures, temperatures, chair creaks, skin, breath, stomach sounds and every small ache or pleasure land in full."
-            : ""
-        let main = mainBase + ultra
-        let detailText = detailBase + ultra
-        if seconds >= 900 {
-            // Long full-real-time service: narration spread every tenth of
-            // the span, alternating the main and detail textures, so a
-            // 15-minute haircut, an hour's massage or a 4-hour service
-            // stays alive and kind the whole way through.
-            let middles = [
-                ("Settling in", settleText(kind), detail(kind)),
-                ("Under way", main, action(kind)),
-                ("The unhurried middle", detailText, detail(kind)),
-                ("Still being looked after", main, action(kind)),
-                ("Halfway", detailText, detail(kind)),
-                ("Deep into it now", main, action(kind)),
-                ("No rush at all", detailText, detail(kind)),
-                ("The home stretch begins", main, action(kind)),
-            ]
-            var longStages = [ServiceStage(fraction: 0.0, title: "Checking in",
-                narration: "You check in at \(svc.place). Staff greet you by name, confirm what you need, and guide you to where you need to be. This one runs in full real time; Enter skips ahead whenever you like.",
-                sound: checkIn(kind), pan: -0.25)]
-            for (i, middle) in middles.enumerated() {
-                longStages.append(ServiceStage(fraction: Double(i + 1) / 10.0, title: middle.0,
-                    narration: middle.1, sound: middle.2, pan: [-0.2, 0.2, 0.0, -0.15, 0.15][i % 5]))
-            }
-            longStages.append(ServiceStage(fraction: 0.9, title: "Finishing up",
-                narration: "Nearly done. The last touches are finished, everything is explained aloud, and you are guided back towards the counter.",
-                sound: action(kind), pan: 0.2))
-            return ServicePlan(seconds: seconds, stages: longStages)
+        // Stage summaries: a spread of the real actions, with the
+        // same concrete detail, rather than alternating two generic
+        // main/detail lines for the whole service. Long full-real-time
+        // services get more landmarks; short ones get five.
+        let all = actionSequence(svc, kind: kind, intensity: intensity)
+        let wanted = seconds >= 900 ? 10 : 5
+        guard all.count > wanted else { return ServicePlan(seconds: seconds, stages: all) }
+        var picked: [ServiceStage] = []
+        for i in 0..<wanted {
+            let idx = i * (all.count - 1) / (wanted - 1)
+            let stage = all[idx]
+            if picked.last?.title != stage.title { picked.append(stage) }
         }
-        let stages = [
-            ServiceStage(fraction: 0.0, title: "Checking in",
-                         narration: "You check in at \(svc.place). Staff greet you by name, confirm what you need, and guide you to where you need to be.",
-                         sound: checkIn(kind), pan: -0.25),
-            ServiceStage(fraction: 0.18, title: "Settling in",
-                         narration: settleText(kind),
-                         sound: detail(kind), pan: 0.25),
-            ServiceStage(fraction: 0.42, title: "Under way",
-                         narration: main,
-                         sound: action(kind), pan: 0),
-            ServiceStage(fraction: 0.68, title: "Halfway and more",
-                         narration: detailText,
-                         sound: detail(kind), pan: -0.2),
-            ServiceStage(fraction: 0.88, title: "Finishing up",
-                         narration: "Nearly done. The last touches are finished, everything is explained aloud, and you are guided back towards the counter.",
-                         sound: action(kind), pan: 0.2),
-        ]
-        return ServicePlan(seconds: seconds, stages: stages)
+        return ServicePlan(seconds: seconds, stages: picked)
     }
 
     static func settleText(_ kind: BuildingKind) -> String {

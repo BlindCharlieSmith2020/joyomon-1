@@ -190,6 +190,13 @@ public enum Realified {
                 Stage(fraction: 0.9, title: "Waking up", narration: "\(name) stretches long, yawns wide, and wakes up refreshed.", sound: "happy_chirp", haptic: "pat", pan: 0),
             ], repeatSound: "sleep_breath", repeatHaptic: "sleep",
                ambience: "amb_sleep", repeatInterval: 5.0)
+        case "toilet":
+            return DailyLife.Plan(kind: "care_toilet", title: "Toilet break for \(name)", minutes: 8, stages: [
+                Stage(fraction: 0, title: "Finding the spot", narration: "You lead \(name) to a suitable private spot and wait without rushing.", sound: "pat", haptic: "grass_rustle", pan: -0.15),
+                Stage(fraction: 0.3, title: "Settling to go", narration: "\(name) circles, sniffs, then settles into position, tail clear, concentrating.", sound: "pat", haptic: "grass_rustle", pan: 0.1),
+                Stage(fraction: 0.55, title: "Defecating", narration: "\(name) defecates with dignity while you look away and praise quietly. Earthy smell, soft thuds, then relief.", sound: "pat", haptic: "grass_rustle", pan: 0),
+                Stage(fraction: 0.82, title: "Cleaning up", narration: "You clean up properly, check \(name) is clean, bin the bag or scoop the tray, and wash your hands with soap.", sound: "hand_wash", haptic: "water", pan: 0.15),
+            ], repeatSound: "pat", repeatHaptic: "grass_rustle", repeatInterval: 2.5)
         default: // pat
             return DailyLife.Plan(kind: "care_pat", title: "Patting \(name)", minutes: 3, stages: [
                 Stage(fraction: 0, title: "A gentle pat", narration: "You give \(name) a gentle pat. \(name) leans into your hand.", sound: "pat", haptic: "pat", pan: -0.1),

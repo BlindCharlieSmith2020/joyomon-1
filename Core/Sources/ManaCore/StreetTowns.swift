@@ -264,7 +264,7 @@ extension GameApp {
             let left = NewRoads.tourTowns.filter { !d.flags.contains("stamp_\($0)") }.map { Story.townName($0) }
             text += " Still to visit: \(joinAnd(left))."
         }
-        say(text, true)
+        say(extremeBeat(text), true)
         save()
         after(2.0, k)
     }

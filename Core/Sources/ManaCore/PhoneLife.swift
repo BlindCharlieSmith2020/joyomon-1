@@ -27,43 +27,43 @@ public struct PhoneContact: Equatable {
 
 public enum PhoneContacts {
     public static let all: [PhoneContact] = [
-        PhoneContact(id: "mum", name: "Mum Mere", number: "027 555 0192",
+        PhoneContact(id: "Mum", name: "Mum Mere", number: "027 555 0192",
                      greeting: "Kia ora love, it's Mum. Have you eaten? Dinner is at six, and give Akira and Nala a pat from me.",
                      topics: [("Tell Mum about your Joyomon", "Oh, wonderful. Bring them home for a pat and a proper feed."),
                               ("Ask what's for dinner", "Kūmara, greens, and something sweet afterwards if you're good."),
                               ("Say you love her", "I love you too, darling. Always.")],
                      textReplies: ["Love you, darling. Text me when you're home.", "Ka pai. Don't forget to eat and drink.", "Give your Joyomon a pat from Mum."]),
-        PhoneContact(id: "nikau", name: "Nikau", number: "022 555 0143",
+        PhoneContact(id: "Nikau", name: "Nikau", number: "022 555 0143",
                      greeting: "Yo! Nikau here. Race you to the dairy when you're home. Last one there is a rotten kūmara!",
                      topics: [("Challenge Nikau to a battle", "You're on! My team has been training. Well, mostly napping, but still."),
                               ("Ask about school", "School was fine. I traded a shiny card for two biscuits. Best deal ever."),
                               ("Tell a joke", "Ha! That's terrible. Tell Mum, she'll pretend not to laugh.")],
                      textReplies: ["lol classic", "race you home", "bring snacks pls"]),
-        PhoneContact(id: "kingi", name: "Professor Kingi", number: "021 555 0177",
+        PhoneContact(id: "Kingi", name: "Professor Kingi", number: "021 555 0177",
                      greeting: "Kia ora, Professor Kingi speaking. How is your JoyoDex coming along?",
                      topics: [("Ask for research advice", "Observe first, battle second. A Joyomon who trusts you shows you far more."),
                               ("Report a rare sighting", "Fascinating. Note the place, the weather and the time. Science thanks you."),
                               ("Ask about evolution", "Kindness, food, rest and adventure. Evolution is a whole life, not one moment.")],
                      textReplies: ["Excellent observation. Keep notes.", "Ka pai. Science is proud of you.", "Come by the lab when you can."]),
-        PhoneContact(id: "tama", name: "Tama", number: "027 555 0119",
+        PhoneContact(id: "Tama", name: "Tama", number: "027 555 0119",
                      greeting: "Tama here. I'm not late, everyone else is early. What's up?",
                      topics: [("Arrange a rematch", "Rematch accepted. This time my team actually listened to me in training."),
                               ("Ask where Tama is", "Somewhere with tall grass and questionable snacks. Living the dream."),
                               ("Encourage Tama", "Hey. Thanks. You're a good rival and a better friend.")],
                      textReplies: ["rematch soon, no excuses", "my team says hi. loudly", "you're alright, you know that?"]),
-        PhoneContact(id: "rewi", name: "Uncle Rewi", number: "021 555 0164",
+        PhoneContact(id: "Rewi", name: "Uncle Rewi", number: "021 555 0164",
                      greeting: "Kia ora, Uncle Rewi. Kettle's on if you're passing. How's the adventure?",
                      topics: [("Ask for a story", "When I was your age, a kererū stole my sandwich and looked me dead in the eye."),
                               ("Ask about the garden", "Kūmara are thriving. Come and help harvest when you're home."),
                               ("Say thanks", "Any time, love. Whānau looks after whānau.")],
                      textReplies: ["Kettle's on, love.", "Garden says hi.", "Proud of you."]),
-        PhoneContact(id: "lynkz", name: "NorthAble Lynkz", number: "09 555 0130",
+        PhoneContact(id: "Lynkz", name: "NorthAble Lynkz", number: "09 555 0130",
                      greeting: "Kia ora, NorthAble Lynkz. Music, cooking, computers, art, gym and outings today. What sounds good?",
                      topics: [("Ask about computer skills", "Bring your laptop. We'll set up voices, soundfonts and shortcuts together."),
                               ("Ask about the outing", "Accessible van, good kai, and plenty of time. No rushing anyone."),
                               ("Book a day", "Booked in. We'll save you a seat and a cuppa.")],
                      textReplies: ["You're booked in. See you soon!", "Bring your laptop for computer skills.", "Cuppa will be ready."]),
-        PhoneContact(id: "onenZ", name: "One NZ", number: "777",
+        PhoneContact(id: "OnenZ", name: "One NZ", number: "777",
                      greeting: "Kia ora, One NZ. Your fictional in-game account is in good shape.",
                      topics: [("Check your balance", "Your plan and phone balance are in the One NZ app, with the next bill day."),
                               ("Ask about coverage", "5G in town, 4G on the road, and a friendly signal bar almost everywhere."),
@@ -85,64 +85,82 @@ public struct Sickness: Equatable {
 
 public enum Sicknesses {
     public static let all: [Sickness] = [
-        Sickness(id: "cold", name: "a cold", days: 3,
+        Sickness(id: "Cold", name: "A cold", days: 3,
                  gentle: "You have a cold. Your nose is blocked and you feel tired.",
                  vivid: "A cold has moved in: blocked nose, scratchy throat, sneezes arriving like surprise visitors.",
                  graphic: "Your nose is running like a faulty tap, your throat feels raw as sandpaper, and every sneeze rattles your ribs and makes your eyes water. Tissues are now a food group.",
                  care: "Rest, fluids, tissues and kindness. No heroics today."),
-        Sickness(id: "flu", name: "the flu", days: 4,
+        Sickness(id: "Flu", name: "The flu", days: 4,
                  gentle: "You have the flu. You feel achy, hot and very tired.",
                  vivid: "The flu has flattened you: aching muscles, chills, a pounding head and energy leaking away.",
                  graphic: "Your muscles ache like you wrestled a fence, chills shiver through you under the blanket, your head throbs with every heartbeat, and even sitting up feels like climbing stairs in wet gumboots.",
                  care: "Bed, fluids, small kai when you can, and let people look after you."),
-        Sickness(id: "gastro", name: "gastroenteritis", days: 2,
+        Sickness(id: "Gastro", name: "Gastroenteritis", days: 2,
                  gentle: "You have gastro. Your tummy is upset and you need rest and fluids.",
                  vivid: "Gastro has your stomach churning and urgent trips to the toilet planned without asking you.",
                  graphic: "Your stomach is churning like a cement mixer full of soup, gurgling loudly, cramping in waves, and sending you hurrying to the toilet with a bucket as your loyal companion.",
                  care: "Small sips often, rest near the toilet, and gentle food only when your tummy settles."),
-        Sickness(id: "covid", name: "Covid", days: 5,
+        Sickness(id: "Covid", name: "Covid", days: 5,
                  gentle: "You have Covid. You feel tired, achy and congested, and you are resting at home.",
                  vivid: "Covid has you congested, achy and wiped out, with taste and smell gone strangely quiet.",
                  graphic: "Your nose is stuffed solid, your throat burns, coughs shake your chest, your body aches in places you forgot existed, and kai tastes like cardboard because smell has left the building.",
                  care: "Rest, fluids, fresh air, and keep your distance while you recover. Mum checks in by phone."),
-        Sickness(id: "sore_throat", name: "a sore throat", days: 2,
+        Sickness(id: "Sore_throat", name: "A sore throat", days: 2,
                  gentle: "Your throat is sore and swallowing is uncomfortable.",
                  vivid: "Your throat feels scratchy and swollen, and your voice has gone croaky.",
                  graphic: "Every swallow scrapes like sandpaper, your voice croaks like a frog with a secret, and warm drinks feel like a hug going down.",
                  care: "Warm drinks, rest your voice, and soft kai."),
-        Sickness(id: "hay_fever", name: "hay fever", days: 2,
+        Sickness(id: "Hay_fever", name: "Hay fever", days: 2,
                  gentle: "Hay fever is making you sneeze with itchy eyes.",
                  vivid: "Pollen has declared war: sneezing fits, itchy eyes and a nose that will not settle.",
                  graphic: "Sneezes explode out of you in volleys, your eyes itch and stream, your nose runs and tickles, and your whole face feels buzzy and swollen.",
                  care: "Tissues, sunglasses outside, and a shower to wash the pollen away."),
-        Sickness(id: "migraine", name: "a migraine", days: 1,
+        Sickness(id: "Migraine", name: "A migraine", days: 1,
                  gentle: "You have a migraine. You need quiet, darkness and rest.",
                  vivid: "A migraine is pounding behind your eyes and ordinary sounds feel too loud.",
                  graphic: "Pain pulses behind your eyes with every heartbeat, light stabs, sounds clang, your stomach rolls, and the only good place in the world is a dark quiet room.",
                  care: "Dark room, quiet, fluids, and sleep. The world can wait."),
-        Sickness(id: "tummy_bug", name: "a tummy bug", days: 2,
+        Sickness(id: "Tummy_bug", name: "A tummy bug", days: 2,
                  gentle: "Your tummy is sore and unsettled.",
                  vivid: "Your tummy gurgles, cramps and complains about every food idea.",
                  graphic: "Your belly gurgles like drains, wind trumpets warm and shameless, cramps squeeze and release, and the toilet is never far from your thoughts.",
                  care: "Rest, small sips, plain kai when ready, and a hot water bottle."),
     ]
-    public static func get(_ id: String) -> Sickness? { all.first { $0.id == id } }
-    /// Ultra graphic: real life, as real life. Richer sensory/body detail,
+    public static func get(_ id: String) -> Sickness? { all.first { $0.id.lowercased() == id.lowercased() } }
+    /// real life, as real life. Richer sensory/body detail,
     /// dignified, no gore and no medical advice.
     public static func ultraDescription(_ s: Sickness) -> String {
-        switch s.id {
-        case "cold": return "Ultra graphic, real life: your nose runs hot and thin, then blocks solid; you breathe through a dry mouth, taste goes dull, sneezes build like a tickle behind your eyes and explode through your whole chest, your throat is raw, your head feels stuffed with wet wool, and tissues pile up damp beside you."
-        case "flu": return "Ultra graphic, real life: fever makes your skin hot and prickly, then chills rake shivers down your back; sweat soaks your shirt, muscles ache deep in the bone, your head throbs, your stomach turns at food smells, and standing makes the room tilt and your knees feel watery."
-        case "gastro": return "Ultra graphic, real life: your stomach churns and cramps in hard waves, sour nausea rises into your throat, cold sweat beads on your forehead, your belly gurgles loud enough to hear across the room, and urgent toilet trips leave you shaky, thirsty and wrung out."
-        case "covid": return "Ultra graphic, real life: congestion packs your head tight, coughs bark from deep in your chest and leave your ribs sore, your throat burns, fever and chills trade places, sweat comes and goes, smell and taste vanish so kai is texture without flavour, and exhaustion sits on you like a wet blanket."
-        case "sore_throat": return "Ultra graphic, real life: every swallow drags over raw, swollen tissue; your voice croaks and cracks, saliva feels thick, warm drinks soothe for a minute then the scrape returns, and even yawning makes your ears ache."
-        case "hay_fever": return "Ultra graphic, real life: pollen tickles deep in your nose until sneezes volley out, eyes itch, burn and stream, your face feels puffy and buzzy, your nose runs then blocks, and your head hums with pressure."
-        case "migraine": return "Ultra graphic, real life: pain hammers behind your eyes in time with your pulse, light feels like needles, ordinary sounds clang through your skull, nausea rolls your stomach, your neck and shoulders lock tight, and quiet darkness is the only mercy."
-        default: return "Ultra graphic, real life: your belly cramps, gurgles and sloshes, wind builds and trumpets out warm and shameless, nausea comes in waves, cold sweat prickles your skin, and the toilet stays at the front of your mind."
+        switch s.id.lowercased() {
+        case "cold": return "Your nose runs hot and thin, then blocks solid; you breathe through a dry mouth, taste goes dull, sneezes build like a tickle behind your eyes and explode through your whole chest, your throat is raw, your head feels stuffed with wet wool, and tissues pile up damp beside you."
+        case "flu": return "Fever makes your skin hot and prickly, then chills rake shivers down your back; sweat soaks your shirt, muscles ache deep in the bone, your head throbs, your stomach turns at food smells, and standing makes the room tilt and your knees feel watery."
+        case "gastro": return "Your stomach churns and cramps in hard waves, sour nausea rises into your throat, cold sweat beads on your forehead, your belly gurgles loud enough to hear across the room, and urgent toilet trips leave you shaky, thirsty and wrung out."
+        case "covid": return "Congestion packs your head tight, coughs bark from deep in your chest and leave your ribs sore, your throat burns, fever and chills trade places, sweat comes and goes, smell and taste vanish so kai is texture without flavour, and exhaustion sits on you like a wet blanket."
+        case "sore_throat": return "Every swallow drags over raw, swollen tissue; your voice croaks and cracks, saliva feels thick, warm drinks soothe for a minute then the scrape returns, and even yawning makes your ears ache."
+        case "hay_fever": return "Pollen tickles deep in your nose until sneezes volley out, eyes itch, burn and stream, your face feels puffy and buzzy, your nose runs then blocks, and your head hums with pressure."
+        case "migraine": return "Pain hammers behind your eyes in time with your pulse, light feels like needles, ordinary sounds clang through your skull, nausea rolls your stomach, your neck and shoulders lock tight, and quiet darkness is the only mercy."
+        default: return "Your belly cramps, gurgles and sloshes, wind builds and trumpets out warm and shameless, nausea comes in waves, cold sweat prickles your skin, and the toilet stays at the front of your mind."
         }
+    }
+    /// Extreme: Ultra's body detail plus the next layer of that same
+    /// sickness — sequence, pressure, temperature, after-effects.
+    /// Honest and dignified, no gore, no medical advice.
+    public static func extremeDescription(_ s: Sickness) -> String {
+        let layer: String
+        switch s.id.lowercased() {
+        case "cold": layer = "Mucus thickens until blowing your nose squeaks in your ears, one nostril clears while the other seals shut, your upper lip stings from tissues, and a sneeze builds behind your eyes, tickles, retreats, then detonates through your ribs."
+        case "flu": layer = "Fever climbs until your eyeballs ache, sweat soaks the pillow, then chills rake you until teeth chatter; every joint protests turning over, and a sip of water lands cold in a stomach that cannot decide about it."
+        case "gastro": layer = "Cramps grip, release, and grip harder, sour saliva floods your mouth before each wave, cold sweat prickles your scalp, and after each urgent trip your legs shake and thirst claws at your throat."
+        case "covid": layer = "Coughs bark until your ribs and stomach muscles ache, congestion seals one ear with pressure, fever sweat cools then returns, and exhaustion makes lifting a cup feel like lifting a bucket."
+        case "sore_throat": layer = "Saliva thickens and must be gathered before swallowing, each swallow drags over swollen tissue into your ears, your voice cracks mid-word, and warm honeyed drink soothes for exactly one minute."
+        case "hay_fever": layer = "The tickle starts deep behind your nose, sneezes volley until your ribs ache, eyes itch and stream down your cheeks, and your whole face hums puffy and hot with pressure."
+        case "migraine": layer = "Each heartbeat hammers behind your eyes, neck muscles lock into ropes, nausea rises with any movement, and even the blanket's weight and a distant tap drip feel too much."
+        default: layer = "Wind builds, shifts, and trumpets out warm; cramps squeeze your belly in waves, gurgles slosh audibly, cold sweat beads your forehead, and relief and urgency trade places without warning."
+        }
+        return ultraDescription(s) + " " + layer
     }
     public static func description(_ s: Sickness, intensity: String) -> String {
         intensity == "gentle" ? s.gentle : intensity == "vivid" ? s.vivid
+            : intensity == "extreme" ? extremeDescription(s)
             : intensity == "ultra" ? ultraDescription(s) : s.graphic
     }
     /// Recovery length by sickness intensity.
@@ -157,22 +175,27 @@ public enum Sicknesses {
 
 public enum PhoneLifeSounds {
     public static let catalogueRows: [SoundRow] = [
-        SoundRow(key: "svc_phone_ring", desc: "Phone ringing for an in-game call. Generated unless you supply svc_phone_ring.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_phone_message", desc: "Text message arriving. Generated unless you supply svc_phone_message.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_phone_send", desc: "Text message sending. Generated unless you supply svc_phone_send.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_laptop_keyboard", desc: "Windows laptop keyboard and fan. Generated unless you supply svc_laptop_keyboard.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_laptop_done", desc: "Windows setup finishing chime. Generated unless you supply svc_laptop_done.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_sick_sneeze", desc: "A big sneeze. Generated unless you supply svc_sick_sneeze.wav", loops: false, ext: "wav"),
-        SoundRow(key: "svc_sick_cough", desc: "Coughing while unwell. Generated unless you supply svc_sick_cough.wav", loops: false, ext: "wav"),
+        SoundRow(key: "Svc_phone_ring", desc: "Phone ringing for an in-game call. Generated unless you supply svc_phone_ring.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_phone_message", desc: "Text message arriving. Generated unless you supply svc_phone_message.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_phone_send", desc: "Text message sending. Generated unless you supply svc_phone_send.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_laptop_keyboard", desc: "Windows laptop keyboard and fan. Generated unless you supply svc_laptop_keyboard.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_laptop_done", desc: "Windows setup finishing chime. Generated unless you supply svc_laptop_done.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_sick_sneeze", desc: "A big sneeze. Generated unless you supply svc_sick_sneeze.wav", loops: false, ext: "Wav"),
+        SoundRow(key: "Svc_sick_cough", desc: "Coughing while unwell. Generated unless you supply svc_sick_cough.wav", loops: false, ext: "Wav"),
     ]
 }
 
 extension GameApp {
-    /// Parallel Blindness-style description intensity, plus Ultra graphic.
-    public func describe(gentle: String, vivid: String, graphic: String, ultra: String? = nil) -> String {
+    /// Description intensity: gentle, vivid, graphic, ultra, extreme.
+    /// Extreme callers pass their own second concrete layer; without
+    /// one it falls back to the Ultra wording rather than inventing a
+    /// generic tail.
+    public func describe(gentle: String, vivid: String, graphic: String,
+                         ultra: String? = nil, extreme: String? = nil) -> String {
         switch set.description_intensity {
         case "gentle": return gentle
         case "vivid": return vivid
+        case "extreme": return extreme ?? ultra ?? graphic
         case "ultra": return ultra ?? graphic + " Real life, as real life: every sound, smell, texture and temperature lands in full, your body reporting in honestly from skin to stomach."
         default: return graphic
         }
@@ -195,7 +218,7 @@ extension GameApp {
             : set.sickness_intensity == "realistic"
             ? "Realistic sickness: it lasts longer and drains energy and mood more. Rest, fluids and gentle kai help."
             : "Nothing is punished; rest is the quest."
-        return "\(Sicknesses.description(s, intensity: set.description_intensity)) \(s.care) About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "days") of recovery left. \(consequence)"
+        return "\(Sicknesses.description(s, intensity: set.description_intensity)) \(s.care) About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "Days") of recovery left. \(consequence)"
     }
     /// Per-step sickness drain while walking. Punishing sickness is real
     /// life: needs fall faster, Joyomon care gets harder, and every so
@@ -214,7 +237,7 @@ extension GameApp {
             }
             if d.steps % 25 == 0 {
                 haptic("optislim_grimace")
-                sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "svc_sick_cough", vol: 0.7)
+                sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "Svc_sick_cough", vol: 0.7)
             }
         }
     }
@@ -241,7 +264,8 @@ extension GameApp {
             gentle: "Your body is doing its best.",
             vivid: "Your stomach, bladder, skin and energy all have opinions, and you are listening to them.",
             graphic: "Your stomach gurgles its commentary, your bladder keeps a timetable, your skin wants washing, your muscles want rest, and your whole body is a noisy, honest, lovable machine.",
-            ultra: "Ultra graphic, real life: your stomach gurgles and churns, your bladder presses its timetable, sweat and skin and breath and heartbeat all report in, muscles ache or buzz with energy, your mouth tastes of the day, and your whole body is a noisy, honest, lovable machine.")
+            ultra: "Your stomach gurgles and churns, your bladder presses its timetable, sweat and skin and breath and heartbeat all report in, muscles ache or buzz with energy, your mouth tastes of the day, and your whole body is a noisy, honest, lovable machine.",
+            extreme: "Your stomach gurgles, churns and settles in waves, bladder pressure builds by degrees, sweat cools where air touches skin, heartbeat thuds in your ears after effort, muscles ache or buzz, your mouth tastes of kai and toothpaste, joints click as you shift, and your whole body reports in honestly, skin to stomach, without a shred of shame.")
         return text
     }
 
@@ -271,7 +295,7 @@ extension GameApp {
             d.sicknessCare = 0; d.sicknessStrain = 0
             d.needs.add("energy", -15 * sicknessSeverity); d.needs.add("mood", -8 * sicknessSeverity)
             d.needs.add("thirst", -6 * sicknessSeverity)
-            sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "svc_sick_cough")
+            sfx(s.id == "cold" || s.id == "hay_fever" ? "svc_sick_sneeze" : "Svc_sick_cough")
             save()
             return " Oh no. " + sicknessText() + " Open How you're feeling for recovery choices, or text Mum."
         }
@@ -314,7 +338,8 @@ extension GameApp {
         say(text + " " + describe(gentle: "You feel a little better.",
                                   vivid: "Warmth spreads through you and the worst edges soften.",
                                   graphic: "Your breathing slows, your shoulders drop, your stomach settles its grumbling, and your whole aching body sighs with relief.",
-                                  ultra: "Ultra graphic: your breathing slows, sweat cools on your skin, your stomach unclenches its churn, aches ebb from your muscles, and your whole wrung-out body sighs with relief."), true)
+                                  ultra: "Your breathing slows, sweat cools on your skin, your stomach unclenches its churn, aches ebb from your muscles, and your whole wrung-out body sighs with relief.",
+                                  extreme: "Breath lengthens, sweat cools and dries salt-tight on your skin, your stomach unclenches in small releasing waves, aches drain from muscles joint by joint, your head clears by degrees, and your wrung-out body sighs itself back toward ordinary."), true)
         recoveryProgress()
     }
     func recoveryProgress() {
@@ -328,7 +353,7 @@ extension GameApp {
                 d.needs.add("mood", 14)
                 say("That did it. \(name) has passed. You feel like yourself again!", true)
             } else {
-                say("All that care is working. About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "days") of recovery left.", true)
+                say("All that care is working. About \(d.sicknessDaysLeft) \(d.sicknessDaysLeft == 1 ? "day" : "Days") of recovery left.", true)
             }
         }
         save()
@@ -366,7 +391,9 @@ extension GameApp {
         sfx("svc_phone_ring")
         say(describe(gentle: "Calling \(c.name).",
                      vivid: "Ring ring. The phone buzzes softly against your ear while \(c.name) answers.",
-                     graphic: "Ring ring, ring ring. The phone is warm against your ear, your heart does a happy little thump, and then \(c.name)'s voice arrives close and clear."), true)
+                     graphic: "Ring ring, ring ring. The phone is warm against your ear, your heart does a happy little thump, and then \(c.name)'s voice arrives close and clear.",
+                     ultra: "Ring ring, ring ring against your ear, phone warm in your palm, heart thumping happily, breath held, then \(c.name)'s voice arrives close, clear and familiar.",
+                     extreme: "The ringtone buzzes through the phone body into your cheekbone, warm glass presses your ear, your thumb finds the answer button by its edge, heart thumping, and \(c.name)'s voice lands close enough to hear breath and smile in it."), true)
         after(1.2) { [unowned self] in
             self.dialog([(c.name, c.greeting), (d.name, "Kia ora! It's me.")]) { [unowned self] in self.callTopics(c) }
         }
@@ -504,7 +531,9 @@ extension GameApp {
             MenuItem("Redo Windows setup", { [unowned self] in self.d.flags.remove("windows_setup_done"); self.save(); self.windowsSetupStep(0) }),
             MenuItem("Shut down the laptop", { [unowned self] in self.popQuiet(); self.say(describe(gentle: "Shutting down. The laptop clicks off.",
                                                                                                      vivid: "Shutting down. The fan winds down, the keys cool, and the lid closes with a soft click.",
-                                                                                                     graphic: "Shutting down. The fan sighs to silence, warm air fades from the vents, the hinge creaks gently, and the lid closes over the keys with a deeply satisfying click."), true); self.resumeQuiet() }),
+                                                                                                     graphic: "Shutting down. The fan sighs to silence, warm air fades from the vents, the hinge creaks gently, and the lid closes over the keys with a deeply satisfying click.",
+                                                                                                     ultra: "Shutting down. Fan sighs down through its pitches, warm vent air fades on your hands, keys cool, hinge creaks, and the lid meets the base with a soft, final click.",
+                                                                                                     extreme: "Shutting down. The fan winds down pitch by pitch, warm air thins across your wrists, keycaps cool under resting fingertips, hinge resistance gives in stages, and the lid closes over the keyboard with a deep, satisfying, magnetic click."), true); self.resumeQuiet() }),
         ]
         push(menu(model, items, intro: "Windows 11 desktop. \(reader) is running. Battery 100 percent. It's \(d.timeText)."))
     }

@@ -33,7 +33,9 @@ final class RealLifeTests: XCTestCase {
         let cold = Sicknesses.get("cold")!
         XCTAssertNotEqual(Sicknesses.description(cold, intensity: "ultra"),
                           Sicknesses.description(cold, intensity: "graphic"))
-        XCTAssertTrue(Sicknesses.description(cold, intensity: "ultra").contains("Ultra graphic"))
+        // Concrete body detail, no intensity label narrated.
+        XCTAssertTrue(Sicknesses.description(cold, intensity: "ultra").contains("nose runs"))
+        XCTAssertFalse(Sicknesses.description(cold, intensity: "ultra").contains("Ultra graphic"))
         let shake = Optislim.Shake(packFlavour: "chocolate", actualFlavour: "warm banana custard",
                                    texture: "lumpy porridge texture", disgusting: true)
         XCTAssertTrue(shake.summary(for: "Yours", intensity: "ultra").contains("stomach churns"))
@@ -94,7 +96,12 @@ final class RealLifeTests: XCTestCase {
             XCTAssertNotEqual(plan.stages[i].narration, plan.stages[i - 1].narration)
             XCTAssertGreaterThan(plan.stages[i].fraction, plan.stages[i - 1].fraction)
         }
-        XCTAssertTrue(plan.stages.allSatisfy { $0.narration.contains("Ultra graphic") })
+        // Charlie 2026-12-25: narration must not repeat the intensity
+        // label on every stage; sensory detail stays, labels do not.
+        XCTAssertTrue(plan.stages.allSatisfy { !$0.narration.contains("Ultra graphic") })
+        XCTAssertTrue(plan.stages.allSatisfy { !$0.narration.lowercased().contains("realistic") })
+        XCTAssertEqual(Set(plan.stages.map(\.narration)).count, plan.stages.count,
+                       "no narration line repeats within a service")
 
         let gentle = BuildingSounds.servicePlan(svc, kind: .massage, timing: "shorter",
                                                 intensity: "gentle", verbosity: "every_action")
@@ -115,6 +122,10 @@ final class RealLifeTests: XCTestCase {
         for i in 1..<shower.count {
             XCTAssertNotEqual(shower[i].narration, shower[i - 1].narration)
         }
+        let ultraShower = DailyLife.actionStages(plan: DailyLife.showerPlan, intensity: "ultra")
+        XCTAssertTrue(ultraShower.allSatisfy { !$0.narration.contains("Ultra graphic") })
+        XCTAssertEqual(Set(ultraShower.map(\.narration)).count, ultraShower.count,
+                       "no narration line repeats within a scene")
         let summaries = DailyLife.actionStages(plan: DailyLife.showerPlan, verbosity: "stage_summaries")
         XCTAssertEqual(summaries.count, DailyLife.showerPlan.stages.count)
 
@@ -128,5 +139,71 @@ final class RealLifeTests: XCTestCase {
         XCTAssertNotNil(screen)
         screen?.key(KeyEvent(.char("p")))
         XCTAssertTrue(host.spoken.contains { $0.contains("current action") && $0.contains("percent done") })
+    }
+
+    /// Charlie 2026-12-25: ultra had "no real descriptions, just
+    /// repetitives". Every ultra stage must now describe the actual
+    /// action — hands, water, food, tools, body — with no generic
+    /// sensory tail and no repeated line or label.
+    func testUltraNarrationIsConcreteAndUnique() throws {
+        let generic = ["come through clearly", "easy to notice", "register as you go",
+                       "Rich sensory detail", "sounds and textures stand out",
+                       "Ultra graphic", "realistic", "all come through"]
+        func check(_ lines: [String], _ what: String) {
+            XCTAssertEqual(Set(lines).count, lines.count, "\(what): line repeats")
+            for line in lines {
+                for phrase in generic {
+                    XCTAssertFalse(line.lowercased().contains(phrase.lowercased()),
+                                   "\(what): generic tail '\(phrase)' in: \(line)")
+                }
+                XCTAssertGreaterThan(line.count, 60, "\(what): too thin: \(line)")
+            }
+        }
+        // Services: massage, hair, dental, cafe.
+        let massage = try XCTUnwrap(ServiceCatalogue.service("tai_massage_60"))
+        let mPlan = BuildingSounds.servicePlan(massage, kind: .massage, timing: "realistic",
+                                               intensity: "ultra", verbosity: "every_action")
+        check(mPlan.stages.map(\.narration), "massage")
+        XCTAssertTrue(mPlan.stages.contains { $0.narration.contains("lavender") })
+        XCTAssertTrue(mPlan.stages.contains { $0.narration.contains("knot") })
+        XCTAssertTrue(mPlan.stages.contains { $0.narration.contains("arch of your foot") })
+        // Summaries are concrete too, and fewer than every-action.
+        let mSummary = BuildingSounds.servicePlan(massage, kind: .massage, timing: "realistic",
+                                                  intensity: "ultra", verbosity: "stage_summaries")
+        check(mSummary.stages.map(\.narration), "massage summaries")
+        XCTAssertLessThan(mSummary.stages.count, mPlan.stages.count)
+
+        for kind in [BuildingKind.hair, .dental, .cafe, .doctor, .pharmacy, .sports, .vet] {
+            let seq = BuildingSounds.actionSequence(massage, kind: kind, intensity: "ultra")
+            check(seq.map(\.narration), "\(kind)")
+        }
+        let hair = BuildingSounds.actionSequence(massage, kind: .hair, intensity: "ultra")
+        XCTAssertTrue(hair.contains { $0.narration.contains("snip") })
+        let dental = BuildingSounds.actionSequence(massage, kind: .dental, intensity: "ultra")
+        XCTAssertTrue(dental.contains { $0.narration.contains("suction") })
+
+        // Daily life: shower, eating, drinking.
+        let shower = DailyLife.actionStages(plan: DailyLife.showerPlan, intensity: "ultra")
+        check(shower.map(\.narration), "shower")
+        XCTAssertTrue(shower.contains { $0.narration.contains("steam") })
+        XCTAssertTrue(shower.contains { $0.narration.contains("mānuka") })
+        let showerSummary = DailyLife.actionStages(plan: DailyLife.showerPlan,
+                                                   intensity: "ultra", verbosity: "stage_summaries")
+        check(showerSummary.map(\.narration), "shower summaries")
+
+        let eat = DailyLife.actionStages(plan: DailyLife.eating(name: "a pie", minutes: 15),
+                                         intensity: "ultra")
+        check(eat.map(\.narration), "eating")
+        XCTAssertTrue(eat.contains { $0.narration.contains("jaw") })
+        let drink = DailyLife.actionStages(plan: DailyLife.drinking(name: "a flat white", minutes: 15, hot: true),
+                                           intensity: "ultra")
+        check(drink.map(\.narration), "drinking")
+
+        // Gentle adds nothing; vivid is shorter than ultra.
+        let gentle = DailyLife.actionStages(plan: DailyLife.showerPlan, intensity: "gentle")
+        XCTAssertTrue(gentle.allSatisfy { !$0.narration.contains("steam thickens") })
+        let vivid = DailyLife.actionStages(plan: DailyLife.showerPlan, intensity: "vivid")
+        XCTAssertLessThan(vivid.map(\.narration.count).reduce(0, +),
+                          shower.map(\.narration.count).reduce(0, +))
     }
 }
