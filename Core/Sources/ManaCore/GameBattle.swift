@@ -367,7 +367,7 @@ extension GameApp {
 
     public func runEvolutions(_ list: [(Creature, String)], _ k: @escaping () -> Void) {
         chain(list.map { (c, to) in { next in
-            self.push(EvolutionScreen(self, scene: EvolutionScene(creature: c, to: to, intensity: set.description_intensity)) { _ in next() })
+            self.push(EvolutionScreen(self, scene: EvolutionScene(creature: c, to: to, intensity: self.set.description_intensity)) { _ in next() })
         } }, k)
     }
 
