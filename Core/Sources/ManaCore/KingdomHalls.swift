@@ -102,37 +102,12 @@ public enum KingdomHalls {
         // moment, Extreme adds the next layer of the same moment.
         // No shared tail repeated down the meeting, and worship stays
         // dignified and tender at every intensity.
-        let ultraDetail: [String: String] = [
-            "Arriving": "Carpet hush replaces street noise, garden air and warm foyer air meet at the door, and the sign is read aloud.",
-            "Greeting": "Handshakes, names remembered, and your preferred seat asked about rather than assumed.",
-            "Finding a seat": "Chair fabric under your hands, hearing loop clear, songbook weight resting on your lap.",
-            "Singing": "Piano chords roll through the floor, voices rise on every side, and pages turn together.",
-            "Prayer": "Breathing softens around you and the room's quiet feels held, kind and unhurried.",
-            "Public talk": "Microphone and hearing loop carry every scripture clearly, pens scratching notes nearby.",
-            "Watchtower study": "Answers come from across the auditorium and each brother or sister is thanked by name.",
-            "Ministry arrangements": "Groups, times and lifts home are announced so nobody is left guessing.",
-            "Cleaning and tea": "Chair legs stack, vacuum hums, the urn boils, and biscuits arrive with conversation.",
-            "Leaving": "Goodbyes in the foyer, ramp under your cane, gate clicking shut behind you.",
-        ]
-        let extremeDetail: [String: String] = [
-            "Arriving": "Ramp boards flex under your shoes, garden scent gives way to carpet and warm air, and the door latch clicks behind you.",
-            "Greeting": "A palm meets yours, fingers squeeze warmly, and the attendant walks at your pace with an offered elbow.",
-            "Finding a seat": "Chair backs pass under your trailing hand, cushion takes your weight, and your Joyomon settles against your ankle.",
-            "Singing": "Harmony vibrates through the chair into your back, breaths are taken together, and the final chord rings in the ceiling.",
-            "Prayer": "A child whispers in the mothers' room, fabric rustles once, then stillness holds the whole hall gently.",
-            "Public talk": "Scripture pages turn in a soft wave, the speaker pauses for thought, and your notes fill line by line.",
-            "Watchtower study": "Hands rise, the microphone travels, answers are welcomed warmly, and your own comment is received with thanks.",
-            "Ministry arrangements": "Rosters are read, lifts home are matched to names, and encouragement is given to anyone who needs it.",
-            "Cleaning and tea": "Tea steam curls past your face, biscuit crumbs gather on the saucer, and nobody rushes the conversation.",
-            "Leaving": "Foyer goodbyes are aimed at you by name, garden air returns, and you leave encouraged down the ramp.",
-        ]
+        // Base stages only: DailyLife.actionStages adds the Ultra
+        // and Extreme layers from the narration dictionaries, so the
+        // meeting is never decorated twice and no intensity label is
+        // ever spoken inside the scene.
         func stage(_ f: Double, _ t: String, _ n: String, _ s: String, _ h: String) -> DailyLife.Stage {
-            let extra = intensity == "extreme"
-                ? " " + (ultraDetail[t] ?? "") + " " + (extremeDetail[t] ?? "")
-                : intensity == "ultra" ? " Ultra detail: " + (ultraDetail[t] ?? "")
-                : ""
-            return DailyLife.Stage(fraction: f, title: t,
-                            narration: n + extra,
+            DailyLife.Stage(fraction: f, title: t, narration: n,
                             sound: s, haptic: h, pan: 0)
         }
         return DailyLife.Plan(kind: "kingdom_hall_meeting", title: "Meeting at \(hall)", minutes: 105, stages: [

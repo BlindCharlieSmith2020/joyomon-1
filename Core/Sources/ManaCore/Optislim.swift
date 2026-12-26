@@ -27,7 +27,7 @@ public enum Optislim {
         public let name: String
         public let speaker: String
         public let line: String
-        public var isMichael: Bool { id == "michael" }
+        public var isMichael: Bool { id.caseInsensitiveCompare("michael") == .orderedSame }
         public var menuLabel: String {
             isMichael
                 ? "Michael makes them, disgusting but made with love"
@@ -52,7 +52,7 @@ public enum Optislim {
               line: "There we go. Properly shaken, properly smooth, no funny business."),
     ]
 
-    public static func maker(_ id: String) -> Maker? { makers.first { $0.id == id } }
+    public static func maker(_ id: String) -> Maker? { makers.first { $0.id.caseInsensitiveCompare(id) == .orderedSame } }
 
     /// Michael's textures: every serving rolls independently.
     public static let michaelTextures: [String] = [

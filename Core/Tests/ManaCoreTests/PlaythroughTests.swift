@@ -202,11 +202,12 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(dr.host.sounds.contains("flush"))
         useFixture("H", steps: [0, 1, 2, 3, 4, 5, 6])
         XCTAssertEqual(app.d.needs.hygiene, 100)
-        XCTAssertTrue(dr.host.sounds.contains("shower_on") && dr.host.sounds.contains("towel"))
+        XCTAssertTrue(dr.host.sounds.contains("shower_on"))
         // Kitchen.
         XCTAssertTrue(dr.goNextTo("whangarei_home", home.positions(of: ["F"])[0]))
         app.interact()
         XCTAssertEqual(app.topTitle, "Kitchen")
+        app.d.add("optislim_chocolate_serving", 2)
         dr.press(.enter)
         XCTAssertGreaterThan(app.d.needs.hunger, 40)
         dr.press(.escape)

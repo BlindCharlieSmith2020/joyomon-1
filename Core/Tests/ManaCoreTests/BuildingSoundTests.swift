@@ -93,11 +93,11 @@ final class BuildingSoundTests: XCTestCase {
 extension BuildingSoundTests {
     func testDailyLifeDurationsStagesAndSkip() {
         XCTAssertEqual(DailyLife.foodMinutes(id: "fish_chips", hunger: 65), 25)
-        XCTAssertEqual(DailyLife.foodMinutes(id: "pie", hunger: 45), 15)
-        XCTAssertEqual(DailyLife.foodMinutes(id: "afghan", hunger: 15), 5)
-        XCTAssertEqual(DailyLife.drinkMinutes(id: "water_bottle"), 5)
+        XCTAssertEqual(DailyLife.foodMinutes(id: "pie", hunger: 45), 12)
+        XCTAssertEqual(DailyLife.foodMinutes(id: "afghan", hunger: 15), 3)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "water_bottle"), 3)
         XCTAssertEqual(DailyLife.drinkMinutes(id: "flat_white"), 15)
-        XCTAssertEqual(DailyLife.drinkMinutes(id: "lp"), 10)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "lp"), 5)
         XCTAssertEqual(DailyLife.showerPlan.minutes, 15)
         XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "realistic"), 900)
         XCTAssertEqual(DailyLife.showerPlan.seconds(timing: "quick"), 4)

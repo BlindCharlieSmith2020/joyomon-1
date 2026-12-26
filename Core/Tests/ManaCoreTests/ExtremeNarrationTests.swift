@@ -148,7 +148,7 @@ final class ExtremeNarrationTests: XCTestCase {
         let toilet = DailyLife.actionStages(
             plan: Realified.carePlan(action: "toilet", name: "Kiwi"),
             intensity: "extreme")
-        XCTAssertEqual(Realified.carePlan(action: "toilet", name: "Kiwi").minutes, 8)
+        XCTAssertEqual(Realified.carePlan(action: "toilet", name: "Kiwi").minutes, 10)
         XCTAssertTrue(toilet.contains { $0.narration.contains("Droppings pass") })
         XCTAssertTrue(toilet.contains { $0.narration.contains("privacy") })
         XCTAssertTrue(toilet.contains { $0.narration.contains("soap") })
@@ -171,7 +171,7 @@ final class ExtremeNarrationTests: XCTestCase {
         // Pet toilet care is species-dignified too.
         var cat = Pet(id: "c", species: .cat, name: "Marmalade")
         let result = cat.care(.toilet)
-        XCTAssertEqual(result.minutes, 8)
+        XCTAssertEqual(result.minutes, 10)
         XCTAssertTrue(result.narration.contains("litter tray"))
         XCTAssertTrue(result.narration.contains("Dignity"))
     }
@@ -206,8 +206,9 @@ final class ExtremeNarrationTests: XCTestCase {
         // Meeting: dignified, per-stage, no repeated tail at any level.
         let meeting = KingdomHalls.meetingPlan(hall: "Waipapa Kingdom Hall",
                                                intensity: "extreme")
-        check(meeting.stages.map(\.narration), "extreme meeting")
-        XCTAssertTrue(meeting.stages.contains { $0.narration.contains("harmony vibrates") })
+        let meetingStages = DailyLife.actionStages(plan: meeting, intensity: "extreme")
+        check(meetingStages.map(\.narration), "extreme meeting")
+        XCTAssertTrue(meetingStages.contains { $0.narration.contains("harmony vibrates") })
         let ultraMeeting = KingdomHalls.meetingPlan(hall: "Waipapa Kingdom Hall",
                                                     intensity: "ultra")
         XCTAssertEqual(Set(ultraMeeting.stages.map(\.narration)).count,

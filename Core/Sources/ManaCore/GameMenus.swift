@@ -226,7 +226,7 @@ extension GameApp {
         m.builder = { [unowned self] in
             [
                 MenuItem(label: { "Feed. Hunger: \(c.careWord(c.hunger))" }, { [unowned self] in self.feedMenu(c) }),
-                MenuItem(label: { "Give water, about 5 minutes. Thirst: \(c.careWord(c.thirst))" }, { [unowned self] in
+                MenuItem(label: { "Give water, about 3 minutes. Thirst: \(c.careWord(c.thirst))" }, { [unowned self] in
                     let plan = Realified.carePlan(action: "water", name: c.name)
                     self.startDailyLife(plan) { [unowned self] in
                         self.passTime(plan.minutes); self.say(Care.water(c), true); self.save()
@@ -248,8 +248,8 @@ extension GameApp {
                         self.passTime(plan.minutes); self.say(Care.bathe(c), true); self.save()
                     }
                 }),
-                MenuItem("Toilet break, about 8 minutes", { [unowned self] in
-                    let plan = Realified.carePlan(action: "toilet", name: c.name)
+                MenuItem(label: { "Toilet break, defecating, about \(Realified.defecationMinutes(thirst: c.thirst, hunger: c.hunger)) minutes depending on \(c.name)'s body" }, { [unowned self] in
+                    let plan = Realified.carePlan(action: "toilet", name: c.name, hunger: c.hunger, thirst: c.thirst)
                     self.startDailyLife(plan) { [unowned self] in
                         self.passTime(plan.minutes); self.say(Care.toilet(c), true); self.save()
                     }
@@ -675,7 +675,7 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Built-in voice: \(ExtrasData.voiceNames[self.set.voice] ?? self.set.voice). \(self.host?.voiceDescription() ?? "")" },
                      adjust: cyc({ [unowned self] in self.set.voice }, { [unowned self] in self.set.voice = $0; apply(); self.host?.speak("Kia ora, I'm your new voice. Ka pai!", interrupt: false) }, ["auto", "nz_female", "nz_male", "mi_female", "mi_male"])),
             MenuItem(label: { [unowned self] in "Built-in voice speed: \(self.set.speech_rate)" }, adjust: { [unowned self] dd in self.set.speech_rate = clampInt(self.set.speech_rate + dd, -10, 10); apply() }),
-            MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) cast. Choose installed voices for the narrator, family, nurses, shopkeepers, trainers and everyone else" },
+            MenuItem(label: { [unowned self] in "Character voices: \(self.set.character_voices.values.filter { $0.isExplicit }.count) of \(VoiceGroups.count) slots cast, including \(VoiceGroups.childIDs.count) children's slots from toddlers to teenagers. Choose installed voices for the narrator, family, children, nurses, shopkeepers, trainers and everyone else" },
                      { [unowned self] in self.push(self.characterVoicesMenu()) }),
             MenuItem(label: { [unowned self] in "Battle commentary speed: \(self.set.narration)" }, adjust: cyc({ [unowned self] in self.set.narration }, { [unowned self] in self.set.narration = $0; apply() }, ["fast", "normal", "slow", "manual"])),
             MenuItem(label: { [unowned self] in "Realistic timing, shorten the time if necessary: \(self.set.service_timing == "realistic" ? "realistic, 1 real minute per game minute for services, showering, Joyomon care, personal care, eating, drinking, travel and sleep; a 15-minute shower takes 15 real minutes, bathing a Joyomon 20, a 60-minute massage or nap 1 real hour" : self.set.service_timing == "shorter" ? "shorter, 1 real second per game minute; a 15-minute shower takes 15 real seconds and a 60-minute massage takes 1 real minute" : self.set.service_timing == "quick" ? "quick, about a quarter of the shorter pace" : "instant, scenes finish straight away"). Walking stays at stride pace either way. Enter skips a scene either way." }, adjust: cyc({ [unowned self] in self.set.service_timing }, { [unowned self] in self.set.service_timing = $0; apply() }, ["realistic", "shorter", "quick", "instant"])),
@@ -750,17 +750,25 @@ extension GameApp {
         return host?.installedVoices().first { $0.identifier == identifier }?.label ?? "voice no longer installed, narrator will be used"
     }
     func characterVoicesMenu() -> MenuScreen {
-        let m = menu("Character voices", [], intro: "Cast an installed voice for each character group. Sapple, Classic TTS, ToBe Said and Apple voices all appear in each picker. Cast groups speak in their own voice even while VoiceOver is on. Uncast character groups use an automatic distinct installed voice, never the narrator.")
+        let m = menu("Character voices", [], intro: "\(VoiceGroups.count) voice slots, including \(VoiceGroups.childIDs.count) children's slots from toddlers to teenagers. Cast an installed voice for each one. Sapple, Classic TTS, ToBe Said and Apple voices all appear in each picker. Cast slots speak in their own voice even while VoiceOver is on. Uncast slots use an automatic distinct installed voice, never the narrator, and children's slots start at a young pitch. Type a letter to jump to slots starting with it.")
         m.builder = { [unowned self] in
-            VoiceGroups.all.map { g in
-                MenuItem(label: { [unowned self] in "\(g.title): \(self.voiceName(self.voiceProfile(g.id).identifier, group: g.id))" },
-                         { [unowned self] in self.push(self.characterVoiceMenu(g.id)) })
+            // Snapshot the installed voices once for all slots: asking the
+            // host per slot made this menu crawl with 60+ voices.
+            let names = Dictionary(self.host?.installedVoices().map { ($0.identifier, $0.label) } ?? [],
+                                   uniquingKeysWith: { first, _ in first })
+            return VoiceGroups.all.map { g in
+                let identifier = self.voiceProfile(g.id).identifier
+                let cast = identifier.isEmpty ? (g.id == "narrator" ? "built-in voice choice above" : "automatic distinct character voice")
+                    : identifier == "system" ? "system default voice"
+                    : names[identifier] ?? "voice no longer installed, narrator will be used"
+                return MenuItem("\(g.title): \(cast)",
+                                { [unowned self] in self.push(self.characterVoiceMenu(g.id)) })
             }
         }
         return m
     }
     func characterVoiceMenu(_ group: String) -> MenuScreen {
-        let m = menu(VoiceGroups.title(group), [], intro: "Choose voice opens every installed voice. Left and Right adjust pitch, speed and volume. Test voice speaks a sample.")
+        let m = menu(VoiceGroups.title(group), [], intro: "Choose voice opens every installed voice. Left and Right adjust pitch, speed, volume and effect amount. Audio effect is optional per slot and works with TalkBack or VoiceOver off. Test voice speaks a sample.")
         m.builder = { [unowned self] in
             return [
                 MenuItem(label: { [unowned self] in "Choose voice: \(self.voiceName(self.voiceProfile(group).identifier, group: group))" },
@@ -771,6 +779,10 @@ extension GameApp {
                          adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.rateOffset = clampInt(p.rateOffset + dd, -10, 10); self.setVoiceProfile(group, p) }),
                 MenuItem(label: { [unowned self] in "Volume: \(Int((self.voiceProfile(group).volume * 100).rounded())) percent" },
                          adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.volume = min(1.0, max(0.0, ((p.volume + Double(dd) * 0.1) * 100).rounded() / 100)); self.setVoiceProfile(group, p) }),
+                MenuItem(label: { [unowned self] in "Audio effect: \(self.voiceProfile(group).effect)" },
+                         adjust: { [unowned self] dd in var p = self.voiceProfile(group); let i = VoiceProfile.effects.firstIndex(of: p.effect) ?? 0; p.effect = VoiceProfile.effects[(i + dd + VoiceProfile.effects.count) % VoiceProfile.effects.count]; self.setVoiceProfile(group, p); self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
+                MenuItem(label: { [unowned self] in "Effect amount: \(Int((self.voiceProfile(group).effectAmount * 100).rounded())) percent" },
+                         adjust: { [unowned self] dd in var p = self.voiceProfile(group); p.effectAmount = min(1.0, max(0.0, ((p.effectAmount + Double(dd) * 0.1) * 100).rounded() / 100)); self.setVoiceProfile(group, p) }),
                 MenuItem("Test voice", { [unowned self] in self.host?.testCharacterVoice(group: group, sample: VoiceGroups.sample(group)) }),
                 MenuItem("Reset \(VoiceGroups.title(group)) voice", { [unowned self] in
                     self.setVoiceProfile(group, VoiceProfile())
@@ -915,7 +927,18 @@ public final class ActivityScreen: Screen {
         // Choosing the steps was the menu; now the activity itself takes
         // its real minutes, sounded and felt, before needs change.
         // Shower has its own longer plan and never reaches here.
-        let plan = Realified.activityPlan(id: activity.id)
+        let plan: DailyLife.Plan
+        if activity.id == "toilet" {
+            let kind = steps.contains("defecate") && steps.contains("urinate") ? "both"
+                : steps.contains("defecate") ? "defecation"
+                : steps.contains("urinate") ? "urination" : "none"
+            plan = Realified.toiletPlan(kind: kind, bladder: n.d.needs.bladder,
+                                        thirst: n.d.needs.thirst,
+                                        hunger: n.d.needs.hunger,
+                                        sicknessID: n.d.sicknessID)
+        } else {
+            plan = Realified.activityPlan(id: activity.id)
+        }
         n.startDailyLife(plan) {
             var gained = [String]()
         switch activity.id {
@@ -930,13 +953,18 @@ public final class ActivityScreen: Screen {
             } else { n.d.needs.add("hygiene", 10); gained.append("Not much of a wash, but a little fresher.") }
             n.passTime(15)
         case "toilet":
-            if steps.contains("sit") {
+            if steps.contains("urinate") || steps.contains("defecate") {
                 n.d.needs.bladder = 100
-                gained.append(steps.contains("flush") ? "Much better." : "Much better. You flush on your way out.")
-                if !steps.contains("flush") { n.sfx("flush") }
+                if steps.contains("defecate") {
+                    n.d.needs.add("mood", 6); n.d.needs.add("hygiene", 2)
+                    gained.append("Belly empty and light after \(plan.minutes) minutes. Much better.")
+                } else {
+                    gained.append("Bladder empty after \(plan.minutes) minutes. Much better.")
+                }
+                if !steps.contains("flush") { n.sfx("flush"); gained.append("You flush on your way out.") }
                 if steps.contains("wash") { n.d.needs.add("hygiene", 3) } else { gained.append("Don't forget to wash your hands next time.") }
             } else { gained.append("You didn't need to go after all.") }
-            n.passTime(5)
+            n.passTime(plan.minutes)
         case "teeth":
             if missing.isEmpty { n.d.needs.add("hygiene", 10); n.d.needs.add("mood", 3); gained.append("Your teeth feel smooth and minty.") }
             else { n.d.needs.add("hygiene", 3); gained.append("A quick brush. Try top and bottom next time.") }

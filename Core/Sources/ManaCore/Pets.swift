@@ -162,6 +162,8 @@ public struct Pet: Codable, Equatable, Identifiable {
     /// game minutes for the caller to advance the clock by.
     @discardableResult
     public mutating func care(_ action: PetCareAction) -> PetCareResult {
+        let careMinutes = action.minutes(for: self)
+        let careNarration = action.narration(for: self)
         let effect = action.effect(for: species)
         happiness += effect.happiness
         health += effect.health
@@ -169,9 +171,9 @@ public struct Pet: Codable, Equatable, Identifiable {
         cleanliness += effect.cleanliness
         energy += effect.energy
         bond += effect.bond
-        return PetCareResult(action: action, minutes: action.minutes,
+        return PetCareResult(action: action, minutes: careMinutes,
                              soundKey: action.soundKey,
-                             narration: action.narration(for: self),
+                             narration: careNarration,
                              summary: summary)
     }
 
@@ -213,7 +215,8 @@ public struct PetCareResult: Equatable {
 }
 
 /// The eight care actions. Minutes match the realistic care plans already
-/// in Realified.carePlan (and Windows): a pat is 3 minutes, a bath 20.
+/// in Realified.carePlan: a pat is 3 minutes, a bath 20, and a toilet
+/// break is defecation at 10-15 minutes depending on the pet's body.
 public enum PetCareAction: String, Codable, CaseIterable, Equatable {
     case feed, water, groom, bathe, toilet, play, pat, rest
 
@@ -233,17 +236,28 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
     }
     public func objectText(for pet: Pet) -> String { pet.name }
     /// Realistic game minutes, identical to Realified.carePlan.
+    /// Toilet is the well-body default; minutes(for:) varies it.
     public var minutes: Int {
         switch self {
         case .feed: return 10
-        case .water: return 5
+        case .water: return 3
         case .groom: return 15
         case .bathe: return 20
-        case .toilet: return 8
+        case .toilet: return 10
         case .play: return 15
         case .pat: return 3
         case .rest: return 30
         }
+    }
+    /// Body behaviour: defecation takes 10 minutes for a healthy,
+    /// clean pet, up to 15 when health is low or the body is grubby
+    /// and slow. Every other action keeps its fixed realistic time.
+    public func minutes(for pet: Pet) -> Int {
+        guard self == .toilet else { return minutes }
+        if pet.health < 40 { return 15 }
+        if pet.cleanliness < 25 || pet.hunger >= 80 { return 13 }
+        if pet.health < 65 { return 12 }
+        return 10
     }
     /// Windows sound slots: pet_feed, pet_play, pet_bathe, pet_pat, ...
     public var soundKey: String { "pet_\(rawValue)" }
@@ -277,6 +291,7 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
     /// Every action described, species-flavoured where it matters.
     public func narration(for pet: Pet) -> String {
         let name = pet.name
+        let minutes = minutes(for: pet)
         switch self {
         case .feed:
             return "You feed \(name) the \(pet.species.displayName). Dinner is served, "
@@ -310,13 +325,13 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
         case .toilet:
             switch pet.species {
             case .axolotl:
-                return "You check \(name)'s tank and siphon out the droppings, topping up clean water over \(minutes) game minutes. \(name) swims through the freshened water, gills waving, smiling wider than ever."
+                return "You check \(name)'s tank and siphon out every dropping and scrap of waste over \(minutes) game minutes, topping up clean water a jug at a time so the temperature never shocks. \(name) swims through the freshened water, gills waving, smiling wider than ever."
             case .cat:
-                return "You give \(name) privacy at the litter tray for \(minutes) game minutes. Digging, squatting, droppings buried with great ceremony, then you scoop the tray clean and wash your hands. Dignity fully intact."
+                return "You give \(name) privacy at the litter tray for \(minutes) game minutes. Digging, squatting, urinating in a steaming puddle that clumps the litter, then droppings passed piece by piece and buried with great ceremony. You scoop every clump and dropping, top up the litter, and wash your hands with soap. Dignity fully intact."
             case .budgie:
-                return "You change the paper under \(name)'s perch over \(minutes) game minutes, droppings and seed husks folded away, fresh paper smoothed flat. \(name) supervises with bright commentary."
+                return "You change the paper under \(name)'s perch over \(minutes) game minutes, droppings, white urate splashes and seed husks folded away without spilling, fresh paper smoothed flat, perch wiped clean. \(name) supervises with bright commentary and one fresh dropping on the clean paper, because budgie."
             default:
-                return "You take \(name) to a suitable private spot for \(minutes) game minutes. Sniffing, circling, then droppings passed with dignity while you look away. You bag or scoop, clean up properly, wash your hands, and \(name) trots back relieved and proud."
+                return "You take \(name) to a suitable private spot for \(minutes) game minutes. Sniffing, circling, urinating in a pattering stream, then squatting while droppings pass piece by piece with soft thuds and an earthy smell. You look away, praise quietly, bag every dropping, check \(name) clean underneath, wash your hands with soap, and \(name) trots back relieved, light-bellied and proud."
             }
         case .play:
             return "You play with \(name) for \(minutes) game minutes, chase and tumble "
@@ -334,7 +349,7 @@ public enum PetCareAction: String, Codable, CaseIterable, Equatable {
 
     /// Menu label, e.g. "Feed Biscuit the dog, 10 minutes, happiness 78".
     public func menuLabel(for pet: Pet) -> String {
-        "\(displayName) \(pet.label), \(plural(minutes, "minute")), happiness \(pet.happiness)"
+        "\(displayName) \(pet.label), \(plural(minutes(for: pet), "minute")), happiness \(pet.happiness)"
     }
 }
 

@@ -13,6 +13,13 @@ final class Speaker: NSObject {
     private var chosen: AVSpeechSynthesisVoice?
     var characterVoices: [String: VoiceProfile] = [:]
     private var picked = false
+    // Installed-voice enumeration is slow with 60+ voices and the picker
+    // asks per slot (78 slots), so cache it briefly: long enough for a
+    // whole casting session, short enough that voices downloaded in
+    // Settings appear without restarting the game.
+    private var cachedVoices: [InstalledVoice] = []
+    private var cachedVoiceIDs: [String] = []
+    private var cachedAt = Date.distantPast
 
     /// The best installed voice for the choice: te reo Maori (mi) or New Zealand English (en-NZ) first, then the
     /// nearest English accents, preferring premium and enhanced (more human-sounding) voices of the chosen gender.
@@ -62,10 +69,11 @@ final class Speaker: NSObject {
     /// Every installed system voice, provider voices included, NZ/AU/GB
     /// English first, then by language and name.
     func installedVoices() -> [InstalledVoice] {
+        if !cachedVoices.isEmpty && Date().timeIntervalSince(cachedAt) < 120 { return cachedVoices }
         func rank(_ language: String) -> Int {
             switch language { case "en-NZ": return 0; case "en-AU": return 1; case "en-GB": return 2; case "mi-NZ", "mi": return 3; default: return language.hasPrefix("en") ? 4 : 5 }
         }
-        return AVSpeechSynthesisVoice.speechVoices()
+        cachedVoices = AVSpeechSynthesisVoice.speechVoices()
             .sorted { a, b in
                 let ra = rank(a.language), rb = rank(b.language)
                 if ra != rb { return ra < rb }
@@ -74,6 +82,13 @@ final class Speaker: NSObject {
             }
             .map { v in InstalledVoice(identifier: v.identifier, name: v.name, language: v.language,
                                        quality: v.quality == .premium ? "premium" : v.quality == .enhanced ? "enhanced" : "standard") }
+        cachedVoiceIDs = AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language.hasPrefix("en") || $0.language.hasPrefix("mi") }
+            .filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .sorted { $0.identifier < $1.identifier }
+            .map(\.identifier)
+        cachedAt = Date()
+        return cachedVoices
     }
 
     private func profile(for group: String) -> VoiceProfile {
@@ -82,14 +97,14 @@ final class Speaker: NSObject {
         // Uncast characters get their own automatic installed voice. They
         // never inherit an explicitly cast narrator such as Ivy.
         let narratorID = characterVoices["narrator"]?.identifier ?? ""
-        let ids = AVSpeechSynthesisVoice.speechVoices()
-            .filter { $0.language.hasPrefix("en") || $0.language.hasPrefix("mi") }
-            .filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
-            .sorted { $0.identifier < $1.identifier }
-            .map(\.identifier)
+        _ = installedVoices()   // fills the cache; dialogue must not re-enumerate per line
+        let ids = cachedVoiceIDs
         var automatic = VoiceProfile.automatic(group: group, installedIdentifiers: ids, narratorIdentifier: narratorID)
         if let saved = characterVoices[group] {
-            automatic.pitch = saved.pitch; automatic.rateOffset = saved.rateOffset; automatic.volume = saved.volume
+            // Pitch 1.0 in an uncast profile means untouched, so a child's
+            // young automatic pitch survives speed/volume adjustments.
+            if saved.pitch != 1.0 { automatic.pitch = saved.pitch }
+            automatic.rateOffset = saved.rateOffset; automatic.volume = saved.volume; automatic.effect = saved.effect; automatic.effectAmount = saved.effectAmount
         }
         return automatic
     }

@@ -151,7 +151,110 @@ public enum Realified {
            ambience: "amb_sleep", repeatInterval: 6.0)
     }
 
-    public static func carePlan(action: String, name: String) -> DailyLife.Plan {
+
+    // MARK: toilet body behaviour (Charlie, 2026-12-27)
+    //
+    // Urination is a short visit: two minutes, three at most when the
+    // bladder is properly full. Defecation is never rushed into the
+    // old generic five/eight minutes: ten minutes when the body is
+    // cooperating, up to fifteen when it is dry, firm, slow or
+    // cramping in waves. Urinating during a defecation visit happens
+    // inside that same sitting, so the total stays 10-15, not 13-18.
+    public static func urinationMinutes(bladder: Double = 30) -> Int {
+        bladder <= 40 ? 3 : 2
+    }
+    public static func defecationMinutes(thirst: Double = 75,
+                                         hunger: Double = 75,
+                                         sicknessID: String = "") -> Int {
+        if sicknessID.lowercased() == "gastro" { return 15 }
+        if thirst < 25 { return 14 }          // dry body, firm stool, slow going
+        if thirst < 45 || hunger < 25 { return 12 }
+        return 10
+    }
+    public static func toiletBehaviourWords(minutes: Int, sicknessID: String = "") -> String {
+        if sicknessID.lowercased() == "gastro" {
+            return "your body is cramping in waves, so this takes the full \(minutes) minutes"
+        }
+        switch minutes {
+        case 10: return "your body cooperates, so this takes about 10 minutes"
+        case 12: return "your body is a bit slow today, so this takes about 12 minutes"
+        case 14: return "your body is dry and the stool is firm, so this takes about 14 minutes"
+        default: return "your body needs its full \(minutes) minutes"
+        }
+    }
+
+    /// Charlie's own toilet visit, named honestly: urination,
+    /// defecation, both in one sitting, or sitting and not needing to
+    /// go after all. Every stage says what the body is actually doing.
+    public static func toiletPlan(kind: String = "urination",
+                                  bladder: Double = 30,
+                                  thirst: Double = 75,
+                                  hunger: Double = 75,
+                                  sicknessID: String = "") -> DailyLife.Plan {
+        switch kind {
+        case "defecation", "both":
+            let minutes = defecationMinutes(thirst: thirst, hunger: hunger,
+                                            sicknessID: sicknessID)
+            let behaviour = toiletBehaviourWords(minutes: minutes, sicknessID: sicknessID)
+            let wee = kind == "both"
+                ? " Your bladder lets go first, a strong stream drumming into the water, then the pressure moves lower."
+                : ""
+            return DailyLife.Plan(kind: "toilet_defecation",
+                                  title: "Defecating, about \(minutes) minutes",
+                                  minutes: minutes, stages: [
+                Stage(fraction: 0, title: "Privacy and clothing",
+                      narration: "You lock the door, lower your clothing, and sit. The seat is cool against your skin, feet flat, elbows on knees. \(behaviour.capitalizedFirst).\(wee)",
+                      sound: "toilet_seat", haptic: "towel", pan: -0.15),
+                Stage(fraction: 0.22, title: "Bowel waves building",
+                      narration: "Pressure builds low in your belly. Your bowel moves in slow waves, wind escapes warm and shameless, and your body tells you plainly that stool is on its way.",
+                      sound: "tap_short", haptic: "water", pan: 0.1),
+                Stage(fraction: 0.45, title: "Defecating",
+                      narration: "You bear down gently, breathe out, and the stool passes in firm pieces that plop into the water one after another. Earthy smell rises around you, your belly cramps, eases, then cramps again for the next piece.",
+                      sound: "flush", haptic: "flush", pan: 0),
+                Stage(fraction: 0.7, title: "Last pieces and relief",
+                      narration: "A final push, a last soft piece, then the pressure is gone. Your belly feels hollow and light, your shoulders drop, and relief spreads through your whole body.",
+                      sound: "tap_short", haptic: "water", pan: -0.1),
+                Stage(fraction: 0.86, title: "Wiping clean",
+                      narration: "You fold the paper, wipe front to back, check the paper, fold again and wipe until it comes away clean. Clothing back up, everything settled where it belongs.",
+                      sound: "towel", haptic: "towel", pan: 0.15),
+                Stage(fraction: 0.95, title: "Flush and handwash",
+                      narration: "You flush and hear the bowl empty and refill. Then soap, twenty seconds of scrubbing between every finger, rinse, and dry hands on the towel.",
+                      sound: "hand_wash", haptic: "water", pan: 0),
+            ], repeatSound: "tap_short", repeatHaptic: "water", repeatInterval: 4.0)
+        case "none":
+            return DailyLife.Plan(kind: "toilet_none",
+                                  title: "Sitting, then not needing to go",
+                                  minutes: 1, stages: [
+                Stage(fraction: 0, title: "Sitting and waiting",
+                      narration: "You sit, relax, and wait. Your bladder stays quiet and your bowel sends no signal at all. False alarm.",
+                      sound: "toilet_seat", haptic: "towel", pan: -0.1),
+                Stage(fraction: 0.7, title: "Giving up gracefully",
+                      narration: "Nothing is coming. Clothing back up, a quick handwash anyway, and out you go, dignity intact.",
+                      sound: "hand_wash", haptic: "water", pan: 0.1),
+            ], repeatSound: "tap_short", repeatHaptic: "water", repeatInterval: 2.0)
+        default: // urination, three minutes maximum
+            let minutes = urinationMinutes(bladder: bladder)
+            return DailyLife.Plan(kind: "toilet_urination",
+                                  title: "Urinating, about \(minutes) minutes",
+                                  minutes: minutes, stages: [
+                Stage(fraction: 0, title: "Privacy and clothing",
+                      narration: "You lock the door, lower your clothing, and sit. The seat is cool, your bladder is pressing hard, and there is no point pretending otherwise.",
+                      sound: "toilet_seat", haptic: "towel", pan: -0.15),
+                Stage(fraction: 0.3, title: "Urinating",
+                      narration: "You relax and the urine streams out in a strong, drumming flow, splashing into the water below. The pressure in your belly melts away second by second.",
+                      sound: "tap_short", haptic: "water", pan: 0.1),
+                Stage(fraction: 0.62, title: "Stream tapering",
+                      narration: "The stream weakens to a trickle, stops, then squeezes out a few last drops. Your bladder is empty and your whole body unclenches.",
+                      sound: "tap_short", haptic: "water", pan: -0.05),
+                Stage(fraction: 0.82, title: "Wipe, flush, wash",
+                      narration: "A quick wipe with folded paper, clothing back up, flush whooshing the bowl clear, then soap and twenty seconds of hand scrubbing, rinse and dry.",
+                      sound: "flush", haptic: "flush", pan: 0.15),
+            ], repeatSound: "tap_short", repeatHaptic: "water", repeatInterval: 2.0)
+        }
+    }
+
+    public static func carePlan(action: String, name: String,
+                                hunger: Double = 80, thirst: Double = 80) -> DailyLife.Plan {
         switch action {
         case "feed":
             return DailyLife.Plan(kind: "care_feed", title: "Feeding \(name)", minutes: 10, stages: [
@@ -160,7 +263,7 @@ public enum Realified {
                 Stage(fraction: 0.9, title: "All gone", narration: "The bowl is licked clean. \(name) looks up at you, just in case.", sound: "bowl_lap", haptic: "pat", pan: 0),
             ], repeatSound: "feed_munch", repeatHaptic: "eat", repeatInterval: 2.5)
         case "water":
-            return DailyLife.Plan(kind: "care_water", title: "Water for \(name)", minutes: 5, stages: [
+            return DailyLife.Plan(kind: "care_water", title: "Water for \(name)", minutes: 3, stages: [
                 Stage(fraction: 0, title: "Fresh water", narration: "You fill the bowl with fresh water and set it down. \(name) comes straight over.", sound: "tap_short", haptic: "water", pan: -0.15),
                 Stage(fraction: 0.45, title: "Lap, lap, lap", narration: "\(name) drinks and drinks, ears twitching with every lap.", sound: "bowl_lap", haptic: "water", pan: 0.1),
                 Stage(fraction: 0.9, title: "Thirst quenched", narration: "A last lap, a shake of the head, droplets everywhere. Much better.", sound: "bowl_lap", haptic: "pat", pan: 0),
@@ -191,12 +294,20 @@ public enum Realified {
             ], repeatSound: "sleep_breath", repeatHaptic: "sleep",
                ambience: "amb_sleep", repeatInterval: 5.0)
         case "toilet":
-            return DailyLife.Plan(kind: "care_toilet", title: "Toilet break for \(name)", minutes: 8, stages: [
-                Stage(fraction: 0, title: "Finding the spot", narration: "You lead \(name) to a suitable private spot and wait without rushing.", sound: "pat", haptic: "grass_rustle", pan: -0.15),
-                Stage(fraction: 0.3, title: "Settling to go", narration: "\(name) circles, sniffs, then settles into position, tail clear, concentrating.", sound: "pat", haptic: "grass_rustle", pan: 0.1),
-                Stage(fraction: 0.55, title: "Defecating", narration: "\(name) defecates with dignity while you look away and praise quietly. Earthy smell, soft thuds, then relief.", sound: "pat", haptic: "grass_rustle", pan: 0),
-                Stage(fraction: 0.82, title: "Cleaning up", narration: "You clean up properly, check \(name) is clean, bin the bag or scoop the tray, and wash your hands with soap.", sound: "hand_wash", haptic: "water", pan: 0.15),
-            ], repeatSound: "pat", repeatHaptic: "grass_rustle", repeatInterval: 2.5)
+            // Defecation, 10-15 minutes by body behaviour: a dry,
+            // thirsty Joyomon passes firm droppings slowly; a
+            // well-watered one is done at the quick end. Never the
+            // old rushed eight minutes.
+            let minutes = defecationMinutes(thirst: thirst, hunger: hunger)
+            return DailyLife.Plan(kind: "care_toilet",
+                                  title: "Toilet break for \(name), about \(minutes) minutes",
+                                  minutes: minutes, stages: [
+                Stage(fraction: 0, title: "Finding the spot", narration: "You lead \(name) to a suitable private spot and wait without rushing. \(name)'s body will take about \(minutes) minutes over this, and that is exactly how long it gets.", sound: "pat", haptic: "grass_rustle", pan: -0.15),
+                Stage(fraction: 0.25, title: "Settling to go", narration: "\(name) circles, sniffs, squats, stands, circles again, then settles into position, tail clear, belly working, concentrating hard.", sound: "pat", haptic: "grass_rustle", pan: 0.1),
+                Stage(fraction: 0.5, title: "Defecating", narration: "\(name) urinates first in a pattering stream, then bears down. Droppings pass in pieces with soft thuds, earthy smell rising, while you look away and praise quietly.", sound: "pat", haptic: "grass_rustle", pan: 0),
+                Stage(fraction: 0.72, title: "Last pieces and relief", narration: "A last strain, a last piece, a whole-body shudder of relief. \(name) scratches the ground, shakes, and looks enormously pleased with life.", sound: "happy_chirp", haptic: "pat", pan: -0.1),
+                Stage(fraction: 0.88, title: "Cleaning up", narration: "You bag or scoop every dropping, check \(name) is clean underneath, knot and bin the bag, then wash your hands with soap, counting to twenty.", sound: "hand_wash", haptic: "water", pan: 0.15),
+            ], repeatSound: "pat", repeatHaptic: "grass_rustle", repeatInterval: 3.0)
         default: // pat
             return DailyLife.Plan(kind: "care_pat", title: "Patting \(name)", minutes: 3, stages: [
                 Stage(fraction: 0, title: "A gentle pat", narration: "You give \(name) a gentle pat. \(name) leans into your hand.", sound: "pat", haptic: "pat", pan: -0.1),
@@ -210,11 +321,7 @@ public enum Realified {
     public static func activityPlan(id: String) -> DailyLife.Plan {
         switch id {
         case "toilet":
-            return DailyLife.Plan(kind: "toilet", title: "Using the toilet", minutes: 5, stages: [
-                Stage(fraction: 0, title: "Sitting down", narration: "You sit down and take your time. No rush in here.", sound: "toilet_seat", haptic: "towel", pan: -0.1),
-                Stage(fraction: 0.55, title: "Relief", narration: "Ahh. Much better. Your bladder sends a thank-you note.", sound: "flush", haptic: "flush", pan: 0.1),
-                Stage(fraction: 0.85, title: "Wash and dry", narration: "Flush, wash your hands with soap counting to twenty, dry on the towel.", sound: "hand_wash", haptic: "water", pan: 0),
-            ], repeatSound: "tap_short", repeatHaptic: "water", repeatInterval: 3.0)
+            return toiletPlan(kind: "urination", bladder: 30)
         case "teeth":
             return DailyLife.Plan(kind: "teeth", title: "Brushing your teeth", minutes: 3, stages: [
                 Stage(fraction: 0, title: "Top teeth", narration: "Gentle little circles, front and back, minty foam building.", sound: "brush_teeth", haptic: "brush", pan: -0.15),
@@ -236,7 +343,7 @@ public enum Realified {
     }
 
     public static func clinicHealPlan(teamCount: Int) -> DailyLife.Plan {
-        DailyLife.Plan(kind: "clinic_heal", title: "Clinic healing", minutes: 10, stages: [
+        DailyLife.Plan(kind: "clinic_heal", title: "Clinic healing", minutes: 5 + 5 * max(1, teamCount), stages: [
             Stage(fraction: 0, title: "Handing them over", narration: "Nurse Ana takes your \(teamCount == 1 ? "Joyomon" : "\(teamCount) Joyomon") through to the healing room. You hear the soft hum of the machine start up.", sound: "clinic_counter", haptic: "heal", pan: -0.15),
             Stage(fraction: 0.35, title: "Healing", narration: "Warm light, gentle chimes, and the occasional happy squeak from the back room.", sound: "heal_hp", haptic: "heal", pan: 0.15),
             Stage(fraction: 0.75, title: "Nearly done", narration: "The machine winds down. Paws patter, someone shakes themselves all over.", sound: "happy_chirp", haptic: "pat", pan: 0),

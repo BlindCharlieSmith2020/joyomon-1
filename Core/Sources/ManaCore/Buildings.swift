@@ -226,7 +226,7 @@ public enum Buildings {
             return [s("walk", "Walk the paths", 0, 30, "Step-free paths, seats along the way, birdsong overhead.", "Fresh air, birdsong, and the crunch of the path. Your head clears.", mood: 16, energy: 4),
                     s("picnic", "Picnic on the grass", 0, 45, "A shady spot, a rug, and kai from the dairy.", "Sandwiches taste better outside. A duck supervises hopefully.", mood: 16, energy: 8),
                     s("play", "Playground and games", 0, 30, "Swings, slides, and room for a ball game.", "You are never too old for the swings. Fact.", mood: 16),
-                    s("toilet", "Use the accessible toilet block", 0, 5, "Accessible toilet with grab rails and room to turn.", "Clean, spacious, and exactly where the sign said.", mood: 6, hygiene: 6)]
+                    s("toilet", "Urinate in the accessible toilet block", 0, 3, "Accessible toilet with grab rails and room to turn. Urinating takes three minutes at most; defecating is a proper ten-to-fifteen-minute visit at home, a clinic or a café.", "Door locked, bladder emptied in a strong stream, wipe, flush, hands washed with soap. Clean, spacious, and exactly where the sign said.", mood: 6, hygiene: 6)]
         case .house:
             return [s("cuppa", "Come in for a cuppa", 0, 30, "The resident invites you in, describes the house, and puts the kettle on.", "Tea, biscuits, and stories about the street. You are made very welcome.", mood: 16, energy: 8),
                     s("rest", "Rest, toilet and charge your phone", 0, 20, "Sit down, use the toilet, charge your phone, fill your water bottle.", "Refreshed and recharged, literally and otherwise.", mood: 12, energy: 10, hygiene: 8),

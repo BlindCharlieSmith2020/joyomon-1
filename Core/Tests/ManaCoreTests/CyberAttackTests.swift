@@ -6,7 +6,8 @@ final class CyberAttackTests: XCTestCase {
         var rng = RNG(seed: 5)
         for _ in 0..<200 { XCTAssertFalse(CyberAttack.shouldTrigger(setting: "off", rng: &rng, drill: false)) }
         XCTAssertTrue(CyberAttack.shouldTrigger(setting: "off", rng: &rng, drill: true))
-        XCTAssertTrue(CyberAttack.opening(intensity: "ultra").contains("Ultra detail"))
+        XCTAssertTrue(CyberAttack.opening(intensity: "ultra").contains("Hot phone"))
+        XCTAssertFalse(CyberAttack.opening(intensity: "ultra").contains("Ultra detail"))
         XCTAssertTrue(CyberAttack.opening(intensity: "gentle").contains("not helpless"))
     }
 

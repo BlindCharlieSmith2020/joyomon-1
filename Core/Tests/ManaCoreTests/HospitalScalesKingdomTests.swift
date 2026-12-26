@@ -82,7 +82,8 @@ final class HospitalScalesKingdomTests: XCTestCase {
         for expected in ["Arriving", "Greeting", "Finding a seat", "Singing", "Prayer", "Public talk", "Watchtower study", "Ministry arrangements", "Cleaning and tea", "Leaving"] {
             XCTAssertTrue(titles.contains(expected), expected)
         }
-        XCTAssertTrue(meeting.stages.allSatisfy { $0.narration.contains("Ultra detail") })
+        XCTAssertTrue(meeting.stages.allSatisfy { !$0.narration.contains("Ultra detail") })
+        XCTAssertTrue(DailyLife.actionStages(plan: meeting, intensity: "ultra").contains { $0.narration.contains("harmony") })
     }
 
     func testAlbatrossRouteBothWays() {

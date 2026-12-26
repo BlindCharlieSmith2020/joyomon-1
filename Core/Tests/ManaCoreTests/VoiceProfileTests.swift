@@ -16,8 +16,8 @@ final class VoiceProfileTests: XCTestCase {
         XCTAssertEqual(VoiceGroups.group(forSpeaker: "Gym Leader Hēmi", playerName: "Charlie"), "leader")
         XCTAssertEqual(VoiceGroups.group(forSpeaker: "Victor Thorne", playerName: "Charlie"), "villain")
         XCTAssertEqual(VoiceGroups.group(forSpeaker: "Kid", playerName: "Charlie"), "child")
-        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Huia", playerName: "Charlie"), "elder")
-        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Busker Manaia", playerName: "Charlie"), "npc")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Huia", playerName: "Charlie"), "aunty")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Busker Manaia", playerName: "Charlie"), "busker")
     }
     func testAutomaticCharacterVoiceNeverInheritsNarrator() {
         let ids = ["ivy", "voice-a", "voice-b", "voice-c", "voice-d", "voice-e", "voice-f", "voice-g", "voice-h"]
@@ -48,7 +48,58 @@ final class VoiceProfileTests: XCTestCase {
         s.character_voices["nurse"] = VoiceProfile(identifier: "com.example.voice", pitch: 1.2, rateOffset: 2, volume: 0.8)
         let back = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s))
         XCTAssertEqual(back.character_voices["nurse"]?.identifier, "com.example.voice")
+        let fx = VoiceProfile(identifier: "x", effect: "cave", effectAmount: 2)
+        XCTAssertEqual(fx.effect, "cave"); XCTAssertEqual(fx.effectAmount, 1)
+        XCTAssertEqual(VoiceProfile(effect: "bogus").effect, "none")
+        s.character_voices["villain"] = fx
+        let fxBack = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s))
+        XCTAssertEqual(fxBack.character_voices["villain"]?.effect, "cave")
         let old = try JSONDecoder().decode(Settings.self, from: Data("{}".utf8))
         XCTAssertTrue(old.character_voices.isEmpty)
+    }
+
+    func testMoreThanSixtySlotsIncludingChildren() {
+        XCTAssertGreaterThan(VoiceGroups.count, 60)
+        let ids = VoiceGroups.all.map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count, "slot ids must be unique")
+        XCTAssertGreaterThanOrEqual(VoiceGroups.childIDs.count, 10)
+        for id in VoiceGroups.childIDs {
+            XCTAssertTrue(ids.contains(id), id)
+            XCTAssertGreaterThan(VoiceGroups.defaultPitch(id), 1.05, "\(id) should start young")
+        }
+        // The original fifteen keep their ids, so old casting carries over.
+        for id in ["narrator", "player", "mum", "nikau", "professor", "tama", "nurse",
+                   "shopkeeper", "trainer", "leader", "villain", "child", "elder", "family", "npc"] {
+            XCTAssertTrue(ids.contains(id), id)
+        }
+        for slot in VoiceGroups.all {
+            XCTAssertFalse(slot.title.isEmpty, slot.id)
+            XCTAssertFalse(slot.sample.isEmpty, slot.id)
+        }
+    }
+    func testChildrenRouteToTheirOwnSlots() {
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Toddler", playerName: "Charlie"), "toddler")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Little girl", playerName: "Charlie"), "young_child")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Girl", playerName: "Charlie"), "child_girl")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Boy", playerName: "Charlie"), "child_boy")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "School pupil", playerName: "Charlie"), "school_child")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Teenage girl", playerName: "Charlie"), "teen_girl")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Teenager", playerName: "Charlie"), "teen_boy")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Treena", playerName: "Charlie"), "treena")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Uncle Basil", playerName: "Charlie"), "basil")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Michael", playerName: "Charlie"), "michael")
+    }
+    func testAutomaticChildVoiceIsYoungAndNotNarrator() {
+        let ids = (0..<70).map { "voice-\($0)" }
+        for id in VoiceGroups.childIDs {
+            let p = VoiceProfile.automatic(group: id, installedIdentifiers: ids, narratorIdentifier: "voice-0")
+            XCTAssertNotEqual(p.identifier, "voice-0", id)
+            XCTAssertGreaterThan(p.pitch, 1.05, id)
+        }
+        // With 60+ installed voices the slots spread across them.
+        let chosen = Set(VoiceGroups.all.map {
+            VoiceProfile.automatic(group: $0.id, installedIdentifiers: ids, narratorIdentifier: "voice-0").identifier
+        })
+        XCTAssertGreaterThan(chosen.count, 40)
     }
 }

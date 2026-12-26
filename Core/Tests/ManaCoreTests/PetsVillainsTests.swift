@@ -59,8 +59,8 @@ final class PetsVillainsTests: XCTestCase {
 
     func testCareMinutesMatchRealisticCare() {
         let expected: [(PetCareAction, Int)] = [
-            (.feed, 10), (.water, 5), (.groom, 15), (.bathe, 20),
-            (.toilet, 8), (.play, 15), (.pat, 3), (.rest, 30),
+            (.feed, 10), (.water, 3), (.groom, 15), (.bathe, 20),
+            (.toilet, 10), (.play, 15), (.pat, 3), (.rest, 30),
         ]
         XCTAssertEqual(PetCareAction.allCases.count, expected.count)
         for (action, minutes) in expected {

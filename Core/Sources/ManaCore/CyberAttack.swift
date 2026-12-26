@@ -26,7 +26,7 @@ public enum CyberAttack {
     public static func opening(intensity: String) -> String {
         var text = "Something strange is happening with your devices. Your phone screen locks itself, the laptop voice garbles mid-sentence, the tablet shows a fake warning message, your watch buzzes over and over, and the network drops. In town, bank and shop systems are down too. This is a cyber attack scene, and you are not helpless: you know what to do, step by step."
         if intensity == "ultra" {
-            text += " Ultra detail: hot phone in your palm, buzzing against the table, garbled voices overlapping, your heart thumping, then your breathing slowing as you remember your plan."
+            text += " Hot phone in your palm, buzzing against the table, garbled voices overlapping, your heart thumping, then your breathing slowing as you remember your plan."
         } else if intensity == "extreme" {
             text += " The phone is hot against your palm and buzzes hard enough to walk across the table, garbled voices overlap in your ears, your watch taps your wrist again and again, your heart thumps in your throat, sweat prickles your forehead, then you breathe out slowly, set each device down in a row, and remember your plan step by step."
         }

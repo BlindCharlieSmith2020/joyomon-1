@@ -121,7 +121,7 @@ final class OptislimTests: XCTestCase {
         XCTAssertEqual(app.d.team[0].hunger, 65, accuracy: 0.001)
         XCTAssertEqual(app.d.team[0].happy, 45, accuracy: 0.001)
         XCTAssertTrue(host.spoken.contains { $0.contains("pack says chocolate, but it tastes like") })
-        XCTAssertTrue(host.spokenAs.contains { $0.group == "family" && $0.text.contains("Michael:") })
+        XCTAssertTrue(host.spokenAs.contains { $0.group == "michael" && $0.text.contains("Michael:") })
         XCTAssertTrue(host.sounds.contains("optislim_grimace") || host.haptics.contains("optislim_grimace"))
 
         // Everyone else: smooth, matches pack, nicer than McDonald's, happier.
@@ -156,8 +156,8 @@ final class OptislimTests: XCTestCase {
         for row in Optislim.catalogueRows {
             XCTAssertNotNil(SoundCatalog.byKey[row.key], row.key)
         }
-        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Michael", playerName: "Charlie"), "family")
-        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Treena", playerName: "Charlie"), "family")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Michael", playerName: "Charlie"), "michael")
+        XCTAssertEqual(VoiceGroups.group(forSpeaker: "Aunty Treena", playerName: "Charlie"), "treena")
     }
 
     func testOldSaveWithoutOptislimDecodesAndStockPersists() throws {

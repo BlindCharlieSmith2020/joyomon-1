@@ -161,7 +161,7 @@ extension GameApp {
         guard d.pets.indices.contains(index) else { return }
         let pet = d.pets[index]
         let plan = DailyLife.Plan(kind: "care_pet_\(action.rawValue)", title: "\(action.displayName) \(pet.name)",
-                                  minutes: action.minutes,
+                                  minutes: action.minutes(for: pet),
                                   stages: [DailyLife.Stage(fraction: 0, title: action.displayName,
                                                            narration: action.narration(for: pet),
                                                            sound: action.soundKey, haptic: "care", pan: 0)],

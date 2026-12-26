@@ -116,11 +116,13 @@ public enum Activities {
         ActivityStep("towel", "Dry off with a towel", "You wrap up in a big fluffy towel and rub yourself dry.", "towel", "towel", after: "off", hint: "Turn off the water before you dry off."),
     ], finishLabel: "Step out of the shower", required: ["body", "rinse", "off"])
 
-    public static let toilet = Activity(id: "toilet", title: "Toilet", intro: "You close the door for some privacy.", steps: [
-        ActivityStep("sit", "Lift the lid and sit down", "You lift the lid and sit down. You take your time.", "toilet_seat", nil),
-        ActivityStep("flush", "Flush", "You press the button. Whoosh!", "flush", "flush", after: "sit", hint: "Use the toilet first."),
-        ActivityStep("wash", "Wash your hands", "You run the tap and wash your hands with soap, counting to twenty.", "hand_wash", "water"),
-        ActivityStep("dry", "Dry your hands", "You dry your hands on the towel.", "towel", nil, after: "wash", hint: "Wash your hands first."),
+    public static let toilet = Activity(id: "toilet", title: "Toilet", intro: "You close and lock the door for some privacy. Choose what your body needs: urinating takes three minutes at most, defecating takes ten to fifteen minutes depending on how your body behaves.", steps: [
+        ActivityStep("sit", "Lift the lid, lower clothing and sit down", "You lift the lid, lower your clothing and sit. The seat is cool, feet flat, no rushing your body.", "toilet_seat", nil),
+        ActivityStep("urinate", "Urinate, about 2 to 3 minutes", "You relax and let your bladder empty in a strong stream, then a trickle, then last drops. Relief spreads through your belly.", "tap_short", "water", after: "sit", hint: "Sit down first."),
+        ActivityStep("defecate", "Defecate, about 10 to 15 minutes", "Bowel waves build, wind escapes, you bear down gently and the stool passes in pieces with soft plops and an earthy smell. Then wiping until the paper comes away clean.", "flush", "flush", after: "sit", hint: "Sit down first."),
+        ActivityStep("flush", "Flush", "You press the button. The bowl whooshes empty, then refills with clean water.", "flush", "flush", after: "sit", hint: "Use the toilet first."),
+        ActivityStep("wash", "Wash your hands", "You run the tap and wash your hands with soap, counting to twenty, between every finger.", "hand_wash", "water"),
+        ActivityStep("dry", "Dry your hands", "You dry your hands on the towel, front, back and between the fingers.", "towel", nil, after: "wash", hint: "Wash your hands first."),
     ], finishLabel: "Unlock the door and leave", required: ["sit"])
 
     public static let teeth = Activity(id: "teeth", title: "Brush your teeth", intro: "You pick up your toothbrush.", steps: [
@@ -276,13 +278,13 @@ public enum DailyLife {
                     ("Long stretch", "Waking begins with a long, luxurious stretch.", "happy_chirp", "pat"),
                     ("Bright-eyed shake", "A whole-body shake finishes the rest, bright-eyed and ready.", "happy_chirp", "pat")]
         case "toilet":
-            return [("Sniffing the ground", "Your Joyomon sniffs the ground, reading the spot carefully.", "pat", "grass_rustle"),
-                    ("Circling once", "One slow circle, then the position is chosen.", "pat", "grass_rustle"),
-                    ("Privacy given", "You turn away and give privacy, lead loose, voice quiet.", "pat", "pat"),
-                    ("Belly working", "The belly muscles work, breath held, then released in effort.", "pat", "pat"),
-                    ("Droppings landing", "Droppings pass and land with soft thuds, earthy smell rising.", "pat", "grass_rustle"),
-                    ("Relief sigh", "A sigh of relief, and a scratch of the ground to finish.", "happy_chirp", "pat"),
-                    ("Bag and scoop", "You bag or scoop the droppings, knot the bag, and bin it properly.", "hand_wash", "towel"),
+            return [("Sniffing the ground", "Your Joyomon sniffs the ground in widening arcs, reading every smell, bladder and bowel both making their needs known.", "pat", "grass_rustle"),
+                    ("Circling once", "One slow circle, a squat, a stand, another circle the other way, then the position is chosen and the tail lifts clear.", "pat", "grass_rustle"),
+                    ("Privacy given", "You turn away and give privacy, lead loose, voice quiet, while urine patters onto the ground in a steaming stream.", "pat", "pat"),
+                    ("Belly working", "The belly muscles work in waves, breath held, back arched, then released in a grunt of effort as the first dropping crowns.", "pat", "pat"),
+                    ("Droppings landing", "Droppings pass piece by piece and land with soft thuds, earthy smell rising strong enough to make your eyes water.", "pat", "grass_rustle"),
+                    ("Relief sigh", "A sigh of relief, a shudder from nose to tail, and a scratch of the ground to finish, scattering earth over the evidence.", "happy_chirp", "pat"),
+                    ("Bag and scoop", "You bag or scoop every warm dropping, feel the weight through the bag, knot it tight, and bin it properly.", "hand_wash", "towel"),
                     ("Hands washed", "You wash your hands with soap, counting to twenty.", "hand_wash", "water")]
         default:
             return [("Approaching", "You approach slowly, talking softly so there are no surprises.", "pat", "pat"),
@@ -368,11 +370,76 @@ public enum DailyLife {
                    ("Arriving", "You arrive, stand, gather your things and step out.", "travel_stop", "travel")]
         case "care":
             sub = careSubActions(kind: plan.kind)
-        case "wardrobe", "toilet", "teeth", "face", "hands", "clinic_heal", "kingdom_hall_meeting":
-            sub = [("Getting ready", "You get everything ready, step by step, nothing rushed.", plan.repeatSound, plan.repeatHaptic),
-                   ("The main part", "The main part, done properly, sounds and textures changing as you go.", plan.repeatSound, plan.repeatHaptic),
-                   ("Checking", "A quick check of how it is going, then carrying on.", plan.repeatSound, plan.repeatHaptic),
-                   ("Finishing touches", "Finishing touches, then a moment to enjoy it being done.", plan.repeatSound, plan.repeatHaptic)]
+        case "wardrobe":
+            sub = [("Wash basket drop", "Old clothes come off and drop into the wash basket, skin prickling in the cool air.", "clothes", "towel"),
+                   ("Legs into clothing", "One leg, then the other, fabric sliding up over knees and hips.", "clothes", "towel"),
+                   ("Arms and shoulders", "Arms find sleeves, shoulders shrug the top into place, seams checked by touch.", "clothes", "towel"),
+                   ("Fastenings checked", "Zip pulled, buttons counted through their holes, waistband settled straight.", "zip", "pat"),
+                   ("Smooth-down check", "Palms smooth everything down front and back, hunting twists, tags and inside-out seams.", "clothes", "pat"),
+                   ("Ready to go", "One last tug, one last check, and you are dressed properly for the day.", "zip", "pat")]
+        case "toilet_urination":
+            sub = [("Lock checked", "Your fingers find the lock, turn it, and test the handle. Private. Nobody is walking in.", "door_open", "pat"),
+                   ("Clothing lowered", "Waistband down, clothing clear, cool air on skin as you back up to the bowl.", "clothes", "towel"),
+                   ("Seat contact", "The seat meets your skin, cold enough to make you hiss, then warming under you.", "toilet_seat", "towel"),
+                   ("Bladder releases", "You breathe out, relax your pelvic floor, and the first hot stream bursts free.", "tap_short", "water"),
+                   ("Stream drumming", "Urine drums and splashes into the bowl water, ammonia smell rising, pressure draining away.", "tap_short", "water"),
+                   ("Trickle and drops", "The flow thins to a trickle, pauses, then a few last drops fall. You wait for the final one.", "tap_short", "water"),
+                   ("Paper wipe", "Folded paper wipes once, twice, then clothing comes back up and settles into place.", "towel", "towel"),
+                   ("Flush vortex", "The flush roars, the bowl empties in a vortex, and clean water rushes back in.", "flush", "flush")]
+        case "toilet_defecation":
+            sub = [("Lock checked", "Your fingers find the lock, turn it, and test the handle. Private for as long as your body needs.", "door_open", "pat"),
+                   ("Clothing lowered", "Waistband down, clothing clear of the bowl, feet planted flat and knees apart.", "clothes", "towel"),
+                   ("Seat contact", "The seat meets your skin, cold at first, then warming as your weight settles and your belly begins to work.", "toilet_seat", "towel"),
+                   ("Wind escapes", "Wind escapes first, warm and shameless, carrying the earthy warning of what is coming.", "tap_short", "water"),
+                   ("Bowel wave", "A cramp wave rolls through your belly, squeezes, then eases. You breathe through it and wait for the next.", "tap_short", "water"),
+                   ("Bearing down", "You lean forward, elbows on knees, bear down gently and feel the stool begin to move.", "flush", "flush"),
+                   ("Stool passing", "Firm pieces pass one after another, plopping into the water, smell rising thick around you.", "flush", "flush"),
+                   ("Pause and breathe", "You sit back, breathe, and let your body gather itself. Rushing only makes it slower.", "tap_short", "water"),
+                   ("Final pieces", "One more wave, one more push, softer pieces follow, and the pressure finally empties out of you.", "flush", "flush"),
+                   ("Paper checking", "Fold, wipe, check the paper. Fold, wipe, check again, until it comes away clean.", "towel", "towel"),
+                   ("Clothing restored", "Clothing back up, waistband straight, hands washed with soap before you touch the lock.", "hand_wash", "water"),
+                   ("Flush vortex", "The flush roars everything away, the bowl refills clean, and the smell fades behind you.", "flush", "flush")]
+        case "toilet_none":
+            sub = [("Lock checked", "Lock turned and tested, clothing lowered, seat cold under you.", "toilet_seat", "towel"),
+                   ("Waiting quietly", "You relax and wait. Bladder quiet, bowel quiet, nothing but the cistern dripping.", "tap_short", "water"),
+                   ("False alarm", "False alarm. Clothing up, hands washed, out you go.", "hand_wash", "water")]
+        case "teeth":
+            sub = [("Paste on brush", "A pea-sized blob of minty paste lands on the bristles, smelling sharp and clean.", "paste", "brush"),
+                   ("Front teeth circles", "Small circles over the front teeth, foam building, mint flooding your mouth.", "brush_teeth", "brush"),
+                   ("Back molars", "The brush reaches the back molars, scrubbing the chewing surfaces where food hides.", "brush_teeth", "brush"),
+                   ("Gum line", "Bristles angle into the gum line, gentle and thorough, top jaw then bottom.", "brush_teeth", "brush"),
+                   ("Tongue scrub", "A quick scrub of your tongue, and the morning taste is gone.", "brush_teeth", "brush"),
+                   ("Spit and rinse", "You spit foam into the basin, rinse with cold water, and run your tongue over smooth teeth.", "tap_short", "water")]
+        case "face":
+            sub = [("Tap running warm", "The tap runs, cold then warm, steam curling up into your face.", "tap_short", "water"),
+                   ("Hands cupped", "You cup your hands and fill them, water leaking between your fingers.", "face_splash", "water"),
+                   ("First splash", "Splash! Warm water hits your face, runs down your chin and wakes every nerve.", "face_splash", "water"),
+                   ("Rubbing clean", "Palms rub cheeks, forehead, nose and chin, loosening sleep and yesterday.", "face_splash", "water"),
+                   ("Second splash", "Another double handful rinses everything clear, dripping from your jaw.", "face_splash", "water"),
+                   ("Towel pat dry", "The towel pats, never rubs, until your face is dry and tingling fresh.", "towel", "towel")]
+        case "hands":
+            sub = [("Tap and soap", "Warm water over your hands, then soap worked into a lather between your palms.", "hand_wash", "water"),
+                   ("Palms and backs", "Palm to palm, then backs of hands, soap foam squeaking against skin.", "hand_wash", "water"),
+                   ("Between fingers", "Fingers interlaced, scrubbing every web and knuckle, thumbs twisted clean one by one.", "hand_wash", "water"),
+                   ("Nails and wrists", "Fingertips scrub opposite palms, wrists get their turn, twenty seconds counted honestly.", "hand_wash", "water"),
+                   ("Rinse clear", "Rinse water carries the foam away until your hands squeak clean.", "tap_short", "water"),
+                   ("Dry thoroughly", "The towel dries palms, backs and between every finger. Clean hands, properly done.", "towel", "towel")]
+        case "clinic_heal":
+            sub = [("Counter check-in", "Your team is checked in at the counter, names read aloud, condition noted.", "clinic_counter", "heal"),
+                   ("Through to healing room", "Nurse Ana carries them through, and the healing machine hums awake behind the door.", "clinic_counter", "heal"),
+                   ("Warm healing light", "Warm light and gentle chimes wash over each Joyomon in turn, wounds closing, energy returning.", "heal_hp", "heal"),
+                   ("Happy squeaks", "Happy squeaks and pattering paws from the back room tell you it is working.", "happy_chirp", "pat"),
+                   ("Machine winding down", "The hum winds down, the chimes settle, and the door opens again.", "heal_hp", "heal"),
+                   ("Team returned", "Your team comes back bright-eyed and bouncing, checked over by your hands one by one.", "happy_chirp", "pat")]
+        case "kingdom_hall_meeting":
+            sub = [("Attendant greeting", "An attendant greets you by name, offers an arm, and describes the foyer as you walk.", "door_open", "pat"),
+                   ("Seat found by touch", "Your hand finds the seat back, then the cushion, cane tucked where your hand expects it.", "pat", "pat"),
+                   ("Songbook opened", "The large-print songbook opens, pages found, and the introduction begins to play.", "page_turn", "pat"),
+                   ("Voices around you", "Voices rise around you in harmony, and your own voice joins the middle of the sound.", "happy_chirp", "pat"),
+                   ("Talk settling in", "The speaker's voice settles into its rhythm, scriptures read aloud, pages turning through the hall.", "page_turn", "pat"),
+                   ("Comments from the floor", "Microphones travel the aisles, comments come from every direction, heads turn toward each voice.", "pat", "pat"),
+                   ("Final song and prayer", "The final song swells, then quiet for the closing prayer, heads bowed around you.", "happy_chirp", "pat"),
+                   ("Tea and conversation", "Chairs scrape, kettle boils, and conversation blooms around a hot cup in both hands.", "sip", "water")]
         case "sleep":
             sub = [("Lying down", "You lie down and arrange the blanket and pillow.", "sleep_breath", "sleep"),
                    ("Breathing slows", "Breathing slows; the house ticks and settles.", "sleep_breath", "sleep"),
@@ -410,14 +477,21 @@ public enum DailyLife {
                 intensity: intensity, index: tick,
                 extremeDetail: ExtremeNarration.dailyDetail(family: family, title: title, occurrence: occ))
         }
+        var subIndex = 0
         for (i, stage) in plan.stages.enumerated() {
             add(Stage(fraction: stage.fraction, title: stage.title,
                       narration: decorated(stage.narration, title: stage.title),
                       sound: stage.sound, haptic: stage.haptic, pan: stage.pan))
             let nextFraction = i + 1 < plan.stages.count ? plan.stages[i + 1].fraction : 1.0
-            let count = 2
+            // Each sub-action is used once, spread across the broad
+            // stages: cycling back to the start would repeat titles
+            // and put wiping before defecating.
+            let remainingStages = plan.stages.count - i
+            let remainingSub = sub.count - subIndex
+            let count = remainingSub <= 0 ? 0
+                : max(1, Int((Double(remainingSub) / Double(remainingStages)).rounded(.up)))
             for j in 0..<count {
-                let action = sub[(i * count + j) % sub.count]
+                let action = sub[subIndex]; subIndex += 1
                 let fraction = stage.fraction + (nextFraction - stage.fraction) * Double(j + 1) / Double(count + 1)
                 add(Stage(fraction: fraction, title: action.0,
                           narration: decorated(action.1, title: action.0),
@@ -433,18 +507,20 @@ public enum DailyLife {
     public static func foodMinutes(id: String, hunger: Double) -> Int {
         switch id {
         case "fish_chips": return 25
-        case "pie", "sandwich": return 15
+        case "pie", "sandwich": return 12
         case "pavlova", "muffin", "scone", "kumara_chips", "sausage_sizzle": return 10
-        case "hokey_pokey", "feijoas", "lolly_cake", "afghan", "chocolate_bar", "chips_packet": return 5
+        case "chocolate_bar", "afghan": return 3
+        case "hokey_pokey", "feijoas", "lolly_cake", "chips_packet": return 5
         default: return hunger >= 40 ? 20 : hunger >= 25 ? 12 : hunger >= 15 ? 8 : 5
         }
     }
     /// Drinks: water goes down fast, a flat white is savoured.
     public static func drinkMinutes(id: String) -> Int {
         switch id {
-        case "water_bottle": return 5
+        case "water_bottle": return 3
         case "flat_white", "flat_white_large", "hot_chocolate", "coffee_jar", "tea_box": return 15
-        default: return 10
+        case "lp", "orange_juice", "milk": return 5
+        default: return 5
         }
     }
 
@@ -531,7 +607,7 @@ public enum Care {
         c.clean = min(100, c.clean + 10)
         c.happy = min(100, c.happy + 6)
         c.bond = min(100, c.bond + 0.5)
-        return "\(c.name) does \(c.their) business with dignity, you clean up properly and wash your hands. Much more comfortable now."
+        return "\(c.name) urinates, then defecates piece by piece with dignity while you look away. You bag every dropping, check \(c.them) clean underneath, bin the bag and wash your hands with soap. Belly empty, body light, much more comfortable now."
     }
     public static func play(_ c: Creature) -> String {
         c.happy = min(100, c.happy + 15)

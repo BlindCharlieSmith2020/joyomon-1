@@ -37,7 +37,7 @@ public enum HapticPatterns {
         switch s {
         case "grass": return ramp(0, 90, 0.45, 0.08, 0.10, 0.35, 15) + [HS(95, 50, 0.08, 0.30, 0.45)]       // soft swish
         case "tallgrass": return ramp(0, 260, 0.18, 0.05, 0.65, 0.12, 20) + [HS(270, 60, 0.05, 0.35, 0.6)] // long brush past legs
-        case "gravel": return (0..<9).map { i in HS(Double(i * 22), 13, 0.25 + 0.12 * Double((i + n) % 3), 0.75 + 0.1 * Double((i * 5 + n) % 3), 0.95) } // crunching ticks
+        case "gravel": return (0..<9).map { (i: Int) -> HStep in HS(Double(i * 22), 13, 0.25 + 0.12 * Double((i + n) % 3), 0.75 + 0.1 * Double((i * 5 + n) % 3), 0.95) } // crunching ticks
         case "sand": return ramp(0, 200, 0.65, 0.10, 0.08, 0.30, 25)                                          // sinking shuffle
         case "wood": return [HS(0, 45, 0.95, 0.18, 0.25), HS(60, 40, 0.30, 0.55, 0.45), HS(115, 70, 0.18, 0.08, 0.2)] // hollow boards
         case "tile": return [HS(0, 20, 0.30, 1.0, 1.0), HS(24, 16, 0.08, 0.45, 0.9), HS(70, 50, 0.02, 0.18, 0.85)]     // sharp click + ring
@@ -48,7 +48,7 @@ public enum HapticPatterns {
         case "rock": return [HS(0, 60, 1.0, 0.25, 0.35), HS(75, 30, 0.20, 0.55, 0.6)]                        // hard single thump
         case "metal": return [HS(0, 28, 0.45, 1.0, 1.0), HS(36, 150, 0.08, 0.65, 0.9), HS(200, 110, 0.0, 0.30, 0.8)] // clang that rings on
         case "ramp": return ramp(0, 180, 0.35, 0.85, 0.10, 0.35, 30) + [HS(190, 45, 0.55, 0.20, 0.4)]         // rising effort uphill
-        case "driveway": return (0..<5).map { i in HS(Double(i * 30), 16, 0.45, 0.65, 0.8) }                  // coarse grit, fewer ticks than gravel
+        case "driveway": return (0..<5).map { (i: Int) -> HStep in HS(Double(i * 30), 16, 0.45, 0.65, 0.8) }                  // coarse grit, fewer ticks than gravel
         case "footpath": return [HS(0, 28, 0.50, 0.70, 0.75), HS(34, 16, 0.10, 0.35, 0.95), HS(85, 20, 0.25, 0.30, 0.7)] // slab, joint tick, slab
         case "kerb": return [HS(0, 38, 0.75, 0.80, 0.85), HS(50, 80, 0.25, 0.15, 0.3), HS(145, 45, 0.55, 0.50, 0.7)]   // edge, drop, landing
         default: return [HS(0, 45, 0.85, 0.60, 0.55), HS(50, 35, 0.20, 0.15, 0.4)]                            // concrete: firm and plain
@@ -101,7 +101,7 @@ public enum HapticPatterns {
         case "level_up": return [HS(0, 60, 0.2, 0.6), HS(100, 60, 0.3, 0.7), HS(200, 60, 0.4, 0.8), HS(300, 200, 0.5, 1.0)]
         case "evolve": return ramp(0, 2000, 0.0, 0.8, 0.1, 1.0, 50) + [HS(2050, 400, 1.0, 1.0)]
         case "heal": return ramp(0, 600, 0.1, 0.3, 0.3, 0.1, 50)
-        case "stun_me": return (0..<5).map { HS(Double($0 * 40), 20, 0.2, 0.8) }
+        case "stun_me": return (0..<5).map { (i: Int) -> HStep in HS(Double(i * 40), 20, 0.2, 0.8) }
         case "type_change": return [HS(0, 80, 0.4, 0.0), HS(80, 80, 0.0, 0.4), HS(160, 80, 0.4, 0.0), HS(240, 80, 0.0, 0.4)]
         case "item": return [HS(0, 50, 0.3, 0.5), HS(120, 80, 0.4, 0.7)]
         // Kindness Detector: a gentle sweep, a warm found-heartbeat, a soft added tick.
@@ -109,11 +109,11 @@ public enum HapticPatterns {
         case "kindness_found": return [HS(0, 90, 0.45, 0.25, 0.35), HS(220, 90, 0.45, 0.25, 0.35), HS(440, 220, 0.35, 0.55, 0.45)]
         case "kindness_added": return [HS(0, 55, 0.25, 0.65, 0.7), HS(150, 130, 0.35, 0.45, 0.5)]
         case "badge": return [HS(0, 100, 0.6, 0.6), HS(200, 100, 0.7, 0.7), HS(400, 400, 0.9, 1.0)]
-        case "water": return (0..<8).map { HS(Double($0 * 45), 30, 0.08, 0.25 + 0.1 * Double($0 % 2)) }
-        case "scrub": return (0..<6).map { HS(Double($0 * 70), 50, 0.25, 0.15) }
+        case "water": return (0..<8).map { (i: Int) -> HStep in HS(Double(i * 45), 30, 0.08, 0.25 + 0.1 * Double(i % 2)) }
+        case "scrub": return (0..<6).map { (i: Int) -> HStep in HS(Double(i * 70), 50, 0.25, 0.15) }
         case "towel": return ramp(0, 500, 0.2, 0.05, 0.1, 0.02, 50)
         case "flush": return ramp(0, 900, 0.5, 0.05, 0.4, 0.05, 50)
-        case "brush": return (0..<10).map { HS(Double($0 * 50), 30, 0.05, 0.4) }
+        case "brush": return (0..<10).map { (i: Int) -> HStep in HS(Double(i * 50), 30, 0.05, 0.4) }
         case "pat": return [HS(0, 80, 0.3, 0.05), HS(250, 80, 0.3, 0.05)]
         case "eat": return [HS(0, 40, 0.3, 0.2), HS(200, 40, 0.3, 0.2), HS(400, 40, 0.3, 0.2)]
         case "sleep": return ramp(0, 1500, 0.3, 0.0, 0.0, 0.0, 100)
@@ -127,8 +127,8 @@ public enum HapticPatterns {
         case "travel_speedbump": return ramp(0, 420, 0.20, 0.85, 0.05, 0.30, 35) + [HS(440, 110, 1.0, 0.45, 0.4)] + ramp(580, 420, 0.80, 0.18, 0.30, 0.05, 35) + [HS(1030, 80, 0.85, 0.40, 0.5)]
         case "travel_bus": return ramp(0, 1200, 0.15, 0.55, 0.05, 0.20, 60) + ramp(1200, 900, 0.55, 0.35, 0.20, 0.12, 60)
         case "travel_car": return [HS(0, 60, 0.45, 0.65, 0.7), HS(180, 50, 0.35, 0.45, 0.6)] + ramp(320, 900, 0.12, 0.45, 0.05, 0.18, 50)
-        case "travel_train": return ramp(0, 700, 0.20, 0.55, 0.15, 0.40, 50) + (0..<6).map { HS(750 + Double($0 * 190), 45, 0.45, 0.70, 0.8) }
-        case "travel_rails": return (0..<8).map { i in HS(Double(i * 210), 42, i % 2 == 0 ? 0.55 : 0.35, i % 2 == 0 ? 0.75 : 0.55, 0.85) }
+        case "travel_train": return ramp(0, 700, 0.20, 0.55, 0.15, 0.40, 50) + (0..<6).map { (i: Int) -> HStep in HS(750 + Double(i * 190), 45, 0.45, 0.70, 0.8) }
+        case "travel_rails": return (0..<8).map { (i: Int) -> HStep in HS(Double(i * 210), 42, i % 2 == 0 ? 0.55 : 0.35, i % 2 == 0 ? 0.75 : 0.55, 0.85) }
         case "travel_ferry": return ramp(0, 1100, 0.18, 0.55, 0.05, 0.18, 70) + ramp(1100, 1100, 0.55, 0.20, 0.18, 0.05, 70)
         case "travel_waves": return ramp(0, 800, 0.15, 0.70, 0.05, 0.25, 60) + [HS(830, 90, 0.80, 0.40, 0.35)] + ramp(950, 800, 0.65, 0.15, 0.25, 0.05, 60)
         case "travel_flight": return ramp(0, 1400, 0.22, 0.38, 0.10, 0.20, 70)
@@ -169,7 +169,7 @@ public enum HapticPatterns {
         case "bp_cuff": return ramp(0, 1500, 0.1, 0.7, 0.0, 0.0, 40) + [HS(1550, 400, 0.2, 0.0)]
         case "sensor_stick": return [HS(0, 30, 0.2, 0.4), HS(300, 30, 0.2, 0.4), HS(600, 30, 0.2, 0.4)]
         case "bladder_scan": return [HS(0, 600, 0.05, 0.25)]
-        case "optislim_shake": return (0..<10).map { HS(Double($0 * 70), 38, $0 % 2 == 0 ? 0.55 : 0.2, $0 % 2 == 0 ? 0.2 : 0.55, 0.8) }
+        case "optislim_shake": return (0..<10).map { (i: Int) -> HStep in HS(Double(i * 70), 38, i % 2 == 0 ? 0.55 : 0.2, i % 2 == 0 ? 0.2 : 0.55, 0.8) }
         case "optislim_teleporter": return ramp(0, 700, 0.05, 0.75, 0.75, 0.05, 35) + [HS(760, 90, 0.9, 0.9), HS(900, 180, 0.45, 0.45)]
         case "optislim_grimace": return [HS(0, 90, 0.75, 0.25), HS(130, 90, 0.25, 0.75), HS(260, 120, 0.8, 0.3), HS(430, 160, 0.35, 0.65)]
         case "optislim_happy": return [HS(0, 60, 0.25, 0.55), HS(140, 60, 0.4, 0.7), HS(280, 180, 0.55, 0.85)]
@@ -232,22 +232,22 @@ public enum ServiceHaptics {
             return scaled(steps)
         case .sports:
             // Ball bounces deep left, whistle trill sharp right, counted reps.
-            return scaled([HS(0, 70, 1.0, 0.2, 0.35), HS(300, 60, 0.85, 0.15, 0.35), HS(600, 55, 0.7, 0.1, 0.35)] + (0..<8).map { HS(900 + Double($0 * 55), 25, 0.05, 0.85, 0.95) })
+            return scaled([HS(0, 70, 1.0, 0.2, 0.35), HS(300, 60, 0.85, 0.15, 0.35), HS(600, 55, 0.7, 0.1, 0.35)] + (0..<8).map { (i: Int) -> HStep in HS(900 + Double(i * 55), 25, 0.05, 0.85, 0.95) })
         case .library, .museum, .books:
             // Page turns: soft sweeps crossing the handles.
             return scaled(ramp(0, 500, 0.05, 0.45, 0.55, 0.08, 40) + ramp(650, 500, 0.45, 0.08, 0.08, 0.5, 40) + [HS(1300, 120, 0.25, 0.25, 0.3)])
         case .pharmacy:
             // Bottle rattle: many tiny sharp ticks, label printer at the end.
-            return scaled((0..<14).map { HS(Double($0 * 75), 18, 0.12, 0.65 + 0.08 * Double($0 % 3), 0.95) } + ramp(1150, 350, 0.3, 0.1, 0.45, 0.15, 35))
+            return scaled((0..<14).map { (i: Int) -> HStep in HS(Double(i * 75), 18, 0.12, 0.65 + 0.08 * Double(i % 3), 0.95) } + ramp(1150, 350, 0.3, 0.1, 0.45, 0.15, 35))
         case .vet, .pet:
             // Collar tags, then gentle pats.
-            return scaled((0..<6).map { HS(Double($0 * 110), 24, 0.15, 0.8, 0.95) } + [HS(850, 110, 0.55, 0.1, 0.2), HS(1150, 110, 0.55, 0.1, 0.2), HS(1450, 180, 0.4, 0.25, 0.25)])
+            return scaled((0..<6).map { (i: Int) -> HStep in HS(Double(i * 110), 24, 0.15, 0.8, 0.95) } + [HS(850, 110, 0.55, 0.1, 0.2), HS(1150, 110, 0.55, 0.1, 0.2), HS(1450, 180, 0.4, 0.25, 0.25)])
         case .theatre, .hall, .worship, .marae, .school, .kindy:
             // Curtain/applause wash, bell-like resolving pulses.
             return scaled(ramp(0, 800, 0.1, 0.45, 0.45, 0.1, 45) + [HS(900, 90, 0.7, 0.7, 0.6), HS(1150, 90, 0.55, 0.8, 0.65), HS(1400, 300, 0.45, 0.9, 0.7)])
         case .tech, .bank, .civic, .office:
             // Keyboard taps, scanner beep, printer hum.
-            var steps = (0..<12).map { HS(Double($0 * 95), 20, $0 % 2 == 0 ? 0.35 : 0.08, $0 % 2 == 0 ? 0.55 : 0.85, 0.95) }
+            var steps = (0..<12).map { (i: Int) -> HStep in HS(Double(i * 95), 20, i % 2 == 0 ? 0.35 : 0.08, i % 2 == 0 ? 0.55 : 0.85, 0.95) }
             steps += [HS(1250, 55, 0.1, 1.0, 1.0)] + ramp(1400, 450, 0.35, 0.08, 0.2, 0.05, 45)
             return scaled(steps)
         case .workshop:

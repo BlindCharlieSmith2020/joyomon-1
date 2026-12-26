@@ -147,12 +147,59 @@ final class RealifiedTests: XCTestCase {
             }
         }
         XCTAssertEqual(Realified.carePlan(action: "rest", name: "Pī").minutes, 30)
-        XCTAssertEqual(Realified.activityPlan(id: "toilet").minutes, 5)
+        XCTAssertEqual(Realified.activityPlan(id: "toilet").minutes, 3)
         XCTAssertEqual(Realified.clinicHealPlan(teamCount: 1).minutes, 10)
         // Travel catalogue slots ship empty and say so.
         for row in Realified.catalogueRows {
             XCTAssertTrue(keys.contains(row.key), row.key)
             XCTAssertTrue(row.desc.contains("Generated unless you supply"), row.key)
         }
+    }
+
+    /// Charlie, 2026-12-27: urination three minutes maximum,
+    /// defecation ten to fifteen depending on body behaviour, and
+    /// announcements that say what the body is actually doing.
+    func testToiletBodyBehaviourTimingsAndAllInDescriptions() {
+        XCTAssertEqual(Realified.urinationMinutes(bladder: 90), 2)
+        XCTAssertEqual(Realified.urinationMinutes(bladder: 10), 3)
+        XCTAssertEqual(Realified.defecationMinutes(thirst: 90, hunger: 90), 10)
+        XCTAssertEqual(Realified.defecationMinutes(thirst: 40, hunger: 90), 12)
+        XCTAssertEqual(Realified.defecationMinutes(thirst: 10, hunger: 90), 14)
+        XCTAssertEqual(Realified.defecationMinutes(thirst: 90, hunger: 90,
+                                                   sicknessID: "gastro"), 15)
+        let wee = Realified.toiletPlan(kind: "urination", bladder: 5)
+        XCTAssertLessThanOrEqual(wee.minutes, 3)
+        let poo = Realified.toiletPlan(kind: "defecation", thirst: 10)
+        XCTAssertTrue((10...15).contains(poo.minutes))
+        let both = Realified.toiletPlan(kind: "both", bladder: 5, thirst: 90)
+        XCTAssertEqual(both.minutes, 10, "urinating happens inside the defecation sitting")
+        for plan in [wee, poo, both] {
+            for intensity in ["ultra", "extreme"] {
+                let stages = DailyLife.actionStages(plan: plan, intensity: intensity)
+                let lines = stages.map(\.narration)
+                XCTAssertEqual(Set(lines).count, lines.count, "\(plan.kind) \(intensity) repeats")
+                XCTAssertFalse(lines.joined(separator: " ").contains("Getting ready"))
+                XCTAssertFalse(lines.joined(separator: " ").contains("The main part"))
+                XCTAssertFalse(lines.joined(separator: " ").contains("Ultra detail"))
+            }
+        }
+        let extremePoo = DailyLife.actionStages(plan: poo, intensity: "extreme")
+            .map(\.narration).joined(separator: " ")
+        XCTAssertTrue(extremePoo.contains("stool"))
+        XCTAssertTrue(extremePoo.contains("paper"))
+        XCTAssertTrue(extremePoo.contains("soap"))
+        let extremeWee = DailyLife.actionStages(plan: wee, intensity: "extreme")
+            .map(\.narration).joined(separator: " ")
+        XCTAssertTrue(extremeWee.contains("stream"))
+        XCTAssertTrue(extremeWee.contains("bladder"))
+        // Joyomon and pet defecation follow the same 10-15 rule.
+        XCTAssertEqual(Realified.carePlan(action: "toilet", name: "Kiwi",
+                                          hunger: 80, thirst: 10).minutes, 14)
+        var sickPet = Pet(id: "s", species: .dog, name: "Biscuit", health: 20)
+        XCTAssertEqual(sickPet.care(.toilet).minutes, 15)
+        // Audited neighbours: clinic scales with team, water is quick.
+        XCTAssertEqual(Realified.clinicHealPlan(teamCount: 6).minutes, 35)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "water_bottle"), 3)
+        XCTAssertEqual(DailyLife.drinkMinutes(id: "lp"), 5)
     }
 }

@@ -232,15 +232,70 @@ public enum BuildingSounds {
                        ("Main set", "The main set: repetitions counted aloud, form corrected kindly."),
                        ("Cool-down", "A cool-down stretch, slow and thorough."),
                        ("Shower and change", "You shower, change, and feel that good tired glow.")]
-        case .library, .museum, .theatre, .school, .kindy, .worship, .marae, .hall, .park, .landmark, .house:
-            middles = [("Being welcomed", "You are welcomed and oriented: doors, seats, toilets, exits."),
-                       ("Finding your place", "You are guided to your place and settle in."),
-                       ("Beginning", "It begins: voices, sounds and the shape of the room around you."),
-                       ("The main part", "The main part unfolds, described and shared as it happens."),
-                       ("A quiet moment", "A quiet moment to simply listen and be there."),
-                       ("The best part", "The best part, saved for near the end."),
-                       ("Wrapping up", "It wraps up with thanks, chat, and people saying goodbye."),
-                       ("Leaving", "You are guided back to the door, everything accounted for.")]
+        case .library:
+            middles = [("Being welcomed", "The librarian greets you and orients you: desk, shelves, seats, toilets, exit."),
+                       ("Shelves by touch", "You trail the shelves, spines and braille labels under your fingertips."),
+                       ("Choosing a book", "Titles and blurbs are read aloud until one grabs you properly."),
+                       ("Issuing at desk", "Your card is scanned and each item beeps as it is issued."),
+                       ("Due dates read aloud", "Due dates are read aloud and emailed, large print if you want it."),
+                       ("Bagging books", "Books and audiobooks are bagged in the order you will unpack them."),
+                       ("Wrapping up", "The librarian checks you have everything and points you to the door."),
+                       ("Leaving", "Automatic doors sigh open and street sounds return.")]
+        case .museum:
+            middles = [("Being welcomed", "A host welcomes you and describes the galleries, seats and toilets."),
+                       ("Tactile exhibit", "Your hands explore a tactile exhibit while its story is told."),
+                       ("Audio guide", "The audio guide describes each room, object by object, at your pace."),
+                       ("Host story", "The host tells the story behind the label, the human part history books skip."),
+                       ("Hands on history", "Replica tools and materials pass through your hands, weight and texture first."),
+                       ("Quiet gallery", "A quiet gallery moment: floorboards, distant voices, time to take it in."),
+                       ("Wrapping up", "The host sums up the highlights and answers your questions."),
+                       ("Leaving", "You are guided back through the foyer to the door.")]
+        case .theatre:
+            middles = [("Being welcomed", "An usher greets you, checks your ticket and offers an arm."),
+                       ("Seat found by touch", "Seat backs guide your hand down the row to your cushion."),
+                       ("Audio description headset", "The headset is fitted and tested, description voice clear in one ear."),
+                       ("Lights down", "House lights dip, audience hushes, and the curtain rises."),
+                       ("First act", "Voices, music and described action build the story around you."),
+                       ("Interval", "Interval chatter, a stretch, a drink, toilets pointed out clearly."),
+                       ("Second act", "The story tightens, audience gasping and laughing as one body."),
+                       ("Applause", "Applause crashes around you and the cast takes their bows, described aloud."),
+                       ("Leaving", "The usher guides you out past the foyer crowd to the door.")]
+        case .school, .kindy:
+            middles = [("Office sign-in", "You sign in at the office and are given a visitor badge by touch."),
+                       ("Classroom sounds", "Young voices, chairs, pencils and a teacher calling the roll."),
+                       ("Teacher greeting", "The kaiako greets you and introduces the class by name."),
+                       ("Playground", "Playground noise: balls, skipping ropes, shrieks of delight."),
+                       ("Hall echo", "The hall echoes with footsteps, a piano, and stacked chairs."),
+                       ("Questions answered", "Your questions are answered plainly, forms read aloud if needed."),
+                       ("Wrapping up", "Thanks and goodbyes at the office, badge handed back."),
+                       ("Leaving", "You are guided to the gate, bell ringing behind you.")]
+        case .worship, .marae, .hall:
+            middles = [("Being welcomed", "You are welcomed at the door, oriented, and offered an arm to your seat."),
+                       ("Finding your place", "Chair backs guide your hand, cushion found, cane tucked within reach."),
+                       ("Singing", "Voices rise around you and your own joins the middle of the sound."),
+                       ("Prayer", "Heads bow, breathing softens, and quiet holds the room kindly."),
+                       ("Talk and listening", "The talk is delivered clearly, scriptures or stories read aloud."),
+                       ("Comments from the floor", "Voices answer from across the room, each thanked warmly."),
+                       ("Tea and conversation", "Kettle, cups, biscuits and unhurried conversation after."),
+                       ("Leaving", "Goodbyes at the door and a guided walk back to the gate.")]
+        case .park, .landmark:
+            middles = [("Path under cane", "Your cane reads the path: gravel, grass edge, roots and smooth concrete."),
+                       ("Bench rest", "You find a bench, sit, and let birdsong and leaves do the talking."),
+                       ("Birdsong", "Tūī, bellbird and sparrows layer their calls over distant traffic."),
+                       ("Toilet block", "The accessible toilet block is pointed out; urinating there takes three minutes at most."),
+                       ("Picnic table", "A picnic table, kai unpacked by touch, ducks supervising hopefully."),
+                       ("Fresh air stretch", "You stand, stretch, and breathe in grass, trees and open sky."),
+                       ("Wrapping up", "Rubbish bagged, belongings checked by hand, path found again."),
+                       ("Leaving", "Gate, footpath, street sounds: back to town refreshed.")]
+        case .house:
+            middles = [("Doorstep greeting", "The door opens, a warm greeting, and you are guided over the step."),
+                       ("Hallway guided", "Hallway, lounge, kitchen and toilet are pointed out as you walk."),
+                       ("Kettle on", "The kettle fills, clicks on, and begins its rising song."),
+                       ("Cuppa and biscuits", "Tea poured, biscuits described, cup placed where your hand expects it."),
+                       ("Stories", "Stories about the street, the family and the neighbourhood flow easily."),
+                       ("Toilet shown", "You are shown the toilet and basin, grab rail and lock explained."),
+                       ("Wrapping up", "Cups cleared, thanks given, coats and cane gathered."),
+                       ("Leaving", "Goodbyes at the door and a guided walk to the footpath.")]
         case .lodging:
             middles = [("Room tour by touch", "The room is shown by touch: bed, bathroom, kettle, phone."),
                        ("Unpacking", "You unpack and arrange everything where your hands expect it."),
@@ -258,15 +313,24 @@ public enum BuildingSounds {
                        ("Weighing", "Your Joyomon is weighed; the number is read aloud."),
                        ("Advice", "Care advice is talked through in plain words."),
                        ("Treat and goodbye", "A final treat, collar tags jingling, and goodbye.")]
-        default:
-            middles = [("Sitting down", "You sit and settle while staff get everything ready."),
-                       ("Explaining", "What will happen is explained step by step."),
-                       ("Tools ready", "Tools and materials are laid out, each named as it is picked up."),
-                       ("The work begins", "The work begins, sounds and textures changing as it goes."),
-                       ("Halfway check", "A halfway check: how it is going, what remains."),
-                       ("The detailed part", "The detailed part, done slowly and carefully."),
-                       ("Final touches", "Final touches are finished and checked."),
-                       ("Standing up", "You stand, gather your things, and are guided back.")]
+        case .bank, .civic, .office:
+            middles = [("At the counter", "You reach the counter, give your name, and settle your bag by your leg."),
+                       ("Identity checked", "Your identity is checked and the account or record is found."),
+                       ("Forms read aloud", "Every form is read aloud before anything is signed."),
+                       ("Numbers explained", "Balances, fees and dates are explained slowly, twice if you ask."),
+                       ("Signature guided", "Your hand is guided to the signature line, or the raised dot on the keypad."),
+                       ("Receipt printed", "The receipt prints and is read back to you in full."),
+                       ("Questions", "Your questions are answered plainly, with a reference number to take away."),
+                       ("Standing up", "You stand, gather your things, and are guided back to the door.")]
+        case .tech, .workshop:
+            middles = [("Device handed over", "You hand over the device and describe the fault in your own words."),
+                       ("Fault described", "The technician repeats the fault back and asks what changed."),
+                       ("Diagnosis", "Tests run, beeps and clicks, and the cause is found and explained."),
+                       ("Tools and parts", "Tools and replacement parts are laid out and named as they are picked up."),
+                       ("Repair under way", "Screws, clips and connectors come apart and go back together in order."),
+                       ("Testing together", "You test it together, button by button, until it behaves."),
+                       ("Advice", "Care advice and warranty details are talked through plainly."),
+                       ("Standing up", "Device back in your hands, receipt read aloud, guided to the door.")]
         }
         var actions: [(String, String)] = [
             ("Arriving", "You arrive at \(svc.place); the door opens and the sounds of the place wash over you."),
@@ -334,51 +398,6 @@ public enum BuildingSounds {
         case .house: return "You are welcomed in, shown where to sit, and the kettle goes on."
         case .doctor, .hospital, .health: return "You are called through, shown where to sit, and given time to say what you need in your own words."
         default: return "You settle in while staff get everything ready and explain what will happen."
-        }
-    }
-
-    static func mainStageText(_ kind: BuildingKind) -> String {
-        switch kind {
-        case .massage: return "Warm hands work slowly over tired muscles. The room is quiet apart from soft music and unhurried breathing."
-        case .hair: return "Water, shampoo, careful snipping, then the dryer. The stylist keeps up a friendly chat and describes the shape as it comes together."
-        case .dental: return "The chair hums, instruments are explained before they are used, and the work proceeds in short, careful bursts with rests."
-        case .pharmacy: return "Bottles rattle softly, labels print, and the pharmacist checks each medicine with you, one by one."
-        case .doctor, .health: return "Questions, listening, checking, and plain-words explanations. Nothing is rushed, and you are asked what matters most to you."
-        case .hospital: return "Monitors beep softly, trolleys roll past, and staff explain each test and result as it comes."
-        case .vet, .pet: return "A gentle examination, treats for bravery, collar tags jingling, and every finding talked through."
-        case .cafe: return "The espresso machine steams and hisses, cups clink, and your order arrives hot at the table."
-        case .pub: return "Glasses clink, the kitchen calls orders, and conversation hums around your table."
-        case .sports: return "Music, movement, counted repetitions, and an instructor describing every step and checking your form."
-        case .library: return "Pages turn, keyboards tap, and the librarian helps you find exactly the right listening."
-        case .museum: return "Room by room, exhibit by exhibit, with tactile pieces to explore and stories behind every label."
-        case .theatre: return "The curtain rises. Audio description paints the scene while the audience laughs, gasps and applauds around you."
-        case .school, .kindy: return "Bells, footsteps, young voices, and staff who make sure you know where everything is."
-        case .worship: return "Singing, a talk, and quiet reflection, with attendants checking you have everything you need."
-        case .marae: return "Welcome, stories, and kai shared, with hosts guiding and describing throughout."
-        case .bank, .civic, .office: return "Keyboard taps, a printer hums, forms are read aloud, and each step is checked back with you."
-        case .tech: return "Scanners beep, keyboards tap, and the technician talks you through every setting they change."
-        case .workshop: return "Tools clink, a drill whirs in bursts, and the repair is explained part by part."
-        case .lodging: return "A hot shower, a comfortable bed, and the quiet sounds of the building settling for the night."
-        case .park, .landmark: return "Birdsong, leaves, distant voices, and fresh air. Time moves at exactly the right speed out here."
-        case .house: return "The kettle sings, cups are poured, and conversation flows easily around the table."
-        case .hall: return "Chairs scrape, people greet each other, and the group gets under way."
-        case .big, .clothes, .books, .shop, .food, .dairy: return "Aisles, shelves, labels read aloud, and a basket slowly filling with exactly what you came for."
-        }
-    }
-
-    static func detailStageText(_ kind: BuildingKind) -> String {
-        switch kind {
-        case .massage: return "Deeper work on the tight spots now. Knots you did not know you had begin to let go."
-        case .hair: return "Final shaping, a check of the back with your own hand, and a last brush-through."
-        case .dental: return "A rinse, a bite check, and the dentist describes exactly what was done and what to watch for."
-        case .pharmacy: return "Dosage times are talked through slowly, with a tactile marker on the bag so you can tell it apart at home."
-        case .doctor, .health, .hospital: return "The plan is agreed together: what happens next, who to ring, and a summary in your chosen format."
-        case .cafe, .pub, .food, .dairy: return "You take your time over the last of it. Nobody hurries you, and staff check whether you need anything else."
-        case .sports: return "A cool-down stretch, water, and that good tired feeling spreading through your muscles."
-        case .library, .museum, .theatre: return "The best part, saved for near the end. You make a mental note to tell someone about this."
-        case .lodging: return "Morning sounds: a shower, breakfast smells, and reception checking how you slept."
-        case .bank, .civic, .office, .tech, .workshop: return "Receipts, reference numbers and next steps are read aloud and sent in your chosen format."
-        default: return "The unhurried middle of it, where you can simply enjoy being looked after."
         }
     }
 
