@@ -43,8 +43,15 @@ public struct BeaconSource: Equatable {
     public let at: P
     /// Per-building door beacon slot (loop_door_cafe etc.); nil uses the kind key.
     public let soundKey: String?
-    public init(kind: BeaconKind, name: String, at: P, soundKey: String? = nil) {
+    /// True for a building entrance/exit (including clinic and shop
+    /// entrances, whose kind stays healing/shop for selection meaning).
+    /// Entrances always sing their per-building loop_door_<kind> slot,
+    /// never generic loop_healing/loop_shop/loop_door (1.4.20 fix).
+    public let isBuildingEntrance: Bool
+    public init(kind: BeaconKind, name: String, at: P, soundKey: String? = nil,
+                isBuildingEntrance: Bool = false) {
         self.kind = kind; self.name = name; self.at = at; self.soundKey = soundKey
+        self.isBuildingEntrance = isBuildingEntrance
     }
     public var id: String { "\(kind.rawValue):\(at.x):\(at.y):\(name)" }
 }

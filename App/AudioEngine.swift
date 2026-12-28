@@ -632,19 +632,31 @@ final class AudioEngine {
             var value: Double = 0.0
             switch k {
             case _ where k.hasPrefix("loop_door_"):
-                // This building's own door beacon: latch tick and knock like
-                // loop_door, but the chime pitch is seeded by the building
-                // kind, so a cafe door sings higher than a hospital door.
-                var kindSeed: UInt64 = 0
-                for byte in k.utf8 { kindSeed = kindSeed &* 31 &+ UInt64(byte) }
-                let base = 520.0 + Double(kindSeed % 9) * 55.0
-                for start in [0.2, 2.2] {
-                    value += highNoise * 0.30 * gate(t, start, 0.05)
-                    value += pulse(t, start + 0.08, 0.35, 150.0 + Double(kindSeed % 5) * 22.0, 0.30)
-                    value += pulse(t, start + 0.30, 0.8, base, 0.12)
-                    value += pulse(t, start + 0.55, 0.8, base * 1.335, 0.09)
+                // This building's own door beacon (1.4.20 wide pattern):
+                // two-octave fifths pitch ladder, 1-4 pulses, rhythm and
+                // timbre family per kind. Quarter-tone neighbours were
+                // imperceptible; these signatures are meant to be learned.
+                let kindName = String(k.dropFirst("loop_door_".count))
+                let kind = BuildingKind.allCasesForSounds.first { $0.rawValue == kindName } ?? .shop
+                let index = BuildingKind.allCasesForSounds.firstIndex(of: kind) ?? 0
+                let semis = Double(BuildingDoorSounds.beaconSemitones(kind))
+                let base = 440.0 * pow(2.0, semis / 12.0)
+                let pulses = BuildingDoorSounds.beaconPulses(kind)
+                let spacing = [0.62, 0.42, 0.30, 0.22][pulses - 1]
+                let family = index % 5
+                for groupStart in [0.15, 2.15] {
+                    for n in 0..<pulses {
+                        let start = groupStart + Double(n) * spacing
+                        let step = [1.0, 1.5, 0.75, 2.0][n % 4]
+                        value += highNoise * (family == 0 ? 0.34 : 0.16) * gate(t, start, 0.05)
+                        value += pulse(t, start + 0.04, 0.32, 120.0 + Double(family) * 45.0, family == 1 ? 0.38 : 0.20)
+                        value += pulse(t, start + 0.10, 0.85, base * step, 0.16)
+                        if family == 2 { value += pulse(t, start + 0.16, 0.7, base * step * 2.0, 0.09) }
+                        if family == 3 { value += pulse(t, start + 0.22, 0.9, base * step * 0.5, 0.12) }
+                        if family == 4 { value += lowNoise * 0.22 * gate(t, start, 0.28) }
+                    }
                 }
-                value += lowNoise * 0.04
+                value += lowNoise * 0.03
             case "loop_npc":
                 // Friendly murmur: two soft voice-like tones breathing.
                 let breath: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.5 * t)

@@ -106,4 +106,22 @@ extension BeyondRealisticSoundTests {
         let plain = BeaconSource(kind: .npc, name: "person", at: P(3, 4))
         XCTAssertEqual(BeaconSounds.voices([plain], from: P(3, 5), range: 10, volume: 0.55).first?.key, "loop_npc")
     }
+
+    func testWideBeaconPatternsAndEntranceRouting1420() {
+        // Wide pitch: full two-octave spread, adjacent kinds far apart.
+        let semis = BuildingKind.allCasesForSounds.map { BuildingDoorSounds.beaconSemitones($0) }
+        XCTAssertEqual(semis.min(), -12); XCTAssertEqual(semis.max(), 12)
+        for (a, b) in zip(semis, semis.dropFirst()) { XCTAssertGreaterThanOrEqual(abs(a - b), 5) }
+        XCTAssertEqual(Set(BuildingKind.allCasesForSounds.map { BuildingDoorSounds.beaconPatternText($0) }).count,
+                       BuildingKind.allCasesForSounds.count)
+        // Clinic/shop entrances keep healing/shop kind but sing per-building.
+        let clinic = BeaconSource(kind: .healing, name: "Joyomon Clinic", at: P(3, 3),
+                                  soundKey: BuildingDoorSounds.beaconKey(.health), isBuildingEntrance: true)
+        let dairy = BeaconSource(kind: .shop, name: "dairy", at: P(4, 3),
+                                 soundKey: BuildingDoorSounds.beaconKey(.dairy), isBuildingEntrance: true)
+        let voices = BeaconSounds.voices([clinic, dairy], from: P(3, 5), range: 10, volume: 0.55)
+        XCTAssertTrue(voices.contains { $0.key == "loop_door_health" })
+        XCTAssertTrue(voices.contains { $0.key == "loop_door_dairy" })
+        XCTAssertFalse(voices.contains { $0.key == "loop_healing" || $0.key == "loop_shop" })
+    }
 }

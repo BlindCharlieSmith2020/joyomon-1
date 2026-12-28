@@ -624,7 +624,7 @@ extension GameApp {
         // doors alone; beacon_sounds is the master switch.
         if set.beacon_sounds {
             var sources = beaconSources()
-            if !set.door_beacon { sources.removeAll { $0.kind == .door } }
+            if !set.door_beacon { sources.removeAll { $0.kind == .door || $0.isBuildingEntrance } }
             voices += BeaconSounds.voices(sources, from: pos,
                                           range: clampInt(set.beacon_range, BeaconSounds.minRange, BeaconSounds.maxRange),
                                           volume: set.beacon_volume)
@@ -635,19 +635,25 @@ extension GameApp {
 
 
     /// Every continuously singing thing on this map, classified Manamon-
-    /// style. Entrances to clinics and shops sing as healing/shop; other
-    /// entrances and warps sing as doors. The Item Detector's hidden spot
+    /// style. Clinic/shop counters inside sing healing/shop, but every
+    /// building entrance (clinic and shop included) sings its own
+    /// per-building loop_door_<kind> beacon (1.4.20). The Item Detector's hidden spot
     /// sings as a chest once the detector is installed and unfound today.
     public func beaconSources() -> [BeaconSource] {
         let m = currentMap
         var out: [BeaconSource] = []
         var seen = Set<String>()
-        func add(_ kind: BeaconKind, _ name: String, _ at: P, soundKey: String? = nil) {
+        func add(_ kind: BeaconKind, _ name: String, _ at: P, soundKey: String? = nil,
+                 entrance: Bool = false) {
             let slot = "\(kind.rawValue):\(at.x):\(at.y)"
             guard seen.insert(slot).inserted else { return }
-            // Doors sing with their own building's beacon, Manamon-style.
-            let key = soundKey ?? (kind == .door ? BuildingDoorSounds.beaconKey(Buildings.kind(name: name)) : nil)
-            out.append(BeaconSource(kind: kind, name: name, at: at, soundKey: key))
+            // Every building entrance sings its own building's beacon,
+            // Manamon-style, even when kind is healing/shop (that kind is
+            // kept only so selection/toggles preserve the meaning).
+            let isEntrance = entrance || kind == .door
+            let key = soundKey ?? (isEntrance ? BuildingDoorSounds.beaconKey(Buildings.kind(name: name)) : nil)
+            out.append(BeaconSource(kind: kind, name: name, at: at, soundKey: key,
+                                    isBuildingEntrance: isEntrance))
         }
         // Reality Portal beacon: sings while walking in any clinic and in
         // Charlie's bedroom; updateLoops' navigation gate silences it in
@@ -661,15 +667,16 @@ extension GameApp {
         for (i, p) in m.warpPositions.enumerated() where i < m.warps.count {
             let name = m.warps[i].name
             let kind = BeaconSounds.kind(forName: name)
-            add(kind == .object ? .door : kind, name, p)
+            add(kind == .object ? .door : kind, name, p, entrance: true)
         }
         for (p, e) in m.entrances {
             let name = m.placeAt[p]?.what ?? e.name
             let kind = BeaconSounds.kind(forName: name)
-            add(kind == .object ? .door : kind, name, p)
+            add(kind == .object ? .door : kind, name, p, entrance: true)
         }
         for pl in m.streetTown?.places ?? [] where m.entrances[pl.p] == nil {
-            add(BeaconSounds.kind(forName: pl.what), pl.what, pl.p)
+            let kind = BeaconSounds.kind(forName: pl.what)
+            add(kind == .object ? .door : kind, pl.what, pl.p, entrance: true)
         }
         let fixtureKinds: [Character: BeaconKind] = [
             "C": .healing, "$": .shop, "Q": .shop,
@@ -685,7 +692,11 @@ extension GameApp {
                     let kind = BeaconSounds.kind(forName: name + " " + m.name)
                     add(kind == .door ? .object : kind, name, at)
                 } else if let kind = fixtureKinds[t] {
-                    add(kind, fixtureName(t, at: at), at)
+                    if t == "X" {
+                        add(kind, m.name + " exit door", at, entrance: true)
+                    } else {
+                        add(kind, fixtureName(t, at: at), at)
+                    }
                 }
             }
         }
@@ -728,14 +739,13 @@ extension GameApp {
         if !silent {
             if garage {
                 sfx("garage_door")
-            } else if from.indoor != dest.indoor {
-                // The door sounds like the building it belongs to.
-                let indoorMap = dest.indoor ? dest : from
-                let doorKind = BuildingDoorSounds.kind(indoorName: indoorMap.name, via: via, intro: indoorMap.intro)
+            } else {
+                // Every entrance/exit sounds like its own building, indoor
+                // to outdoor, building to building, or gate to street.
+                let doorMap = dest.indoor ? dest : (from.indoor ? from : dest)
+                let doorKind = BuildingDoorSounds.kind(indoorName: doorMap.name, via: via, intro: doorMap.intro)
                 sfx(BuildingDoorSounds.openKey(doorKind))
                 echoes.append((now + 0.75, BuildingDoorSounds.closeKey(doorKind), 0.65))
-            } else {
-                sfx("exit_whoosh")
             }
             haptic("door")
         }

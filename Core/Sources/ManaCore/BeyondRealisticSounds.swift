@@ -146,6 +146,27 @@ public enum BuildingDoorSounds {
     public static func closeKey(_ kind: BuildingKind) -> String { "door_\(kind.rawValue)_close" }
     public static func beaconKey(_ kind: BuildingKind) -> String { "loop_door_\(kind.rawValue)" }
 
+    /// Wide, learnable beacon signature (1.4.20): neighbouring kinds jump
+    /// by fifths across a two-octave pitch range (never quarter-tones),
+    /// with 1-4 pulses and a distinct rhythm family. The generated loop
+    /// and Enhancement Pack v3 both follow this exact pattern table.
+    public static func beaconSemitones(_ kind: BuildingKind) -> Int {
+        let i = BuildingKind.allCasesForSounds.firstIndex(of: kind) ?? 0
+        return ((i * 7) % 25) - 12
+    }
+    public static func beaconPulses(_ kind: BuildingKind) -> Int {
+        let i = BuildingKind.allCasesForSounds.firstIndex(of: kind) ?? 0
+        return 1 + (i % 4)
+    }
+    public static func beaconPatternText(_ kind: BuildingKind) -> String {
+        let semis = beaconSemitones(kind)
+        let pitch = semis == 0 ? "middle pitch" : semis > 0 ? "\(semis) semitones above middle" : "\(-semis) semitones below middle"
+        return "\(kind.rawValue) door beacon: \(beaconPulses(kind)) pulse\(beaconPulses(kind) == 1 ? "" : "s"), \(pitch), slot \(beaconKey(kind)).wav"
+    }
+    /// Representative examples for Learn sounds, chosen to sound unalike.
+    public static let learnExampleKinds: [BuildingKind] =
+        [.house, .library, .worship, .health, .hospital, .bank, .cafe, .dairy, .big, .books, .workshop, .landmark]
+
     public static var keys: [String] {
         BuildingKind.allCasesForSounds.flatMap { [openKey($0), closeKey($0), beaconKey($0)] }
     }

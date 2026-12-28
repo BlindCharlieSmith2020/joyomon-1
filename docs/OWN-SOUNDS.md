@@ -45,6 +45,11 @@ those names. Doors differ per building kind: `door_cafe_open.wav`,
 Supplying a generic `door_open.wav`, `door_close.wav` or `loop_door.wav`
 covers every building kind you have not supplied specifically. Your files
 always win over the generated sounds; nothing of yours is bundled.
+Since 1.4.20 every building entrance, clinic and shop included, sings its
+per-building `loop_door_<kind>` beacon (wide two-octave pitch, 1-4 pulses);
+clinic/shop counters inside keep `loop_healing`/`loop_shop`. Reload sounds
+names the exact selected pack and counts beacon/open/close overrides of 35,
+and Preview sounds says the exact pack and path for each file.
 
 ## 2. A sound pack (a folder of your sounds)
 

@@ -1,3 +1,17 @@
+## Version 1.4.20 (build 40), 28 Dec 2026 — doors/beacons perceptibly different
+- Fix for Charlie's verdict that pack v2 beacons/doors sounded unchanged: clinic and shop entrances
+  were classified healing/shop and sang generic loop_healing/loop_shop, generic door/beacon files were
+  identical in packs v1/v2, and per-building beacon pitches were quarter-tone neighbours.
+- Every building entrance/exit now sings loop_door_<kind> and warps play door_<kind>_open/close,
+  including clinics and shops; healing/shop kinds are preserved for selection, and counters inside
+  keep loop_healing/loop_shop. Door-beacon toggle silences building entrances too.
+- Generated per-building beacons use a wide two-octave fifths pitch ladder, 1-4 pulse rhythms and
+  timbre families. Learn sounds previews all 35 building beacons plus representative door open/close.
+- Reload sounds names the exact selected pack folder and counts per-building beacon/open/close
+  overrides out of 35, plus generic/healing/shop sources. Preview sounds says exact pack and path.
+- Personal Enhancement Pack v3 (import only, never bundled) replaces all 105 per-building files and
+  generic door/beacon/healing/shop files with dramatically distinct versions; calls preserved.
+
 ## Version 1.4.19 (build 39), 28 Dec 2026 — random day sensations, Reality Portal
 - Random sensations arrive through the day while walking: dystonia spasms (leg, hip vice, hand, neck/shoulder),
   UTI urgency and burning, hay fever, fatigue, hunger, thirst, headache, back/scapula ache, heat, chill,

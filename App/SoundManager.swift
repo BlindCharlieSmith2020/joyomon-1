@@ -135,6 +135,18 @@ final class SoundManager {
         if overridden > 0 {
             text += " Those \(overridden) custom files replace the enhanced built-ins, so they will sound like your files, not the new sounds."
         }
+        // Door/beacon overrides named exactly (1.4.20): Charlie reported
+        // pack v2 doors/beacons sounding unchanged, so Reload must prove
+        // which pack and how many per-building slots it actually loaded.
+        let kinds = BuildingKind.allCasesForSounds
+        let beaconCount = kinds.filter { custom[BuildingDoorSounds.beaconKey($0)] != nil }.count
+        let openCount = kinds.filter { custom[BuildingDoorSounds.openKey($0)] != nil }.count
+        let closeCount = kinds.filter { custom[BuildingDoorSounds.closeKey($0)] != nil }.count
+        text += " Selected pack folder: \(packName). Per-building door beacons loaded from that pack: \(beaconCount) of \(kinds.count). Per-building door open sounds: \(openCount) of \(kinds.count). Per-building door close sounds: \(closeCount) of \(kinds.count)."
+        text += " Generic loop_door: \(custom["loop_door"] != nil ? "your file" : "generated"). Generic door_open: \(custom["door_open"] != nil ? "your file" : "built-in"). Generic door_close: \(custom["door_close"] != nil ? "your file" : "built-in"). Healing counter loop_healing: \(custom["loop_healing"] != nil ? "your file" : "generated"). Shop counter loop_shop: \(custom["loop_shop"] != nil ? "your file" : "generated")."
+        if beaconCount < kinds.count {
+            text += " Missing per-building beacons fall back to generic loop_door if supplied, otherwise the generated wide-pitch pattern for that building."
+        }
         let coverage = SoundCatalog.midiCoverage(suppliedKeys: audio.midiUrls.keys)
         // Always report MIDI and soundfont, found or not: silence here is what made
         // "still plays the defaults, not even MIDIs" impossible to diagnose by ear.
@@ -183,11 +195,9 @@ final class SoundManager {
             }
             return "Built-in sound: the CC0 sound pack that came with the game."
         }
-        if soundMap.files[key.lowercased()] == u { return "Your mapped sound: \(relative(u)), chosen in sound-map.txt." }
-        let folder = u.deletingLastPathComponent()
-        if folder.standardizedFileURL == root.standardizedFileURL { return "Your sound, from the Sounds folder: \(u.lastPathComponent)." }
-        if folder.lastPathComponent.lowercased() == "default" { return "From the Default folder in Sounds (made by Export default sounds): \(u.lastPathComponent)." }
-        return "From the sound pack \(folder.lastPathComponent): \(u.lastPathComponent)."
+        let packName = (effectivePack.lowercased() == "default" ? "Default" : effectivePack)
+        if soundMap.files[key.lowercased()] == u { return "Your mapped sound for \(key): \(relative(u)), chosen in sound-map.txt. Selected pack: \(packName)." }
+        return "Your sound for \(key), selected pack \(packName), exact path \(relative(u))."
     }
 
     func packs() -> [String] { SoundCatalog.listPacks(root: root) }

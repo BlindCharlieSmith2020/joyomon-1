@@ -844,6 +844,24 @@ extension GameApp {
                 self.say("\(kind.title). \(kind.learnText) \(source)", true)
             }, info: { kind.learnText })
         }
+        // Per-building door beacons and doors (1.4.20): every building
+        // entrance, clinic and shop included, sings loop_door_<kind>.
+        for kind in BuildingKind.allCasesForSounds {
+            let key = BuildingDoorSounds.beaconKey(kind)
+            items.append(MenuItem("Building door beacon: \(kind.rawValue)", { [unowned self] in
+                let source = self.host?.previewSound(key) ?? ""
+                self.say("\(BuildingDoorSounds.beaconPatternText(kind)). It pans towards the \(kind.rawValue) doorway and grows louder as you approach. \(source)", true)
+            }, info: { BuildingDoorSounds.beaconPatternText(kind) }))
+        }
+        for kind in BuildingDoorSounds.learnExampleKinds {
+            for (label, key) in [("open", BuildingDoorSounds.openKey(kind)),
+                                 ("close", BuildingDoorSounds.closeKey(kind))] {
+                items.append(MenuItem("Building door \(label): \(kind.rawValue)", { [unowned self] in
+                    let source = self.host?.previewSound(key) ?? ""
+                    self.say("\(kind.rawValue) door \(label), slot \(key).wav. \(source)", true)
+                }))
+            }
+        }
         for dir in [Dir.north, .south, .west, .east] {
             items.append(MenuItem("Wall sonar \(dir.rawValue), \(Int(WallSonar.frequency(dir))) hertz", { [unowned self] in
                 let source = self.host?.previewSound(WallSonar.key(dir)) ?? ""
@@ -871,7 +889,7 @@ extension GameApp {
             self.say("Water sonar. Bubbly chirps for water nearby. \(source)", true)
         }))
         return menu("Learn sounds", items,
-                    intro: "Like Manamon's Learn Sounds submenu. Enter plays each loop and explains it. In the world these sounds are continuous: they pan towards their person, door, chest, healing place, shop or object, swell as you approach and fade as you leave. Your own loop_npc.wav, loop_door.wav, loop_chest.wav, loop_healing.wav, loop_shop.wav and loop_object.wav in the Sounds folder replace the generated loops.")
+                    intro: "Like Manamon's Learn Sounds submenu. Enter plays each loop and explains it. In the world these sounds are continuous: they pan towards their person, door, chest, healing place, shop or object, swell as you approach and fade as you leave. Every building entrance, clinic and shop included, sings its own loop_door building beacon with a wide pitch and pulse pattern; clinic and shop counters inside keep loop_healing and loop_shop. Your own files in the selected sound pack replace the generated loops, and Preview says the exact pack and path.")
     }
 
     func previewMenu() -> MenuScreen {
