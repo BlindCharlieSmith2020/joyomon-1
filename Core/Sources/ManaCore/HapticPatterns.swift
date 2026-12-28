@@ -28,7 +28,7 @@ func ramp(_ t: Double, _ d: Double, _ lo0: Double, _ lo1: Double, _ hi0: Double,
 
 public enum HapticPatterns {
     public static let strengths: [String: Double] = ["low": 0.6, "medium": 0.9, "high": 1.25]
-    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock", "metal", "ramp", "driveway", "footpath", "kerb"]
+    public static let surfaces = ["grass", "tallgrass", "gravel", "sand", "wood", "tile", "carpet", "snow", "mud", "water", "concrete", "rock", "metal", "ramp", "driveway", "footpath", "kerb", "asphalt", "puddle", "leaves", "ice"]
 
     static func surface(_ s: String, _ n: Int) -> [HStep] {
         // Each surface has its own rhythm, sharpness and length, not just its own volume:
@@ -51,6 +51,10 @@ public enum HapticPatterns {
         case "driveway": return (0..<5).map { (i: Int) -> HStep in HS(Double(i * 30), 16, 0.45, 0.65, 0.8) }                  // coarse grit, fewer ticks than gravel
         case "footpath": return [HS(0, 28, 0.50, 0.70, 0.75), HS(34, 16, 0.10, 0.35, 0.95), HS(85, 20, 0.25, 0.30, 0.7)] // slab, joint tick, slab
         case "kerb": return [HS(0, 38, 0.75, 0.80, 0.85), HS(50, 80, 0.25, 0.15, 0.3), HS(145, 45, 0.55, 0.50, 0.7)]   // edge, drop, landing
+        case "asphalt": return (0..<6).map { (i: Int) -> HStep in HS(Double(i * 24), 15, 0.55, 0.55 + 0.08 * Double((i + n) % 3), 0.8) } // tar-seal grit
+        case "puddle": return [HS(0, 30, 0.30, 1.0, 0.9), HS(40, 26, 0.12, 0.70, 0.85), HS(80, 24, 0.25, 0.50, 0.8), HS(130, 60, 0.10, 0.25, 0.6)] // splash and droplets
+        case "leaves": return (0..<8).map { (i: Int) -> HStep in HS(Double(i * 26), 18, 0.18, 0.78 + 0.10 * Double((i * 3 + n) % 3), 0.7) } // dry crackle
+        case "ice": return [HS(0, 25, 0.20, 1.0, 1.0)] + ramp(30, 150, 0.05, 0.30, 0.85, 0.10, 25) // crack, then skid
         default: return [HS(0, 45, 0.85, 0.60, 0.55), HS(50, 35, 0.20, 0.15, 0.4)]                            // concrete: firm and plain
         }
     }

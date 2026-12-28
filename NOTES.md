@@ -1,3 +1,18 @@
+## Version 1.4.18 (build 38), 28 Dec 2026 — beyond-realistic sounds, per-building doors
+- New generated footstep surfaces, five variants each: footpath (slab + joint tick), kerb (edge, drop,
+  landing), asphalt roads (tar-seal grit), puddle, fallen leaves and ice. Learned squares bend by place:
+  some hard squares hold puddles, grass near trees drifts with leaves, deep-cold snow glazes to ice.
+  A quiet clothing-rustle layer rides under every stride and a cane tap answers on hard ground.
+  Sparse place-true life sounds while walking: birds, cicadas, distant traffic and dogs, wind, leaves,
+  rain patter, and an indoor clock. Matching haptic textures for the new surfaces.
+- Doors change building to building, Manamon-style in behaviour: every building kind has its own door
+  beacon loop (loop_door_cafe, loop_door_hospital, ...) singing from the doorway, and its own
+  door_<kind>_open / door_<kind>_close (shop bell, hospital slide, hall echo, house creak, bank clunk).
+- All 48 walking/life slots and 108 door slots are ship-empty import slots with original procedural
+  generated fallbacks. No Manamon or other proprietary samples are bundled. Charlie's personal
+  Enhancement pack replaces any slot by name or sound-map.txt; a supplied generic door_open.wav,
+  door_close.wav or loop_door.wav stands in for building kinds not supplied specifically.
+
 ## Version 1.4.17 (build 37), 26 Dec 2026 — Extreme graphic narration
 - Extreme graphic mode above Ultra: concrete per-action unique detail, no repeats or generic tails, across services, Joyomon/pet care (including toilet/defecation, washing, grooming, playing), battles and cutscenes. Worship/medical/family scenes stay dignified and tender.
 - Ultra narration concrete-detail fix and iOS/iPadOS 27.4 beta 1 v2 device entries (build 24D5036l).

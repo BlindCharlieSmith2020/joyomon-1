@@ -473,16 +473,35 @@ extension GameApp {
     }
 
     func footstep(_ surface: String) {
-        let s = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
+        let base = HapticPatterns.surfaces.contains(surface) ? surface : "grass"
         let n = d.steps
-        let soundSurface = (s == "footpath" || s == "kerb") ? "concrete" : s
-        // One stride, placed under the matching foot: five recorded heel-toe
-        // variants rotate, with a whisper of left/right placement and weight
-        // variation so walking never becomes a metronome of identical taps.
+        // Beyond-realistic place layer (1.4.18): footpath and kerb have their
+        // own strides now, roads are asphalt, and learned squares of hard
+        // ground hold puddles, grass near trees drifts with leaves, and
+        // deep-cold snow glazes into ice. Same square, same sound, every time.
+        let nearTree = [P(1, 0), P(-1, 0), P(0, 1), P(0, -1)].contains { currentMap.tile(pos + $0) == "T" }
+        let s = BeyondRealisticSounds.effectiveSurface(base, x: pos.x, y: pos.y,
+                                                       indoor: currentMap.indoor,
+                                                       warmth: currentMap.warmth, nearTree: nearTree)
+        // One stride, placed under the matching foot: five heel-toe variants
+        // rotate, with a whisper of left/right placement and weight variation
+        // so walking never becomes a metronome of identical taps. A quiet
+        // clothing rustle rides under every stride, and a cane tap answers
+        // on hard ground on the opposite beat. All three are import slots,
+        // so a personal pack replaces any of them.
         let stridePan = n % 2 == 0 ? -0.07 : 0.07
         let strideVol = [0.78, 0.82, 0.76, 0.80, 0.74][n % 5]
-        sfx("step_\(soundSurface)_\(n % 5)", pan: stridePan, vol: strideVol)
-        if currentMap.echo { echoes.append((now + 0.16, "step_\(soundSurface)_\(n % 5)", 0.22)); echoes.append((now + 0.34, "step_\(soundSurface)_\((n + 1) % 5)", 0.09)) }
+        sfx("step_\(s)_\(n % 5)", pan: stridePan, vol: strideVol)
+        sfx("step_layer_cloth_\((n + 2) % 5)", pan: -stridePan, vol: 0.16)
+        if BeyondRealisticSounds.caneAudible(on: s) {
+            sfx("step_layer_cane_\(n % 5)", pan: stridePan * 2.2, vol: 0.20)
+        }
+        if let cue = BeyondRealisticSounds.environmentCue(step: n, ambience: currentMap.ambience,
+                                                          indoor: currentMap.indoor, night: d.night,
+                                                          warmth: currentMap.warmth) {
+            sfx(cue, pan: [ -0.45, 0.35, -0.2, 0.5 ][(n / 19) % 4], vol: 0.30)
+        }
+        if currentMap.echo { echoes.append((now + 0.16, "step_\(s)_\(n % 5)", 0.22)); echoes.append((now + 0.34, "step_\(s)_\((n + 1) % 5)", 0.09)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }
@@ -617,7 +636,9 @@ extension GameApp {
         func add(_ kind: BeaconKind, _ name: String, _ at: P) {
             let slot = "\(kind.rawValue):\(at.x):\(at.y)"
             guard seen.insert(slot).inserted else { return }
-            out.append(BeaconSource(kind: kind, name: name, at: at))
+            // Doors sing with their own building's beacon, Manamon-style.
+            let key = kind == .door ? BuildingDoorSounds.beaconKey(Buildings.kind(name: name)) : nil
+            out.append(BeaconSource(kind: kind, name: name, at: at, soundKey: key))
         }
         for (c, p) in m.npcPositions {
             if let n = m.npcs[c], npcVisible(n) { add(.npc, n.what, p) }
@@ -690,8 +711,18 @@ extension GameApp {
         let from = currentMap
         let garage = (from.id == "raumanga" && mapId == "totara7_garage") || (from.id == "totara7_garage" && mapId == "raumanga")
         if !silent {
-            sfx(garage ? "garage_door" : from.indoor != dest.indoor ? "door_open" : "exit_whoosh"); haptic("door")
-            if !garage && from.indoor != dest.indoor { echoes.append((now + 0.75, "door_close", 0.65)) }
+            if garage {
+                sfx("garage_door")
+            } else if from.indoor != dest.indoor {
+                // The door sounds like the building it belongs to.
+                let indoorMap = dest.indoor ? dest : from
+                let doorKind = BuildingDoorSounds.kind(indoorName: indoorMap.name, via: via, intro: indoorMap.intro)
+                sfx(BuildingDoorSounds.openKey(doorKind))
+                echoes.append((now + 0.75, BuildingDoorSounds.closeKey(doorKind), 0.65))
+            } else {
+                sfx("exit_whoosh")
+            }
+            haptic("door")
         }
         lastStreet = nil; lastStreetName = nil
         let spots = dest.warpPositions

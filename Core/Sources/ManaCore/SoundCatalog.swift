@@ -26,7 +26,7 @@ public enum SoundCatalog {
         if k.hasPrefix("mus_") { return "music/overworld" }
         if k.hasPrefix("jin_") || k == "advert_jingle" { return "music/jingles" }
         if k.hasPrefix("loop_") { return "ambience/loops" }
-        if k.hasPrefix("amb_") { return "ambience" }
+        if k.hasPrefix("amb_") || k.hasPrefix("env_") { return "ambience" }
         if k.hasPrefix("call_") { return "calls" }
         if k.hasPrefix("step_") { return "footsteps" }
         if k.hasPrefix("ride_") { return "attractions/rides" }
@@ -59,7 +59,7 @@ public enum SoundCatalog {
         let base = (SoundData.rows + SoundData13.rows).map { SoundRow(key: $0[0], desc: $0[1], loops: $0[2] == "loops", ext: $0[3]) } + sonarRows
         var known = Set(base.map(\.key))
         var extra: [SoundRow] = []
-        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows + Optislim.catalogueRows + RealisticLayout.catalogueRows + KingdomHalls.catalogueRows + PhoneDial.catalogueRows + CyberAttack.catalogueRows + DeviceApps.catalogueRows + KindnessDetector.catalogueRows + Pets.catalogueRows + Villains.catalogueRows + MassiveUpdateSounds.catalogueRows
+        for row in BuildingSounds.catalogueRows + PhoneLifeSounds.catalogueRows + Realified.catalogueRows + BeaconSounds.catalogueRows + MaunuGate.catalogueRows + Optislim.catalogueRows + RealisticLayout.catalogueRows + KingdomHalls.catalogueRows + PhoneDial.catalogueRows + CyberAttack.catalogueRows + DeviceApps.catalogueRows + KindnessDetector.catalogueRows + Pets.catalogueRows + Villains.catalogueRows + MassiveUpdateSounds.catalogueRows + BeyondRealisticSounds.catalogueRows + BuildingDoorSounds.catalogueRows
         where !known.contains(row.key) {
             known.insert(row.key)
             extra.append(row)

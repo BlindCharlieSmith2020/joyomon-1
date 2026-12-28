@@ -159,7 +159,7 @@ public final class GameMap {
         case "*": return "snow"
         case "o": return "mud"
         case "w": return "water"
-        case "r": return "concrete"
+        case "r": return "asphalt"
         case "p": return "footpath"
         case "k": return "kerb"
         case "^": return "rock"

@@ -53,6 +53,10 @@ final class AudioEngine {
 
     private(set) var memoryWarnings = 0
     var urls: [String: URL] = [:]
+    /// Keys supplied by the player (personal pack / Sounds folder), as
+    /// opposed to bundled files: a supplied generic door_open.wav stands in
+    /// for per-building door slots, a bundled one does not.
+    var customKeys: Set<String> = []
     var midiUrls: [String: URL] = [:]
     private(set) var midi: MidiMusic!
     private(set) var musicKey: String?
@@ -282,6 +286,10 @@ final class AudioEngine {
         else if key.hasPrefix("loop_"), let b = Self.generatedBeaconBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("travel_") || key == "sleep_breath", let b = Self.generatedTravelBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("optislim_"), let b = Self.generatedOptislimBuffer(key, format: format) { buf = b }
+        else if key.hasPrefix("door_"), key != "door_open", key != "door_close",
+                customKeys.contains(key.hasSuffix("_close") ? "door_close" : "door_open"),
+                let b = buffer(key.hasSuffix("_close") ? "door_close" : "door_open") { buf = b }
+        else if key.hasPrefix("step_") || key.hasPrefix("env_") || key.hasPrefix("door_"), let b = Self.generatedBeyondRealisticBuffer(key, format: format) { buf = b }
         else if key.hasPrefix("svc_") || key.hasPrefix("amb_") || key.hasPrefix("pet_") || ["cyber_attack","mind_motif","gorse_alarm","silence_stolen"].contains(key), let b = Self.generatedBuildingBuffer(key, format: format) { buf = b }
         else { return }
         var node: AVAudioPlayerNode?
@@ -383,6 +391,8 @@ final class AudioEngine {
                 if !loopPlaying.contains(id) || loopVoiceKeys[id] != v.key {
                     var b: AVAudioPCMBuffer? = nil
                     if urls[v.key] != nil, let raw = buffer(v.key) { b = seamlessImportedSonarLoop(v.key, raw) }
+                    if b == nil, v.key.hasPrefix("loop_door_"), customKeys.contains("loop_door"),
+                       let raw = buffer("loop_door") { b = seamlessImportedSonarLoop("loop_door", raw) }
                     if b == nil { b = Self.generatedBeaconBuffer(v.key, format: format) }
                     if let b = b {
                         n.stop()
@@ -621,6 +631,20 @@ final class AudioEngine {
             lastNoise = noise
             var value: Double = 0.0
             switch k {
+            case _ where k.hasPrefix("loop_door_"):
+                // This building's own door beacon: latch tick and knock like
+                // loop_door, but the chime pitch is seeded by the building
+                // kind, so a cafe door sings higher than a hospital door.
+                var kindSeed: UInt64 = 0
+                for byte in k.utf8 { kindSeed = kindSeed &* 31 &+ UInt64(byte) }
+                let base = 520.0 + Double(kindSeed % 9) * 55.0
+                for start in [0.2, 2.2] {
+                    value += highNoise * 0.30 * gate(t, start, 0.05)
+                    value += pulse(t, start + 0.08, 0.35, 150.0 + Double(kindSeed % 5) * 22.0, 0.30)
+                    value += pulse(t, start + 0.30, 0.8, base, 0.12)
+                    value += pulse(t, start + 0.55, 0.8, base * 1.335, 0.09)
+                }
+                value += lowNoise * 0.04
             case "loop_npc":
                 // Friendly murmur: two soft voice-like tones breathing.
                 let breath: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.5 * t)
@@ -788,6 +812,196 @@ final class AudioEngine {
                 }
             }
             data[i] = Float(max(-0.82, min(0.82, value)))
+        }
+        return buf
+    }
+
+
+    /// Beyond-realistic generated strides, layers and life sounds (1.4.18,
+    /// ship-empty slots). Original procedural physical models, no samples:
+    /// clothing rustle, heel strike, sole roll, surface grains and toe-off
+    /// for footpath, kerb, asphalt, puddle, leaves and ice; a cane tap for
+    /// hard ground; birds, cicadas, traffic, a distant dog, wind, leaves,
+    /// rain patter and an indoor clock. A supplied file (personal pack,
+    /// Sounds folder or sound-map.txt) always wins: buffer(key) is checked
+    /// before this generator in play().
+    static func generatedBeyondRealisticBuffer(_ key: String, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleRate = format.sampleRate
+        let k = key.lowercased()
+        let isEnv = k.hasPrefix("env_")
+        let seconds = isEnv ? (k.contains("traffic") || k.contains("cicadas") || k.contains("wind") ? 2.6 : 1.8)
+                            : k.hasPrefix("door_") ? 1.15
+                            : (k.contains("puddle") || k.contains("leaves") ? 0.62 : 0.5)
+        let frames = AVAudioFrameCount(sampleRate * seconds)
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
+              let channelData = buf.floatChannelData else { return nil }
+        let data = channelData[0]
+        buf.frameLength = frames
+        // Deterministic per-variant seed: version 3 always sounds like version 3.
+        var seed: UInt64 = 0x9e3779b97f4a7c15
+        for byte in k.utf8 { seed = (seed ^ UInt64(byte)) &* 0xbf58476d1ce4e5b9; seed ^= seed >> 27 }
+        func rnd() -> Double {
+            seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17
+            return Double(Int64(bitPattern: seed)) / Double(Int64.max)
+        }
+        func gate(_ t: Double, _ start: Double, _ duration: Double) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(Double.pi * local / duration)
+        }
+        func pulse(_ t: Double, _ start: Double, _ duration: Double, _ frequency: Double, _ amp: Double, decay: Double = 18) -> Double {
+            let local = t - start
+            if local < 0 || local > duration { return 0 }
+            return sin(2 * Double.pi * frequency * local) * amp * min(1, local / 0.004) * exp(-local * decay)
+        }
+        // Grain schedule (gravel-like ticks, leaf crackles, rain drops).
+        var grains: [(Double, Double)] = []
+        let grainCount = k.contains("leaves") && !isEnv ? 26 : k.contains("rain") ? 60 : k.contains("puddle") ? 18 : 10
+        for _ in 0..<grainCount { grains.append((abs(rnd()) * seconds * 0.85, 0.25 + abs(rnd()) * 0.75)) }
+        var low = 0.0, low2 = 0.0, phase = 0.0
+        for i in 0..<Int(frames) {
+            let t = Double(i) / sampleRate
+            let noise = rnd()
+            low += 0.10 * (noise - low)
+            low2 += 0.015 * (noise - low2)
+            let high = noise - low
+            let mid = low - low2
+            var v = 0.0
+            if isEnv {
+                switch k {
+                case "env_bird_chirp":
+                    for (start, f0) in [(0.08, 3100.0), (0.42, 3600.0), (0.78, 2900.0)] {
+                        let local = t - start
+                        if local >= 0 && local < 0.22 {
+                            let f = f0 + 900 * sin(Double.pi * local / 0.22)
+                            phase += 2 * Double.pi * f / sampleRate
+                            v += sin(phase) * 0.16 * gate(t, start, 0.22)
+                        }
+                    }
+                    v += high * 0.015 * gate(t, 0, seconds) // faint air
+                case "env_cicadas":
+                    let swell = gate(t, 0, seconds)
+                    v += high * 0.20 * swell * (0.55 + 0.45 * sin(2 * Double.pi * 13 * t))
+                    v += pulse(t, 0, seconds, 5200, 0.03, decay: 0.4) * swell
+                case "env_distant_traffic":
+                    let swell = gate(t, 0.15, 2.3)
+                    v += low2 * 1.5 * swell + mid * 0.35 * swell
+                    v += pulse(t, 0.7, 1.2, 72, 0.10, decay: 1.2) * swell
+                case "env_distant_dog":
+                    for start in [0.1, 0.48, 1.05] {
+                        v += pulse(t, start, 0.24, 340, 0.30, decay: 9) + pulse(t, start, 0.24, 680, 0.14, decay: 11)
+                        v += mid * 0.30 * gate(t, start, 0.2)
+                    }
+                case "env_wind_gust":
+                    let swell = gate(t, 0, seconds)
+                    v += (low * 0.9 + mid * 0.5) * swell * (0.7 + 0.3 * sin(2 * Double.pi * 0.7 * t))
+                case "env_leaves_rustle":
+                    v += high * 0.22 * gate(t, 0.05, 1.5) * (0.5 + 0.5 * sin(2 * Double.pi * 2.3 * t + 1))
+                    for (start, amp) in grains where t >= start && t < start + 0.03 {
+                        v += high * 0.25 * amp * exp(-(t - start) * 90)
+                    }
+                case "env_rain_patter":
+                    v += high * 0.05 * gate(t, 0, seconds)
+                    for (start, amp) in grains where t >= start && t < start + 0.05 {
+                        v += pulse(t, start, 0.05, 1400 + amp * 1600, 0.10 * amp, decay: 70)
+                    }
+                default: // env_indoor_clock
+                    for start in stride(from: 0.05, to: seconds - 0.1, by: 0.5) {
+                        v += pulse(t, start, 0.06, 2100, 0.10, decay: 55)
+                    }
+                    v += pulse(t, 0, seconds, 100, 0.035, decay: 0.3) * gate(t, 0, seconds)
+                }
+            } else if k.hasPrefix("door_") {
+                // One building's door, opening or closing. Character by kind:
+                // shops and cafes ring a bell, hospitals and big stores slide,
+                // halls and worship echo, houses creak, banks clunk heavy,
+                // libraries hush. Original procedural model, no samples.
+                let closing = k.hasSuffix("_close")
+                let slide = ["hospital", "big", "health", "doctor", "dental", "pharmacy", "bank", "civic", "office", "tech"].contains { k.contains($0) }
+                let bell = ["shop", "cafe", "dairy", "food", "clothes", "books", "pet", "hair", "pub"].contains { k.contains($0) }
+                let echoey = ["hall", "worship", "marae", "theatre", "museum", "school", "kindy", "sports"].contains { k.contains($0) }
+                let heavy = ["bank", "civic", "workshop", "lodging", "library"].contains { k.contains($0) }
+                var kindSeed: UInt64 = 0
+                for byte in k.utf8 { kindSeed = kindSeed &* 31 &+ UInt64(byte) }
+                let knock = (heavy ? 105.0 : 165.0) + Double(kindSeed % 5) * 14.0
+                if slide {
+                    v += mid * 0.5 * gate(t, 0.05, 0.75)                 // sliding panel
+                    v += high * 0.10 * gate(t, 0.05, 0.75)
+                    v += pulse(t, closing ? 0.78 : 0.08, 0.25, 880, 0.07, decay: 12) // soft chime
+                    if closing { v += pulse(t, 0.84, 0.2, knock, 0.30, decay: 22) }  // seal thump
+                } else {
+                    v += pulse(t, 0.04, 0.12, 1500, 0.14, decay: 45)    // latch/handle
+                    let creakLocal = t - 0.12
+                    if creakLocal >= 0 && creakLocal < 0.55 {
+                        phase += 2 * Double.pi * ((closing ? 300.0 : 240.0) + 90 * sin(2 * Double.pi * 5 * creakLocal)) / sampleRate
+                        v += sin(phase) * (heavy ? 0.05 : 0.09) * gate(t, 0.12, 0.55) // hinge creak
+                    }
+                    v += mid * 0.22 * gate(t, 0.12, 0.55)                // door swing air
+                    if bell && !closing {
+                        v += pulse(t, 0.30, 0.7, 1568, 0.16, decay: 7)   // shop bell
+                        v += pulse(t, 0.42, 0.6, 2093, 0.10, decay: 8)
+                    }
+                    if echoey {
+                        v += pulse(t, 0.45, 0.6, knock, 0.14, decay: 6)  // room echo knock
+                        v += pulse(t, 0.68, 0.5, knock * 1.5, 0.07, decay: 7)
+                    }
+                    if closing {
+                        v += pulse(t, 0.72, 0.3, knock, heavy ? 0.55 : 0.40, decay: 16) // shut
+                        v += pulse(t, 0.80, 0.12, 1700, 0.12, decay: 50)                // latch click
+                    } else {
+                        v += pulse(t, 0.70, 0.25, knock, 0.18, decay: 20) // meets the stop
+                    }
+                }
+            } else if k.contains("layer_cloth") {
+                v += high * 0.20 * gate(t, 0.02, 0.34) + mid * 0.12 * gate(t, 0.08, 0.3)
+            } else if k.contains("layer_cane") {
+                v += pulse(t, 0.03, 0.3, 1250, 0.34, decay: 26) + pulse(t, 0.03, 0.3, 2500, 0.14, decay: 34)
+                v += high * 0.18 * gate(t, 0.03, 0.05)
+            } else {
+                // Heel-toe stride shared by every surface, then surface character.
+                v += pulse(t, 0.05, 0.3, 88, 0.42, decay: 20)          // heel weight
+                v += high * 0.10 * gate(t, 0.0, 0.3)                   // clothing + approach
+                v += mid * 0.28 * gate(t, 0.06, 0.3)                   // sole roll
+                v += pulse(t, 0.34, 0.16, 130, 0.16, decay: 24)        // toe-off
+                if k.contains("footpath") {
+                    v += pulse(t, 0.05, 0.2, 240, 0.30, decay: 30)
+                    v += pulse(t, 0.21, 0.08, 1900, 0.10, decay: 60)   // slab joint tick
+                    v += high * 0.16 * gate(t, 0.05, 0.25)
+                } else if k.contains("kerb") {
+                    v += pulse(t, 0.04, 0.2, 210, 0.34, decay: 26)     // edge
+                    v += high * 0.08 * gate(t, 0.16, 0.14)             // the drop, air
+                    v += pulse(t, 0.31, 0.25, 95, 0.48, decay: 18)     // landing
+                } else if k.contains("asphalt") {
+                    v += high * 0.24 * gate(t, 0.05, 0.36)             // tar-seal grit
+                    v += pulse(t, 0.36, 0.14, 700, 0.06, decay: 30)    // slight stick peel
+                    for (start, amp) in grains where t >= start && t < start + 0.025 {
+                        v += high * 0.30 * amp * exp(-(t - start) * 110)
+                    }
+                } else if k.contains("puddle") {
+                    v += mid * 0.55 * gate(t, 0.04, 0.3)               // splash body
+                    v += high * 0.30 * gate(t, 0.05, 0.42)
+                    for (start, amp) in grains where t >= start && t < start + 0.09 {
+                        v += pulse(t, start, 0.09, 900 + amp * 1500, 0.13 * amp, decay: 42) // droplets
+                    }
+                    v += pulse(t, 0.42, 0.18, 480, 0.10, decay: 20)    // wet sole peel
+                } else if k.contains("leaves") {
+                    v += high * 0.26 * gate(t, 0.04, 0.45)
+                    for (start, amp) in grains where t >= start && t < start + 0.04 {
+                        v += high * 0.42 * amp * exp(-(t - start) * 75) // dry crackles
+                    }
+                } else if k.contains("ice") {
+                    let local = t - 0.08
+                    if local >= 0 && local < 0.3 {
+                        phase += 2 * Double.pi * (1500 + 500 * sin(2 * Double.pi * 7 * local)) / sampleRate
+                        v += sin(phase) * 0.10 * gate(t, 0.08, 0.3)    // squeak
+                    }
+                    for (start, amp) in grains.prefix(6) where t >= start && t < start + 0.05 {
+                        v += pulse(t, start, 0.05, 2600 + amp * 1200, 0.12 * amp, decay: 65) // tiny cracks
+                    }
+                    v += high * 0.12 * gate(t, 0.1, 0.32)              // skid hiss
+                }
+            }
+            data[i] = Float(max(-0.85, min(0.85, v)))
         }
         return buf
     }

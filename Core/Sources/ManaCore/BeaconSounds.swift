@@ -41,8 +41,10 @@ public struct BeaconSource: Equatable {
     public let kind: BeaconKind
     public let name: String
     public let at: P
-    public init(kind: BeaconKind, name: String, at: P) {
-        self.kind = kind; self.name = name; self.at = at
+    /// Per-building door beacon slot (loop_door_cafe etc.); nil uses the kind key.
+    public let soundKey: String?
+    public init(kind: BeaconKind, name: String, at: P, soundKey: String? = nil) {
+        self.kind = kind; self.name = name; self.at = at; self.soundKey = soundKey
     }
     public var id: String { "\(kind.rawValue):\(at.x):\(at.y):\(name)" }
 }
@@ -123,7 +125,7 @@ public enum BeaconSounds {
         selected(sources, from: pos, range: range).compactMap { source in
             let mix = spatial(from: pos, to: source.at, range: range, volume: volume)
             guard mix.vol > 0.001 else { return nil }
-            return LoopVoice(id: source.id, key: source.kind.key, pan: mix.pan, vol: mix.vol)
+            return LoopVoice(id: source.id, key: source.soundKey ?? source.kind.key, pan: mix.pan, vol: mix.vol)
         }
     }
 }

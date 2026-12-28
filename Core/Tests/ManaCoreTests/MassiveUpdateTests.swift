@@ -3,8 +3,8 @@ import XCTest
 
 final class MassiveUpdateTests: XCTestCase {
     func testVersion() {
-        XCTAssertEqual(APP_VERSION, "1.4.17")
-        XCTAssertEqual(APP_BUILD, 36)
+        XCTAssertEqual(APP_VERSION, "1.4.18")
+        XCTAssertEqual(APP_BUILD, 38)
     }
 
     func testOldSaveDecodesWithMassiveDefaults() throws {
