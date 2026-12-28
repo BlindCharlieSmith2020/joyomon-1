@@ -72,8 +72,14 @@ public struct Settings: Codable, Equatable {
     public var incoming_call_frequency = "normal"
     /// Cyber-attack events: off, rare (default), normal. Drill always available.
     public var cyber_attack_events = "rare"
+    /// Random day sensations (1.4.19): off, low, normal (default), frequent.
+    /// New feature is on for existing saves, as Charlie asked for it.
+    public var random_sensations = "normal"
+    /// Dystonia and UTI sensations within the random day sensations.
+    /// On by default as requested; separately switchable.
+    public var dystonia_uti_sensations = true
     public init() {}
-    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, beacon_sounds, beacon_volume, beacon_range, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing, description_intensity, sickness_frequency, sickness_intensity, narration_verbosity, service_haptic_intensity, incoming_call_frequency, cyber_attack_events }
+    enum CodingKeys: String, CodingKey { case volumes, speech, speech_rate, haptics, device_haptics, haptic_strength, haptic_triggers, ps5_haptics_defaults_applied, needs, care, narration, wall_sounds, wall_sonar, wall_sonar_volume, wall_sonar_range, door_beacon, beacon_sounds, beacon_volume, beacon_range, duck_speech, announce_health, encounter_rate, sound_pack, voice, character_voices, service_timing, description_intensity, sickness_frequency, sickness_intensity, narration_verbosity, service_haptic_intensity, incoming_call_frequency, cyber_attack_events, random_sensations, dystonia_uti_sensations }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         if let v = try c.decodeIfPresent(type(of: volumes), forKey: .volumes) { volumes = v }
@@ -116,6 +122,8 @@ public struct Settings: Codable, Equatable {
         if let v = try c.decodeIfPresent(type(of: service_haptic_intensity), forKey: .service_haptic_intensity) { service_haptic_intensity = min(1.5, max(0.0, v)) }
         if let v = try c.decodeIfPresent(type(of: incoming_call_frequency), forKey: .incoming_call_frequency), ["off", "low", "normal", "chatty"].contains(v) { incoming_call_frequency = v }
         if let v = try c.decodeIfPresent(type(of: cyber_attack_events), forKey: .cyber_attack_events), ["off", "rare", "normal"].contains(v) { cyber_attack_events = v }
+        if let v = try c.decodeIfPresent(type(of: random_sensations), forKey: .random_sensations), ["off", "low", "normal", "frequent"].contains(v) { random_sensations = v }
+        if let v = try c.decodeIfPresent(type(of: dystonia_uti_sensations), forKey: .dystonia_uti_sensations) { dystonia_uti_sensations = v }
     }
 
     public var needsRate: Double { needs == "off" ? 0 : needs == "slow" ? 0.4 : 1 }
@@ -220,8 +228,22 @@ public struct SaveData: Codable {
     public var pets: [Pet] = []
     public var villainStates: [VillainState] = Villains.defaultStates()
     public var voiceChatTranscript: [VoiceChatTranscriptEntry] = []
+    // 1.4.19 random day sensations. Absolute game minutes (day * 1440 + minutes).
+    // Older saves decode with no active sensation and scheduling starting fresh.
+    public var sensationID = ""
+    public var sensationStartedAt = 0
+    public var sensationEndsAt = 0
+    public var sensationNextAt = 0
+    public var sensationReminded = false
+    public var sensationCareDone = 0
+    public var sensationCounts: [String: Int] = [:]
+    public var sensationHistory: [String] = []
+    // 1.4.19 Reality Portal: the clinic to return to from Charlie's bedroom.
+    public var portalReturnClinic = ""
+    public var portalReturnX = 0
+    public var portalReturnY = 0
     public init() {}
-    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel, protectedPeople, pets, villainStates, voiceChatTranscript }
+    enum CodingKeys: String, CodingKey { case version, name, gender, map, x, y, facing, money, team, box, bag, flags, beaten, seen, caught, visited, unlocked, minutes, day, needs, steps, lastClinic, starter, settings, playSeconds, started, rngSeed, savings, ipadName, ipadPasscode, ipadOS, ipadCheckedDay, iphoneName, iphonePasscode, iphoneStorage, iphoneColour, iphonePlan, iphonePlanMonthly, iphoneBalance, iphoneTermMonths, iphoneNextBillDay, appleIDEmail, outfitColour, caneColour, hatStyle, backpackStyle, wallpaper, ringtone, darkMode, textSize, moneyCents, characterMobile, motherMobile, laptopModel, appointments, buildingReturnMap, buildingReturnX, buildingReturnY, buildingReturnName, phoneMessages, sicknessID, sicknessDaysLeft, sicknessCare, sicknessStrain, laptopReader, playerWeightKg, lastWeighDay, weightHistory, recentCalls, missedCalls, voicemails, iphoneOSVersion, iphoneOSBuild, iphonePreviousOSVersion, iphonePreviousOSBuild, iphoneBetaChannel, ipadBetaVersion, ipadBetaBuild, ipadPreviousBetaVersion, ipadPreviousBetaBuild, ipadBetaChannel, protectedPeople, pets, villainStates, voiceChatTranscript, sensationID, sensationStartedAt, sensationEndsAt, sensationNextAt, sensationReminded, sensationCareDone, sensationCounts, sensationHistory, portalReturnClinic, portalReturnX, portalReturnY }
     /// Every field is optional when loading, so saves from older versions still open.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -310,6 +332,17 @@ public struct SaveData: Codable {
         if let v = try c.decodeIfPresent(type(of: pets), forKey: .pets) { pets = v }
         if let v = try c.decodeIfPresent(type(of: villainStates), forKey: .villainStates), !v.isEmpty { villainStates = v }
         if let v = try c.decodeIfPresent(type(of: voiceChatTranscript), forKey: .voiceChatTranscript) { voiceChatTranscript = v }
+        if let v = try c.decodeIfPresent(type(of: sensationID), forKey: .sensationID) { sensationID = v }
+        if let v = try c.decodeIfPresent(type(of: sensationStartedAt), forKey: .sensationStartedAt) { sensationStartedAt = v }
+        if let v = try c.decodeIfPresent(type(of: sensationEndsAt), forKey: .sensationEndsAt) { sensationEndsAt = v }
+        if let v = try c.decodeIfPresent(type(of: sensationNextAt), forKey: .sensationNextAt) { sensationNextAt = v }
+        if let v = try c.decodeIfPresent(type(of: sensationReminded), forKey: .sensationReminded) { sensationReminded = v }
+        if let v = try c.decodeIfPresent(type(of: sensationCareDone), forKey: .sensationCareDone) { sensationCareDone = v }
+        if let v = try c.decodeIfPresent(type(of: sensationCounts), forKey: .sensationCounts) { sensationCounts = v }
+        if let v = try c.decodeIfPresent(type(of: sensationHistory), forKey: .sensationHistory) { sensationHistory = v }
+        if let v = try c.decodeIfPresent(type(of: portalReturnClinic), forKey: .portalReturnClinic) { portalReturnClinic = v }
+        if let v = try c.decodeIfPresent(type(of: portalReturnX), forKey: .portalReturnX) { portalReturnX = v }
+        if let v = try c.decodeIfPresent(type(of: portalReturnY), forKey: .portalReturnY) { portalReturnY = v }
     }
 
     public var badges: Int { (1...8).filter { flags.contains("badge\($0)") }.count }

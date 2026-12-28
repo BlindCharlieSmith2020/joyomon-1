@@ -57,7 +57,7 @@ final class Version13Tests: XCTestCase {
 
     func testEveryDoorInsideEveryBuildingIsReachable() {
         var n = 0
-        for (id, m) in World.maps where id.contains("_b") && m.streetTown == nil {
+        for (id, m) in World.maps where id.contains("_b") && id != RealityPortal.bedroomID && m.streetTown == nil {
             let spots = m.warpPositions
             guard !spots.isEmpty else { XCTFail(id); continue }
             XCTAssertEqual(spots.count, m.warps.count, id)

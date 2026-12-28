@@ -488,6 +488,9 @@ public enum World {
         visit.warps = [Warp("whangarei", 0, "the way out")]
         visit.intro = "Inside a building. The way out is behind you."
         m[visit.id] = visit
+        // 1.4.19: Charlie's bedroom through the Reality Portal in every clinic.
+        let bedroom = RealityPortal.bedroomMap()
+        m[bedroom.id] = bedroom
         return m
     }
 }

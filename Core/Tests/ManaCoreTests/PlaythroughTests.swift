@@ -440,6 +440,7 @@ final class PlaythroughTests: XCTestCase {
         let viaMenu: Set<String> = ["building_visit", "kingdom_hall_interior", "kerikeri_waipapa", "waipapa_kingdom_hall",
                                     "whangarei_hospital_campus", "whangarei_hospital_lg", "whangarei_hospital_ground",
                                     "whangarei_hospital_l1", "whangarei_hospital_l2", "whangarei_hospital_l3",
+                                    "reality_bedroom",
                                     "whangarei_hospital_l4", "whangarei_hospital_l5"]
         XCTAssertTrue(unreachable.isSubset(of: viaFerry.union(viaCoach).union(viaMenu)), "unreachable: \(unreachable.subtracting(viaFerry).subtracting(viaCoach).subtracting(viaMenu))")
     }

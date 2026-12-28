@@ -687,6 +687,17 @@ final class AudioEngine {
                     value += highNoise * 0.10 * gate(t, start + 1.18, 0.05)
                 }
                 value += lowNoise * 0.05
+            case "loop_reality_portal":
+                // Warm portal shimmer: slow breathing chord with a rising
+                // chime, unmistakably not a door, healing bell or shop bell.
+                let swell: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.25 * t)
+                value += sin(2.0 * Double.pi * 330.0 * t) * 0.07 * swell
+                value += sin(2.0 * Double.pi * 495.0 * t + 0.6) * 0.05 * swell
+                value += sin(2.0 * Double.pi * 660.0 * t + 1.2) * 0.035 * swell
+                value += pulse(t, 0.2, 1.4, 880.0, 0.10)
+                value += pulse(t, 1.1, 1.4, 1108.0, 0.08)
+                value += pulse(t, 2.2, 1.4, 1318.0, 0.07)
+                value += lowNoise * 0.05 * swell
             case "loop_object":
                 // Quiet wooden/metal tick, twice per loop.
                 for start in [0.5, 2.5] {

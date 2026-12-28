@@ -1,3 +1,19 @@
+## Version 1.4.19 (build 39), 28 Dec 2026 — random day sensations, Reality Portal
+- Random sensations arrive through the day while walking: dystonia spasms (leg, hip vice, hand, neck/shoulder),
+  UTI urgency and burning, hay fever, fatigue, hunger, thirst, headache, back/scapula ache, heat, chill,
+  windy tummy, itchy skin, brain fog, and pleasant warm glow / spring in step / calm breath. Weighted by
+  needs, place, warmth and time of day; recent sensations do not repeat; each has rotating concrete
+  graphic/ultra/extreme narration with no repeated labels or tails, a halfway reminder, easing narration,
+  modest need effects and slower walking during dystonia/UTI. Care choices live in How you're feeling
+  (rest, stretch, drinks, toilet, snack, fresh air, wash, quiet, support text, in-game doctor, wait).
+  Settings: Random day sensations off/low/normal/frequent (normal default, on for existing saves) and a
+  separate Dystonia and UTI sensations on/off. Fictional in-game narration, not medical advice.
+- Reality Portal in every Joyomon Clinic waiting area, clearly labelled, beacon singing while walking only
+  (loop_reality_portal, ship-empty import slot with generated warm shimmer). Interact or use the game menu
+  to step through to Charlie's bedroom recreated inside the game: warm, safe, bed/wardrobe/bookcase/chair/
+  basin, rest, save, sit, and the return portal to the same clinic and square. Narrated concretely at every
+  description intensity. A door inside the game world, not real-world travel.
+
 ## Version 1.4.18 (build 38), 28 Dec 2026 — beyond-realistic sounds, per-building doors
 - New generated footstep surfaces, five variants each: footpath (slab + joint tick), kerb (edge, drop,
   landing), asphalt roads (tar-seal grit), puddle, fallen leaves and ice. Learned squares bend by place:

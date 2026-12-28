@@ -146,8 +146,10 @@ extension GameApp {
     }
     public var stepInterval: Double {
         let base = Realified.stepInterval(timing: set.service_timing, slow: set.needs != "off" && d.needs.slow)
-        guard currentSickness != nil else { return base }
-        return base * (set.sickness_intensity == "punishing" ? 1.8 : set.sickness_intensity == "realistic" ? 1.35 : 1.0)
+        var interval = base
+        if let sensation = currentSensation, sensation.condition { interval *= 1.25 }
+        guard currentSickness != nil else { return interval }
+        return interval * (set.sickness_intensity == "punishing" ? 1.8 : set.sickness_intensity == "realistic" ? 1.35 : 1.0)
     }
 
     var lastExploreText: String { caption }
@@ -166,6 +168,9 @@ extension GameApp {
     }
 
     public func blocked(_ p: P) -> Bool {
+        // The Reality Portal stands in every clinic waiting area and in
+        // Charlie's bedroom; it is a fixture you interact with, not floor.
+        if RealityPortal.portalAt(mapID: d.map) == p { return true }
         let t = currentMap.tile(p)
         if t.isNumber { return npcAt(p) != nil }
         if t == "Y" && currentMap.entrances[p] != nil { return false }
@@ -173,6 +178,7 @@ extension GameApp {
     }
 
     func fixtureName(_ t: Character, at p: P? = nil) -> String {
+        if let p, RealityPortal.portalAt(mapID: d.map) == p { return RealityPortal.label(mapID: d.map) }
         if let f = currentMap.fixtures[t] { return f.name }
         if t == "Y", let p = p, let e = currentMap.entrances[p] {
             let what = currentMap.placeAt[p]?.what ?? e.name
@@ -224,6 +230,7 @@ extension GameApp {
             if let town = m.town, !m.indoor || true { s += " " + regionText(town) }
         }
         s += " " + aheadText()
+        s += portalWhereText()
         return s
     }
 
@@ -253,6 +260,7 @@ extension GameApp {
                 if let (_, n) = npcAt(p) { desc = "\(n.what), \(plural(k, "step"))"; break }
                 let t = currentMap.tile(p)
                 if t == "D" || t == "E", let wi = currentMap.warpIndex(p), wi < currentMap.warps.count { desc = "\(currentMap.warps[wi].name), \(plural(k, "step"))"; break }
+                if RealityPortal.portalAt(mapID: d.map) == p { desc = k == 1 ? "\(fixtureName(t, at: p)) right beside you" : "\(fixtureName(t, at: p)) after \(plural(k - 1, "step"))"; break }
                 if GameMap.solid.contains(t) && !t.isNumber { desc = k == 1 ? "\(fixtureName(t, at: p)) right beside you" : "\(fixtureName(t, at: p)) after \(plural(k - 1, "step"))"; break }
                 if t == "\"" && k <= 2 { desc = "tall grass, \(plural(k, "step"))"; break }
             }
@@ -514,6 +522,7 @@ extension GameApp {
         if d.steps % 2 == 0 { passTime(1, quiet: false) }
         d.needs.step(rate: set.needsRate, cold: currentMap.warmth < 0.35)
         applySicknessStep()
+        checkDaySensations()
         for c in d.team { Care.step(c, rate: set.careRate) }
         updateLoops()
         if set.wall_sounds {
@@ -633,12 +642,18 @@ extension GameApp {
         let m = currentMap
         var out: [BeaconSource] = []
         var seen = Set<String>()
-        func add(_ kind: BeaconKind, _ name: String, _ at: P) {
+        func add(_ kind: BeaconKind, _ name: String, _ at: P, soundKey: String? = nil) {
             let slot = "\(kind.rawValue):\(at.x):\(at.y)"
             guard seen.insert(slot).inserted else { return }
             // Doors sing with their own building's beacon, Manamon-style.
-            let key = kind == .door ? BuildingDoorSounds.beaconKey(Buildings.kind(name: name)) : nil
+            let key = soundKey ?? (kind == .door ? BuildingDoorSounds.beaconKey(Buildings.kind(name: name)) : nil)
             out.append(BeaconSource(kind: kind, name: name, at: at, soundKey: key))
+        }
+        // Reality Portal beacon: sings while walking in any clinic and in
+        // Charlie's bedroom; updateLoops' navigation gate silences it in
+        // menus, dialogue and services like every other beacon.
+        if let at = RealityPortal.portalAt(mapID: d.map) {
+            add(.door, RealityPortal.label(mapID: d.map), at, soundKey: "loop_reality_portal")
         }
         for (c, p) in m.npcPositions {
             if let n = m.npcs[c], npcVisible(n) { add(.npc, n.what, p) }
@@ -659,7 +674,7 @@ extension GameApp {
         let fixtureKinds: [Character: BeaconKind] = [
             "C": .healing, "$": .shop, "Q": .shop,
             "L": .object, "H": .object, "K": .object, "B": .object,
-            "F": .object, "P": .object, "W": .object, "S": .object,
+            "F": .object, "P": .object, "W": .object, "S": .object, "X": .door,
             "R": .object, "J": .object,
         ]
         for (y, row) in m.rows.enumerated() {
@@ -773,9 +788,10 @@ extension GameApp {
         let m = currentMap
         if let (_, n) = npcAt(ahead) { talk(n); return }
         let t = m.tile(ahead)
+        if RealityPortal.portalAt(mapID: d.map) == ahead { openRealityPortal(); return }
         // Talk across a counter.
         if ["C", "$", "Q", "Z", "R"].contains(t), let (_, n) = npcAt(ahead + d.facing.delta), t != "C" { talk(n); return }
-        if let f = m.fixtures[t], !["Q", "F", "L", "H", "K", "B", "W", "P", "C", "$"].contains(t) {
+        if let f = m.fixtures[t], !["Q", "F", "L", "H", "K", "B", "W", "P", "C", "$", "X"].contains(t) {
             say(f.text, true)
             if t == "O" || t == "A" { d.needs.add("energy", 2) }
             return
@@ -795,6 +811,7 @@ extension GameApp {
         case "B": bedMenu()
         case "F": d.map.hasSuffix("_dairy") ? openShop("dairy") : kitchenMenu()
         case "W": wardrobeMenu()
+        case "X": openRealityPortal()
         case "A": say("A table. You sit for a moment and catch your breath.", true); d.needs.add("energy", 2)
         case "Y":
             if m.entrances[ahead] != nil { say(fixtureName(t, at: ahead).capitalizedFirst + ".", true) }

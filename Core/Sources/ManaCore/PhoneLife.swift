@@ -259,6 +259,7 @@ extension GameApp {
     }
     public func feelingText() -> String {
         var text = d.needs.statusText()
+        if currentSensation != nil { text += " " + sensationStatusText() }
         if currentSickness != nil { text += " " + sicknessText() }
         text += " " + describe(
             gentle: "Your body is doing its best.",

@@ -145,7 +145,7 @@ public final class GameMap {
     public func warpIndex(_ p: P) -> Int? { warpPositions.firstIndex(of: p) }
     public func signIndex(_ p: P) -> Int? { signPositions.firstIndex(of: p) }
 
-    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A", "h", "Y", "G", "O", "R", "J", "Z", "U"]
+    public static let solid: Set<Character> = ["#", "T", "^", "~", "g", "f", "S", "L", "H", "K", "B", "F", "C", "$", "Q", "P", "W", "A", "h", "Y", "G", "O", "R", "J", "Z", "U", "X"]
 
     public func surface(_ c: Character) -> String {
         switch c {
@@ -192,6 +192,7 @@ public final class GameMap {
         case "Q": return "the café counter"
         case "P": return "the Joyomon storage terminal"
         case "W": return "a wardrobe"
+        case "X": return "the Reality Portal"
         case "A": return "a table"
         case "D": return "a door"
         case "E": return "the way out"

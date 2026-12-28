@@ -122,7 +122,18 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Voice chat with \(self.d.name)" }, { [unowned self] in self.openVoiceChat() }),
             MenuItem(label: { [unowned self] in "Villains, \(Villains.badgesEarned(self.d.villainStates).count) of 4 factions defeated" }, { [unowned self] in self.openVillains() }),
             MenuItem(label: { [unowned self] in "JoyoDex, \(self.d.seen.count) seen, \(self.d.caught.count) caught of \(Dex.all.count)" }, { [unowned self] in self.openDex() }),
-            MenuItem(label: { [unowned self] in self.currentSickness.map { "How you're feeling, recovering from \($0.name)" } ?? "How you're feeling" }, { [unowned self] in if self.currentSickness != nil { self.openRecovery() } else { self.say(self.feelingText(), true) } }),
+            MenuItem(label: { [unowned self] in
+                if let s = self.currentSensation { return "How you're feeling, \(s.name), care choices" }
+                return self.currentSickness.map { "How you're feeling, recovering from \($0.name)" } ?? "How you're feeling"
+            }, { [unowned self] in self.openFeeling() }),
+            MenuItem(label: { [unowned self] in
+                self.inRealityBedroom ? "Reality Portal back to the Joyomon Clinic, in-game"
+                    : self.inClinic ? "Reality Portal to Charlie's bedroom, in-game, rest and save"
+                    : "Reality Portal, in every Joyomon Clinic waiting area"
+            }, { [unowned self] in
+                if self.inClinic || self.inRealityBedroom { self.openRealityPortal() }
+                else { self.say("The Reality Portal stands in every Joyomon Clinic waiting area, singing its beacon while you walk. It leads to Charlie's bedroom inside the game, where you can rest and save, then step back to the same clinic.", true) }
+            }),
             MenuItem("Goal", { [unowned self] in self.say(self.objectiveText(), true) }),
             MenuItem("Story so far", { [unowned self] in self.storySoFar() }),
             MenuItem(label: { [unowned self] in "Trainer card: \(self.d.name), \(plural(self.d.badges, "badge")), $\(self.d.money)" }, { [unowned self] in self.trainerCard() }),
@@ -635,7 +646,7 @@ extension GameApp {
             self.d.needs.add("bladder", full ? -25 : -5)
             self.d.needs.add("hygiene", full ? -10 : -2)
             for c in self.d.team { c.energy = 100 }
-            let home = self.d.map == "whangarei_home" || self.d.map.hasSuffix("_clinic")
+            let home = self.d.map == "whangarei_home" || self.d.map.hasSuffix("_clinic") || self.inRealityBedroom
             if home { for c in self.d.team { c.healFully() } }
             self.sfx("jin_sleep")
             if full { self.sfx("morning_birds") }
@@ -687,6 +698,17 @@ extension GameApp {
             MenuItem(label: { [unowned self] in "Incoming calls from anyone: \(self.set.incoming_call_frequency). Family, friends, shops, hospital, district nurses, Kingdom Hall, anyone" }, adjust: cyc({ [unowned self] in self.set.incoming_call_frequency }, { [unowned self] in self.set.incoming_call_frequency = $0; apply(); self.say("Incoming calls from anyone: \($0).", true) }, ["off", "low", "normal", "chatty"])),
             MenuItem(label: { [unowned self] in "Cyber-attack events: \(self.set.cyber_attack_events). Drill in Phone whenever you choose; recovery always possible, nothing permanently lost" }, adjust: cyc({ [unowned self] in self.set.cyber_attack_events }, { [unowned self] in self.set.cyber_attack_events = $0; apply(); self.say("Cyber-attack events: \($0).", true) }, ["off", "rare", "normal"])),
             MenuItem(label: { [unowned self] in "Sickness intensity: \(self.set.sickness_intensity). Gentle is the old kind recovery. Realistic lasts longer and drains more. Punishing is real life: stronger symptoms, slower walking, faster needs drain, harder Joyomon care, relapse if you push through, and rest, fluids, kai and Optislim really matter. No game over, ever" }, adjust: cyc({ [unowned self] in self.set.sickness_intensity }, { [unowned self] in self.set.sickness_intensity = $0; apply(); self.say("Sickness intensity: \($0).", true) }, ["gentle", "realistic", "punishing"])),
+            MenuItem(label: { [unowned self] in "Random day sensations, dystonia, UTI feelings, hay fever, fatigue, hunger and pleasant feelings arriving through the day: \(self.set.random_sensations). Care choices are in How you're feeling" }, adjust: cyc({ [unowned self] in self.set.random_sensations }, { [unowned self] in
+                self.set.random_sensations = $0
+                if $0 == "off" { self.d.sensationID = ""; self.d.sensationNextAt = 0 }
+                else if self.d.sensationNextAt == 0 && self.currentSensation == nil { self.d.sensationNextAt = self.absoluteMinutes + self.rng.int(18, 55) }
+                apply(); self.say("Random day sensations: \($0).", true)
+            }, ["normal", "frequent", "low", "off"])),
+            MenuItem(label: { [unowned self] in "Dystonia and UTI sensations within random day sensations: \(onoff(self.set.dystonia_uti_sensations))" }, adjust: { [unowned self] _ in
+                self.set.dystonia_uti_sensations.toggle()
+                if !self.set.dystonia_uti_sensations, self.currentSensation?.condition == true { self.d.sensationID = ""; self.d.sensationNextAt = self.absoluteMinutes + 30 }
+                apply(); self.say("Dystonia and UTI sensations: \(onoff(self.set.dystonia_uti_sensations)).", true)
+            }),
             MenuItem(label: { [unowned self] in "Needs (hunger, thirst, sleep, hygiene, bathroom): \(self.set.needs == "normal" ? "normal" : self.set.needs == "slow" ? "slow" : "off")" }, adjust: cyc({ [unowned self] in self.set.needs }, { [unowned self] in self.set.needs = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Joyomon care needs: \(self.set.care)" }, adjust: cyc({ [unowned self] in self.set.care }, { [unowned self] in self.set.care = $0; apply() }, ["normal", "slow", "off"])),
             MenuItem(label: { [unowned self] in "Wild encounters in tall grass: \(self.set.encounter_rate)" }, adjust: cyc({ [unowned self] in self.set.encounter_rate }, { [unowned self] in self.set.encounter_rate = $0; apply() }, ["low", "normal", "high"])),
