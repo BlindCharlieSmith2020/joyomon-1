@@ -127,14 +127,17 @@ public enum WallSonar {
         return out
     }
 
-    /// Distance gain: a wall beside you is full, then it falls away smoothly
-    /// (squared) to near-silence at the edge of range, so approaching and
-    /// leaving a wall is heard as a swell and a fade, Manamon-style.
+    /// Distance gain, measured against Charlie's Manamon recording
+    /// (2026-12-30): wall tones stay clearly audible several steps away and
+    /// swell steadily, they do not vanish by mid-range. The old squared
+    /// curve gave 0.39 at 4 steps and 0.016 at the edge (before a further
+    /// 0.35 headroom cut in the host), far quieter than Manamon. A gentle
+    /// 1.35-power curve keeps 0.53 at 4 steps and 0.06 at the edge.
     public static func gain(distance: Int?, range: Int) -> Double {
         guard let d = distance, d >= 1, d <= range else { return 0 }
         if range <= 1 { return 1 }
         let t = 1 - Double(d - 1) / Double(range)   // 1 beside you ... 1/range at the edge
-        return t * t
+        return pow(t, 1.35)
     }
 
     /// The four voices for where the player stands now, north/east/south/west.

@@ -96,9 +96,15 @@ public enum BeaconSounds {
         let distance = abs(dx) + abs(dy)
         let r = max(1, range)
         guard distance <= r else { return (distance, 0, 0) }
-        let pan = distance == 0 ? 0.0 : max(-1.0, min(1.0, Double(dx) / Double(distance)))
+        // True-bearing pan (sine of the angle), not dx/Manhattan: a
+        // north-east beacon at (3,-3) pans 0.71 right like Manamon, not a
+        // diluted 0.5. Volume uses a gentle 1.5-power falloff measured
+        // against Charlie's recording; squared made beacons vanish by
+        // mid-range.
+        let euclid = (Double(dx * dx + dy * dy)).squareRoot()
+        let pan = euclid == 0 ? 0.0 : max(-1.0, min(1.0, Double(dx) / euclid))
         let t = 1.0 - Double(distance) / Double(r + 1)
-        let vol = max(0.0, min(1.0, volume)) * t * t
+        let vol = max(0.0, min(1.0, volume)) * pow(t, 1.5)
         return (distance, pan, vol)
     }
 

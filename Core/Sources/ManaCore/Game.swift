@@ -497,19 +497,28 @@ extension GameApp {
         // clothing rustle rides under every stride, and a cane tap answers
         // on hard ground on the opposite beat. All three are import slots,
         // so a personal pack replaces any of them.
-        let stridePan = n % 2 == 0 ? -0.07 : 0.07
-        let strideVol = [0.78, 0.82, 0.76, 0.80, 0.74][n % 5]
-        sfx("step_\(s)_\(n % 5)", pan: stridePan, vol: strideVol)
-        sfx("step_layer_cloth_\((n + 2) % 5)", pan: -stridePan, vol: 0.16)
+        // Real gait is not a metronome (measured 2026-12-30: pack strides
+        // ran 0.4-2.0 s and overlapped; variant/pan/volume rotated in
+        // lockstep every 5 steps). Deterministic hash picks the variant so
+        // repeats are irregular, weight varies stride to stride, feet sit
+        // a little wider, cloth is a whisper, and the cane taps between
+        // steps (opposite beat) instead of glued to the heel strike.
+        var hash = UInt64(bitPattern: Int64(n)) &* 0x9E3779B97F4A7C15
+        hash ^= hash >> 29; hash &*= 0xBF58476D1CE4E5B9; hash ^= hash >> 32
+        let variant = Int(hash % 5)
+        let weight = 0.72 + Double((hash >> 8) % 21) / 100.0   // 0.72...0.92
+        let stridePan = n % 2 == 0 ? -0.13 : 0.13
+        sfx("step_\(s)_\(variant)", pan: stridePan, vol: weight)
+        sfx("step_layer_cloth_\(Int((hash >> 16) % 5))", pan: -stridePan, vol: 0.10)
         if BeyondRealisticSounds.caneAudible(on: s) {
-            sfx("step_layer_cane_\(n % 5)", pan: stridePan * 2.2, vol: 0.20)
+            echoes.append((now + 0.19, "step_layer_cane_\(Int((hash >> 24) % 5))", 0.16))
         }
         if let cue = BeyondRealisticSounds.environmentCue(step: n, ambience: currentMap.ambience,
                                                           indoor: currentMap.indoor, night: d.night,
                                                           warmth: currentMap.warmth) {
             sfx(cue, pan: [ -0.45, 0.35, -0.2, 0.5 ][(n / 19) % 4], vol: 0.30)
         }
-        if currentMap.echo { echoes.append((now + 0.16, "step_\(s)_\(n % 5)", 0.22)); echoes.append((now + 0.34, "step_\(s)_\((n + 1) % 5)", 0.09)) }
+        if currentMap.echo { echoes.append((now + 0.16, "step_\(s)_\(variant)", 0.18)); echoes.append((now + 0.34, "step_\(s)_\((variant + 1) % 5)", 0.07)) }
         if set.haptics || set.device_haptics {
             hapticSteps("step", HapticPatterns.footstep(s, foot: n % 2, n: n))
         }

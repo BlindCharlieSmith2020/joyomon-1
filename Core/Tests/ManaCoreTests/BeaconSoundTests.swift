@@ -28,7 +28,7 @@ final class BeaconSoundTests: XCTestCase {
         XCTAssertEqual(east.distance, 2)
         XCTAssertEqual(east.pan, 1)
         let northEast = BeaconSounds.spatial(from: pos, to: P(12, 8), range: 10, volume: 0.55)
-        XCTAssertEqual(northEast.pan, 0.5, accuracy: 0.001)
+        XCTAssertEqual(northEast.pan, 0.7071, accuracy: 0.001)
         let north = BeaconSounds.spatial(from: pos, to: P(10, 5), range: 10, volume: 0.55)
         XCTAssertEqual(north.pan, 0)
         let westNear = BeaconSounds.spatial(from: pos, to: P(9, 10), range: 10, volume: 0.55)

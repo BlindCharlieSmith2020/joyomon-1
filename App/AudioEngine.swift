@@ -447,7 +447,7 @@ final class AudioEngine {
             let key = WallSonar.key(dir)
             let v = want[key]
             let rawGain: Double = (v?.gain ?? 0.0) * volumes.master * volumes.sfx
-            let g: Double = min(1.0, rawGain) * 0.35
+            let g: Double = min(1.0, rawGain) * 0.55 // Manamon wall tones are prominent, not background (measured 2026-12-30); old 0.35 buried them
             if let player = sonarPlayers[key] {
                 player.volume = Float(g)
                 player.pan = Float(v?.pan ?? WallSonar.pan(dir))
@@ -561,15 +561,21 @@ final class AudioEngine {
             if edge < 0.0 { edge = 0.0 }
             var value: Double = 0.0
             if let spec = loopSpec {
-                // Exact whole cycles, phase computed from the sample index
-                // (no accumulation drift) and no edge fade: sample
-                // frameCount would be sin(2*pi*cycles) = sample 0, so the
-                // loop wrap is the sine's own next sample.
+                // Manamon's wall tones are not pure sine: Charlie's own
+                // wall_*.wav files measure as a detuned pair about
+                // +/-1.4 percent around the nominal pitch (north peaks at
+                // 217 and 223 Hz), giving the slow chorus wobble. Two
+                // whole-cycle sines detuned by whole cycles keep the loop
+                // seamless while sounding like Manamon, not a test tone.
                 edge = 1.0
-                value = sin(2.0 * Double.pi * Double(spec.cycles) * Double(i) / Double(frameCount)) * 0.5
+                let detune: Int = max(2, Int((Double(spec.cycles) * 0.0136).rounded()))
+                let a: Double = sin(2.0 * Double.pi * Double(spec.cycles - detune) * Double(i) / Double(frameCount))
+                let b: Double = sin(2.0 * Double.pi * Double(spec.cycles + detune) * Double(i) / Double(frameCount))
+                value = (a + b) * 0.32
             } else if frequency > 0.0 {
                 phase += 2.0 * Double.pi * frequency / sampleRate
-                value = sin(phase) * 0.5
+                let wobble: Double = 0.85 + 0.15 * sin(2.0 * Double.pi * frequency * 0.027 * t)
+                value = sin(phase) * 0.5 * wobble
             } else if key == "land" {
                 seed ^= seed << 13
                 seed ^= seed >> 7
@@ -644,11 +650,11 @@ final class AudioEngine {
                 let pulses = BuildingDoorSounds.beaconPulses(kind)
                 let spacing = [0.62, 0.42, 0.30, 0.22][pulses - 1]
                 let family = index % 5
-                for groupStart in [0.15, 2.15] {
+                for groupStart in [0.15] { // one clear ding group per 4 s loop, Manamon-like; two busy groups sounded like a pattern machine
                     for n in 0..<pulses {
                         let start = groupStart + Double(n) * spacing
                         let step = [1.0, 1.5, 0.75, 2.0][n % 4]
-                        value += highNoise * (family == 0 ? 0.34 : 0.16) * gate(t, start, 0.05)
+                        value += highNoise * 0.08 * gate(t, start, 0.03)
                         value += pulse(t, start + 0.04, 0.32, 120.0 + Double(family) * 45.0, family == 1 ? 0.38 : 0.20)
                         value += pulse(t, start + 0.10, 0.85, base * step, 0.16)
                         if family == 2 { value += pulse(t, start + 0.16, 0.7, base * step * 2.0, 0.09) }
@@ -656,8 +662,7 @@ final class AudioEngine {
                         if family == 4 { value += lowNoise * 0.22 * gate(t, start, 0.28) }
                     }
                 }
-                value += lowNoise * 0.03
-            case "loop_npc":
+                case "loop_npc":
                 // Friendly murmur: two soft voice-like tones breathing.
                 let breath: Double = 0.55 + 0.45 * sin(2.0 * Double.pi * 0.5 * t)
                 value += sin(2.0 * Double.pi * 196.0 * t) * 0.10 * breath
@@ -854,7 +859,7 @@ final class AudioEngine {
         let isEnv = k.hasPrefix("env_")
         let seconds = isEnv ? (k.contains("traffic") || k.contains("cicadas") || k.contains("wind") ? 2.6 : 1.8)
                             : k.hasPrefix("door_") ? 1.15
-                            : (k.contains("puddle") || k.contains("leaves") ? 0.62 : 0.5)
+                            : (k.contains("puddle") || k.contains("leaves") ? 0.52 : 0.42) // contact ~0.35 s + decay; longer smears into next stride at 0.46 s pace
         let frames = AVAudioFrameCount(sampleRate * seconds)
         guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
               let channelData = buf.floatChannelData else { return nil }
@@ -982,10 +987,16 @@ final class AudioEngine {
                 v += high * 0.18 * gate(t, 0.03, 0.05)
             } else {
                 // Heel-toe stride shared by every surface, then surface character.
-                v += pulse(t, 0.05, 0.3, 88, 0.42, decay: 20)          // heel weight
-                v += high * 0.10 * gate(t, 0.0, 0.3)                   // clothing + approach
-                v += mid * 0.28 * gate(t, 0.06, 0.3)                   // sole roll
-                v += pulse(t, 0.34, 0.16, 130, 0.16, decay: 24)        // toe-off
+                // Heel strike, weight roll, toe-off inside one contact:
+                // heel at 20 ms with body thump, roll 50-220 ms, toe-off
+                // scuff at 260 ms, then swing silence before next stride.
+                v += pulse(t, 0.02, 0.28, 74, 0.52, decay: 16)         // heel weight/body
+                v += pulse(t, 0.02, 0.10, 210, 0.22, decay: 42)        // heel edge tick
+                v += high * 0.07 * gate(t, 0.0, 0.22)                  // approach scuff
+                v += mid * 0.34 * gate(t, 0.05, 0.20)                  // sole roll
+                v += low * 0.30 * gate(t, 0.04, 0.24)                  // weight through foot
+                v += high * 0.16 * gate(t, 0.24, 0.10)                 // toe-off scuff
+                v += pulse(t, 0.26, 0.14, 130, 0.18, decay: 26)        // toe-off
                 if k.contains("footpath") {
                     v += pulse(t, 0.05, 0.2, 240, 0.30, decay: 30)
                     v += pulse(t, 0.21, 0.08, 1900, 0.10, decay: 60)   // slab joint tick
